@@ -415,6 +415,16 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-text:focus, .cd-time:focus { outline: 0; background: var(--bg); }
 .cd-row.done .cd-text { color: var(--grey); text-decoration: line-through; }
 .cd-time { flex: none; width: 6em; padding: 0 4px; font-size: 0.75rem; font-weight: 700; color: var(--nc); }
+.cd-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cd-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 5px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; }
+.cd-cell span { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.cd-cell b { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.cd-cell i { width: 5px; height: 5px; border-radius: 50%; background: var(--nc); }
+.cd-cell i.off { visibility: hidden; }
+.cd-cell.today { box-shadow: inset 0 0 0 1px var(--nc); }
+.cd-cell[aria-current="true"] { background: var(--nc); }
+.cd-cell[aria-current="true"] span, .cd-cell[aria-current="true"] b { color: var(--on-nc); }
+.cd-cell[aria-current="true"] i { background: var(--on-nc); }
 .cd-time::-webkit-calendar-picker-indicator, .cd-newtime::-webkit-calendar-picker-indicator { display: none; }
 .cd-empty { margin: 0; padding: 12px 4px; color: var(--grey); font-size: 0.875rem; }
 .cal-dot { flex: none; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--nc); }
@@ -764,6 +774,8 @@ label.arow { cursor: text; }
 .cf-tools .tool[aria-pressed="false"] { color: var(--grey); opacity: 0.55; }
 .cf-tools .tool[aria-pressed="true"] { background: var(--tc); border-color: var(--tc); color: var(--on-tc); }
 .cf-tools .tool svg { transform: none !important; }
+.cf-tools .tool[data-start="true"] { position: relative; }
+.cf-tools .tool[data-start="true"]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--on-tc); box-shadow: 0 0 0 1.5px var(--tc); }   /* the key the day starts with */
 .cf-lists .tool[aria-pressed="true"] { background: transparent; border-color: transparent; color: var(--ink); opacity: 1; }
 .cf-lists .tool[aria-pressed="false"] { color: var(--grey); opacity: 0.45; }
 #fpTools .tool[data-tool="follow"] { margin-left: auto; }   /* like the page toolbar: Follow sits at the right end */
@@ -784,7 +796,7 @@ label.arow { cursor: text; }
 .krow .kbtn:focus, .aval:focus { outline: none; border-color: var(--tc); color: var(--tc); }
 .reset { align-self: flex-end; min-height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.75rem; font-weight: 600; }
 .dk-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 2px; border-top: 1px solid var(--line); }
-.dk-foot .reset:only-child, .dk-foot #dkReset { margin-left: auto; }
+.dk-foot .reset:only-child, .dk-foot #dkReset, .dk-foot #kReset, .dk-foot #resetSet { margin-left: auto; }
 .reset.danger { color: var(--coral); border-color: var(--coral); }
 .reset.solid.danger { background: var(--coral); border-color: var(--coral); color: var(--on-coral); }
 .reset.solid { background: var(--tc); border-color: var(--tc); color: var(--on-tc); }
@@ -990,7 +1002,7 @@ label.arow { cursor: text; }
 </div>
 <div class="stats" id="calStats" aria-label="Overview"><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div></div>
     <div class="fblank" aria-hidden="true">Pick a day to see it here</div>
-    <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><div class="ed-top"><button class="back" type="button" id="cdBack" aria-label="Back to the days"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><span class="cal-av" id="cdIcon" aria-hidden="true"></span><input class="title" id="cdTitle" type="text" readonly aria-label="Date"></div><button id="cdShare" type="button" aria-label="Share" title="Share this day"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a jot" title="Add a jot"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><span class="cd-n" id="cdnJot" hidden></span></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a checklist" title="Add a checklist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg><span class="cd-n" id="cdnCheck" hidden></span></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add events" title="Add events"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span class="cd-n" id="cdnEvent" hidden></span></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div></div>
+    <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><div class="ed-top"><button class="back" type="button" id="cdBack" aria-label="Back to the days"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><span class="cal-av" id="cdIcon" aria-hidden="true"></span><input class="title" id="cdTitle" type="text" readonly aria-label="Date"></div><button id="cdShare" type="button" aria-label="Share" title="Share this day"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a jot" title="Add a jot"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><span class="cd-n" id="cdnJot" hidden></span></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a checklist" title="Add a checklist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg><span class="cd-n" id="cdnCheck" hidden></span></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add events" title="Add events"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span class="cd-n" id="cdnEvent" hidden></span></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a calendar" title="Add a calendar"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div></div>
   </section>
 
   <nav class="dock" id="dock" aria-label="Sections">
@@ -1082,15 +1094,15 @@ label.arow { cursor: text; }
         <div class="set-row"><span id="scLabel">Pause shortcuts</span><button class="switch" type="button" role="switch" id="scSwitch" aria-checked="false" aria-labelledby="scLabel"></button></div>
         <div id="krows"></div>
         <div class="kmsg" id="kmsg" role="status"></div>
-        <button class="reset" type="button" id="kReset">Reset</button>
+        <div class="dk-foot"><button class="reset" type="button" id="kReset">Reset</button></div>
       </div>
     </details>
 
     <details class="card" id="presetCard" style="--tc:var(--amber);--on-tc:var(--on-amber)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></span><b>Preset</b><span class="sync-state" style="font-size:12px;letter-spacing:-.1px">Notes <span id="dkState"></span> · Files <span id="fpState"></span></span></summary>
+      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></span><b>Preset</b><span class="sync-state" style="font-size:12px;letter-spacing:-.1px">Notes <span id="dkState"></span> · Files <span id="fpState"></span> · Calendar <span id="dsState"></span></span></summary>
       <div class="card-body">
-        <p class="card-desc">Choose the rule a new note or file starts with.</p>
-        <div class="set-row ps-row"><div class="pills" id="psSeg" role="radiogroup" aria-label="Which presets to show"><button class="pill" type="button" role="radio" data-ps="notes" aria-checked="true">Notes</button><button class="pill" type="button" role="radio" data-ps="files" aria-checked="false">Files</button></div></div>
+        <p class="card-desc">Choose the rule a new note, file or day starts with.</p>
+        <div class="set-row ps-row"><div class="pills" id="psSeg" role="radiogroup" aria-label="Which presets to show"><button class="pill" type="button" role="radio" data-ps="notes" aria-checked="true">Notes</button><button class="pill" type="button" role="radio" data-ps="files" aria-checked="false">Files</button><button class="pill" type="button" role="radio" data-ps="cal" aria-checked="false">Calendar</button></div></div>
         <div id="psNotes">
         <div class="dk-list" id="dkSeg" role="radiogroup" aria-label="Rule for new notes"></div>
         <div class="cf" id="cfForm" hidden>
@@ -1101,6 +1113,16 @@ label.arow { cursor: text; }
           <div class="set-row"><span>Override toolbar</span><div class="pills" id="cfBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-cfb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div></div>
         </div>
         <div class="dk-foot"><button class="reset" type="button" id="dkAdd">Add</button><button class="reset" type="button" id="dkReset" hidden>Reset</button></div>
+        </div>
+        <div id="psCal" hidden>
+        <div class="dk-list" id="dpSeg" role="radiogroup" aria-label="Preset for new days"></div>
+        <div class="cf" id="dpForm" hidden>
+          <label class="arow"><span>Name</span><input id="dpName" class="aval" type="text" maxlength="16" placeholder="e.g. Planner" aria-label="Name of your day preset" autocomplete="off" spellcheck="false"></label>
+          <div class="cf-label">Tap a key to show it, tap again to start with it</div>
+          <div class="tools cf-tools" id="dpTools" role="group" aria-label="Toolbar keys this preset keeps"></div>
+          <div class="set-row"><span>Override toolbar</span><div class="pills" id="dpBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-dpb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-dpb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-dpb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-dpb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div></div>
+        </div>
+        <div class="dk-foot"><button class="reset" type="button" id="dpAdd">Add preset</button><button class="reset" type="button" id="dpReset" hidden>Reset</button></div>
         </div>
         <div id="psFiles" hidden>
         <div class="dk-list" id="fpSeg" role="radiogroup" aria-label="Preset for new file pages"></div>
@@ -1125,7 +1147,7 @@ label.arow { cursor: text; }
         <div class="arow"><span>Stored on this device</span><b id="aboutSize"></b></div>
         <div class="arow"><span>Editor</span><b>Quill 2.0.3 (BSD-3)</b></div>
         <div class="arow"><span>Icons</span><b>Material Symbols (Apache 2.0)</b></div>
-        <div class="dk-foot"><button class="reset danger" type="button" id="resetSet">Reset settings</button></div>
+        <div class="dk-foot"><button class="reset" type="button" id="resetSet">Reset settings</button></div>
       </div>
     </details>
   </div>
@@ -1379,7 +1401,13 @@ ${Nn(this.code(t,r))}
     return note;
   }
   /* Each day: a jot, a checklist and timed events, under its date. The newest edit of a day wins when syncing. */
-  const DAY_TYPES = ['jot', 'check', 'event'], PER_TYPE = 2, ITEM_MAX = 30, JOT_MAX = 140;   // three kinds of widget, at most two of each on a day
+  const DP_KEYS = [['jot', 'Jot down'], ['check', 'Checklist'], ['event', 'Events'], ['cal', 'Calendar']], DP_ALL = DP_KEYS.map(([k]) => k), DP_IDS = ['dp0', 'dp1', 'dp2'];
+  const DP_BUILTIN = {   // how a day page starts: the toolbar keys it keeps, the one widget it opens with, an optional toolbar position
+    none:    { id: 'none',    name: 'None',    keys: 'All keys', tools: DP_ALL, start: null, bar: 'auto' },
+    planner: { id: 'planner', name: 'Planner', tools: ['check', 'event', 'cal'], start: 'cal', bar: 'auto' },
+    journal: { id: 'journal', name: 'Journal', tools: ['jot', 'cal'], start: 'jot', bar: 'auto' }
+  };
+  const DAY_TYPES = ['jot', 'check', 'event', 'cal'], MAXOF = { jot: 2, check: 2, event: 2, cal: 1 }, ITEM_MAX = 30, JOT_MAX = 140;   // four kinds of widget; two of each at most, one calendar
   function cleanDays(raw) {
     const out = {};
     if (!isObj(raw)) return out;
@@ -1388,6 +1416,7 @@ ${Nn(this.code(t,r))}
       if (!isObj(w) || !DAY_TYPES.includes(w.type)) return null;
       const base = { id: id(w.id), type: w.type };
       if (w.type === 'jot') return { ...base, text: str(w.text).slice(0, JOT_MAX) };
+      if (w.type === 'cal') return base;
       const items = (Array.isArray(w.items) ? w.items : []).filter(isObj).slice(0, ITEM_MAX);
       return w.type === 'check'
         ? { ...base, items: items.map((t) => ({ id: id(t.id), text: str(t.text).slice(0, 200), done: t.done === true })) }
@@ -1396,7 +1425,7 @@ ${Nn(this.code(t,r))}
     for (const [k, v] of Object.entries(raw)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isObj(v)) continue;
       const count = {};
-      const widgets = (Array.isArray(v.widgets) ? v.widgets : []).map(widget).filter((w) => w && (count[w.type] = (count[w.type] || 0) + 1) <= PER_TYPE);
+      const widgets = (Array.isArray(v.widgets) ? v.widgets : []).map(widget).filter((w) => w && (count[w.type] = (count[w.type] || 0) + 1) <= MAXOF[w.type]);
       out[k] = { widgets, updated: isNum(v.updated) ? v.updated : 0 };
     }
     return out;
@@ -1410,7 +1439,7 @@ ${Nn(this.code(t,r))}
   }
   /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
   const baseSettings = () => BASE();
-  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calSwap: false, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {} });   // what every setting starts as: the first choice of each row
+  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calSwap: false, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none' });   // what every setting starts as: the first choice of each row
   function load() {
     const s = { notes: [], folders: [], gone: {}, days: {}, allName: 'All', settings: baseSettings() };
     let raw = null;
@@ -1447,6 +1476,12 @@ ${Nn(this.code(t,r))}
       if (['off', 'fs', 'ss'].includes(raw.settings.calWknd)) s.settings.calWknd = raw.settings.calWknd;
       s.settings.calWeeks = raw.settings.calWeeks === true;
       s.settings.calYear = raw.settings.calYear === true;
+      if (Array.isArray(raw.settings.dpresets)) raw.settings.dpresets.forEach((c) => {   // your own calendar presets: a name, the toolbar keys kept, the widget a day starts with
+        const id = isObj(c) && DP_IDS.includes(c.id) && !s.settings.dpresets.some((x) => x.id === c.id) ? c.id : null;
+        const tools = isObj(c) && Array.isArray(c.tools) ? DP_ALL.filter((k) => c.tools.includes(k)) : [];
+        if (id && str(c.name).trim()) s.settings.dpresets.push({ id, name: str(c.name).trim().slice(0, 16), tools, start: tools.includes(c.start) ? c.start : null, bar: ['top', 'bottom', 'follow'].includes(c.bar) ? c.bar : 'auto' });
+      });
+      if (typeof raw.settings.dayDefault === 'string' && (DP_BUILTIN[raw.settings.dayDefault] || s.settings.dpresets.some((x) => x.id === raw.settings.dayDefault))) s.settings.dayDefault = raw.settings.dayDefault;
       s.settings.calSlide = raw.settings.calSlide !== false;
       s.settings.calSwap = raw.settings.calSwap === true;
       if (Array.isArray(raw.settings.fpresets)) raw.settings.fpresets.forEach((c) => {   // your own file presets: a name, the keys kept and how a page starts
@@ -2226,8 +2261,8 @@ ${Nn(this.code(t,r))}
   /* Settings always opens the same way: at the top, every card closed, Notes shown in Preset, no preset form or question left open. Your settings themselves stay as they are. */
   function resetDialogView() {
     $('psSeg').querySelector('[data-ps="notes"]').click();
-    ['cfForm', 'fpForm'].forEach((id) => { $(id).hidden = true; });
-    dkSure = false; fpSure = false; foot(); fpFoot();
+    ['cfForm', 'fpForm', 'dpForm'].forEach((id) => { $(id).hidden = true; });
+    dkPress.reset(); fpPress.reset(); dpPress.reset(); foot(); fpFoot(); dpFoot();
   }
   /* Settings and the note menu fade out for a moment instead of vanishing. */
   let dlgTimer = 0, menuTimer = 0;
@@ -2275,12 +2310,11 @@ ${Nn(this.code(t,r))}
   const TICK = '<svg class="dk-tick" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
   const toolSummary = (tools) => TOOL_CHOICES.filter(([id]) => tools.includes(id)).map(([, n]) => n).join(', ') || 'No keys';
   /* Preset: List and Chat, then your own mode (or Add, to make one), each one plain row like About, stacked so more can be added. */
-  let dkSure = false;          // Reset was pressed once: the same two buttons now say Cancel | Confirm
-  function foot() {            // the two buttons under the presets: Add | Reset normally, Cancel | Save while making one, Cancel | Confirm after Reset
-    const f = !$('cfForm').hidden, c = dkSure && !f, n = settings.customs.length;
-    $('dkAdd').textContent = f || c ? 'Cancel' : 'Add preset'; $('dkAdd').hidden = !f && !c && n >= 3;
-    $('dkReset').textContent = f ? 'Save' : c ? 'Confirm' : 'Reset'; $('dkReset').hidden = !f && !c && !n;
-    $('dkReset').classList.toggle('solid', f || c); $('dkReset').classList.toggle('danger', c); $('dkReset').disabled = f && (!cfTools.length || !$('cfName').value.trim());   // needs a name and at least one key
+  function foot() {            // the two buttons under the presets: Add | Reset normally, Cancel | Save while making one
+    const f = !$('cfForm').hidden, n = settings.customs.length;
+    $('dkAdd').textContent = f ? 'Cancel' : 'Add preset'; $('dkAdd').hidden = !f && n >= 3;
+    $('dkReset').textContent = f ? 'Save' : 'Reset'; $('dkReset').hidden = !f && !n;
+    $('dkReset').classList.toggle('solid', f); $('dkReset').disabled = f && (!cfTools.length || !$('cfName').value.trim());   // needs a name and at least one key
   }
   function buildPreset() {
     const row = (id, name, keys) => `<button class="dk-row" type="button" role="radio" data-dk="${id}"><span class="dk-name">${esc(name)}</span><b class="dk-keys">${esc(keys)}</b><span class="dk-radio">${TICK}</span></button>`;
@@ -2295,8 +2329,8 @@ ${Nn(this.code(t,r))}
   $('psSeg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ps]'); if (!b) return;
     $('psSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files';
-    dkSure = false; fpSure = false; foot(); fpFoot();
+    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal';
+    dkPress.reset(); fpPress.reset(); dpPress.reset(); foot(); fpFoot(); dpFoot();
   });
   const kindIcon = (c, path) => `<span class="pk" style="background:var(--${c});color:var(--on-${c})"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></span>`;
   function renderMenu() {
@@ -2684,21 +2718,32 @@ ${Nn(this.code(t,r))}
   /* A day opens its page: beside the list on PC, sliding in like a note on a phone. */
   /* ===== The day page: widgets (jot, checklist, events) stacked under the date, at most two of each kind ===== */
   const I_ON = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m419-407-98-98q-9-9-21.5-8.5T278-504q-9 9-9 21.5t9 21.5l120 119q9 9 21 9t21-9l247-247q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9L419-407ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></svg>`, I_OFF = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Z"/></svg>`, I_X = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>`, I_UP = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg>`, I_DOWN = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg>`, I_ADD = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg>`;
-  const WNAME = { jot: 'Jot down', check: 'Checklist', event: 'Events' }, WICON = { jot: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg>`, check: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg>`, event: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg>` };
+  const WNAME = { jot: 'Jot down', check: 'Checklist', event: 'Events', cal: 'Calendar' }, WICON = { cal: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>`, jot: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg>`, check: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg>`, event: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg>` };
   const dv = { key: '', reorder: false };
   const dayKeyFor = (d) => `${cal.year}-${pad(cal.month + 1)}-${pad(d)}`;
   const dayGet = (make) => state.days[dv.key] || (make ? (state.days[dv.key] = { widgets: [], updated: 0 }) : null);
-  const dayHas = (r) => !!r && r.widgets.some((w) => (w.type === 'jot' ? w.text.trim() : w.items.length));
+  const dayHas = (r) => !!r && r.widgets.some((w) => (w.type === 'cal' ? false : w.type === 'jot' ? w.text.trim() : w.items.length));
   const dayEdit = () => { const r = state.days[dv.key]; if (r) r.updated = Date.now(); store.saveSoon(); };
   const byTime = (a, b) => a.time.localeCompare(b.time) || a.title.localeCompare(b.title);
   const plus = (name) => `<div class="cd-add">${name}<button class="cd-go" type="button" data-act="add" aria-label="Add">${I_ADD}</button></div>`;
+  function calStrip() {   // a preview of the days around this one: tap a day to open it; a dot marks a day that holds something
+    const [y, m, d] = dv.key.split('-').map(Number), today = new Date(), cells = [];
+    for (let o = -3; o <= 3; o++) {
+      const dt = new Date(y, m - 1, d + o), k = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+      cells.push(`<button type="button" class="cd-cell${dt.toDateString() === today.toDateString() ? ' today' : ''}" data-go="${k}" aria-current="${o === 0}" aria-label="${dt.getDate()} ${MONTHS[dt.getMonth()]}"><span>${WEEKDAYS[dt.getDay()].slice(0, 3)}</span><b>${dt.getDate()}</b><i${dayHas(state.days[k]) ? '' : ' class="off"'}></i></button>`);
+    }
+    return `<div class="cd-strip">${cells.join('')}</div>`;
+  }
+  const dpOf = (id) => DP_BUILTIN[id] || settings.dpresets.find((x) => x.id === id) || DP_BUILTIN.none;
+  const mkWidget = (k) => (k === 'jot' ? { id: uid(), type: k, text: '' } : k === 'cal' ? { id: uid(), type: k } : { id: uid(), type: k, items: [] });
   function widgetHtml(w, i, all) {
     const same = all.filter((x) => x.type === w.type), name = WNAME[w.type] + (same.length > 1 ? ' ' + (same.indexOf(w) + 1) : '');
-    const meta = w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
+    const meta = w.type === 'cal' ? `${MONTHS[+dv.key.slice(5, 7) - 1].slice(0, 3)} ${dv.key.slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
     const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
     const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
     let body = '';
     if (w.type === 'jot') body = `<textarea class="cd-jot" rows="1" maxlength="${JOT_MAX}" placeholder="Jot something down" aria-label="Jot down">${esc(w.text)}</textarea>`;
+    else if (w.type === 'cal') body = calStrip();
     else if (w.type === 'check') body = (w.items.length < ITEM_MAX ? plus('<input class="cd-new" type="text" maxlength="200" placeholder="Add an item" aria-label="New item" enterkeyhint="done">') : '') + `<ul class="cd-list">${w.items.map((t) => `<li class="cd-row${t.done ? ' done' : ''}" data-id="${t.id}"><button type="button" class="cd-box" role="checkbox" aria-checked="${t.done}" aria-label="Done">${t.done ? I_ON : I_OFF}</button><input class="cd-text" type="text" maxlength="200" value="${esc(t.text)}" aria-label="Item">${x}</li>`).join('')}</ul>`;
     else body = (w.items.length < ITEM_MAX ? plus('<input class="cd-newtime" type="time" aria-label="Time"><input class="cd-new" type="text" maxlength="120" placeholder="Event title" aria-label="Event title" enterkeyhint="done">') : '') + `<ul class="cd-list">${[...w.items].sort(byTime).map((e) => `<li class="cd-row" data-id="${e.id}"><input class="cd-time" type="time" value="${e.time}" aria-label="Time"><input class="cd-text" type="text" maxlength="120" value="${esc(e.title)}" aria-label="Event title">${x}</li>`).join('')}</ul>`;
     return `<section class="cd-panel" data-wid="${w.id}">${head}<div class="cd-body">${body}</div></section>`;
@@ -2707,9 +2752,10 @@ ${Nn(this.code(t,r))}
     const ws = (dayGet() || { widgets: [] }).widgets;
     document.querySelectorAll('#cdTools [data-cdv]').forEach((b) => {
       const k = b.dataset.cdv;
-      if (k === 'order') { if (ws.length < 2) dv.reorder = false; b.disabled = ws.length < 2; b.setAttribute('aria-pressed', String(dv.reorder)); return; }
+      b.style.display = k === 'order' || dpOf(settings.dayDefault).tools.includes(k) ? '' : 'none';   // the preset decides which keys show
+      if (k === 'order') { if (!ws.length) dv.reorder = false; b.disabled = !ws.length; b.setAttribute('aria-pressed', String(dv.reorder)); return; }
       const n = ws.filter((w) => w.type === k).length, badge = b.querySelector('.cd-n');
-      b.disabled = n >= PER_TYPE; b.title = n >= PER_TYPE ? `${WNAME[k]}: 2 is the most` : b.getAttribute('aria-label');
+      b.disabled = n >= MAXOF[k]; b.title = n >= MAXOF[k] ? `${WNAME[k]}: ${MAXOF[k]} is the most` : b.getAttribute('aria-label');
       if (badge) { badge.hidden = !n; badge.textContent = n; }
     });
   }
@@ -2724,21 +2770,24 @@ ${Nn(this.code(t,r))}
   const panelEl = (id) => $('cdStack').querySelector(`[data-wid="${id}"]`);
   const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new'); if (f) f.focus({ preventScroll: true }); };
   function paintDayTb() {   // the toolbar sits where the Toolbar setting puts it, like in Notes and Files
-    const mode = settings.toolbar;
+    const p = dpOf(settings.dayDefault), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar;   // a preset can pin its own toolbar position
     $('cdayPage').dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
+    $('cdTools').style.display = p.tools.length ? '' : 'none';   // no keys kept: no toolbar
   }
   function openDay(d) {
     const dt = new Date(cal.year, cal.month, d), c = dayColour(dt.getDay());
     cal.day = d; dv.key = dayKeyFor(d); dv.reorder = false; try { localStorage.setItem('daybook-lastday', `${cal.year}-${cal.month}-${d}`); } catch { /* no storage: Recent opens today */ }
     $('cdIcon').textContent = WEEKDAYS[dt.getDay()].slice(0, 3); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the weekday is in the circle
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
+    const st = dpOf(settings.dayDefault).start;
+    if (!state.days[dv.key] && st) state.days[dv.key] = { widgets: [mkWidget(st)], updated: 0 };   // a new day opens with the preset's starting widget
     paintDay(); paintDayTb(); $('cdStack').scrollTop = 0;
     $('cdayPage').classList.add('show'); renderDays();
   }
   let dayShareOn = false;   // the share list below belongs to the day page, not to a file page
   const dayShareItems = () => {   // one entry per widget that holds something, in page order
     const r = dayGet(), seen = {}, same = (t) => r.widgets.filter((w) => w.type === t).length;
-    return r ? r.widgets.filter((w) => (w.type === 'jot' ? w.text.trim() : w.items.length)).map((w) => {
+    return r ? r.widgets.filter((w) => (w.type === 'cal' ? false : w.type === 'jot' ? w.text.trim() : w.items.length)).map((w) => {
       const n = (seen[w.type] = (seen[w.type] || 0) + 1), name = WNAME[w.type] + (same(w.type) > 1 ? ' ' + n : '');
       return { id: w.id, type: w.type, name };
     }) : [];
@@ -2767,8 +2816,8 @@ ${Nn(this.code(t,r))}
   $('cdTools').addEventListener('click', (e) => {   // a button adds a new widget below the others (two of a kind at most)
     const b = e.target.closest('[data-cdv]'); if (!b || b.disabled) return; const k = b.dataset.cdv;
     if (k === 'order') { dv.reorder = !dv.reorder; paintDay(); return; }
-    const r = dayGet(true); if (r.widgets.filter((w) => w.type === k).length >= PER_TYPE) return;
-    const w = k === 'jot' ? { id: uid(), type: k, text: '' } : { id: uid(), type: k, items: [] };
+    const r = dayGet(true); if (r.widgets.filter((w) => w.type === k).length >= MAXOF[k]) return;
+    const w = mkWidget(k);
     r.widgets.push(w); dayEdit(); paintDay(); focusIn(w.id);
     $('cdStack').scrollTop = $('cdStack').scrollHeight;
   });
@@ -2776,6 +2825,7 @@ ${Nn(this.code(t,r))}
   $('cdStack').addEventListener('click', (e) => {
     const { p, r, w, it } = hit(e); if (!w) return;
     const mv = e.target.closest('[data-mv]'), i = r.widgets.indexOf(w);
+    const cell = e.target.closest('.cd-cell'); if (cell) { const [y, m, d] = cell.dataset.go.split('-').map(Number); goDate(y, m - 1, d); return; }
     if (mv) {   // reorder mode: move a widget up or down, or take it off the page
       const m = +mv.dataset.mv;
       if (m === 0) {
@@ -3435,10 +3485,10 @@ ${Nn(this.code(t,r))}
   /* Reset deletes your own presets; the same two buttons ask once (Cancel | Confirm). */
   $('dkReset').addEventListener('click', () => {
     if (!$('cfForm').hidden) { saveCustom(); return; }
-    if (!dkSure) { dkSure = true; foot(); return; }
-    dkSure = false; settings.customs = []; settings.defaultKind = 'notes'; store.save(); buildPreset(); renderEditorTools();
+    dkPress();
   });
-  $('dkAdd').addEventListener('click', () => { if (dkSure) { dkSure = false; foot(); } else if ($('cfForm').hidden) openCustomForm(); else { $('cfForm').hidden = true; foot(); } });
+  const dkPress = tap3($('dkReset'), 'Reset', () => { settings.customs = []; settings.defaultKind = 'notes'; store.save(); buildPreset(); renderEditorTools(); });
+  $('dkAdd').addEventListener('click', () => { if ($('cfForm').hidden) openCustomForm(); else { $('cfForm').hidden = true; foot(); } });
   /* Your own mode: a name and the toolbar keys it keeps. One slot; Edit changes it, Delete removes it (its notes then act like plain notes). */
   let cfTools = [], cfLists = [...LIST_ALL], cfStart = { bar: 'auto' };
   function renderCfTools() {            // the editor's own toolbar keys, copied: pressed = kept
@@ -3474,12 +3524,11 @@ ${Nn(this.code(t,r))}
   /* ---- File presets in Settings: pick the default, add your own (a name, the keys, how a page starts) ---- */
   let fpDraft = null;
   const fpSummary = (p) => p.keys || FP_KEYS.filter(([k]) => p.tools.includes(k)).map(([, n]) => n).join(', ');
-  let fpSure = false;
   function fpFoot() {
-    const f = !$('fpForm').hidden, c = fpSure && !f, n = settings.fpresets.length;
-    $('fpAdd').textContent = f || c ? 'Cancel' : 'Add preset'; $('fpAdd').hidden = !f && !c && n >= 3;
-    $('fpReset').textContent = f ? 'Save' : c ? 'Confirm' : 'Reset'; $('fpReset').hidden = !f && !c && !n;
-    $('fpReset').classList.toggle('solid', f || c); $('fpReset').classList.toggle('danger', c); $('fpReset').disabled = f && (!fpDraft.tools.length || !$('fpName').value.trim());
+    const f = !$('fpForm').hidden, n = settings.fpresets.length;
+    $('fpAdd').textContent = f ? 'Cancel' : 'Add preset'; $('fpAdd').hidden = !f && n >= 3;
+    $('fpReset').textContent = f ? 'Save' : 'Reset'; $('fpReset').hidden = !f && !n;
+    $('fpReset').classList.toggle('solid', f); $('fpReset').disabled = f && (!fpDraft.tools.length || !$('fpName').value.trim());
   }
   function buildFPreset() {
     const row = (p) => `<button class="dk-row" type="button" role="radio" data-fdk="${p.id}" aria-checked="${settings.fileDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(fpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
@@ -3495,15 +3544,12 @@ ${Nn(this.code(t,r))}
   }
   $('fpSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-fdk]'); if (!b) return; settings.fileDefault = b.dataset.fdk; store.save(); buildFPreset(); });
   $('fpAdd').addEventListener('click', () => {
-    if (fpSure) { fpSure = false; fpFoot(); return; }
     if ($('fpForm').hidden) { if (settings.fpresets.length >= 3) return; fpDraft = { tools: [], sort: null, bar: 'auto' }; $('fpName').value = ''; $('fpForm').hidden = false; paintFpForm(); $('fpName').focus(); }
     else { $('fpForm').hidden = true; fpFoot(); }
   });
+  const fpPress = tap3($('fpReset'), 'Reset', () => { settings.fpresets = []; if (!FP_BUILTIN[settings.fileDefault]) settings.fileDefault = 'none'; store.save(); buildFPreset(); if (pg) paintPg(); });
   $('fpReset').addEventListener('click', () => {
-    if ($('fpForm').hidden) {
-      if (!fpSure) { fpSure = true; fpFoot(); return; }
-      fpSure = false; settings.fpresets = []; if (!FP_BUILTIN[settings.fileDefault]) settings.fileDefault = 'none'; store.save(); buildFPreset(); if (pg) paintPg(); return;
-    }
+    if ($('fpForm').hidden) { fpPress(); return; }
     const name = $('fpName').value.trim().slice(0, 16); if (!name) { $('fpName').focus(); return; }
     const id = FP_IDS.find((i) => !settings.fpresets.some((x) => x.id === i)); if (!id) return;
     settings.fpresets.push({ id, name, tools: FP_ALL.filter((k) => fpDraft.tools.includes(k)), sort: fpDraft.sort, align: 'left', bar: fpDraft.bar });
@@ -3516,22 +3562,64 @@ ${Nn(this.code(t,r))}
   $('fpName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('fpReset').disabled) { e.preventDefault(); $('fpReset').click(); } });
   bindMenu($('addFile'), 'fnew', () => 'fnew');
   buildFPreset();
+  /* ---- Calendar presets in Settings: pick the default, add your own (a name, the toolbar keys, the widget a day starts with, a toolbar position) ---- */
+  let dpDraft = null;
+  const dpSummary = (p) => p.keys || DP_KEYS.filter(([k]) => p.tools.includes(k)).map(([, n]) => n).join(', ');
+  function dpFoot() {
+    const f = !$('dpForm').hidden, n = settings.dpresets.length;
+    $('dpAdd').textContent = f ? 'Cancel' : 'Add preset'; $('dpAdd').hidden = !f && n >= 3;
+    $('dpReset').textContent = f ? 'Save' : 'Reset'; $('dpReset').hidden = !f && !n;
+    $('dpReset').classList.toggle('solid', f); $('dpReset').disabled = f && (!dpDraft.tools.length || !$('dpName').value.trim());
+  }
+  function buildDPreset() {
+    const row = (p) => `<button class="dk-row" type="button" role="radio" data-ddk="${p.id}" aria-checked="${settings.dayDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(dpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
+    $('dpSeg').innerHTML = [...Object.values(DP_BUILTIN), ...settings.dpresets].map(row).join('');
+    $('dsState').textContent = dpOf(settings.dayDefault).name;
+    dpFoot(); paintDayTb(); if (dv.key) paintDayTools();
+  }
+  function paintDpForm() {
+    $('dpTools').replaceChildren(...DP_KEYS.map(([k, n]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'tool icon'; c.dataset.tool = k; const on = dpDraft.tools.includes(k), st = dpDraft.start === k; c.title = c.ariaLabel = n + (st ? ' (shown, day starts with it)' : on ? ' (shown)' : ' (left out)'); c.dataset.start = String(st); c.setAttribute('aria-pressed', String(on)); c.innerHTML = WICON[k].replace('width="20" height="20"', 'width="24" height="24"'); return c; }));
+    $('dpBar').querySelectorAll('[data-dpb]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.dpb === dpDraft.bar)));
+    dpFoot();
+  }
+  $('dpSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-ddk]'); if (!b) return; settings.dayDefault = b.dataset.ddk; store.save(); buildDPreset(); });
+  $('dpAdd').addEventListener('click', () => {
+    if ($('dpForm').hidden) { if (settings.dpresets.length >= 3) return; dpDraft = { tools: [], start: null, bar: 'auto' }; $('dpName').value = ''; $('dpForm').hidden = false; paintDpForm(); $('dpName').focus(); }
+    else { $('dpForm').hidden = true; dpFoot(); }
+  });
+  const dpPress = tap3($('dpReset'), 'Reset', () => { settings.dpresets = []; if (!DP_BUILTIN[settings.dayDefault]) settings.dayDefault = 'none'; store.save(); buildDPreset(); });
+  $('dpReset').addEventListener('click', () => {
+    if ($('dpForm').hidden) { dpPress(); return; }
+    const name = $('dpName').value.trim().slice(0, 16); if (!name) { $('dpName').focus(); return; }
+    const id = DP_IDS.find((i) => !settings.dpresets.some((x) => x.id === i)); if (!id) return;
+    settings.dpresets.push({ id, name, tools: DP_ALL.filter((k) => dpDraft.tools.includes(k)), start: dpDraft.start, bar: dpDraft.bar });
+    store.save(); $('dpForm').hidden = true; buildDPreset();
+  });
+  $('dpTools').addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; const k = b.dataset.tool; 
+    if (!dpDraft.tools.includes(k)) dpDraft.tools = [...dpDraft.tools, k];   // off -> shown
+    else if (dpDraft.start !== k) dpDraft.start = k;                          // shown -> the day starts with it (only one key can)
+    else { dpDraft.tools = dpDraft.tools.filter((t) => t !== k); dpDraft.start = null; }   // starting -> off
+    paintDpForm();
+  });
+  $('dpBar').addEventListener('click', (e) => { const b = e.target.closest('[data-dpb]'); if (b) { dpDraft.bar = b.dataset.dpb; paintDpForm(); } });
+  $('dpName').addEventListener('input', dpFoot);
+  $('dpName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('dpReset').disabled) { e.preventDefault(); $('dpReset').click(); } });
+  buildDPreset();
   /* Reset settings: every choice goes back to its first option. Your notes, files, cloud sync and your own presets are not touched. Three taps in a row, so it is never by accident. */
-  let resetTimer = 0, resetTaps = 0;
-  const resetBtn = () => $('resetSet');
-  const resetPaint = () => {
-    const b = resetBtn(), left = 3 - resetTaps;
-    b.textContent = resetTaps ? `Tap ${left} more ${left === 1 ? 'time' : 'times'}` : 'Reset settings'; b.classList.toggle('solid', resetTaps > 0);
-  };
-  resetBtn().addEventListener('click', async () => {
-    clearTimeout(resetTimer); resetTaps++;
-    if (resetTaps < 3) { resetPaint(); resetTimer = setTimeout(() => { resetTaps = 0; resetPaint(); }, 4000); return; }   // 4 seconds without a tap starts over
-    resetTaps = 0; resetPaint();
-    Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets });
+  /* Every Reset in Settings works the same way: three taps in a row, the button counting down; 4 seconds without a tap starts over. */
+  function tap3(btn, label, run) {
+    let n = 0, timer = 0;
+    const paint = () => { btn.textContent = n ? `Tap ${3 - n} more ${3 - n === 1 ? 'time' : 'times'}` : label; btn.classList.toggle('solid', n > 0); btn.classList.toggle('danger', n > 0); };
+    const press = () => { clearTimeout(timer); n++; if (n < 3) { paint(); timer = setTimeout(press.reset, 4000); return; } n = 0; paint(); run(); };
+    press.reset = () => { clearTimeout(timer); n = 0; paint(); };
+    return press;
+  }
+  $('resetSet').addEventListener('click', tap3($('resetSet'), 'Reset settings', async () => {
+    Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets, dpresets: settings.dpresets });
     store.save();
     for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));   // let the write finish before the page restarts
     location.reload();   // the whole app redraws from the defaults
-  });
+  }));
   $('vbSwitch').addEventListener('click', () => { settings.vibe = !settings.vibe; store.save(); paintFeel(); if (feelVibe()) haptic(16); });   // a test buzz when turned on
   $('snSwitch').addEventListener('click', () => { settings.sound = !settings.sound; store.save(); paintFeel(); });
   $('blSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-bl]'); if (!b) return; settings.bullet = b.dataset.bl; store.save(); applyBullet(); });
@@ -3539,7 +3627,7 @@ ${Nn(this.code(t,r))}
   $('fsSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-fs]'); if (!b) return; settings.fileSort = b.dataset.fs; store.save(); applyToolbar(); if (pg) paintPg(); });   // the order a page starts in; a page you sorted yourself keeps its own
   $('tbSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-tb]'); if (!b) return; settings.toolbar = b.dataset.tb; store.save(); applyToolbar(); });
   $('scSwitch').addEventListener('click', () => { settings.shortcutsPaused = !settings.shortcutsPaused; store.save(); renderShortcutHints(); });
-  $('kReset').addEventListener('click', () => { settings.shortcuts = {}; recording = null; say(''); store.save(); renderDialog(); renderShortcutHints(); });
+  $('kReset').addEventListener('click', tap3($('kReset'), 'Reset', () => { settings.shortcuts = {}; recording = null; say(''); store.save(); renderDialog(); renderShortcutHints(); }));
   /* A shortcut box is a text box: click into it, press the keys you want, done. */
   $('krows').addEventListener('focusin', (e) => { const i = e.target.closest('[data-rec]'); if (!i) return; recording = i.dataset.rec; say(''); paintKeys(); });
   $('krows').addEventListener('focusout', (e) => { if (e.target.closest('[data-rec]') && recording === e.target.dataset.rec) { recording = null; paintKeys(); } });
