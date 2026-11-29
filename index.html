@@ -192,8 +192,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .btn.danger { color: var(--coral); }
 .btn.danger.solid { background: var(--coral); border-color: var(--coral); color: var(--on-coral); }
 /* Every round icon button: one size, one look. */
-.icon-btn, .folder-add, #saved, #pdf, #apSaved, #apShare, .mpin, .mdel { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); }
-.icon-btn:hover, .folder-add:hover, #saved:hover, #pdf:hover, #apShare:hover { background: var(--panel); color: var(--ink); }
+.icon-btn, .folder-add, #saved, #pdf, #apSaved, #apShare, #cdShare, .mpin, .mdel { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); }
+.icon-btn:hover, .folder-add:hover, #saved:hover, #pdf:hover, #apShare:hover, #cdShare:hover { background: var(--panel); color: var(--ink); }
 .mpin, .mdel { color: var(--grey); }
 .mpin:hover { background: var(--panel); color: var(--ink); }
 .mdel:hover { background: var(--panel); color: var(--coral); }
@@ -363,8 +363,62 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
 #cdays .row-title.wknd { color: var(--coral); }
 .cal-none { padding: 24px 16px; color: var(--grey); font-size: 0.8125rem; text-align: center; }
+#cdayPage .title.wknd { color: var(--coral); }   /* a weekend date is coral on its own page too, like in the list */
 #cdayPage { --nc: var(--blue); background: var(--surface); }
 #cdayPage .cal-av { position: static; flex: none; width: 40px; height: 40px; }
+#cdayPage[data-tb="bottom"] .tools { order: 3; border-bottom: 0; border-top: 1px solid var(--line); }
+#cdayPage .tool.icon { position: relative; }
+#cdayPage .tool[data-cdv="order"] { margin-left: auto; }   /* Reorder sits at the right end, like Follow */
+#cdayPage .tool .cd-n { position: absolute; top: -2px; right: -2px; min-width: 14px; padding: 0 3px; border-radius: 7px; background: var(--nc); color: var(--on-nc); font-size: 0.625rem; line-height: 14px; font-weight: 700; }
+#cdayPage .tool[aria-pressed="true"] .cd-n { background: var(--on-nc); color: var(--nc); }
+#cdayPage .tool:disabled { opacity: .35; }
+/* day widgets: one small connected box, widgets joined by thin dividers */
+#cdStack { gap: 0; padding: 10px 12px; }
+.cd-group { flex: none; display: flex; flex-direction: column; }
+.cd-panel { position: relative; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); transition: border-color var(--t-fast) var(--ease); }
+.cd-panel:focus-within { border-color: var(--nc); }
+#cdStack.reorder .cd-panel { border-style: dashed; border-color: var(--nc); }
+.cd-panel + .cd-panel { margin-top: 8px; }
+.cd-panel + .cd-panel::before { content: ""; position: absolute; left: 21px; top: -9px; width: 2px; height: 8px; border-radius: 1px; background: var(--nc); opacity: 0.55; }   /* a short link joins each widget to the one above */
+.cd-head { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 10px; }
+.cd-chip { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--nc); color: var(--on-nc); }
+.cd-chip svg { width: 16px; height: 16px; }
+.cd-ttl { font-size: 0.8125rem; font-weight: 600; }
+.cd-panel:focus-within .cd-ttl { color: var(--nc); }
+.cd-meta { margin-left: auto; color: var(--ink-2); font-size: 0.6875rem; }
+.cd-mv { display: none; margin-left: auto; gap: 2px; }
+#cdStack.reorder .cd-mv { display: flex; }
+#cdStack.reorder .cd-meta { display: none; }
+.cd-mv button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; }
+.cd-mv button svg { width: 18px; height: 18px; }
+.cd-mv button:disabled { opacity: 0.3; cursor: default; }
+.cd-body { display: flex; flex-direction: column; gap: 6px; padding: 0 10px 8px; font-size: 0.8125rem; }
+.cd-hint { margin: 28px 16px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
+.cd-jot { width: 100%; box-sizing: border-box; min-height: 2.4em; resize: none; overflow: hidden; padding: 6px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.8125rem; line-height: 1.45; }
+.cd-jot:focus, .cd-new:focus, .cd-newtime:focus { outline: 0; border-color: var(--nc); }
+.cd-add { display: flex; align-items: center; gap: 6px; }
+.cd-new, .cd-newtime { box-sizing: border-box; height: 32px; min-width: 0; padding: 0 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.8125rem; }
+.cd-new { flex: 1; }
+.cd-newtime { flex: none; width: 6.2em; font-weight: 600; }
+.cd-go { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--nc); color: var(--on-nc); cursor: pointer; }
+.cd-go svg { width: 18px; height: 18px; }
+.cd-list { list-style: none; margin: 0; padding: 0; }
+.cd-row { display: flex; align-items: center; gap: 4px; min-height: 34px; border-top: 1px solid var(--line); }
+.cd-row:first-child { border-top: 0; }
+.cd-box, .cd-x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.cd-box svg { width: 20px; height: 20px; }
+.cd-x svg { width: 18px; height: 18px; }
+.cd-box[aria-checked="true"] { color: var(--nc); }
+.cd-x:hover { color: var(--ink); background: var(--bg); }
+.cd-text, .cd-time { min-width: 0; height: 28px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 0.8125rem; }
+.cd-text { flex: 1; }
+.cd-text:focus, .cd-time:focus { outline: 0; background: var(--bg); }
+.cd-row.done .cd-text { color: var(--grey); text-decoration: line-through; }
+.cd-time { flex: none; width: 6em; padding: 0 4px; font-size: 0.75rem; font-weight: 700; color: var(--nc); }
+.cd-time::-webkit-calendar-picker-indicator, .cd-newtime::-webkit-calendar-picker-indicator { display: none; }
+.cd-empty { margin: 0; padding: 12px 4px; color: var(--grey); font-size: 0.875rem; }
+.cal-dot { flex: none; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--nc); }
+
 .cal-dayinfo { margin: 0; padding: 24px 20px; color: var(--ink-2); }
 .cal-av { position: absolute; left: 12px; top: 8px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); font-size: 0.8125rem; font-weight: 700; pointer-events: none; }
 .folder-arrow:disabled { opacity: 0.3; cursor: default; }
@@ -515,9 +569,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #saved.warn { color: var(--coral); }
 #saved.busy { color: var(--ink-2); }
 #saved.ok { color: var(--green); }
-#saved.busy .up { animation: saveup 0.9s ease-in-out infinite; }
-@keyframes saveup { 0%, 100% { transform: translateY(1.2px); opacity: 0.35; } 50% { transform: translateY(-1.2px); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { #saved.busy .up { animation: none; } }
+#saved.busy svg { animation: saveup 0.9s ease-in-out infinite; }
+@keyframes saveup { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #saved.busy svg { animation: none; } }
 .blank { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: var(--ink-2); }
 .blank h2 { margin: 0; font-family: var(--font-display); font-size: 1.1875rem; color: var(--ink); }
 .blank p { margin: 0; max-width: 32ch; }
@@ -669,11 +723,16 @@ label.arow { cursor: text; }
 .pills { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 .set-row .pills { padding-top: 0; flex-wrap: nowrap; }
 /* Rows of choices (Toolbar card) look like the other cards: the same row height and a thin line between rows. */
-.set-row:has(> .pills) { padding: 4px 0; }
+.set-row:has(> .pills) { padding: 3px 0; }
 .set-row:has(> .pills) + .set-row:has(> .pills) { border-top: 1px solid var(--line); }
+#fbCard .set-row, #calCard .set-row { padding: 4px 0; min-height: 0; }   /* tight rows like About, with the same divider between rows */
+#fbCard .set-row ~ .set-row, #calCard .set-row ~ .set-row { border-top: 1px solid var(--line); }
+/* Centre the text between the divider lines: the line sits in the middle of the 8px gap between rows, not at the top of the next row. */
+.card-body > .arow, #fbCard .set-row ~ .set-row, #calCard .set-row ~ .set-row { margin-top: -4px; padding-top: 8px; }
+.card-body > .set-row:has(> .pills) + .set-row:has(> .pills) { margin-top: -4px; padding-top: 7px; }
 .set-row .pills { gap: 6px; }
-.set-row .pill { min-height: 32px; padding: 0 12px; }
-.set-row .pill.glyph { width: 32px; padding: 0; }
+.set-row .pill { min-height: 28px; padding: 0 12px; }   /* same row pitch as About */
+.set-row .pill.glyph { width: 28px; padding: 0; }
 @media (max-width: 360px) { .card-body .set-row .pills { gap: 3px; } .card-body .set-row .pill { padding: 0 5px; font-size: 0.75rem; } .card-body .set-row .pill.glyph { padding: 0; } }
 @media (max-width: 360px) { .set-row { gap: 6px; } .set-row .pills { gap: 3px; } .set-row .pill { padding: 0 7px; font-size: 0.75rem; } } /* very narrow phones: keep the label and the buttons on one line */
 .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; font-weight: 600; }
@@ -732,24 +791,15 @@ label.arow { cursor: text; }
 .reset:disabled { opacity: 0.4; cursor: not-allowed; }
 .reset:hover { border-color: var(--grey); color: var(--ink); }
 .kmsg:empty { display: none; }
-/* Preset card, polished: a full-width Notes|Files switch, each preset a rounded row (name over keys), equal buttons underneath. */
-#presetCard .ps-row { display: block; padding: 0 0 8px; min-height: 0; border: 0; }
-#psSeg { display: flex; gap: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg); }
-#psSeg .pill { flex: 1 1 0; justify-content: center; min-height: 30px; border-color: transparent; padding: 0 12px; font-size: 0.8125rem; }
-#presetCard .card-desc { margin: 0 0 8px; font-size: 0.75rem; color: var(--grey); }
-#presetCard .dk-list { gap: 4px; }
-#presetCard .dk-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n k r"; align-items: center; column-gap: 10px; min-height: 38px; padding: 3px 10px 3px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
-#presetCard .dk-row:first-child { border-top: 1px solid var(--line); }
-#presetCard .dk-name { grid-area: n; max-width: none; color: var(--ink); font-weight: 600; }
-#presetCard .dk-keys { grid-area: k; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-weight: 500; font-size: 0.6875rem; color: var(--grey); }
-#presetCard .dk-radio { grid-area: r; }
-#presetCard .dk-row[aria-checked="true"] .dk-name { color: var(--ink); }
-#presetCard .dk-row:not([aria-checked="true"]):hover { border-color: var(--grey); }
-#presetCard .dk-foot { gap: 8px; padding-top: 8px; margin-top: 0; border-top: 0; }
-#presetCard .dk-foot .reset { flex: 1 1 0; align-self: auto; min-height: 34px; border-radius: var(--r-md); font-size: 0.8125rem; margin-left: 0; }
-#presetCard .dk-foot .reset:first-child:not(.solid) { border-style: dashed; }
+/* Preset: the Notes | Files switch is just two equal buttons, centred across the card. */
+.set-row.ps-row { display: block; }
+#psSeg { display: flex; justify-content: center; gap: 8px; padding: 0; }
+#psSeg .pill { flex: 1 1 0; justify-content: center; }
+
+/* Preset card: no rules of its own except these, so it reads like the other boxes (flat divider rows, pill buttons). */
+#presetCard .dk-keys { font-weight: 500; font-size: 0.75rem; color: var(--grey); }
 #presetCard .dk-foot .reset[hidden] { display: none; }
-#presetCard .cf { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+#presetCard .cf { margin-top: 8px; }
 #presetCard .dk-ask { margin-top: 10px; }
 
 .kmsg { min-height: 1.3em; font-size: 0.8125rem; color: var(--coral); }
@@ -764,7 +814,7 @@ label.arow { cursor: text; }
   .mchip { padding: 8px 16px; }
   .sw { width: 32px; height: 32px; }
   .btn { min-height: 40px; }
-  .icon-btn, .folder-add, #saved, #pdf, #apSaved, #apShare, .mpin, .mdel { width: 44px; height: 44px; }
+  .icon-btn, .folder-add, #saved, #pdf, #apSaved, #apShare, #cdShare, .mpin, .mdel { width: 44px; height: 44px; }
 }
 
 /* ---------- Phones and narrow windows: list first, then editor ---------- */
@@ -791,7 +841,7 @@ label.arow { cursor: text; }
 .gate-foot b { color: var(--ink); font-weight: 700; }
 .gate.out { opacity: 0; transition: opacity 200ms var(--ease); }
 @media (prefers-reduced-motion: reduce) { .gate.out { transition: none; } }
-.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 72px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
 .toast.show { opacity: 1; visibility: visible; }
 .toast.act { pointer-events: auto; }
 .toast-act { margin-left: 14px; padding: 4px 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
@@ -804,8 +854,8 @@ label.arow { cursor: text; }
   .fab:active { box-shadow: inset 0 0 0 999px var(--press), 0 4px 14px rgba(0, 0, 0, 0.45); }
   :is(.av-btn, .sw):active { filter: brightness(1.2); }
   /* Buttons also sink a little while pressed and spring back (the `scale` property, so it never fights a button's own transform). */
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--t-fast) var(--ease); }
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--t-fast) var(--ease); }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
   :is(.mi, .pill, .mchip, .btn):not(:disabled):active { scale: 0.96; }
   .folder::after { transition: opacity var(--t-base) var(--ease); }
   /* Everything that appears or disappears fades, at the same speed. */
@@ -877,7 +927,7 @@ label.arow { cursor: text; }
   <button class="fab" type="button" id="newNote" aria-label="New note" title="New note (hold or right-click for more)" aria-haspopup="menu">
     <svg width="26" height="26" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h220v-220q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v220h220q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H510v220q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-220Z"/></svg>
   </button>
-  <button class="cont" type="button" id="cont" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/></svg></button>
+  <button class="cont" type="button" id="cont" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z"/></svg></button>
 </div>
 <div class="stats" id="stats" aria-label="Overview"></div>
     </section>
@@ -899,12 +949,12 @@ label.arow { cursor: text; }
       <!-- Icons: Material Symbols (Rounded) by Google, https://fonts.google.com/icons, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). -->
       <div class="tools" id="tools" role="toolbar" aria-label="Formatting">
         <button class="tool icon" type="button" data-cmd="plain" aria-pressed="false" aria-label="Text" title="Plain text: take off the heading, list and alignment"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path transform="translate(480 -480) scale(.8) translate(-480 480)" d="M430-700H250q-20.8 0-35.4-14.6Q200-729.2 200-750.1q0-20.8 14.5-35.3Q229.1-800 250-800h460q20.8 0 35.4 14.6Q760-770.7 760-749.8q0 20.8-14.5 35.3Q730.8-700 710-700H530v490q0 20.8-14.6 35.4Q500.7-160 479.8-160q-20.8 0-35.3-14.5Q430-189.1 430-210v-490Z"/></svg></button>
-        <button class="tool icon" type="button" data-cmd="heading" aria-pressed="false" aria-label="Heading"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path transform="translate(480 -480) scale(1.2) translate(-480 480)" d="M341.43-448.57V-310q0 13.36-9.03 22.4-9.03 9.03-22.58 9.03-13.54 0-22.4-8.93-8.85-8.94-8.85-22.5v-340q0-13.36 9.03-22.4 9.03-9.03 22.58-9.03 13.54 0 22.4 8.93 8.85 8.94 8.85 22.56v138.51h277.14V-650q0-13.36 9.03-22.4 9.03-9.03 22.58-9.03 13.54 0 22.4 8.93 8.85 8.94 8.85 22.5v340q0 13.36-9.03 22.4-9.03 9.03-22.58 9.03-13.54 0-22.4-8.93-8.85-8.94-8.85-22.56v-138.51H341.43Z"/></svg></button>
+        <button class="tool icon" type="button" data-cmd="heading" aria-pressed="false" aria-label="Heading"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path transform="translate(480 -480) scale(1.2) translate(-480 480)" d="M340-450v140q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v140h280v-140q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-140H340Z"/></svg></button>
         <button class="tool icon" type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M335-200q-25 0-42.5-17.5T275-260v-440q0-25 17.5-42.5T335-760h168q66 0 114.5 42T666-612q0 38-21 70t-56 49v6q43 14 69.5 50t26.5 81q0 68-52.5 112T510-200H335Zm26-76h144q38 0 66-25t28-63q0-37-28-62t-66-25H361v175Zm0-247h136q35 0 60.5-23t25.5-58q0-35-25.5-58.5T497-686H361v163Z"/></svg></button>
         <button class="tool icon" type="button" data-cmd="right" aria-pressed="false" aria-label="Align"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button>
         <button class="tool icon" type="button" data-cmd="kind" data-k="text" aria-pressed="false" aria-label="List" title="List: tap for the next style, hold for the list"><svg class="k-bullet" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M407-198q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407Zm0-252q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407Zm0-253q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407ZM189-161q-28.1 0-48-19Q121-199 121-227.5t19.5-48q19.5-19.5 48-19.5t47.5 20q19 20 19 48 0 27.2-19.4 46.6Q216.2-161 189-161Zm0-252q-28.1 0-48-19.5Q121-452 121-480t20-47.5Q160.9-547 189-547q27.2 0 46.6 19.5Q255-508 255-480t-19.4 47.5Q216.2-413 189-413Zm-48.5-272.5Q121-705 121-733t19.5-47.5Q160-800 188-800t47.5 19.5Q255-761 255-733t-19.5 47.5Q216-666 188-666t-47.5-19.5Z"/></svg><svg class="k-check" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.4 9.5q8.6 9 8.6 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.4 9.5q8.6 9 8.6 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h300q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H550Zm0-320q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h300q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H550Z"/></svg><svg class="k-number" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-80q-13 0-21.5-8.5T120-110q0-13 8.5-21.5T150-140h70v-30h-30q-13 0-21.5-8.5T160-200q0-13 8.5-21.5T190-230h30v-30h-70q-13 0-21.5-8.5T120-290q0-13 8.5-21.5T150-320h90q17 0 28.5 11.5T280-280v40q0 17-11.5 28.5T240-200q17 0 28.5 11.5T280-160v40q0 17-11.5 28.5T240-80h-90Zm-7-280q-9 0-16-7t-7-16v-87q0-17 11.5-28.5T160-510h60v-30h-70q-13 0-21.5-8.5T120-570q0-13 8.5-21.5T150-600h90q17 0 28.5 11.5T280-560v70q0 17-11.5 28.5T240-450h-60v30h70q13 0 21.5 8.5T280-390q0 13-8.5 21.5T250-360H143Zm45.5-288.5Q180-657 180-670v-150h-30q-13 0-21.5-8.5T120-850q0-13 8.5-21.5T150-880h68q9 0 15.5 6.5T240-858v188q0 13-8.5 21.5T210-640q-13 0-21.5-8.5ZM399-209q-12.7 0-21.3-8.6-8.6-8.6-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.3-8.5h411q12.7 0 21.3 8.6 8.6 8.6 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.3 8.5H399Zm0-243q-12.7 0-21.3-8.6-8.6-8.6-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.3-8.5h411q12.7 0 21.3 8.6 8.6 8.6 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.3 8.5H399Zm0-243q-12.7 0-21.3-8.6-8.6-8.6-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.3-8.5h411q12.7 0 21.3 8.6 8.6 8.6 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.3 8.5H399Z"/></svg></button>
         <button class="tool icon" type="button" data-cmd="pagebreak" aria-pressed="false" aria-label="Page break"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M220-80q-24.8 0-42.4-17.6Q160-115.2 160-140v-140q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v140h520v-140q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v140q0 24.8-17.6 42.4Q764.8-80 740-80H220Zm-60-740q0-24.8 17.6-42.4Q195.2-880 220-880h336q12.4 0 23.7 5T599-862l183 183q8 8 13 19.3 5 11.3 5 23.7v116q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-114H581q-12.8 0-21.4-8.6Q551-651.2 551-664v-156H220v300q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-300Zm220 450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h200q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H380Zm320 0q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h190q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H700Zm-630 0q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3Q57.2-430 70-430h190q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H70Zm410-120Zm0 180Z"/></svg></button>
-        <button class="tool icon" type="button" data-cmd="typewriter" aria-pressed="false" aria-label="Follow" title="Follow: keep the line you are typing at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg></button>
+        <button class="tool icon" type="button" data-cmd="typewriter" aria-pressed="false" aria-label="Follow" title="Follow: keep the line you are typing at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button>
       </div>
       <div class="ed-scroll" id="edScroll">
         <div class="ed-inner">
@@ -923,32 +973,32 @@ label.arow { cursor: text; }
     <ul class="list" id="flist"></ul>
     <div class="anchor">
   <button class="fab" type="button" id="addFile" aria-label="Attach a file" title="Attach a file"><svg width="26" height="26" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h220v-220q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v220h220q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H510v220q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-220Z"/></svg></button>
-  <button class="cont" type="button" id="fcont" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/></svg></button>
+  <button class="cont" type="button" id="fcont" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z"/></svg></button>
 </div>
 <div class="stats" id="fstats" aria-label="Overview"></div>
     <div class="fblank" aria-hidden="true">Open a page to see it here</div>
-    <div class="fview" id="apage" role="dialog" aria-label="File page"><div class="ed-top"><button class="back" type="button" id="apBack" aria-label="Back to files" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><button id="apAvatar" type="button" aria-label="Page options" title="Page options"></button><input class="title" id="apTitle" type="text" placeholder="Untitled page" aria-label="Page title" autocomplete="off" maxlength="80"></div><button id="apSaved" type="button" tabindex="-1"></button><button id="apShare" type="button" aria-label="Share" title="Share the attachments"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M720-330q0 104-73 177T470-80q-104 0-177-73t-73-177v-370q0-75 52.5-127.5T400-880q75 0 127.5 52.5T580-700v350q0 46-32 78t-78 32q-46 0-78-32t-32-78v-330h80v330q0 13 8.5 21.5T470-320q13 0 21.5-8.5T500-350v-350q-1-42-29.5-71T400-800q-42 0-71 29t-29 71v370q-1 71 49 120.5T470-160q70 0 119-49.5T640-330v-350h80v350Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M680-160v-120H560v-80h120v-120h80v120h120v80H760v120h-80ZM440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm560-40h-80q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M120-240v-80h240v80H120Zm0-200v-80h480v80H120Zm0-200v-80h720v80H120Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
+    <div class="fview" id="apage" role="dialog" aria-label="File page"><div class="ed-top"><button class="back" type="button" id="apBack" aria-label="Back to files" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><button id="apAvatar" type="button" aria-label="Page options" title="Page options"></button><input class="title" id="apTitle" type="text" placeholder="Untitled page" aria-label="Page title" autocomplete="off" maxlength="80"></div><button id="apSaved" type="button" tabindex="-1"></button><button id="apShare" type="button" aria-label="Share" title="Share the attachments"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
   </section>
 
   <section class="cal" id="cal" aria-label="Calendar">
-    <div class="files-head cal-head"><div class="searchrow" id="cSearchRow" data-colours="closed"><div class="searchbox" id="cSearchBox"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg><input class="search" id="cSearch" type="search" autocomplete="off" aria-label="Search days"><button class="search-clear" type="button" id="cSearchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="cpill"><div class="ctags" id="ctags" role="group" aria-label="Colour tags"></div><button class="cbtn" type="button" id="ccBtn" aria-expanded="false" aria-controls="ctags" aria-label="Filter by colour"></button></div></div><div class="word-bar cal-years" role="group" aria-label="Years"><button class="folder-arrow" type="button" id="cPrev" data-cbatch="-1" aria-label="Previous 10 years" title="Previous 10 years"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg></button><div class="cal-yl" id="cyl" role="tablist" aria-label="Years"></div><button class="folder-arrow" type="button" id="cNext" data-cbatch="1" aria-label="Next 10 years" title="Next 10 years"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></button></div></div>
+    <div class="files-head cal-head"><div class="searchrow" id="cSearchRow" data-colours="closed"><div class="searchbox" id="cSearchBox"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg><input class="search" id="cSearch" type="search" autocomplete="off" aria-label="Search days"><button class="search-clear" type="button" id="cSearchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="cpill"><div class="ctags" id="ctags" role="group" aria-label="Colour tags"></div><button class="cbtn" type="button" id="ccBtn" aria-expanded="false" aria-controls="ctags" aria-label="Filter by colour"></button></div></div><div class="word-bar cal-years" role="group" aria-label="Years"><button class="folder-arrow" type="button" id="cPrev" data-cbatch="-1" aria-label="Previous 10 years" title="Previous 10 years"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="cal-yl" id="cyl" role="tablist" aria-label="Years"></div><button class="folder-arrow" type="button" id="cNext" data-cbatch="1" aria-label="Next 10 years" title="Next 10 years"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div></div>
     <div class="folder-bar"><div class="folder-list" id="cmonths" role="tablist" aria-label="Months"></div></div>
     <ul class="list" id="cdays"></ul>
     <div class="anchor">
-  <button class="fab" type="button" id="addCal" aria-label="New event" title="New event"><svg width="26" height="26" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h220v-220q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v220h220q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H510v220q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-220Z"/></svg></button>
-  <button class="cont" type="button" id="calRecent" aria-label="Today" title="Today" style="--nc:var(--blue)"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/></svg></button>
+  <button class="fab" type="button" id="addCal" aria-label="Open today" title="Tap: today. Hold: pick a date"><svg width="26" height="26" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h220v-220q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v220h220q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H510v220q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-220Z"/></svg></button><input type="date" id="cPick" min="2021-01-01" max="2100-12-31" tabindex="-1" aria-hidden="true" style="color-scheme:dark;position:absolute;right:30px;bottom:30px;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0">
+  <button class="cont" type="button" id="calRecent" aria-label="Last opened day" title="Last opened day" style="--nc:var(--blue)"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z"/></svg></button>
 </div>
 <div class="stats" id="calStats" aria-label="Overview"><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div><div><b>–</b><span>Empty</span></div></div>
     <div class="fblank" aria-hidden="true">Pick a day to see it here</div>
-    <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><div class="ed-top"><button class="back" type="button" id="cdBack" aria-label="Back to the days"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><span class="cal-av" id="cdIcon" aria-hidden="true"></span><input class="title" id="cdTitle" type="text" readonly aria-label="Date"></div></div><div class="ed-scroll"><p class="cal-dayinfo" id="cdBody">Nothing here yet.</p></div></div>
+    <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><div class="ed-top"><button class="back" type="button" id="cdBack" aria-label="Back to the days"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><span class="cal-av" id="cdIcon" aria-hidden="true"></span><input class="title" id="cdTitle" type="text" readonly aria-label="Date"></div><button id="cdShare" type="button" aria-label="Share" title="Share this day"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a jot" title="Add a jot"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><span class="cd-n" id="cdnJot" hidden></span></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a checklist" title="Add a checklist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg><span class="cd-n" id="cdnCheck" hidden></span></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add events" title="Add events"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span class="cd-n" id="cdnEvent" hidden></span></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div></div>
   </section>
 
   <nav class="dock" id="dock" aria-label="Sections">
     <div class="dock-in">
       <button class="dock-i" type="button" data-dock="notes" aria-current="page"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-180h400v-170q0-12.8 8.6-21.4Q597.2-380 610-380h170v-400H180v600Zm0 60q-24.8 0-42.4-17.6Q120-155.2 120-180v-600q0-24.8 17.6-42.4Q155.2-840 180-840h600q24.8 0 42.4 17.6Q840-804.8 840-780v395q0 12.4-5 23.7T822-342L618-138q-8 8-19.3 13-11.3 5-23.7 5H180Zm260-300H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h110q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5Zm190-160H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h300q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5ZM180-180v-600 600Z"/></svg><span>Notes</span></button>
-      <button class="dock-i" type="button" data-dock="files" aria-label="Files"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640v400q0 33-23.5 56.5T800-160H160Zm0-80h640v-400H447l-80-80H160v480Zm0 0v-480 480Z"/></svg><span>Files</span></button>
+      <button class="dock-i" type="button" data-dock="files" aria-label="Files"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h256q12.44 0 23.72 5t19.37 13.09L481-740h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></svg><span>Files</span></button>
       <button class="dock-i" type="button" data-dock="calendar" aria-label="Calendar"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span>Calendar</span></button>
-      <button class="dock-i" type="button" data-dock="food" aria-label="Food"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/></svg><span>Food</span></button>
+      <button class="dock-i" type="button" data-dock="food" aria-label="Food"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg><span>Food</span></button>
     </div>
   </nav>
 
@@ -957,7 +1007,7 @@ label.arow { cursor: text; }
 
 <div class="menu" id="menu" role="menu" hidden></div>
 
-<div class="fview" id="fview" role="dialog" aria-label="File"><div class="fv-top"><button class="icon-btn" type="button" id="fvClose" aria-label="Back" title="Back"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="fv-title"><b id="fvName"></b><small id="fvMeta"></small></div><button class="icon-btn" type="button" id="fvFind" aria-label="Search in file" title="Search in file" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg></button><button class="icon-btn" type="button" id="fvPrint" aria-label="Print" title="Print" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M640-640v-120H320v120h-80v-200h480v200h-80Zm-480 80h640-640Zm560 100q17 0 28.5-11.5T760-500q0-17-11.5-28.5T720-540q-17 0-28.5 11.5T680-500q0 17 11.5 28.5T720-460Zm-80 260v-160H320v160h320Zm80 80H240v-160H80v-240q0-51 35-85.5t85-34.5h560q51 0 85.5 34.5T880-520v240H720v160Zm80-240v-160q0-17-11.5-28.5T760-640H200q-17 0-28.5 11.5T160-600v160h80v-80h480v80h80Z"/></svg></button><button class="icon-btn" type="button" id="fvSave" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button></div><div class="fv-find" id="fvFindBar" hidden><input id="fvFindIn" type="search" placeholder="Search in file" aria-label="Search in file" autocomplete="off"><span class="cnt" id="fvFindCnt"></span><button class="icon-btn" type="button" id="fvFindPrev" aria-label="Previous match" title="Previous"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-528 296-344l-56-56 240-240 240 240-56 56-184-184Z"/></svg></button><button class="icon-btn" type="button" id="fvFindNext" aria-label="Next match" title="Next"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></button><button class="icon-btn" type="button" id="fvFindX" aria-label="Close search" title="Close search"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button></div><div class="fv-body" id="fvBody"></div><div class="fv-bar" id="fvBar"><button class="btn danger" type="button" id="fvDel">Delete</button></div></div>
+<div class="fview" id="fview" role="dialog" aria-label="File"><div class="fv-top"><button class="icon-btn" type="button" id="fvClose" aria-label="Back" title="Back"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="fv-title"><b id="fvName"></b><small id="fvMeta"></small></div><button class="icon-btn" type="button" id="fvFind" aria-label="Search in file" title="Search in file" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg></button><button class="icon-btn" type="button" id="fvPrint" aria-label="Print" title="Print" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M302-120q-24.75 0-42.37-17.63Q242-155.25 242-180v-116H140q-24.75 0-42.37-17.63Q80-331.25 80-356v-186q0-45.05 30.5-75.53Q141-648 186-648h588q45.05 0 75.53 30.47Q880-587.05 880-542v186q0 24.75-17.62 42.37Q844.75-296 820-296H718v116q0 24.75-17.62 42.37Q682.75-120 658-120H302ZM140-356h102v-16q0-24.75 17.63-42.38Q277.25-432 302-432h356q24.75 0 42.38 17.62Q718-396.75 718-372v16h102v-186.21Q820-562 806.78-575q-13.23-13-32.78-13H186q-19.55 0-32.77 13.22Q140-561.55 140-542v186Zm518-292v-132H302v132h-60v-132q0-24.75 17.63-42.38Q277.25-840 302-840h356q24.75 0 42.38 17.62Q718-804.75 718-780v132h-60Zm81 155q12 0 21-9t9-21q0-12-9-21t-21-9q-12 0-21 9t-9 21q0 12 9 21t21 9Zm-81 313v-192H302v192h356ZM140-588h680-680Z"/></svg></button><button class="icon-btn" type="button" id="fvSave" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div><div class="fv-find" id="fvFindBar" hidden><input id="fvFindIn" type="search" placeholder="Search in file" aria-label="Search in file" autocomplete="off"><span class="cnt" id="fvFindCnt"></span><button class="icon-btn" type="button" id="fvFindPrev" aria-label="Previous match" title="Previous"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg></button><button class="icon-btn" type="button" id="fvFindNext" aria-label="Next match" title="Next"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button><button class="icon-btn" type="button" id="fvFindX" aria-label="Close search" title="Close search"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="fv-body" id="fvBody"></div><div class="fv-bar" id="fvBar"><button class="btn danger" type="button" id="fvDel">Delete</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="dlg" id="dlg" hidden>
@@ -967,7 +1017,7 @@ label.arow { cursor: text; }
     <details class="card" id="syncDet" style="--tc:var(--blue);--on-tc:var(--on-blue)">
       <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z"/></svg></span><b>Sync</b><span class="sync-state" id="syncState">Off</span></summary>
       <div class="card-body">
-        <p class="card-desc">Back up your notes and sync them across devices.</p>
+        <p class="card-desc">Back up and sync your notes.</p>
         <div id="syncForm">
           <label class="arow"><span>Link</span><input id="syncUrl" class="aval" type="url" placeholder="Tap to paste" aria-label="Link from your setup" autocomplete="off" spellcheck="false"></label>
           <label class="arow"><span>Secret key</span><input id="syncSecret" class="aval" type="password" placeholder="Tap to paste" aria-label="Secret key" autocomplete="off" spellcheck="false"></label>
@@ -984,10 +1034,10 @@ label.arow { cursor: text; }
     <details class="card" style="--tc:var(--coral);--on-tc:var(--on-coral)">
       <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z"/></svg></span><b>Toolbar</b><span class="sync-state" id="tbState"></span></summary>
       <div class="card-body">
-        <p class="card-desc">Choose the toolbar position, the file sort and the list styles.</p>
+        <p class="card-desc">Toolbar position, sort and list styles.</p>
         <div class="set-row"><span>Position</span>
         <div class="pills" id="tbSeg" role="radiogroup" aria-label="Toolbar position">
-          <button class="pill glyph" type="button" role="radio" data-tb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="typewriter" aria-label="Follow" title="Follow"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg></button>
+          <button class="pill glyph" type="button" role="radio" data-tb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="typewriter" aria-label="Follow" title="Follow"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button>
         </div></div>
         <div class="set-row"><span>Sort</span>
         <div class="pills" id="fsSeg" role="radiogroup" aria-label="Default sort for file pages">
@@ -1004,12 +1054,23 @@ label.arow { cursor: text; }
       </div>
     </details>
 
-    <details class="card" style="--tc:var(--blue);--on-tc:var(--on-blue)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><b>Calendar</b><span class="sync-state" id="calState"></span></summary>
+    <details class="card" id="fbCard" style="--tc:var(--amber);--on-tc:var(--on-amber)">
+      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z"/></svg></span><b>Feedback</b><span class="sync-state" id="fbState"></span></summary>
+      <div class="card-body">
+        <p class="card-desc">Choose what a touch gives you.</p>
+        <div class="set-row"><span id="vbLabel">Vibration</span><button class="switch" type="button" role="switch" id="vbSwitch" aria-checked="false" aria-labelledby="vbLabel"></button></div>
+        <div class="set-row"><span id="snLabel">Sound</span><button class="switch" type="button" role="switch" id="snSwitch" aria-checked="false" aria-labelledby="snLabel"></button></div>
+      </div>
+    </details>
+
+    <details class="card" id="calCard" style="--tc:var(--blue);--on-tc:var(--on-blue)">
+      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><b>Calendar</b><span class="sync-state" id="calState"></span></summary>
       <div class="card-body">
         <p class="card-desc">Choose how the day list looks.</p>
         <div class="set-row"><span>Week starts</span><div class="pills" id="csSeg" role="radiogroup" aria-label="First day of the week"><button class="pill" type="button" role="radio" data-cs="sat">Sat</button><button class="pill" type="button" role="radio" data-cs="sun">Sun</button><button class="pill" type="button" role="radio" data-cs="mon">Mon</button></div></div>
         <div class="set-row" hidden><span id="cvLabel">Slide open and close</span><button class="switch" type="button" role="switch" id="cvSwitch" aria-checked="true" aria-labelledby="cvLabel"></button></div>
+        <div class="set-row"><span id="cxLabel">Tap Plus for date</span><button class="switch" type="button" role="switch" id="cxSwitch" aria-checked="false" aria-labelledby="cxLabel"></button></div>
+        <div class="set-row"><span id="cyLabel">Year in day list</span><button class="switch" type="button" role="switch" id="cySwitch" aria-checked="false" aria-labelledby="cyLabel"></button></div>
         <div class="set-row"><span id="cnLabel">Week numbers</span><button class="switch" type="button" role="switch" id="cnSwitch" aria-checked="false" aria-labelledby="cnLabel"></button></div>
       </div>
     </details>
@@ -1017,8 +1078,8 @@ label.arow { cursor: text; }
     <details class="card" style="--tc:var(--green);--on-tc:var(--on-green)">
       <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z"/></svg></span><b>Shortcuts</b><span class="sync-state">Tap keys to edit</span></summary>
       <div class="card-body">
-        <p class="card-desc">Ctrl for usual keys, Alt for the rest. Esc goes back.</p>
-        <div class="set-row"><span id="scLabel">Use shortcuts</span><button class="switch" type="button" role="switch" id="scSwitch" aria-checked="true" aria-labelledby="scLabel"></button></div>
+        <p class="card-desc">Ctrl for usual keys, Alt for the rest.</p>
+        <div class="set-row"><span id="scLabel">Pause shortcuts</span><button class="switch" type="button" role="switch" id="scSwitch" aria-checked="false" aria-labelledby="scLabel"></button></div>
         <div id="krows"></div>
         <div class="kmsg" id="kmsg" role="status"></div>
         <button class="reset" type="button" id="kReset">Reset</button>
@@ -1037,7 +1098,7 @@ label.arow { cursor: text; }
           <div class="cf-label">Keys it shows</div>
           <div class="tools cf-tools" id="cfTools" role="group" aria-label="Toolbar keys this mode keeps"></div>
           <div class="set-row" id="cfListsWrap" hidden><span>List styles</span><div class="tools cf-tools cf-lists" id="cfLists" role="group" aria-label="List styles this preset keeps (grey is left out)"></div></div>
-          <div class="set-row"><span>Override toolbar</span><div class="pills" id="cfBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-cfb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-60q54 0 104-17.5t92-50.5L228-676q-33 42-50.5 92T160-480q0 134 93 227t227 93Zm252-124q33-42 50.5-92T800-480q0-134-93-227t-227-93q-54 0-104 17.5T284-732l448 448Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg></button></div></div>
+          <div class="set-row"><span>Override toolbar</span><div class="pills" id="cfBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-cfb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-cfb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div></div>
         </div>
         <div class="dk-foot"><button class="reset" type="button" id="dkAdd">Add</button><button class="reset" type="button" id="dkReset" hidden>Reset</button></div>
         </div>
@@ -1047,8 +1108,8 @@ label.arow { cursor: text; }
           <label class="arow"><span>Name</span><input id="fpName" class="aval" type="text" maxlength="16" placeholder="e.g. Receipts" aria-label="Name of your file preset" autocomplete="off" spellcheck="false"></label>
           <div class="cf-label">Keys it shows</div>
           <div class="tools cf-tools" id="fpTools" role="group" aria-label="Toolbar keys this preset keeps"></div>
-          <div class="set-row"><span>Override sort</span><div class="pills" id="fpSort" role="radiogroup" aria-label="Override the starting sort"><button class="pill glyph" type="button" role="radio" data-fps="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-60q54 0 104-17.5t92-50.5L228-676q-33 42-50.5 92T160-480q0 134 93 227t227 93Zm252-124q33-42 50.5-92T800-480q0-134-93-227t-227-93q-54 0-104 17.5T284-732l448 448Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-fps="date" aria-label="Date" title="Date"></button><button class="pill glyph" type="button" role="radio" data-fps="type" aria-label="Type" title="Type"></button><button class="pill glyph" type="button" role="radio" data-fps="az" aria-label="A to Z" title="A to Z"></button></div></div>
-          <div class="set-row"><span>Override toolbar</span><div class="pills" id="fpBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-fpb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-60q54 0 104-17.5t92-50.5L228-676q-33 42-50.5 92T160-480q0 134 93 227t227 93Zm252-124q33-42 50.5-92T800-480q0-134-93-227t-227-93q-54 0-104 17.5T284-732l448 448Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg></button></div></div>
+          <div class="set-row"><span>Override sort</span><div class="pills" id="fpSort" role="radiogroup" aria-label="Override the starting sort"><button class="pill glyph" type="button" role="radio" data-fps="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-fps="date" aria-label="Date" title="Date"></button><button class="pill glyph" type="button" role="radio" data-fps="type" aria-label="Type" title="Type"></button><button class="pill glyph" type="button" role="radio" data-fps="az" aria-label="A to Z" title="A to Z"></button></div></div>
+          <div class="set-row"><span>Override toolbar</span><div class="pills" id="fpBar" role="radiogroup" aria-label="Override the toolbar position for this preset"><button class="pill glyph" type="button" role="radio" data-fpb="auto" aria-label="No override" title="No override"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-fpb="follow" aria-label="Follow" title="Follow: bottom while Follow is on"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div></div>
         </div>
         <div class="dk-foot"><button class="reset" type="button" id="fpAdd">Add preset</button><button class="reset" type="button" id="fpReset" hidden>Reset</button></div>
         </div>
@@ -1058,11 +1119,13 @@ label.arow { cursor: text; }
     <details class="card" style="--tc:var(--violet);--on-tc:var(--on-violet)">
       <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z"/></svg></span><b>About</b><span class="sync-state" id="aboutVer"></span></summary>
       <div class="card-body" id="aboutBody">
+        <p class="card-desc">The version, storage and credits.</p>
         <div class="arow"><span>Version</span><b id="aboutVerRow"></b></div>
         <div class="arow"><span>Made by</span><b>faicalcanwork</b></div>
         <div class="arow"><span>Stored on this device</span><b id="aboutSize"></b></div>
         <div class="arow"><span>Editor</span><b>Quill 2.0.3 (BSD-3)</b></div>
         <div class="arow"><span>Icons</span><b>Material Symbols (Apache 2.0)</b></div>
+        <div class="dk-foot"><button class="reset danger" type="button" id="resetSet">Reset settings</button></div>
       </div>
     </details>
   </div>
@@ -1135,7 +1198,35 @@ ${Nn(this.code(t,r))}
   const MOTION = { base: 200, slow: 280, wash: 900, ease: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
   const WASH = [{ backgroundColor: 'color-mix(in srgb, var(--nc) 30%, transparent)' }, { backgroundColor: 'transparent' }];
   /* A short message at the top for every major action, so you always see that something happened. */
-  const buzz = (ms = 8) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };   // a tiny tick on a tap (phones that allow it)
+  /* Feedback on touch: a buzz (Android phones only: a computer or an iPhone cannot vibrate from a web page) and/or a soft synthesised tick that works
+     everywhere. A short one for every button, a firmer one when a menu opens or a long-press fires. Settings > Toolbar > Feedback.
+     THIS IS THE ONLY PLACE THAT VIBRATES OR TICKS. Every button already gets the short one from the pointerdown listener, so code never
+     calls it for a plain tap. Call haptic(16) only for a firmer moment (long-press fired, a threshold crossed, a menu opened). */
+  let actx = null;
+  const tick = (strong) => {
+    try {
+      actx ||= new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime, f = strong ? 640 : 1500, d = strong ? 0.045 : 0.02, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(strong ? 0.07 : 0.04, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+    } catch { /* no audio: stay silent */ }
+  };
+  /* Vibration reaches an Android phone (navigator.vibrate) and any connected game controller (Gamepad rumble). */
+  const rumble = (ms) => {
+    try { for (const g of navigator.getGamepads?.() || []) g?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms * 5, strongMagnitude: ms > 10 ? 0.5 : 0.25, weakMagnitude: ms > 10 ? 0.7 : 0.4 }); } catch { /* no controller */ }
+  };
+  const feelVibe = () => !!settings.vibe;   // off in the main code; the switch adds it
+  const feelSound = () => !!settings.sound;   // sound is off in the main code; the switch adds it
+  const paintFeel = () => {
+    $('vbSwitch').setAttribute('aria-checked', String(feelVibe())); $('snSwitch').setAttribute('aria-checked', String(feelSound()));
+    $('fbState').textContent = feelVibe() && feelSound() ? 'Both' : feelVibe() ? 'Vibration' : feelSound() ? 'Sound' : 'Off';
+  };
+  const haptic = (ms, mouse) => {
+    if (!feelVibe() && !feelSound()) return;
+    if (feelVibe()) { if (!mouse) { try { navigator.vibrate?.(ms); } catch { /* not supported */ } } rumble(ms); }
+    if (feelSound()) tick(ms > 10);
+  };
   function toast(msg, act) {   // act = { label, run }: a button inside the toast, with a longer stay
     const t = document.getElementById('toast'); if (!t) return;
     t.textContent = msg; t.classList.toggle('act', !!act);
@@ -1209,7 +1300,7 @@ ${Nn(this.code(t,r))}
               content is the editor's own format (a list of text pieces with their formatting), so bold, headings and lists
               are real formatting and never characters inside the text.
      folders: { id, name }     (the built-in "All" folder is not stored; only its name)
-     settings: typewriter, shortcutsOn, shortcuts { commandId: { code, alt?, shift? } } */
+     settings: typewriter, shortcutsPaused, shortcuts { commandId: { code, alt?, shift? } } */
   /* File presets: the keys a page toolbar keeps and how a new page starts (Sort, Align, Context). Three are ready-made, and up to three are your own. */
   const FP_KEYS = [['attach', 'Attach', 'apAttach'], ['context', 'Context', 'apContext'], ['sort', 'Sort', 'apSort'], ['align', 'Align', 'apAlign'], ['follow', 'Follow', 'apFollow']];
   const FP_IDS = ['fp0', 'fp1', 'fp2'], FP_ALL = FP_KEYS.map(([k]) => k);
@@ -1287,6 +1378,29 @@ ${Nn(this.code(t,r))}
     if (inFolders.length) note.folders = inFolders;
     return note;
   }
+  /* Each day: a jot, a checklist and timed events, under its date. The newest edit of a day wins when syncing. */
+  const DAY_TYPES = ['jot', 'check', 'event'], PER_TYPE = 2, ITEM_MAX = 30, JOT_MAX = 140;   // three kinds of widget, at most two of each on a day
+  function cleanDays(raw) {
+    const out = {};
+    if (!isObj(raw)) return out;
+    const id = (x) => (safeId(x) ? x : uid());
+    const widget = (w) => {
+      if (!isObj(w) || !DAY_TYPES.includes(w.type)) return null;
+      const base = { id: id(w.id), type: w.type };
+      if (w.type === 'jot') return { ...base, text: str(w.text).slice(0, JOT_MAX) };
+      const items = (Array.isArray(w.items) ? w.items : []).filter(isObj).slice(0, ITEM_MAX);
+      return w.type === 'check'
+        ? { ...base, items: items.map((t) => ({ id: id(t.id), text: str(t.text).slice(0, 200), done: t.done === true })) }
+        : { ...base, items: items.map((e) => ({ id: id(e.id), time: /^\d{2}:\d{2}$/.test(str(e.time)) ? e.time : '', title: str(e.title).slice(0, 120) })) };
+    };
+    for (const [k, v] of Object.entries(raw)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isObj(v)) continue;
+      const count = {};
+      const widgets = (Array.isArray(v.widgets) ? v.widgets : []).map(widget).filter((w) => w && (count[w.type] = (count[w.type] || 0) + 1) <= PER_TYPE);
+      out[k] = { widgets, updated: isNum(v.updated) ? v.updated : 0 };
+    }
+    return out;
+  }
   function cleanShortcuts(raw) {
     const out = {};
     if (isObj(raw)) for (const [id, c] of Object.entries(raw)) {
@@ -1294,14 +1408,18 @@ ${Nn(this.code(t,r))}
     }
     return out;
   }
+  /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
+  const baseSettings = () => BASE();
+  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calSwap: false, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {} });   // what every setting starts as: the first choice of each row
   function load() {
-    const s = { notes: [], folders: [], gone: {}, allName: 'All', settings: { typewriter: true, toolbar: 'typewriter', defaultKind: 'notes', fileSort: 'date', calStart: 'sun', calWknd: 'off', calWeeks: false, calSlide: true, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsOn: true, shortcuts: {} } };
+    const s = { notes: [], folders: [], gone: {}, days: {}, allName: 'All', settings: baseSettings() };
     let raw = null;
     try { raw = JSON.parse(bootRaw); store.size = bootRaw ? bootRaw.length : 0; }
     catch (e) { if (!(e instanceof SyntaxError)) store.ok = false; }
     if (!isObj(raw)) return s;
     if (Array.isArray(raw.folders)) s.folders = raw.folders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: f.name, updated: isNum(f.updated) ? f.updated : 0 }));
     if (isObj(raw.gone)) for (const [k, v] of Object.entries(raw.gone)) if (safeId(k) && isNum(v)) s.gone[k] = v;   // ids deleted on purpose, so sync does not bring them back
+    s.days = cleanDays(raw.days);
     if (str(raw.allName).trim()) s.allName = raw.allName;
     const folderIds = new Set(s.folders.map((f) => f.id));
     if (Array.isArray(raw.notes)) s.notes = raw.notes.map((n) => cleanNote(n, folderIds)).filter(Boolean);
@@ -1320,13 +1438,17 @@ ${Nn(this.code(t,r))}
       if (['top', 'bottom', 'typewriter'].includes(raw.settings.toolbar)) s.settings.toolbar = raw.settings.toolbar;
       if (['point', 'dash', 'square'].includes(raw.settings.bullet)) s.settings.bullet = raw.settings.bullet;
       if (['decimal', 'alpha', 'roman'].includes(raw.settings.number)) s.settings.number = raw.settings.number;
+      s.settings.vibe = raw.settings.vibe === true;
+      s.settings.sound = raw.settings.sound === true;
       if (isCustomKind(s.settings.defaultKind) && !s.settings.customs.some((x) => x.id === s.settings.defaultKind)) s.settings.defaultKind = 'notes';
-      s.settings.shortcutsOn = raw.settings.shortcutsOn !== false;
+      s.settings.shortcutsPaused = raw.settings.shortcutsPaused === true;
       if (['date', 'type', 'az'].includes(raw.settings.fileSort)) s.settings.fileSort = raw.settings.fileSort;
       if (['sun', 'mon', 'sat'].includes(raw.settings.calStart)) s.settings.calStart = raw.settings.calStart;
       if (['off', 'fs', 'ss'].includes(raw.settings.calWknd)) s.settings.calWknd = raw.settings.calWknd;
       s.settings.calWeeks = raw.settings.calWeeks === true;
+      s.settings.calYear = raw.settings.calYear === true;
       s.settings.calSlide = raw.settings.calSlide !== false;
+      s.settings.calSwap = raw.settings.calSwap === true;
       if (Array.isArray(raw.settings.fpresets)) raw.settings.fpresets.forEach((c) => {   // your own file presets: a name, the keys kept and how a page starts
         const id = isObj(c) && FP_IDS.includes(c.id) && !s.settings.fpresets.some((x) => x.id === c.id) ? c.id : null;
         if (!id || !str(c.name).trim()) return;
@@ -1636,7 +1758,7 @@ ${Nn(this.code(t,r))}
   /* Keys for the whole app. They sit in Settings with the text ones and can be changed the same way. */
   const APP = {
     newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $($('app').dataset.tab === 'files' ? 'addFile' : 'newNote').click() },
-    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote('pdf'); } },
+    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } },
     delete:    { label: 'Delete', def: { code: 'Delete', mod: 'alt' }, run: () => { if (pg) deletePage(); else { const n = activeNote(); if (n) deleteNote(n.id); } } }
   };
   /* Keys for a file page. They only work while a page is open, and each one presses the button of the same name on its toolbar.
@@ -1683,7 +1805,7 @@ ${Nn(this.code(t,r))}
     const bar = startOf(activeNote()?.kind).bar;   // a preset can pin its own toolbar position
     const mode = bar === 'top' || bar === 'bottom' ? bar : bar === 'follow' ? 'typewriter' : settings.toolbar;   // Follow: at the bottom only while Follow is on
     el.editor.dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
-    $('tbState').textContent = TB_NAME[settings.toolbar]; applyDefaultKind(); applyBullet();
+    $('tbState').textContent = TB_NAME[settings.toolbar]; applyDefaultKind(); applyBullet(); paintFeel(); paintDayTb();
     $('tbSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tb === settings.toolbar)));
     $('fsSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.fs === settings.fileSort)));
   }
@@ -1841,14 +1963,15 @@ ${Nn(this.code(t,r))}
     }
   }
 
-  const CLOUD = '<path d="M5.2 14.5a3.2 3.2 0 0 1-.4-6.4 4.4 4.4 0 0 1 8.4 1 2.7 2.7 0 0 1-.4 5.4z"/>';
-  const UP = CLOUD + '<path class="up" d="M9 12.8V8.2M7.2 9.9L9 8.2l1.8 1.7"/>';
-  const CHECK = CLOUD + '<path d="M6.8 10.8l1.7 1.7 3-3.2"/>';
+  /* Status icons: Material Symbols Rounded, one per state. */
   const SAVE_ICON = {
-    saved: CHECK, synced: CHECK, saving: UP, syncing: UP,
-    failed: CLOUD + '<path d="M7.5 8.5l3 3M10.5 8.5l-3 3"/>',
-    offline: CLOUD + '<path d="M3.5 3.5l11 11"/>',
-    syncerr: CLOUD + '<path d="M9 7.6v2.4M9 12.2v.1"/>'
+    saved: '<path d="m421-389-98-98q-9-9-22-9t-23 10q-9 9-9 22t9 22l122 123q9 9 21 9t21-9l239-239q10-10 10-23t-10-23q-10-9-23.5-8.5T635-603L421-389Zm59 309q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/>',
+    synced: '<path d="m413-360-80-80q-8-8-20.5-7.5T292-439q-8 8-8 20.5t8 20.5l99 98q9 9 21 9t21-9l189-189q8-8 8-20t-8-20q-8-8-20-8t-20 8L413-360ZM251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z"/>',
+    saving: '<path d="m450-478-62 62q-9 9-21.1 9-12.1 0-20.9-9-9-9-9-21.5t9-21.5l113-114q9-9 21-9t21 9l114 114q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9l-62-61v258h241q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-89-60.5-153T478-739q-89 0-150 64t-61 153h-19q-62 0-105 43.5T100-371q0 62 43.93 106.5T250-220h110q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H250q-86 0-148-62T40-370q0-78 49.5-137.5T217-579q20-97 94-158.5T482-799q113 0 189.5 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H510q-24 0-42-18t-18-42v-258Zm30 28Z"/>',
+    syncing: '<path d="M220-477q0 64 27.5 117.5T337-266v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100q-64-48-100.5-108.5T160-477q0-89 46.5-167.5T340-765q11-5 21.5 0t15.5 16q4 11 0 22t-15 16q-62 32-102 94.5T220-477Zm380 317q-50 0-85-35t-35-85q0-48 33-83t81-37q17-36 50.5-58t75.5-22q53 0 91.5 34.5T858-360h2q42 0 71 30t29 69q0 42-29 71.5T860-160H600Zm26-534v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665q41 34 74 80.5t49 97.5q4 12-2.5 23T766-526q-12 2-23-5t-15-19q-14-42-39-77t-63-67Zm-26 474h260q17 0 28.5-11.5T900-260q0-17-11.5-28.5T860-300h-50v-30q0-38-26-64t-64-26q-38 0-64 24.5T630-340h-30q-25 0-42.5 17.5T540-280q0 25 17.5 42.5T600-220Zm120-100Z"/>',
+    failed: '<path d="M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48Zm1-152.15q8.5-8.62 8.5-21.37v-193q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v193q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/>',
+    offline: '<path d="M248-171q-88 0-148-59T40-377q0-80 50.5-134T217-577q2-14 6.5-31.5T236-640L91-785q-9-9-9-21t9-21q9-9 21-9t21 9l707 707q9 9 9 21t-9 21q-9 9-21.5 9T797-78l-94-93H248Zm0-60h397L285-591q-11 15-14.5 34t-3.5 37h-19q-62 0-105 39.5t-43 101q0 61.5 43 105T248-231Zm216-181Zm390 210-47-47q25-17 39-38t14-50q0-43-31-73.5T755-441h-67v-81q0-88-61-147.5T478.47-729q-28.47 0-60.97 9T358-691l-42-42q36-29 77.5-42.5T478-789q111 0 190.5 79T748-520v21q72-1 122 45t50 117q0 35-16.5 73.5T854-202ZM583-470Z"/>',
+    syncerr: '<path d="M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Zm21.5 141.5Q510-347 510-360t-8.5-21.5Q493-390 480-390t-21.5 8.5Q450-373 450-360t8.5 21.5Q467-330 480-330t21.5-8.5Zm0-130Q510-477 510-490v-120q0-13-8.5-21.5T480-640q-13 0-21.5 8.5T450-610v120q0 13 8.5 21.5T480-460q13 0 21.5-8.5Z"/>'
   };
   function paintSaved() {
     const saved = $('saved');
@@ -1865,7 +1988,7 @@ ${Nn(this.code(t,r))}
       offline: 'Offline. Saved here, will sync when you are back online',
       syncerr: `Sync problem: ${sync.err || 'could not reach Google Drive'}. Tap to try again`
     }[kind];
-    saved.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SAVE_ICON[kind]}</svg>`;
+    saved.innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON[kind]}</svg>`;
     saved.title = msg; saved.setAttribute('aria-label', msg);
     saved.className = kind === 'failed' || kind === 'syncerr' ? 'warn' : kind === 'saving' || kind === 'syncing' ? 'busy' : kind === 'synced' ? 'ok' : '';
   }
@@ -1955,7 +2078,7 @@ ${Nn(this.code(t,r))}
   });
   if (history.state?.n) { try { pendingBack++; history.go(-history.state.n); backTimer = setTimeout(flush, 400); } catch { pendingBack = 0; } }   // a reload inside a note: step back to the list's own entry
   /* The splash stays until the notes are ready, and at least one second so it never just flashes. */
-  setTimeout(() => { const g = $('gate'); g.classList.add('out'); $('app').inert = false; setTimeout(() => { g.hidden = true; }, 220); }, Math.max(0, 1000 - performance.now()));
+  setTimeout(() => { const g = $('gate'); g.classList.add('out'); $('app').inert = false; setTimeout(() => { g.hidden = true; }, 220); }, Math.max(0, 500 - performance.now()));
   phoneMQ.addEventListener('change', () => applyView(el.app.dataset.view));
   applyView(el.app.dataset.view);
 
@@ -2065,15 +2188,15 @@ ${Nn(this.code(t,r))}
   const shortcutText = (c) => [c.mod === 'ctrl' ? (IS_MAC ? '⌘' : 'Ctrl') : (IS_MAC ? '⌥' : 'Alt'), keyName(c.code)].join(' + ');
 
   function renderShortcutHints() {
-    $('scSwitch').setAttribute('aria-checked', String(settings.shortcutsOn));
-    [['newNote', 'newnote', 'New note (hold or right-click for more)'], ['pdf', 'sharepdf', 'Tap: PDF. Hold: text']].forEach(([b, id, text]) => { $(b).title = text + (settings.shortcutsOn ? ` (${shortcutText(shortcutFor(id))})` : ''); });
+    $('scSwitch').setAttribute('aria-checked', String(settings.shortcutsPaused));
+    [['newNote', 'newnote', 'New note (hold or right-click for more)'], ['pdf', 'sharepdf', 'Tap: PDF. Hold: text']].forEach(([b, id, text]) => { $(b).title = text + (!settings.shortcutsPaused ? ` (${shortcutText(shortcutFor(id))})` : ''); });
     SHORTCUT_IDS.forEach((id) => {
       const b = el.tools.querySelector(`[data-cmd="${id}"]`);
-      if (b) { if (id === 'kind') b.dataset.hint ??= b.title; b.title = (id === 'kind' ? b.dataset.hint : COMMANDS[id].label) + (settings.shortcutsOn ? ` (${shortcutText(shortcutFor(id))})` : ''); }   // the List key keeps its tap and hold hint
+      if (b) { if (id === 'kind') b.dataset.hint ??= b.title; b.title = (id === 'kind' ? b.dataset.hint : COMMANDS[id].label) + (!settings.shortcutsPaused ? ` (${shortcutText(shortcutFor(id))})` : ''); }   // the List key keeps its tap and hold hint
     });
     [...FILE_IDS.map((id) => [FILE[id].btn, id]), ...Object.entries(FILE_SAME).map(([id, btn]) => [btn, id])].forEach(([btn, id]) => {   // the file page toolbar keeps its own hint and adds the key
       const b = $(btn); if (!b) return;
-      b.dataset.hint ??= b.title; b.title = b.dataset.hint + (settings.shortcutsOn ? ` (${shortcutText(shortcutFor(id))})` : '');
+      b.dataset.hint ??= b.title; b.title = b.dataset.hint + (!settings.shortcutsPaused ? ` (${shortcutText(shortcutFor(id))})` : '');
     });
   }
 
@@ -2195,7 +2318,7 @@ ${Nn(this.code(t,r))}
           `<div class="mrow">${button('btn', 'keep', 'Keep it')}${button('btn danger solid', 'delete-folder', 'Delete folder')}</div>`;
         return;
       }
-      m.innerHTML = `<div class="mbar"><button class="icon-btn" type="button" data-act="rename" aria-label="Rename" title="Rename"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg></button>` +
+      m.innerHTML = `<div class="mbar"><button class="icon-btn" type="button" data-act="rename" aria-label="Rename" title="Rename"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm629-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></svg></button>` +
         (menu.id === ALL ? '' : `<button class="mdel" type="button" data-act="ask" aria-label="Delete folder" title="Delete folder">${TRASH_SVG}</button>`) + '</div>';
       return;
     }
@@ -2205,27 +2328,28 @@ ${Nn(this.code(t,r))}
       return;
     }
     if (menu.kind === 'fnew') {   // the file page presets, from the + button
-      const IC = { none: ['blue', 'M120-120v-320h320v320H120Zm0-400v-320h320v320H120Zm400 400v-320h320v320H520Zm0-400v-320h320v320H520Z'], photos: ['coral', 'M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Z'], docs: ['amber', 'M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520Z'] };
+      const IC = { none: ['blue', 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm330-330v270h270v-270H510Zm0-60h270v-270H510v270Zm-60 0v-270H180v270h270Zm0 60H180v270h270v-270Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], docs: ['amber', 'M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'] };
       const all = [...Object.values(FP_BUILTIN), ...settings.fpresets], cIcon = KINDS.find((k) => k[0] === 'custom');
       m.innerHTML = all.map((p) => { const [c, d] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="fmake" data-v="${p.id}" role="menuitem">${kindIcon(c, d)}<b>${esc(p.name)}</b></button>`; }).join('');
       return;
     }
     if (menu.kind === 'sort') {   // how the files on a page are ordered
-      const cur = pgSort(), ic = { date: kindIcon('blue', 'M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm112 168 56-56-128-128v-184h-80v216l152 152ZM480-160q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z'), type: kindIcon('violet', 'm260-520 220-360 220 360H260ZM700-80q-75 0-127.5-52.5T520-260q0-75 52.5-127.5T700-440q75 0 127.5 52.5T880-260q0 75-52.5 127.5T700-80Zm-580-20v-320h320v320H120Zm580-60q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29Zm-500-20h160v-160H200v160Zm202-420h156l-78-126-78 126Zm78 0ZM360-240Zm340 0Z'), az: '<span class="pk" style="background:var(--green);color:var(--on-green);font-size:0.6rem;font-weight:700">AZ</span>' };
+      const cur = pgSort(), ic = { date: kindIcon('blue', 'M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z'), type: kindIcon('violet', 'm289-572 167-267q5-7 11-10.5t14-3.5q8 0 14 3.5t11 10.5l167 267q5 8 4.5 16t-4.5 15q-4 7-10.6 11t-15.4 4H315q-8.8 0-15.4-4T289-541q-4-7-4.5-15t4.5-16ZM706-80q-74 0-124-50t-50-124q0-74 50-124t124-50q74 0 124 50t50 124q0 74-50 124T706-80Zm-586-55v-244q0-12.75 8.63-21.38Q137.25-409 150-409h244q12.75 0 21.38 8.62Q424-391.75 424-379v244q0 12.75-8.62 21.37Q406.75-105 394-105H150q-12.75 0-21.37-8.63Q120-122.25 120-135Zm586.08-5Q754-140 787-173.08q33-33.09 33-81Q820-302 786.92-335q-33.09-33-81-33Q658-368 625-334.92q-33 33.09-33 81Q592-206 625.08-173q33.09 33 81 33ZM180-165h184v-184H180v184Zm189-421h224L481-767 369-586Zm112 0ZM364-349Zm342 95Z'), az: '<span class="pk" style="background:var(--green);color:var(--on-green);font-size:0.6rem;font-weight:700">AZ</span>' };
       m.innerHTML = [['date', 'Date'], ['type', 'Type'], ['az', 'A\u2013Z']].map(([k, name]) => `<button class="mi preset" type="button" data-act="sortby" data-v="${k}" role="menuitemradio" aria-checked="${cur === k}">${ic[k]}<b>${name}</b><span class="mck">${cur === k ? TICK : ''}</span></button>`).join('');
       return;
     }
     if (menu.kind === 'share') {   // every file of the page: tick the ones to send, or send one with its own button
-      if (!pg || !pg.items.length) return closeMenu();
-      const left = [...shareSel].filter((i) => pg.items[i]).length, all = left === pg.items.length;
-      const rows = pg.items.map((it, i) => `<div class="sh-row"><button class="sh-chk" type="button" role="checkbox" data-act="shk" data-v="${i}" aria-checked="${shareSel.has(i)}"><span class="fi mfi" data-k="${fkind(it)}">${esc(fext(it))}</span><span class="sh-name">${esc(it.name)}</span><span class="sh-box">${TICK}</span></button></div>`).join('');
-      m.innerHTML = `<div class="mh">Share</div>${rows}<div class="mrow"><button class="btn" type="button" data-act="shall"${left ? '' : ' disabled'}><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M720-80q-50 0-85-35t-35-85q0-7 1-14.500t3-13.500L322-392q-17 15-38 23.500t-44 8.500q-50 0-85-35t-35-85q0-50 35-85t85-35q23 0 44 8.500t38 23.500l282-164q-2-6-3-13.500t-1-14.500q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35q-23 0-44-8.500T638-648L356-484q2 6 3 13.500t1 14.500q0 7-1 14.500t-3 13.500l282 164q17-15 38-23.500t44-8.500q50 0 85 35t35 85q0 50-35 85t-85 35Z"/></svg>${left && !all ? `Share ${left}` : 'Share'}</button><button class="btn" type="button" data-act="zipall"${left ? '' : ' disabled'}><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>${left && !all ? `Download ${left}` : 'Download'}</button></div>`;
+      const src = dayShareOn ? dayShareItems() : pg ? pg.items : [];
+      if (!src.length) return closeMenu();
+      const left = [...shareSel].filter((i) => src[i]).length, all = left === src.length;
+      const rows = (dayShareOn ? src.map((it, i) => `<div class="sh-row"><button class="sh-chk" type="button" role="checkbox" data-act="shk" data-v="${i}" aria-checked="${shareSel.has(i)}"><span class="cd-chip" style="--nc:var(--${dayColour(new Date(cal.year, cal.month, cal.day).getDay())});--on-nc:var(--on-${dayColour(new Date(cal.year, cal.month, cal.day).getDay())})">${WICON[it.type]}</span><span class="sh-name">${esc(it.name)}</span><span class="sh-box">${TICK}</span></button></div>`) : src.map((it, i) => `<div class="sh-row"><button class="sh-chk" type="button" role="checkbox" data-act="shk" data-v="${i}" aria-checked="${shareSel.has(i)}"><span class="fi mfi" data-k="${fkind(it)}">${esc(fext(it))}</span><span class="sh-name">${esc(it.name)}</span><span class="sh-box">${TICK}</span></button></div>`)).join('');
+      m.innerHTML = `<div class="mh">Share</div>${rows}<div class="mrow">${shareMode === 'save' ? `<button class="btn" type="button" data-act="zipall"${left ? '' : ' disabled'}><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg>${left && !all ? `Download ${left}` : 'Download'}</button>` : `<button class="btn" type="button" data-act="shall"${left ? '' : ' disabled'}><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg>${left && !all ? `Share ${left}` : 'Share'}</button>`}</div>`;
       return;
     }
     if (menu.kind === 'att') {   // one attachment
       const [it] = attOf(); if (!it) return closeMenu();
       m.innerHTML = `<div class="mhead"><span class="fi mfi" data-k="${fkind(it)}">${esc(fext(it))}</span><div class="mtitle"></div>` +
-        `<button class="mpin" type="button" data-act="ar" aria-label="Rename" title="Rename"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg></button><button class="mpin" type="button" data-act="apin" aria-pressed="${!!it.pinned}" aria-label="${it.pinned ? 'Unpin' : 'Pin to top'}" title="${it.pinned ? 'Unpin' : 'Pin to top'}">${PIN_SVG}</button><button class="mdel" type="button" data-act="ad" aria-label="Remove" title="Remove">${TRASH_SVG}</button></div>`;
+        `<button class="mpin" type="button" data-act="ar" aria-label="Rename" title="Rename"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm629-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></svg></button><button class="mpin" type="button" data-act="apin" aria-pressed="${!!it.pinned}" aria-label="${it.pinned ? 'Unpin' : 'Pin to top'}" title="${it.pinned ? 'Unpin' : 'Pin to top'}">${PIN_SVG}</button><button class="mdel" type="button" data-act="ad" aria-label="Remove" title="Remove">${TRASH_SVG}</button></div>`;
       return;
     }
     if (menu.kind === 'page') {   // the profile picker of a page: colour, folders (any number), pin, delete; the same from the list and from inside the page
@@ -2267,8 +2391,13 @@ ${Nn(this.code(t,r))}
     const label = document.getElementById('mcolor'); if (label) label.textContent = COLOR_NAME[c];
     el.menu.querySelectorAll('.sw').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === c)));
   }
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target.closest?.('button, [role="button"], [role="radio"], [role="tab"], [role="switch"], summary, .row, .folder, .dock-i, .tool, .pill, .mi, .mchip, .sw');
+    if (t && !t.disabled) haptic(8, e.pointerType === 'mouse');
+  }, { passive: true });
   function openMenu(kind, id, x, y) {
-    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
+    haptic(16);
+    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
     const m = el.menu; clearTimeout(menuTimer); m.classList.remove('closing'); m.hidden = false; pushLayer('menu');
@@ -2276,7 +2405,7 @@ ${Nn(this.code(t,r))}
     if (kind === 'lkind') { const b = document.querySelector('#tools [data-cmd="kind"]').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }
     if (kind === 'fnew') { const f = $('addFile'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner as the notes +
     if (kind === 'sort') { const b = $('apSort').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }   // opens on the side of the button that has room
-    if (kind === 'share') { const b = $('apShare').getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom + 6; }   // right edge under the Share button
+    if (kind === 'share') { const b = $(dayShareOn ? 'cdShare' : 'apShare').getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom + 6; }   // right edge under the Share button
     if (kind === 'new') { const f = $('newNote'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner
     const below = kind === 'sort' || kind === 'lkind' ? y >= (document.querySelector(kind === 'sort' ? '#apSort' : '#tools [data-cmd="kind"]')?.getBoundingClientRect().bottom || 0) : false;
     m.style.transformOrigin = kind === 'new' || kind === 'fnew' ? 'bottom right' : kind === 'sort' || kind === 'lkind' ? (below ? 'top left' : 'bottom left') : '';   // the menu grows out of the button it belongs to
@@ -2513,7 +2642,10 @@ ${Nn(this.code(t,r))}
   function paintCalSet() {
     $('csSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cs === settings.calStart)));
     $('cnSwitch').setAttribute('aria-checked', String(settings.calWeeks));
-    $('calState').textContent = '';
+    $('cySwitch').setAttribute('aria-checked', String(!!settings.calYear));
+    $('cxSwitch').setAttribute('aria-checked', String(!!settings.calSwap));
+    $('addCal').title = settings.calSwap ? 'Tap: pick a date. Hold: today' : 'Tap: today. Hold: pick a date';
+    $('calState').textContent = 'Starts ' + cap(settings.calStart);   // the value on the right, like Toolbar and About
   }
   function paintCalColours() {
     $('cSearchRow').dataset.colours = cal.colOpen ? 'open' : 'closed';
@@ -2534,7 +2666,7 @@ ${Nn(this.code(t,r))}
       if (cal.col && c !== cal.col) continue;   // the colour filter: a day's colour is its weekday's
       if (q && !`${name} ${d} ${MONTHS[cal.month]} ${cal.year}`.toLowerCase().includes(q)) continue;
       const time = [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · ');
-      html += `<li class="item" style="--nc:var(--${c});--on-nc:var(--on-${c})"><button class="row" type="button" data-cday="${d}" aria-current="${cal.day === d}"><span class="av-gap"></span><span class="row-main"><span class="row-top"><span class="row-title${we.includes(wd) ? ' wknd' : ''}">${d} ${MONTHS[cal.month].slice(0, 3)}</span><span class="row-time">${time}</span></span></span></button><span class="cal-av" aria-hidden="true">${name.slice(0, 3)}</span></li>`;
+      html += `<li class="item" style="--nc:var(--${c});--on-nc:var(--on-${c})"><button class="row" type="button" data-cday="${d}" aria-current="${cal.day === d}"><span class="av-gap"></span><span class="row-main"><span class="row-top"><span class="row-title${we.includes(wd) ? ' wknd' : ''}">${d} ${MONTHS[cal.month].slice(0, 3)}${settings.calYear ? ' ' + cal.year : ''}${dayHas(state.days[dayKeyFor(d)]) ? '<span class="cal-dot" title="Has items"></span>' : ''}</span><span class="row-time">${time}</span></span></span></button><span class="cal-av" aria-hidden="true">${name.slice(0, 3)}</span></li>`;
     }
     $('cdays').innerHTML = html || '<li class="cal-none">No day matches</li>';
     if (toToday) { const r = $('cdays').querySelector('[data-cday="' + now.getDate() + '"]'); if (r) $('cdays').scrollTop = Math.max(0, r.parentElement.offsetTop - ($('cdays').clientHeight - r.offsetHeight) / 2); }
@@ -2550,12 +2682,126 @@ ${Nn(this.code(t,r))}
     centreIn($('cmonths'), $('cmonths').querySelector('[aria-selected="true"]'));
   }
   /* A day opens its page: beside the list on PC, sliding in like a note on a phone. */
+  /* ===== The day page: widgets (jot, checklist, events) stacked under the date, at most two of each kind ===== */
+  const I_ON = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m419-407-98-98q-9-9-21.5-8.5T278-504q-9 9-9 21.5t9 21.5l120 119q9 9 21 9t21-9l247-247q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9L419-407ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></svg>`, I_OFF = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Z"/></svg>`, I_X = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>`, I_UP = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg>`, I_DOWN = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg>`, I_ADD = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg>`;
+  const WNAME = { jot: 'Jot down', check: 'Checklist', event: 'Events' }, WICON = { jot: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg>`, check: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg>`, event: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg>` };
+  const dv = { key: '', reorder: false };
+  const dayKeyFor = (d) => `${cal.year}-${pad(cal.month + 1)}-${pad(d)}`;
+  const dayGet = (make) => state.days[dv.key] || (make ? (state.days[dv.key] = { widgets: [], updated: 0 }) : null);
+  const dayHas = (r) => !!r && r.widgets.some((w) => (w.type === 'jot' ? w.text.trim() : w.items.length));
+  const dayEdit = () => { const r = state.days[dv.key]; if (r) r.updated = Date.now(); store.saveSoon(); };
+  const byTime = (a, b) => a.time.localeCompare(b.time) || a.title.localeCompare(b.title);
+  const plus = (name) => `<div class="cd-add">${name}<button class="cd-go" type="button" data-act="add" aria-label="Add">${I_ADD}</button></div>`;
+  function widgetHtml(w, i, all) {
+    const same = all.filter((x) => x.type === w.type), name = WNAME[w.type] + (same.length > 1 ? ' ' + (same.indexOf(w) + 1) : '');
+    const meta = w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
+    const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
+    const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
+    let body = '';
+    if (w.type === 'jot') body = `<textarea class="cd-jot" rows="1" maxlength="${JOT_MAX}" placeholder="Jot something down" aria-label="Jot down">${esc(w.text)}</textarea>`;
+    else if (w.type === 'check') body = (w.items.length < ITEM_MAX ? plus('<input class="cd-new" type="text" maxlength="200" placeholder="Add an item" aria-label="New item" enterkeyhint="done">') : '') + `<ul class="cd-list">${w.items.map((t) => `<li class="cd-row${t.done ? ' done' : ''}" data-id="${t.id}"><button type="button" class="cd-box" role="checkbox" aria-checked="${t.done}" aria-label="Done">${t.done ? I_ON : I_OFF}</button><input class="cd-text" type="text" maxlength="200" value="${esc(t.text)}" aria-label="Item">${x}</li>`).join('')}</ul>`;
+    else body = (w.items.length < ITEM_MAX ? plus('<input class="cd-newtime" type="time" aria-label="Time"><input class="cd-new" type="text" maxlength="120" placeholder="Event title" aria-label="Event title" enterkeyhint="done">') : '') + `<ul class="cd-list">${[...w.items].sort(byTime).map((e) => `<li class="cd-row" data-id="${e.id}"><input class="cd-time" type="time" value="${e.time}" aria-label="Time"><input class="cd-text" type="text" maxlength="120" value="${esc(e.title)}" aria-label="Event title">${x}</li>`).join('')}</ul>`;
+    return `<section class="cd-panel" data-wid="${w.id}">${head}<div class="cd-body">${body}</div></section>`;
+  }
+  function paintDayTools() {
+    const ws = (dayGet() || { widgets: [] }).widgets;
+    document.querySelectorAll('#cdTools [data-cdv]').forEach((b) => {
+      const k = b.dataset.cdv;
+      if (k === 'order') { if (ws.length < 2) dv.reorder = false; b.disabled = ws.length < 2; b.setAttribute('aria-pressed', String(dv.reorder)); return; }
+      const n = ws.filter((w) => w.type === k).length, badge = b.querySelector('.cd-n');
+      b.disabled = n >= PER_TYPE; b.title = n >= PER_TYPE ? `${WNAME[k]}: 2 is the most` : b.getAttribute('aria-label');
+      if (badge) { badge.hidden = !n; badge.textContent = n; }
+    });
+  }
+  function paintDay() {
+    const ws = (dayGet() || { widgets: [] }).widgets;
+    paintDayTools();
+    $('cdStack').classList.toggle('reorder', dv.reorder);
+    $('cdStack').innerHTML = ws.length ? `<div class="cd-group">${ws.map(widgetHtml).join('')}</div>` : '<p class="cd-hint">Nothing here yet.<br>Tap a button above to add a widget.</p>';
+    $('cdStack').querySelectorAll('.cd-jot').forEach(fit);
+  }
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };   // the box is as tall as the note
+  const panelEl = (id) => $('cdStack').querySelector(`[data-wid="${id}"]`);
+  const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new'); if (f) f.focus({ preventScroll: true }); };
+  function paintDayTb() {   // the toolbar sits where the Toolbar setting puts it, like in Notes and Files
+    const mode = settings.toolbar;
+    $('cdayPage').dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
+  }
   function openDay(d) {
     const dt = new Date(cal.year, cal.month, d), c = dayColour(dt.getDay());
-    cal.day = d; $('cdIcon').textContent = WEEKDAYS[dt.getDay()].slice(0, 3); $('cdTitle').value = `${d} ${MONTHS[cal.month]} ${cal.year}`;   // the weekday is in the circle
+    cal.day = d; dv.key = dayKeyFor(d); dv.reorder = false; try { localStorage.setItem('daybook-lastday', `${cal.year}-${cal.month}-${d}`); } catch { /* no storage: Recent opens today */ }
+    $('cdIcon').textContent = WEEKDAYS[dt.getDay()].slice(0, 3); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the weekday is in the circle
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
+    paintDay(); paintDayTb(); $('cdStack').scrollTop = 0;
     $('cdayPage').classList.add('show'); renderDays();
   }
+  let dayShareOn = false;   // the share list below belongs to the day page, not to a file page
+  const dayShareItems = () => {   // one entry per widget that holds something, in page order
+    const r = dayGet(), seen = {}, same = (t) => r.widgets.filter((w) => w.type === t).length;
+    return r ? r.widgets.filter((w) => (w.type === 'jot' ? w.text.trim() : w.items.length)).map((w) => {
+      const n = (seen[w.type] = (seen[w.type] || 0) + 1), name = WNAME[w.type] + (same(w.type) > 1 ? ' ' + n : '');
+      return { id: w.id, type: w.type, name };
+    }) : [];
+  };
+  const dayTitle = () => `${$('cdTitle').value} (${$('cdIcon').textContent})`;
+  async function dayPdf(items) {   // the day as a PDF page, made with the same builder as notes
+    const ops = [];
+    for (const it of items) {
+      const w = (dayGet() || { widgets: [] }).widgets.find((x) => x.id === it.id); if (!w) continue;
+      ops.push({ insert: it.name }, { insert: '\n', attributes: { header: 2 } });
+      if (w.type === 'jot') ops.push({ insert: w.text.trim() + '\n' });
+      else if (w.type === 'check') w.items.forEach((t) => ops.push({ insert: t.text }, { insert: '\n', attributes: { list: t.done ? 'checked' : 'unchecked' } }));
+      else [...w.items].sort(byTime).forEach((e) => ops.push(...(e.time ? [{ insert: e.time + '  ', attributes: { bold: true } }] : []), { insert: e.title }, { insert: '\n', attributes: { list: 'bullet' } }));
+    }
+    const { blob, lost } = await textPdf(dayTitle(), ops);
+    return { file: new File([blob], fileName($('cdTitle').value) + '.pdf', { type: 'application/pdf' }), lost };
+  }
+  async function shareDayFile(items) {   // gives back 'ok', '' when cancelled, or the reason (no share menu: the PDF is downloaded)
+    const { file, lost } = await dayPdf(items);
+    const r = await nativeShare([file], $('cdTitle').value);
+    if (failed(r)) { askDownload(r, () => { saveBlob({ blob: file, name: file.name }); toast('Downloaded'); }); return ''; }
+    if (r === 'ok' && lost) toast('Some letters are not supported in PDF');
+    return r;
+  }
+  pressPair($('cdShare'), (b) => startShare('share', b, 'day'), (b) => startShare('save', b, 'day'));
+  $('cdTools').addEventListener('click', (e) => {   // a button adds a new widget below the others (two of a kind at most)
+    const b = e.target.closest('[data-cdv]'); if (!b || b.disabled) return; const k = b.dataset.cdv;
+    if (k === 'order') { dv.reorder = !dv.reorder; paintDay(); return; }
+    const r = dayGet(true); if (r.widgets.filter((w) => w.type === k).length >= PER_TYPE) return;
+    const w = k === 'jot' ? { id: uid(), type: k, text: '' } : { id: uid(), type: k, items: [] };
+    r.widgets.push(w); dayEdit(); paintDay(); focusIn(w.id);
+    $('cdStack').scrollTop = $('cdStack').scrollHeight;
+  });
+  const hit = (e) => { const p = e.target.closest('.cd-panel'), r = dayGet(); if (!p || !r) return {}; const w = r.widgets.find((x) => x.id === p.dataset.wid), li = e.target.closest('.cd-row'); return { p, r, w, it: w && li && w.items ? w.items.find((x) => x.id === li.dataset.id) : null }; };
+  $('cdStack').addEventListener('click', (e) => {
+    const { p, r, w, it } = hit(e); if (!w) return;
+    const mv = e.target.closest('[data-mv]'), i = r.widgets.indexOf(w);
+    if (mv) {   // reorder mode: move a widget up or down, or take it off the page
+      const m = +mv.dataset.mv;
+      if (m === 0) {
+        r.widgets.splice(i, 1); dayEdit(); paintDay();
+        toast('Widget removed', { label: 'Undo', run: () => { if (dv.key && state.days[dv.key] === r) { r.widgets.splice(Math.min(i, r.widgets.length), 0, w); dayEdit(); paintDay(); } } });
+      } else if (r.widgets[i + m]) { [r.widgets[i], r.widgets[i + m]] = [r.widgets[i + m], r.widgets[i]]; dayEdit(); paintDay(); }
+      return;
+    }
+    if (e.target.closest('[data-act="add"]')) {
+      const title = p.querySelector('.cd-new'), t = title.value.trim(); if (!t) { title.focus(); return; }
+      if (w.items.length >= ITEM_MAX) return;
+      if (w.type === 'check') w.items.push({ id: uid(), text: t, done: false });
+      else w.items.push({ id: uid(), time: p.querySelector('.cd-newtime').value, title: t });
+      dayEdit(); paintDay(); focusIn(w.id, '.cd-new'); return;
+    }
+    if (!it) return;
+    if (e.target.closest('.cd-box')) { it.done = !it.done; dayEdit(); paintDay(); }
+    else if (e.target.closest('.cd-x')) { w.items = w.items.filter((x) => x !== it); dayEdit(); paintDay(); }
+  });
+  $('cdStack').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('cd-new')) { e.preventDefault(); e.target.closest('.cd-panel').querySelector('[data-act="add"]').click(); } });
+  $('cdStack').addEventListener('input', (e) => {
+    const { w, it } = hit(e); if (!w) return;
+    if (w.type === 'jot' && e.target.classList.contains('cd-jot')) { w.text = e.target.value; fit(e.target); e.target.closest('.cd-panel').querySelector('.cd-meta').textContent = `${w.text.length}/${JOT_MAX}`; dayEdit(); }
+    else if (it && e.target.classList.contains('cd-text')) { if (w.type === 'check') it.text = e.target.value; else it.title = e.target.value; dayEdit(); }
+  });
+  $('cdStack').addEventListener('change', (e) => { const { w, it } = hit(e); if (w && it && e.target.classList.contains('cd-time')) { it.time = e.target.value; dayEdit(); paintDay(); } });
   function closeDay() { cal.day = null; $('cdayPage').classList.remove('show'); renderDays(); }
   $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cday]'); if (b) openDay(+b.dataset.cday); });
   $('cdBack').addEventListener('click', closeDay);
@@ -2565,15 +2811,42 @@ ${Nn(this.code(t,r))}
     const a = e.target.closest('[data-cbatch]'); if (!a || a.disabled) return;
     cal.start += 10 * +a.dataset.cbatch; renderCal();   // the year you had stays chosen, even when its tab is out of view
   });
-  $('calRecent').addEventListener('click', () => {   // jump to today and open it
-    const n = new Date(); cal.year = n.getFullYear(); cal.month = n.getMonth(); cal.start = CAL_BASE + 10 * Math.floor((cal.year - CAL_BASE) / 10); cal.q = ''; $('cSearch').value = ''; $('cSearchClear').hidden = true;
-    renderCal(true); openDay(n.getDate());
+  /* + : pick any date and open its day page. The phone's own date picker does the choosing. */
+  const pad2 = (n) => String(n).padStart(2, '0');
+  /* +: tap opens today; hold (or right-click) picks a date. Recent opens the last day you had open. */
+  function goDate(y, m, d) {       // open day d of month m (0-11) of year y; the list behind the page sits on that day
+    if (y < CAL_BASE || y > 2100) return;
+    cal.year = y; cal.month = m; cal.start = CAL_BASE + 10 * Math.floor((y - CAL_BASE) / 10); cal.q = ''; $('cSearch').value = ''; $('cSearchClear').hidden = true;
+    renderCal(true); openDay(d);
+    $('cdays').querySelector(`[data-cday="${d}"]`)?.scrollIntoView({ block: 'center' });
+  }
+  const goToday = () => { const n = new Date(); goDate(n.getFullYear(), n.getMonth(), n.getDate()); };
+  function pickDate() {
+    const pk = $('cPick'), n = new Date(); pk.value = `${cal.year}-${pad2(cal.month + 1)}-${pad2(cal.day || (cal.year === n.getFullYear() && cal.month === n.getMonth() ? n.getDate() : 1))}`;
+    try { pk.showPicker(); } catch { pk.focus(); pk.click(); }
+  }
+  const addCal = $('addCal'), holdCal = { timer: 0, x: 0, y: 0, done: false };
+  const holdPick = () => { if (holdCal.done) return; holdCal.done = true; haptic(16); clearTimeout(holdCal.timer); if (settings.calSwap) goToday(); else pickDate(); };
+  addCal.addEventListener('contextmenu', (e) => { e.preventDefault(); holdPick(); });
+  addCal.addEventListener('pointerdown', (e) => {
+    holdCal.done = false; clearTimeout(holdCal.timer); if (e.pointerType === 'mouse') return;
+    holdCal.x = e.clientX; holdCal.y = e.clientY; holdCal.timer = setTimeout(holdPick, 480);
+  });
+  addCal.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - holdCal.x) > 10 || Math.abs(e.clientY - holdCal.y) > 10) clearTimeout(holdCal.timer); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => addCal.addEventListener(ev, () => clearTimeout(holdCal.timer)));
+  addCal.addEventListener('click', () => { if (holdCal.done) { holdCal.done = false; return; } if (settings.calSwap) pickDate(); else goToday(); });   // a long-press is not also a tap
+  $('cPick').addEventListener('change', (e) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value); if (m) goDate(+m[1], +m[2] - 1, +m[3]); });
+  $('calRecent').addEventListener('click', () => {
+    let last = null; try { last = /^(\d+)-(\d+)-(\d+)$/.exec(localStorage.getItem('daybook-lastday') || ''); } catch { /* ignore */ }
+    if (last) goDate(+last[1], +last[2], +last[3]); else goToday();
   });
   $('cSearch').addEventListener('input', (e) => { cal.q = e.target.value; $('cSearchClear').hidden = !cal.q; renderDays(); });
   $('cSearchClear').addEventListener('click', () => { cal.q = ''; $('cSearch').value = ''; $('cSearchClear').hidden = true; $('cSearch').focus(); renderDays(); });
   $('ccBtn').addEventListener('click', () => { cal.colOpen = !cal.colOpen; paintCalColours(); });
   $('ctags').addEventListener('click', (e) => { const b = e.target.closest('[data-ctag]'); if (!b) return; cal.col = cal.col === b.dataset.ctag ? '' : b.dataset.ctag; paintCalColours(); renderDays(); });
   $('csSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-cs]'); if (!b) return; settings.calStart = b.dataset.cs; store.save(); renderCal(); });
+  $('cxSwitch').addEventListener('click', () => { settings.calSwap = !settings.calSwap; store.save(); paintCalSet(); });
+  $('cySwitch').addEventListener('click', () => { settings.calYear = !settings.calYear; store.save(); renderCal(); });
   $('cnSwitch').addEventListener('click', () => { settings.calWeeks = !settings.calWeeks; store.save(); renderCal(); });
   paintCalSet();
   function setTab(t) {
@@ -2713,7 +2986,7 @@ ${Nn(this.code(t,r))}
   const extOf = (n) => (n.lastIndexOf('.') > 0 ? n.slice(n.lastIndexOf('.')) : '');
   const pgFollow = () => (pg && pg.follow !== undefined ? pg.follow : settings.typewriter);   // like a note: follow the newest at the bottom
   const toEndPg = () => requestAnimationFrame(() => { const sc = $('apage').querySelector('.ed-scroll'); if (sc && pg && pgFollow()) sc.scrollTop = sc.scrollHeight; });
-  const REPLY_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M760-200v-160q0-50-35-85t-85-35H273l114 114-57 57-211-211 211-211 57 57-114 114h367q83 0 141.5 58.5T840-360v160h-80Z"/></svg>';
+  const REPLY_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m236-494 142 142q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L141-503q-9-9-9-21t9-21l194-194q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L236-554h406q85 0 141.5 56.5T840-356v126q0 13-8.5 21.5T810-200q-13 0-21.5-8.5T780-230v-126q0-60-39-99t-99-39H236Z"/></svg>';
   function paintHead() {
     if (!pg) return;
     const pgEl = $('apage'); pgEl.style.setProperty('--nc', `var(--${pg.color})`); pgEl.style.setProperty('--on-nc', `var(--on-${pg.color})`);
@@ -2757,7 +3030,7 @@ ${Nn(this.code(t,r))}
       ? pg.items.map((it, i) => i).sort(pgOrder).map((i) => { const it = pg.items[i];   // pinned files first, then by the page's Sort (date = the order they came)
         const note = pgEdit === i ? `<div class="pg-note edit"><textarea data-ci="${i}" rows="1" maxlength="240" placeholder="Add context" aria-label="Context for ${esc(it.name)}"></textarea></div>`
           : it.comment ? `<button class="pg-note" type="button" data-ci="${i}" data-pa="context" aria-label="Edit context">${linkify(it.comment)}</button>` : '';
-        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span><div class="pg-item">${it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : ''}<${pgRename === i ? 'div' : 'button'} class="fv-open"${pgRename === i ? '' : ' type="button"'} data-pi="${i}" data-pa="open"><span class="fi" data-k="${fkind(it)}">${esc(fext(it))}</span><span>${pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : `<span class="fn">${esc(it.name)}</span>`}<span class="fs">${fsize(it.size)}</span></span></${pgRename === i ? 'div' : 'button'}><button class="icon-btn" type="button" data-pi="${i}" data-pa="dl" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button></div>${note}</div>`;
+        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span><div class="pg-item">${it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : ''}<${pgRename === i ? 'div' : 'button'} class="fv-open"${pgRename === i ? '' : ' type="button"'} data-pi="${i}" data-pa="open"><span class="fi" data-k="${fkind(it)}">${esc(fext(it))}</span><span>${pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : `<span class="fn">${esc(it.name)}</span>`}<span class="fs">${fsize(it.size)}</span></span></${pgRename === i ? 'div' : 'button'}><button class="icon-btn" type="button" data-pi="${i}" data-pa="dl" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div>${note}</div>`;
       }).join('')
       : '<p class="pg-empty" contenteditable="false">Tap the paperclip to add files or photos. You can also paste (Ctrl V) or drop files here.</p>';
     const rn = box.querySelector('.pg-rename'); if (rn) { rn.focus({ preventScroll: true }); rn.select(); }
@@ -2839,27 +3112,26 @@ ${Nn(this.code(t,r))}
   }
   $('addFile').addEventListener('click', () => { if (!swallowPressTap()) openPage(); });   // tap: the default preset; hold (or right-click): choose one
   $('apBack').addEventListener('click', closePg);
-  $('apSaved').innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SAVE_ICON.saved}</svg>`;
+  $('apSaved').innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON.saved}</svg>`;
   $('apSaved').title = 'Saved on this device'; $('apSaved').setAttribute('aria-label', 'Saved on this device');
   /* Share: the button opens a list of the page's files, each with a tick and its own share button; "Share all" sends the ticked ones. It only ever opens the phone's share menu. If that cannot be done it says so and does nothing else. A file with no known type gets one from its name (a phone refuses files without a type). */
   const MIME = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', txt: 'text/plain', csv: 'text/csv', json: 'application/json', mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', zip: 'application/zip', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' };
   const mimeOf = (it) => it.type || MIME[(it.name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
-  let shareSel = new Set();
+  let shareSel = new Set(), shareMode = 'share';   // shareMode: how the list was opened - tap shares, hold or right-click downloads
   async function shareItems(items) {   // gives back 'ok' when shared, '' when cancelled, or the reason it could not
-    const files = items.map((it) => new File([it.blob], it.name, { type: mimeOf(it) })), many = files.length > 1;
-    if (!navigator.share) return 'Sharing is not available here';
-    if (navigator.canShare && !navigator.canShare({ files })) return many ? 'This phone cannot share these files' : 'This phone cannot share this file';
-    try { await navigator.share({ files, title: pg ? pg.name : 'Files' }); }
-    catch (e) { if (e && e.name === 'AbortError') return ''; return 'Could not share'; }
-    return 'ok';
+    if (dayShareOn) return shareDayFile(items);
+    const files = items.map((it) => new File([it.blob], it.name, { type: mimeOf(it) }));
+    const r = await nativeShare(files, pg ? pg.name : 'Files');
+    if (failed(r)) { askDownload(r, () => deliver(items, 'save')); return ''; }
+    return r;
   }
   /* Share and Download from the share menu run through this one routine, so they behave alike: the button shows its work (a spinner, and a count while zipping),
      then Done and the menu closes, or Failed and the menu goes back to normal. Only one runs at a time; if the menu is closed or replaced meanwhile the work
      still finishes but nothing else on screen is touched. */
-  const CROSS = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
+  const CROSS = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>';
   let shareBusy = false;
   const pause = (ms) => new Promise((r) => setTimeout(r, motionOK() ? ms : 0));
-  const chosenItems = () => [...shareSel].sort((a, b) => a - b).map((i) => pg && pg.items[i]).filter(Boolean);
+  const chosenItems = () => { const src = dayShareOn ? dayShareItems() : pg ? pg.items : []; return [...shareSel].sort((a, b) => a - b).map((i) => src[i]).filter(Boolean); };
   function paintBtn(btn, state, html, p = 0) {
     if (!btn.isConnected) return;
     btn.classList.remove('zipping', 'done', 'failed');
@@ -2880,6 +3152,8 @@ ${Nn(this.code(t,r))}
         const r = await shareItems(list);   // called straight from the tap, so the phone still allows it
         if (r === '') { if (live()) closeMenu(); return; }   // cancelled in the phone's own share sheet: nothing to show
         if (r !== 'ok') why = r;
+      } else if (dayShareOn) {   // a day downloads as one PDF
+        paintBtn(btn, 'busy', `${SPIN}Saving`, 0.5); { const { file } = await dayPdf(list); saveBlob({ blob: file, name: file.name }); } await pause(500);
       } else if (list.length === 1) {
         paintBtn(btn, 'busy', `${SPIN}Saving`, 0.5); saveBlob(list[0]); await pause(500);   // one file is saved as it is, not zipped
       } else {
@@ -2899,12 +3173,7 @@ ${Nn(this.code(t,r))}
     if (mode === 'save') toast('Downloaded');
     await pause(700); if (live()) closeMenu();
   }
-  $('apShare').addEventListener('click', (e) => {
-    if (!pg) return; if (!pg.items.length) { toast('Nothing attached yet'); return; }
-    if (pg.items.length === 1) { shareItems(pg.items).then((why) => { if (why && why !== 'ok') toast(why); }); return; }   // one file: nothing to choose
-    shareSel = new Set(pg.items.map((_, i) => i));
-    const r = e.currentTarget.getBoundingClientRect(); openMenu('share', pg.id, r.right - 244, r.bottom + 6);
-  });
+  pressPair($('apShare'), (b) => startShare('share', b, 'files'), (b) => startShare('save', b, 'files'));
   /* One paperclip: it opens the phone's own picker for anything (files, photo library). Ctrl V and dropping files work on the whole page. */
   $('apAttach').addEventListener('click', () => { if (pg) $('fileIn').click(); });
   for (const id of ['fileIn']) $(id).addEventListener('change', (e) => { const picked = [...e.target.files]; e.target.value = ''; attachToPage(picked); });
@@ -2972,7 +3241,7 @@ ${Nn(this.code(t,r))}
     sw.dx = Math.max(0, dx);
     sw.card.style.transform = `translateX(${90 * (1 - Math.exp(-sw.dx / 90))}px)`;
     sw.entry.style.setProperty('--pull', String(Math.min(1, sw.dx / 64)));
-    if (sw.dx >= 64 && !sw.hit) { sw.hit = true; buzz(10); } else if (sw.dx < 64) sw.hit = false;
+    if (sw.dx >= 64 && !sw.hit) { sw.hit = true; haptic(16); } else if (sw.dx < 64) sw.hit = false;
   });
   const endSwipe = (e, cancelled) => {
     if (!sw || e.pointerId !== sw.id) return;
@@ -3061,7 +3330,7 @@ ${Nn(this.code(t,r))}
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('fview').classList.contains('show')) closeFile(); else if ($('apage').classList.contains('show')) closePg(); });
   fTx('readonly', (s) => s.getAll()).then((a) => { files = normFiles(a); renderFiles(); resumeAfterPdf(); }).catch(() => {});
   $('dock').addEventListener('click', (e) => { const b = e.target.closest('[data-dock]'); if (!b) return; const d = b.dataset.dock; if (d === 'notes' || d === 'files' || d === 'calendar') setTab(d); else toast(`${b.getAttribute('aria-label')} is coming soon`); });
-  $('newNote').addEventListener('click', () => { if (!swallowPressTap()) { buzz(); newNote(settings.defaultKind); } });
+  $('newNote').addEventListener('click', () => { if (!swallowPressTap()) newNote(settings.defaultKind); });
   bindMenu($('newNote'), 'new', () => 'new');                                    // hold (or right-click) turns the button into the kind menu
   $('back').addEventListener('click', () => setView('list'));
   el.search.addEventListener('input', (e) => { ui.query = e.target.value; renderList(); });
@@ -3084,7 +3353,7 @@ ${Nn(this.code(t,r))}
   /* Shortcuts run before the editor's own keys, so the ones you set are the only ones. */
   root.addEventListener('keydown', (e) => {
     const mod = modOf(e);
-    if (e.isComposing || !settings.shortcutsOn || !mod) return;
+    if (e.isComposing || settings.shortcutsPaused || !mod) return;
     const keys = { code: e.code, mod };
     const id = SHORTCUT_IDS.find((i) => sameKeys(shortcutFor(i), keys));
     if (id) { e.preventDefault(); e.stopImmediatePropagation(); runCommand(id); }
@@ -3135,7 +3404,7 @@ ${Nn(this.code(t,r))}
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
-    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { buzz(); run(n, b.dataset.v, b); }
+    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
   });
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
   window.addEventListener('resize', closeMenu);
@@ -3247,11 +3516,29 @@ ${Nn(this.code(t,r))}
   $('fpName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('fpReset').disabled) { e.preventDefault(); $('fpReset').click(); } });
   bindMenu($('addFile'), 'fnew', () => 'fnew');
   buildFPreset();
+  /* Reset settings: every choice goes back to its first option. Your notes, files, cloud sync and your own presets are not touched. Three taps in a row, so it is never by accident. */
+  let resetTimer = 0, resetTaps = 0;
+  const resetBtn = () => $('resetSet');
+  const resetPaint = () => {
+    const b = resetBtn(), left = 3 - resetTaps;
+    b.textContent = resetTaps ? `Tap ${left} more ${left === 1 ? 'time' : 'times'}` : 'Reset settings'; b.classList.toggle('solid', resetTaps > 0);
+  };
+  resetBtn().addEventListener('click', async () => {
+    clearTimeout(resetTimer); resetTaps++;
+    if (resetTaps < 3) { resetPaint(); resetTimer = setTimeout(() => { resetTaps = 0; resetPaint(); }, 4000); return; }   // 4 seconds without a tap starts over
+    resetTaps = 0; resetPaint();
+    Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets });
+    store.save();
+    for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));   // let the write finish before the page restarts
+    location.reload();   // the whole app redraws from the defaults
+  });
+  $('vbSwitch').addEventListener('click', () => { settings.vibe = !settings.vibe; store.save(); paintFeel(); if (feelVibe()) haptic(16); });   // a test buzz when turned on
+  $('snSwitch').addEventListener('click', () => { settings.sound = !settings.sound; store.save(); paintFeel(); });
   $('blSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-bl]'); if (!b) return; settings.bullet = b.dataset.bl; store.save(); applyBullet(); });
   $('nlSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-nl]'); if (!b) return; settings.number = b.dataset.nl; store.save(); applyBullet(); });
   $('fsSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-fs]'); if (!b) return; settings.fileSort = b.dataset.fs; store.save(); applyToolbar(); if (pg) paintPg(); });   // the order a page starts in; a page you sorted yourself keeps its own
   $('tbSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-tb]'); if (!b) return; settings.toolbar = b.dataset.tb; store.save(); applyToolbar(); });
-  $('scSwitch').addEventListener('click', () => { settings.shortcutsOn = !settings.shortcutsOn; store.save(); renderShortcutHints(); });
+  $('scSwitch').addEventListener('click', () => { settings.shortcutsPaused = !settings.shortcutsPaused; store.save(); renderShortcutHints(); });
   $('kReset').addEventListener('click', () => { settings.shortcuts = {}; recording = null; say(''); store.save(); renderDialog(); renderShortcutHints(); });
   /* A shortcut box is a text box: click into it, press the keys you want, done. */
   $('krows').addEventListener('focusin', (e) => { const i = e.target.closest('[data-rec]'); if (!i) return; recording = i.dataset.rec; say(''); paintKeys(); });
@@ -3261,7 +3548,7 @@ ${Nn(this.code(t,r))}
   document.addEventListener('keydown', (e) => {
     if (e.isComposing || !el.dlg.hidden || !el.menu.hidden || !$('gate').hidden) return;
     if (e.key === 'Escape') { if (el.app.dataset.view === 'editor' && phoneMQ.matches) { e.preventDefault(); setView('list'); } return; }
-    const mod = modOf(e); if (!mod || !settings.shortcutsOn) return;
+    const mod = modOf(e); if (!mod || settings.shortcutsPaused) return;
     const id = APP_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
     if (id) { e.preventDefault(); APP[id].run(); return; }
     if (!pg) return;                                                                          // the rest work only while a file page is open
@@ -3282,16 +3569,18 @@ ${Nn(this.code(t,r))}
   /* ================= Cloud sync ================= */
   const saveSyncCfg = () => { try { if (sync.cfg) localStorage.setItem(SYNC_KEY, JSON.stringify(sync.cfg)); else localStorage.removeItem(SYNC_KEY); } catch { /* ignore */ } };
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  const localData = () => ({ notes: state.notes, folders: state.folders, gone: state.gone });
+  const localData = () => ({ notes: state.notes, folders: state.folders, gone: state.gone, days: state.days });
   /* A comparable form that ignores key order, so equal data always matches. */
   const sig = (d) => JSON.stringify([
     [...d.notes].sort(byId).map((n) => [n.id, n.title, n.content, n.color, n.pinned, n.created, n.updated, n.meta, n.folders || [], n.kind || 'notes']),
     [...d.folders].sort(byId).map((f) => [f.id, f.name, f.updated || 0]),
-    Object.entries(d.gone).sort()
+    Object.entries(d.gone).sort(),
+    Object.entries(d.days || {}).sort().map(([k, v]) => [k, v.updated, JSON.stringify(v.widgets)])
   ]);
   function cleanRemote(d) {
-    const out = { notes: [], folders: [], gone: {} };
+    const out = { notes: [], folders: [], gone: {}, days: {} };
     if (!isObj(d)) return out;
+    out.days = cleanDays(d.days);
     if (Array.isArray(d.folders)) out.folders = d.folders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: f.name, updated: isNum(f.updated) ? f.updated : 0 }));
     const ids = new Set([...out.folders.map((f) => f.id), ...state.folders.map((f) => f.id)]);
     if (Array.isArray(d.notes)) out.notes = d.notes.map((n) => cleanNote(n, ids)).filter(Boolean);
@@ -3325,11 +3614,13 @@ ${Nn(this.code(t,r))}
     }).sort((x, y) => y.created - x.created);
     const cutoff = Date.now() - 90 * 864e5;
     for (const [k, v] of Object.entries(gone)) if (v < cutoff) delete gone[k];
-    return { notes, folders, gone };
+    const days = { ...(a.days || {}) };
+    for (const [k, v] of Object.entries(b.days || {})) if (!days[k] || v.updated > days[k].updated) days[k] = v;   // the newest edit of a day wins
+    return { notes, folders, gone, days };
   }
   const noteFace = (n) => n && JSON.stringify([n.title, n.content]);
   function applyMerged(m) {
-    state.notes = m.notes; state.folders = m.folders; state.gone = m.gone;
+    state.notes = m.notes; state.folders = m.folders; state.gone = m.gone; state.days = m.days || state.days;
     store.save(true);
     if (ui.folder !== ALL && !findFolder(ui.folder)) ui.folder = ALL;
     refreshAll();
@@ -3490,7 +3781,7 @@ ${Nn(this.code(t,r))}
     const blob = new Blob([Uint8Array.from(out, (c) => c.charCodeAt(0))], { type: 'application/pdf' });
     return { blob, lost };
   }
-  /* Share: tap sends the PDF, hold sends the text. If the phone has no share menu, the PDF is downloaded and the text is copied. */
+  /* Share: a tap sends the note as a PDF, a hold downloads it (Files and Calendar work the same way). If the phone has no share menu, the PDF is downloaded. */
   const fileName = (t) => t.replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 60) || 'Note';
   /* A phone only lets a page open its share menu straight after a tap. Building the PDF takes a moment, and if the tap has expired by then the share is
      refused. So the PDF is made ahead, a moment after you stop typing, and a tap on Share hands the ready file over at once. */
@@ -3510,24 +3801,49 @@ ${Nn(this.code(t,r))}
       try { const made = await buildPdf(n); if (seq === pdfSeq && activeNote() === n && pdfKey(n) === key) pdfReady = { key, ...made }; } catch { /* built again when needed */ }
     }, 700);
   }
-  async function give(data, onFail) {
-    if (!navigator.share) { await onFail(); return; }   // no share menu on this device (a computer)
-    if (data.files && navigator.canShare && !navigator.canShare({ files: data.files })) { toast('This phone cannot share this file'); return; }
-    try { await navigator.share(data); }
-    catch (e) { if (e && e.name === 'AbortError') return; toast('Could not share'); }   // closing the share menu is not a failure
+  const failed = (r) => !!r && r !== 'ok';   // '' is the person closing the share menu: not a failure
+  const askDownload = (r, run) => toast(r, { label: 'Download', run });   // any share that fails asks first, and downloads only if you tap Download
+  async function nativeShare(files, title) {   // the one place the phone's share menu is opened: gives back 'ok', '' (closed by the person) or the reason
+    if (!navigator.share) return 'Sharing is not available here';
+    if (navigator.canShare && !navigator.canShare({ files })) return files.length > 1 ? 'This phone cannot share these files' : 'This phone cannot share this file';
+    try { await navigator.share({ files, title }); } catch (e) { return e && e.name === 'AbortError' ? '' : 'Could not share'; }
+    return 'ok';
   }
-  async function shareNote(fmt) {
+  async function give(data, onFail) {
+    const r = await nativeShare(data.files, data.title);
+    if (failed(r)) { askDownload(r, onFail); return; }   // no way to share here (a computer, or Firefox): it asks before downloading
+    if (r && r !== 'ok') toast(r);   // closing the share menu is not a failure
+  }
+  /* One rule for every Share key: a tap shares, a hold (or right-click) downloads. One thing goes straight out; several open a list to tick. */
+  function pressPair(b, share, save) {
+    let timer = 0, held = false;
+    b.addEventListener('pointerdown', (e) => { held = false; clearTimeout(timer); if (e.pointerType === 'mouse') return; timer = setTimeout(() => { held = true; haptic(16); save(b); }, 480); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => clearTimeout(timer)));
+    b.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!held) { held = true; save(b); } });   // right-click on a computer
+    b.addEventListener('click', () => { if (held) { held = false; return; } share(b); });
+    b.title = 'Share (hold to download)'; b.setAttribute('aria-label', 'Share');
+  }
+  async function deliver(list, mode) {   // gives back 'ok', '' (cancelled or already told) or the reason it could not
+    if (mode === 'share') return shareItems(list);
+    if (dayShareOn) { const { file } = await dayPdf(list); saveBlob({ blob: file, name: file.name }); }
+    else if (list.length === 1) saveBlob(list[0]);   // one file is saved as it is, not zipped
+    else saveBlob({ blob: await zipItems(list), name: ((pgName(pg) || 'files').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'files') + '.zip' });
+    toast('Downloaded'); return '';
+  }
+  function startShare(mode, b, src) {
+    dayShareOn = src === 'day'; shareMode = mode;
+    const items = dayShareOn ? dayShareItems() : pg ? pg.items : [];
+    if (!items.length) { toast(dayShareOn ? 'Nothing to share yet' : 'Nothing attached yet'); return; }
+    shareSel = new Set(items.map((_, i) => i));
+    if (items.length === 1) { deliver(items, mode).then((why) => { if (why && why !== 'ok') toast(why); }); return; }
+    const r = b.getBoundingClientRect(); openMenu('share', src, r.right - 244, r.bottom + 6);
+  }
+  async function shareNote(save) {
     const n = activeNote(); if (!n) return;
     const title = n.title.trim();
-    if (fmt === 'text') {
-      const text = (title ? title + '\n\n' : '') + quill.getText().trim() + '\n\n— Daybook';
-      const copy = async () => { try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (e) { toast('Could not copy'); } };
-      if (!navigator.share) { await copy(); return; }
-      try { await navigator.share({ title: title || 'Note', text }); } catch (e) { if (!e || e.name !== 'AbortError') await copy(); }
-      return;
-    }
     const made = pdfReady && pdfReady.key === pdfKey(n) ? pdfReady : await buildPdf(n);   // ready already: the share starts inside the tap
     const { file, lost } = made;
+    if (save) { saveBlob({ blob: file, name: file.name }); toast('Downloaded'); return; }
     await give({ files: [file], title: title || 'Note' }, async () => {   // only a device with no share menu at all downloads the file
       const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -3535,12 +3851,7 @@ ${Nn(this.code(t,r))}
     });
     if (lost) toast('Some letters are not supported in PDF');
   }
-  { const b = $('pdf'); let timer = 0, held = false;
-    b.addEventListener('pointerdown', (e) => { held = false; clearTimeout(timer); if (e.pointerType === 'mouse') return; timer = setTimeout(() => { held = true; buzz(10); shareNote('text'); }, 480); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => clearTimeout(timer)));
-    b.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!held) { held = true; shareNote('text'); } });   // right-click on a computer
-    b.addEventListener('click', () => { if (held) { held = false; return; } buzz(6); shareNote('pdf'); });
-  }
+  pressPair($('pdf'), () => shareNote(), () => shareNote(true));   // the note goes out as a PDF: tap shares, hold downloads
   window.addEventListener('online', () => runSync());
   window.addEventListener('offline', () => { if (sync.cfg) setSync('offline'); });
   setInterval(() => { if (sync.cfg && !document.hidden) runSync(); }, 60000);
