@@ -327,10 +327,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fblank { display: none; }
 @media (min-width: 901px) {
   .files { position: relative; }
-  .files-head, #flist, #fstats, .files > .anchor, .cal-head, #cdays, .cal > .anchor { width: 300px; flex: none; }
+  .files-head, #flist, #fstats, .files > .anchor, .cal-head, #cdays, #calStats, .cal > .anchor { width: 300px; flex: none; }
   #flist, #cdays { flex: 1 1 auto; border-right: 1px solid var(--line); }
   .files-head, .cal-head { border-right: 1px solid var(--line); }
-  #fstats { border-right: 1px solid var(--line); }
+  #fstats, #calStats { border-right: 1px solid var(--line); }
   .cal .folder-bar { width: 300px; border-right: 1px solid var(--line); }
   .cal #cdayPage, .cal #cPicker { inset: 0 0 0 300px; z-index: 6; }
   .fblank { display: grid; place-items: center; position: absolute; left: 300px; right: 0; top: 0; bottom: 0; color: var(--ink-2); font-size: 0.875rem; background: var(--surface); }
@@ -1028,6 +1028,7 @@ label.arow { cursor: text; }
   <button class="cont" type="button" id="calRecent" aria-label="Last opened day" title="Last opened day" style="--nc:var(--blue)"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z"/></svg></button>
   <button class="cont" type="button" id="calToday" aria-label="Open today" title="Open today" style="--nc:var(--blue);bottom:122px"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M284-338.18q-28-28.19-28-69Q256-448 284.18-476q28.19-28 69-28Q394-504 422-475.82q28 28.19 28 69Q450-366 421.82-338q-28.19 28-69 28Q312-310 284-338.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Z"/></svg></button>
 </div>
+<div class="stats" id="calStats" aria-label="Overview"></div>
     <div class="fblank" aria-hidden="true">Open a day to see it here</div>
     <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><div class="ed-top"><button class="back" type="button" id="cdBack" aria-label="Back to the days"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><span class="cal-av" id="cdIcon" aria-hidden="true"></span><input class="title" id="cdTitle" type="text" readonly aria-label="Date"></div><button id="cdShare" type="button" aria-label="Share" title="Share this day"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a jot" title="Add a jot"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg><span class="cd-n" id="cdnJot" hidden></span></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a checklist" title="Add a checklist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg><span class="cd-n" id="cdnCheck" hidden></span></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add events" title="Add events"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span class="cd-n" id="cdnEvent" hidden></span></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a calendar" title="Add a calendar"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="tag" aria-label="Add a tag" title="Add a tag"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div></div>
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
@@ -1456,6 +1457,7 @@ ${Nn(this.code(t,r))}
       const count = {};
       const widgets = (Array.isArray(v.widgets) ? v.widgets : []).map(widget).filter((w) => w && (count[w.type] = (count[w.type] || 0) + 1) <= MAXOF[w.type]);
       out[k] = { widgets, updated: isNum(v.updated) ? v.updated : 0 };
+      if (typeof v.preset === 'string' && safeId(v.preset)) out[k].preset = v.preset;
       const fl = (Array.isArray(v.folders) ? v.folders : []).filter((f) => typeof f === 'string' && safeId(f)).slice(0, 20); if (fl.length) out[k].folders = fl;
     }
     return out;
@@ -2390,6 +2392,12 @@ ${Nn(this.code(t,r))}
       m.innerHTML = opts.map((k) => `<button class="mi preset" type="button" data-act="lkind" data-v="${k}" role="menuitemradio" aria-checked="${cur === k}">${kindIcon(KIND_COL[k], document.querySelector(`#tools .k-${k === 'check' ? 'check' : k} path`).getAttribute('d'))}<b>${KIND_NAME[k]}</b><span class="mck">${cur === k ? TICK : ''}</span></button>`).join('');
       return;
     }
+    if (menu.kind === 'cnew') {   // the day presets, from the + button
+      const ic = (k) => document.querySelector(`#cdTools [data-cdv="${k}"] path`)?.getAttribute('d') || '', cIcon = KINDS.find((k) => k[0] === 'custom');
+      const IC = { none: ['blue', ic('cal')], planner: ['coral', ic('check')], journal: ['violet', ic('jot')] };
+      m.innerHTML = [...Object.values(DP_BUILTIN), ...settings.dpresets].map((p) => { const [c, d] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="cmake" data-v="${p.id}" role="menuitem">${kindIcon(c, d)}<b>${esc(p.name)}</b></button>`; }).join('');
+      return;
+    }
     if (menu.kind === 'fnew') {   // the file page presets, from the + button
       const IC = { none: ['blue', 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm330-330v270h270v-270H510Zm0-60h270v-270H510v270Zm-60 0v-270H180v270h270Zm0 60H180v270h270v-270Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], docs: ['amber', 'M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'] };
       const all = [...Object.values(FP_BUILTIN), ...settings.fpresets], cIcon = KINDS.find((k) => k[0] === 'custom');
@@ -2468,24 +2476,25 @@ ${Nn(this.code(t,r))}
   }, { passive: true });
   function openMenu(kind, id, x, y) {
     haptic(16);
-    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
+    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
     const m = el.menu; clearTimeout(menuTimer); m.classList.remove('closing'); m.hidden = false; pushLayer('menu');
     const vw = document.documentElement.clientWidth, vh = window.innerHeight;
     if (kind === 'lkind') { const b = document.querySelector('#tools [data-cmd="kind"]').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }
+    if (kind === 'cnew') { const f = $('addCal'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }
     if (kind === 'fnew') { const f = $('addFile'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner as the notes +
     if (kind === 'sort') { const b = $('apSort').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }   // opens on the side of the button that has room
     if (kind === 'share') { const b = $(dayShareOn ? 'cdShare' : 'apShare').getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom + 6; }   // right edge under the Share button
     if (kind === 'new') { const f = $('newNote'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner
     const below = kind === 'sort' || kind === 'lkind' ? y >= (document.querySelector(kind === 'sort' ? '#apSort' : '#tools [data-cmd="kind"]')?.getBoundingClientRect().bottom || 0) : false;
-    m.style.transformOrigin = kind === 'new' || kind === 'fnew' ? 'bottom right' : kind === 'sort' || kind === 'lkind' ? (below ? 'top left' : 'bottom left') : '';   // the menu grows out of the button it belongs to
+    m.style.transformOrigin = kind === 'new' || kind === 'fnew' || kind === 'cnew' ? 'bottom right' : kind === 'sort' || kind === 'lkind' ? (below ? 'top left' : 'bottom left') : '';   // the menu grows out of the button it belongs to
     m.style.left = `${Math.max(8, Math.min(x, vw - m.offsetWidth - 8))}px`;
     m.style.top = `${Math.max(8, Math.min(y, vh - m.offsetHeight - 8))}px`;
     m.querySelector('button')?.focus({ preventScroll: true });
   }
   function hideMenu() {
-    $('newNote').classList.remove('open'); $('addFile').classList.remove('open');
+    $('newNote').classList.remove('open'); $('addFile').classList.remove('open'); $('addCal').classList.remove('open');
     Object.assign(menu, { kind: null, id: null, confirm: false });
     if (el.menu.hidden || el.menu.classList.contains('closing')) return;
     if (!motionOK()) { el.menu.hidden = true; return; }
@@ -2500,6 +2509,7 @@ ${Nn(this.code(t,r))}
       const r = curRange(); fmt = quill.getFormat(r.index, r.length);
       quill.history.cutoff(); quill.formatLine(r.index, r.length, 'list', { bullet: 'bullet', check: 'unchecked', number: 'ordered' }[v], USER); quill.history.cutoff(); syncTools();
     },
+    cmake:           (n, v) => { closeMenu(); cal.next = v; openPicker(); },   // pick a preset, then the day it starts on
     fmake:           (n, v) => { closeMenu(); openPage(undefined, v); },
     sortby:          (n, v) => { if (!pg) return; pg.sort = v; closeMenu(); savePg(true); paintPg(); },
     make:            (n, v) => { closeMenu(); newNote(v); },
@@ -2710,7 +2720,7 @@ ${Nn(this.code(t,r))}
   /* Calendar: the list holds only the days you added, newest first, like Notes and Files. + opens the date picker; the clock button opens today. */
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const cal = { year: new Date().getFullYear(), month: new Date().getMonth(), day: null, q: '', col: '', colOpen: false };
+  const cal = { next: '', year: new Date().getFullYear(), month: new Date().getMonth(), day: null, q: '', col: '', colOpen: false };
   const CAL_MIN = 2000, CAL_MAX = 2100;
   /* Calendar folders: like file folders, kept on this device. A day joins folders through its Tag widget. */
   const CF_KEY = 'daybook-cal-folders';
@@ -2776,6 +2786,14 @@ ${Nn(this.code(t,r))}
     if (cTag && !tags.includes(cTag)) cTag = '';
     const wh = tags.length ? tags.map((t) => `<button type="button" class="word" data-cword="${esc(t)}" aria-pressed="${cTag === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
     const wb = $('cwords'); if (wb._h !== wh) { wb.innerHTML = wh; wb._h = wh; }
+    const inFolder = all.filter((k) => cFolder === ALL || dayFolders(state.days[k]).includes(cFolder));
+    {   // the overview strip, like Files: days, this month, last 7 days, things written down, tags
+      const today = new Date(), wk = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6), mk = `${today.getFullYear()}-${pad(today.getMonth() + 1)}`;
+      let month = 0, week = 0, items = 0; const tg = new Set();
+      for (const k of inFolder) { const r = state.days[k], { y, m, d } = parseKey(k); if (k.startsWith(mk)) month++; if (new Date(y, m, d) >= wk && new Date(y, m, d) <= today) week++; r.widgets.forEach((w) => { if (w.type === 'jot') items += w.text.trim() ? 1 : 0; else if (w.type === 'check' || w.type === 'event') items += w.items.length; }); dayTags(r).forEach((t) => tg.add(t)); }
+      const cell = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`, h = cell(inFolder.length, 'Days') + cell(month, 'Month') + cell(week, '7 days') + cell(items, 'Items') + cell(tg.size, 'Tags');
+      const st = $('calStats'); if (st._h !== h) { st.innerHTML = h; st._h = h; }
+    }
     const keys = all.filter((k) => (cFolder === ALL || dayFolders(state.days[k]).includes(cFolder)) && (!cTag || dayTags(state.days[k]).includes(cTag)));
     let html = '';
     for (const k of keys) {
@@ -2808,6 +2826,7 @@ ${Nn(this.code(t,r))}
     }
     return `<div class="cd-strip">${cells.join('')}</div>`;
   }
+  const dayPid = () => state.days[dv.key]?.preset || settings.dayDefault;   // a day can carry its own preset (chosen by holding +)
   const dpOf = (id) => DP_BUILTIN[id] || settings.dpresets.find((x) => x.id === id) || DP_BUILTIN.none;
   const mkWidget = (k) => (k === 'jot' ? { id: uid(), type: k, text: '' } : k === 'cal' ? { id: uid(), type: k } : k === 'tag' ? { id: uid(), type: k, tags: [] } : { id: uid(), type: k, items: [] });
   function widgetHtml(w, i, all) {
@@ -2827,7 +2846,7 @@ ${Nn(this.code(t,r))}
     const ws = (dayGet() || { widgets: [] }).widgets;
     document.querySelectorAll('#cdTools [data-cdv]').forEach((b) => {
       const k = b.dataset.cdv;
-      b.style.display = k === 'order' || dpOf(settings.dayDefault).tools.includes(k) ? '' : 'none';   // the preset decides which keys show
+      b.style.display = k === 'order' || dpOf(dayPid()).tools.includes(k) ? '' : 'none';   // the preset decides which keys show
       if (k === 'order') { if (!ws.length) dv.reorder = false; b.disabled = !ws.length; b.setAttribute('aria-pressed', String(dv.reorder)); return; }
       const n = ws.filter((w) => w.type === k).length, badge = b.querySelector('.cd-n');
       b.disabled = n >= MAXOF[k]; b.title = n >= MAXOF[k] ? `${WNAME[k]}: ${MAXOF[k]} is the most` : b.getAttribute('aria-label');
@@ -2845,7 +2864,7 @@ ${Nn(this.code(t,r))}
   const panelEl = (id) => $('cdStack').querySelector(`[data-wid="${id}"]`);
   const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new'); if (f) f.focus({ preventScroll: true }); };
   function paintDayTb() {   // the toolbar sits where the Toolbar setting puts it, like in Notes and Files
-    const p = dpOf(settings.dayDefault), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar;   // a preset can pin its own toolbar position
+    const p = dpOf(dayPid()), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar;   // a preset can pin its own toolbar position
     $('cdayPage').dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
     $('cdTools').style.display = p.tools.length ? '' : 'none';   // no keys kept: no toolbar
   }
@@ -2854,8 +2873,10 @@ ${Nn(this.code(t,r))}
     cal.day = d; dv.key = dayKeyFor(d); dv.reorder = false; try { localStorage.setItem('daybook-lastday', `${cal.year}-${cal.month}-${d}`); } catch { /* no storage: Recent opens today */ }
     $('cdIcon').textContent = WEEKDAYS[dt.getDay()].slice(0, 3); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the weekday is in the circle
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
-    const st = dpOf(settings.dayDefault).start;
-    if (!state.days[dv.key] && st) state.days[dv.key] = { widgets: [mkWidget(st)], updated: 0 };   // a new day opens with the preset's starting widget
+    const nx = cal.next; cal.next = '';
+    const old = state.days[dv.key];
+    if (!old) { const st = dpOf(nx || settings.dayDefault).start; if (st || nx) state.days[dv.key] = { widgets: st ? [mkWidget(st)] : [], updated: 0, ...(nx ? { preset: nx } : {}) }; }   // a new day opens with the preset's starting widget
+    else if (nx) { old.preset = nx; old.updated = Date.now(); store.saveSoon(); }   // a new day opens with the preset's starting widget
     paintDay(); paintDayTb(); $('cdStack').scrollTop = 0;
     $('cdayPage').classList.add('show'); renderCal();
   }
@@ -2992,9 +3013,10 @@ ${Nn(this.code(t,r))}
   });
   $('cfolders').addEventListener('focusout', (e) => { if (e.target.id === 'cfolderInput') finishCRename(true); });
   bindMenu($('cfolders'), 'cfolder', (e) => (e.target.closest('input') ? null : e.target.closest('[data-cfolder]')?.dataset.cfolder));
-  $('addCal').addEventListener('click', openPicker);
+  $('addCal').addEventListener('click', () => { if (swallowPressTap()) return; cal.next = ''; openPicker(); });
+  bindMenu($('addCal'), 'cnew', () => 'cnew');   // hold (or right-click) turns the button into the preset menu, like Files and Notes
   $('calToday').addEventListener('click', goToday);
-  $('cpBack').addEventListener('click', closePicker); $('cpClose').addEventListener('click', closePicker);
+  $('cpBack').addEventListener('click', () => { cal.next = ''; closePicker(); }); $('cpClose').addEventListener('click', () => { cal.next = ''; closePicker(); });
   $('cpPrev').addEventListener('click', () => pickStep(-1)); $('cpNext').addEventListener('click', () => pickStep(1));
   $('cpTitle').addEventListener('click', () => { pk.mode = pk.mode === 'months' ? 'days' : 'months'; paintPicker(); });
   $('cpToday').addEventListener('click', () => { const n = new Date(); pk.y = n.getFullYear(); pk.m = n.getMonth(); pk.mode = 'days'; paintPicker(); });
@@ -3572,7 +3594,7 @@ ${Nn(this.code(t,r))}
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
-    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'cday' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
+    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
   });
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
   window.addEventListener('resize', closeMenu);
