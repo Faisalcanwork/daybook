@@ -129,6 +129,8 @@
 :root {
   /* One motion language for the whole app: three speeds and one curve. Things fade, presses dim, only whole screens slide. */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.5, 0.5, 1);   /* things that pop in, press and settle: a small overshoot, like iOS */
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);   /* whole screens: a long soft stop, no overshoot */
   --t-fast: 120ms; --t-base: 200ms; --t-slow: 280ms;
   --press: rgba(255, 255, 255, 0.11);
   --bg: #080B12;
@@ -245,29 +247,36 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 
 /* Folder tabs: plain text with a blue underline on the open one, and a small count badge. */
 .tag { flex: none; width: 26px; height: 26px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--c); cursor: pointer; transition: transform .12s, opacity .12s; }
-.tag.none { opacity: .3; }
+/* A colour that cannot be used (a day's colour in its menu, or a colour no item has) stays in full colour; while you hover or press it, a × shows. */
+.tag.none, .sw[aria-disabled="true"] { position: relative; cursor: not-allowed; }
+.tag.none::before, .sw[aria-disabled="true"]::before { content: ""; position: absolute; inset: 0; border: 0; margin: 0; width: auto; height: auto; transform: none; background: var(--bg); opacity: 0; transition: opacity var(--t-fast) var(--ease); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z%22/%3E%3C/svg%3E") center / 70% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z%22/%3E%3C/svg%3E") center / 70% no-repeat; mix-blend-mode: normal; pointer-events: none; }
+@media (hover: hover) { .tag.none:hover::before, .sw[aria-disabled="true"]:hover::before { opacity: 0.8; } }
+.tag.none:active::before, .sw[aria-disabled="true"]:active::before { opacity: 0.8; }
+.sw[aria-disabled="true"]:active::after { opacity: 0; }   /* the check gives way to the × */
+@media (hover: hover) { .sw[aria-disabled="true"]:hover::after { opacity: 0; } }
 .tag[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); transform: scale(1.05); }
 .word-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-height: 34px; padding: 2px 12px 8px; overflow-x: auto; scrollbar-width: none; }
 .word-hint { color: var(--grey); font-size: 0.75rem; white-space: nowrap; }
 .word-bar::-webkit-scrollbar { display: none; }
 .word { flex: none; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 .word[aria-pressed="true"], .word[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
-.folder-bar { display: flex; align-items: stretch; min-width: 0; border-bottom: 1px solid var(--line); }
-.folder-list { flex: 0 1 auto; display: flex; align-items: stretch; min-width: 0; overflow-x: auto; scrollbar-width: none; padding-left: 8px; }
+.folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }   /* the tabs sit in a slightly darker strip */
+.folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 6px; }
 .folder-list::-webkit-scrollbar { display: none; }
 .folder {
-  position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; max-width: 170px; padding: 8px 12px 12px; cursor: pointer;
-  color: var(--ink-2); font-size: 0.8438rem; font-weight: 600;
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; max-width: 180px; height: 44px; box-sizing: border-box; padding: 0 13px; cursor: pointer;
+  color: var(--ink-2); font-size: 0.875rem; font-weight: 600; transition: color var(--t-fast) var(--ease);
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.folder::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--blue); opacity: 0; }
+.folder::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--blue); transform: scaleX(0.4); opacity: 0; transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease); }   /* the bar under the chosen tab grows from the middle */
+
 .folder:hover { color: var(--ink); }
 .folder[aria-selected="true"] { color: var(--blue); }
-.folder[aria-selected="true"]::after { opacity: 1; }
+.folder[aria-selected="true"]::after { transform: none; opacity: 1; }
 .folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.folder-count { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--line); color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
-.folder[aria-selected="true"] .folder-count { background: var(--blue); color: var(--on-blue); }
-.folder input { width: 92px; padding: 0; border: 0; border-bottom: 2px solid currentColor; background: transparent; outline: none; font: inherit; color: inherit; -webkit-user-select: text; user-select: text; }
+.folder-count { min-width: 18px; padding: 0 5px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.folder[aria-selected="true"] .folder-count { background: color-mix(in srgb, var(--blue) 24%, transparent); color: var(--blue); }
+.folder-list .folder input { width: 60px; height: 24px; padding: 0; margin: 0; border: 0; background: transparent; outline: none; font: inherit; font-size: 16px; line-height: 24px; color: inherit; -webkit-user-select: text; user-select: text; }   /* 16px so phones do not zoom in; the tab is a fixed 44px tall, so renaming never changes it */
 
 .cont { position: absolute; right: 22px; bottom: 74px; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--nc, var(--grey)); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); cursor: pointer; }
 .cont[hidden] { display: none; }
@@ -316,18 +325,31 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 }
 .dock { flex: none; display: flex; justify-content: center; padding: 8px 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
 .dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .1s; }
+.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform 380ms var(--spring); }
 .dock-i svg { flex: none; width: 22px; height: 22px; }
 .dock-i span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
-.dock-i:hover { color: var(--ink); }
 .dock-i:active { transform: scale(0.96); }
 .dock-i[aria-current="page"] { color: var(--blue); }
 /* The highlight is one pill that glides to the chosen button, like iOS; drag along the bar and it follows the finger. */
-.dock-in { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.dock-in { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dock-i { position: relative; z-index: 1; }
 .dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
-.dock-pill.glide { transition: transform 480ms cubic-bezier(0.34, 1.45, 0.5, 1), width 480ms cubic-bezier(0.34, 1.45, 0.5, 1), height 480ms cubic-bezier(0.34, 1.45, 0.5, 1); }
+.dock-pill.glide { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1), height 340ms cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) { .dock-pill.glide { transition: none; } }
+.dock-in[data-drag] .dock-i { transform: none; color: var(--grey); }   /* while you slide, only the highlight moves; nothing looks chosen until you let go */
+.dock-in[data-drag] .dock-i[aria-current="page"] { color: var(--blue); }
+/* Phone: the bar shrinks to a small icon-only pill while you scroll down and grows back when you scroll up. */
+@media (max-width: 900px) {
+  .dock { transition: padding 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
+  .dock-in { transition: width 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
+  .dock-i { transition: background-color .2s, color .2s, border-color .2s, transform 380ms var(--spring), height 460ms cubic-bezier(0.34, 1.3, 0.5, 1), gap 460ms; }
+  .dock-i span { max-height: 1.2em; transition: opacity 200ms, max-height 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
+  .dock[data-compact="1"] { padding-top: 4px; padding-bottom: 6px; }
+  .dock[data-compact="1"] .dock-in { width: 248px; }
+  .dock[data-compact="1"] .dock-i { height: 40px; gap: 0; }
+  .dock[data-compact="1"] .dock-i span { opacity: 0; max-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dock, .dock-in, .dock-i, .dock-i span { transition: none !important; } }
 @media (min-width: 901px) { .dock-in .dock-pill { border-radius: 14px; } }
 .dock-i:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* Desktop: Files uses the same two-pane layout as Notes. A 300px list on the left, the open page beside it. */
@@ -360,13 +382,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cal { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="calendar"] .cal { display: flex; }
 .app[data-tab="calendar"] .panes, .app[data-tab="calendar"] .files, .app[data-tab="calendar"] #newNote, .app[data-tab="calendar"] #cont, .app[data-tab="calendar"] #addFile, .app[data-tab="calendar"] #fcont { display: none; }
-/* Food tab: a placeholder page until it is built. */
-.food { flex: 1; min-height: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; border-top: 1px solid var(--line); background: var(--surface); }
+/* All tab: notes, files and days in one list. */
+.food { flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="food"] .food { display: flex; }
 .app[data-tab="food"] .panes, .app[data-tab="food"] .files, .app[data-tab="food"] .cal, .app[data-tab="food"] #newNote, .app[data-tab="food"] #cont, .app[data-tab="food"] #addFile, .app[data-tab="food"] #fcont { display: none; }
-.food svg { width: 56px; height: 56px; margin-bottom: 8px; color: var(--ink-2); }
-.food strong { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
-.food span { font-size: 0.875rem; color: var(--ink-2); }
 #cdays { position: relative; }
 #cdays .item { content-visibility: visible; }
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
@@ -401,8 +420,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-mv button:disabled { opacity: 0.3; cursor: default; }
 #cdStack.reorder .cd-panel { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform var(--t-fast) var(--ease); }
 #cdStack.reorder .cd-body { pointer-events: none; }
-.cd-grip { display: none; flex: none; margin: 0 -4px 0 -4px; color: var(--ink-2); }
-#cdStack.reorder .cd-grip { display: grid; place-items: center; }
 #cdStack.reorder .cd-panel * { user-select: none; }
 #cdStack.reorder .cd-panel.drag { z-index: 3; cursor: grabbing; transition: none; scale: 1.03; border-style: solid; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 .cd-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; font-size: 0.875rem; }
@@ -556,7 +573,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fv-body pre { align-self: start; width: 100%; margin: 0; text-align: left; white-space: pre-wrap; word-break: break-word; font: 0.8125rem/1.5 var(--font-mono); color: var(--ink); }
 .fv-bar { flex: none; display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
 .fv-bar .btn { flex: 1; }
-.fab.open { visibility: hidden; }   /* the button turns into the menu while it is open */
+.fab.open { visibility: hidden; }
+.morphed { opacity: 0; pointer-events: none; }   /* the button that turned into a menu or panel waits, invisible, until it closes */   /* the button turns into the menu while it is open */
 .fab:hover { filter: brightness(1.08); }
 /* On a wide screen the New note button sits in the list column, so it never covers the writing or the toolbar. */
 
@@ -720,7 +738,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .mpin[aria-pressed="true"] { color: var(--blue); }
 .mi { padding: 8px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 0.8438rem; }
 .mi:hover { background: var(--panel); }
-.menu:is([data-kind="new"], [data-kind="fnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 24px; }
+.menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="cnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 24px; }
 .mi.preset { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: var(--r-pill); }
 .mi.preset b { flex: 1; font-size: 0.875rem; font-weight: 600; }
 .pk { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
@@ -836,7 +854,7 @@ label.arow { cursor: text; }
 .cf-tools .tool[data-cmd="right"] .i-right { display: none !important; } .cf-tools .tool[data-cmd="right"] .i-left { display: block !important; }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: 0.8125rem; color: var(--ink-2); }
 .switch { flex: none; position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--grey); }
-.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 420ms var(--spring); }
 .switch[aria-checked="true"] { background: var(--tc, var(--blue)); }
 .switch[aria-checked="true"]::after { transform: translateX(16px); }
 .kgroup { margin-top: 10px; padding-bottom: 2px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
@@ -918,29 +936,25 @@ label.arow { cursor: text; }
   .fab:active { box-shadow: inset 0 0 0 999px var(--press), 0 4px 14px rgba(0, 0, 0, 0.45); }
   :is(.av-btn, .sw):active { filter: brightness(1.2); }
   /* Buttons also sink a little while pressed and spring back (the `scale` property, so it never fights a button's own transform). */
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--t-fast) var(--ease); }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale 380ms var(--spring); }
   :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
   :is(.mi, .pill, .mchip, .btn):not(:disabled):active { scale: 0.96; }
   .folder::after { transition: opacity var(--t-base) var(--ease); }
   /* Everything that appears or disappears fades, at the same speed. */
-  .toast { transition: opacity var(--t-base) var(--ease), visibility 0s linear var(--t-base); }
+  .toast { transform: translate(-50%, -14px) scale(0.92); transition: opacity var(--t-base) var(--ease), transform 460ms var(--spring), visibility 0s linear var(--t-base); }
+  .toast.show { transform: translate(-50%, 0); }
   .toast.show { transition-delay: 0s; }
-  .menu:not([hidden]), .dlg:not([hidden]), .dlg:not([hidden]) .dlg-panel { animation: fade var(--t-base) var(--ease); }
-  /* +: the menu scales out of the button's corner while the button disappears, so it reads as the button growing. */
-  .menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="sort"], [data-kind="lkind"]):not([hidden]) { animation: grow var(--t-slow) var(--ease); }
-  .menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="sort"], [data-kind="lkind"]).closing { animation: shrink var(--t-fast) var(--ease) forwards; }
-  .dlg.closing, .dlg.closing .dlg-panel, .menu.closing { animation: fadeOut var(--t-fast) var(--ease) forwards; pointer-events: none; }
+  .dlg:not([hidden]) { animation: fade var(--t-base) var(--ease); }   /* the dark background fades; the panel itself grows out of the gear (see morphOpen) */
+  .dlg.closing { pointer-events: none; }
   /* Screens are the only thing that moves. */
   @media (max-width: 900px) {
-    .editor { transition: transform var(--t-slow) var(--ease), visibility 0s linear var(--t-slow); }
-    .app[data-view="editor"] .editor { transition: transform var(--t-slow) var(--ease), visibility 0s; }
-    .fview { transition: transform var(--t-slow) var(--ease), visibility 0s linear var(--t-slow); }
-    .fview.show { transition: transform var(--t-slow) var(--ease), visibility 0s; }
+    .editor { transition: transform 360ms var(--glide), visibility 0s linear 360ms; }
+    .app[data-view="editor"] .editor { transition: transform 360ms var(--glide), visibility 0s; }
+    .fview { transition: transform 360ms var(--glide), visibility 0s linear 360ms; }
+    .fview.show { transition: transform 360ms var(--glide), visibility 0s; }
   }
   @keyframes fade { from { opacity: 0; } }
   @keyframes fadeOut { to { opacity: 0; } }
-  @keyframes grow { from { opacity: 0; transform: scale(0.25); } }
-  @keyframes shrink { to { opacity: 0; transform: scale(0.25); } }
 }
 </style>
 
@@ -1044,9 +1058,9 @@ label.arow { cursor: text; }
     <div class="fview" id="apage" role="dialog" aria-label="File page"><div class="ed-top"><button class="back" type="button" id="apBack" aria-label="Back to files" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="ed-head"><button id="apAvatar" type="button" aria-label="Page options" title="Page options"></button><input class="title" id="apTitle" type="text" placeholder="Untitled page" aria-label="Page title" autocomplete="off" maxlength="80"></div><button id="apSaved" type="button" tabindex="-1"></button><button id="apShare" type="button" aria-label="Share" title="Share the attachments"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg></button></div><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
   </section>
 
-  <section class="cal" id="cal" aria-label="Calendar">
+  <section class="cal" id="cal" aria-label="Days">
     <div class="files-head cal-head"><div class="searchrow" id="cSearchRow" data-colours="closed"><div class="searchbox" id="cSearchBox"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg><input class="search" id="cSearch" type="search" autocomplete="off" aria-label="Search days"><button class="search-clear" type="button" id="cSearchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="cpill"><div class="ctags" id="ctags" role="group" aria-label="Colour tags"></div><button class="cbtn" type="button" id="ccBtn" aria-expanded="false" aria-controls="ctags" aria-label="Filter by colour"></button></div></div><div class="word-bar" id="cwords" role="group" aria-label="Your tags"></div></div>
-    <div class="folder-bar"><div class="folder-list" id="cfolders" role="tablist" aria-label="Calendar folders"></div><button class="folder-add" type="button" id="cfolderAdd" aria-label="New folder" title="New folder">
+    <div class="folder-bar"><div class="folder-list" id="cfolders" role="tablist" aria-label="Day folders"></div><button class="folder-add" type="button" id="cfolderAdd" aria-label="New folder" title="New folder">
             <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h220v-220q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v220h220q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H510v220q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6-8.5-8.6-8.5-21.4v-220Z"/></svg>
           </button></div>
     <ul class="list" id="cdays"></ul>
@@ -1061,14 +1075,19 @@ label.arow { cursor: text; }
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
   </section>
 
-  <section class="food" id="food" aria-label="Food"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg><strong>Coming soon</strong><span>Food is not available yet.</span></section>
+  <section class="food" id="food" aria-label="All">
+    <div class="files-head"><div class="searchrow" id="aSearchRow"><div class="searchbox" id="aSearchBox"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg><input class="search" id="aSearch" type="search" autocomplete="off" aria-label="Search everything"><button class="search-clear" type="button" id="aSearchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div></div><div class="word-bar" id="awords" role="group" aria-label="Your tags"></div></div>
+    <div class="folder-bar"><div class="folder-list" id="afolders" role="tablist" aria-label="All"></div></div>
+    <ul class="list" id="alist"></ul>
+    <div class="stats" id="astats" aria-label="Overview"></div>
+  </section>
 
   <nav class="dock" id="dock" aria-label="Sections">
     <div class="dock-in"><span class="dock-pill" id="dockPill" aria-hidden="true"></span>
       <button class="dock-i" type="button" data-dock="notes" aria-current="page"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-180h400v-170q0-12.8 8.6-21.4Q597.2-380 610-380h170v-400H180v600Zm0 60q-24.8 0-42.4-17.6Q120-155.2 120-180v-600q0-24.8 17.6-42.4Q155.2-840 180-840h600q24.8 0 42.4 17.6Q840-804.8 840-780v395q0 12.4-5 23.7T822-342L618-138q-8 8-19.3 13-11.3 5-23.7 5H180Zm260-300H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h110q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5Zm190-160H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h300q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5ZM180-180v-600 600Z"/></svg><span>Notes</span></button>
       <button class="dock-i" type="button" data-dock="files" aria-label="Files"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h256q12.44 0 23.72 5t19.37 13.09L481-740h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></svg><span>Files</span></button>
-      <button class="dock-i" type="button" data-dock="calendar" aria-label="Calendar"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span>Calendar</span></button>
-      <button class="dock-i" type="button" data-dock="food" aria-label="Food"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M285-600v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65v-250q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249.73q0 58.27-36.5 99.77Q397-459 345-448v338q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q285-97.25 285-110v-338q-52-11-88.5-52.5T160-600.27V-850q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v250h65Zm415 200h-85q-12.75 0-21.37-8.63Q585-417.25 585-430v-275q0-69 42.5-122t98.5-53q14 0 24 10.13T760-846v736q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q700-97.25 700-110v-290Z"/></svg><span>Food</span></button>
+      <button class="dock-i" type="button" data-dock="calendar" aria-label="Days"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span>Days</span></button>
+      <button class="dock-i" type="button" data-dock="food" aria-label="All"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M465.5-419.5Q459-421 452-425L90-619q-8-5-11.5-11.5T75-645q0-8 3.5-14.5T90-671l362-194q7-4 13.5-5.5T480-872q8 0 14.5 1.5T508-865l362 194q8 5 12 11.5t4 14.5q0 8-4 14.5T870-619L508-425q-7 4-13.5 5.5T480-418q-8 0-14.5-1.5ZM480-479l315-166-315-166-314 166 314 166Zm1-166Zm-1 332 339-181q2-1 14-3 12 0 21 8.5t9 21.5q0 8-4 14.5T847-441L508-260q-7 4-13.5 5.5T480-253q-8 0-14.5-1.5T452-260L114-441q-8-5-12-11.5T98-467q0-13 9-21.5t21-8.5q4 0 7.5 1t6.5 3l338 180Zm0 165 339-181q2-1 14-3 12 0 21 8.5t9 21.5q0 8-4 14.5T847-276L508-95q-7 4-13.5 5.5T480-88q-8 0-14.5-1.5T452-95L114-276q-8-5-12-11.5T98-302q0-13 9-21.5t21-8.5q4 0 7.5 1t6.5 3l338 180Z"/></svg><span>All</span></button>
     </div>
   </nav>
 
@@ -1134,12 +1153,11 @@ label.arow { cursor: text; }
     </details>
 
     <details class="card" id="calCard" style="--tc:var(--blue);--on-tc:var(--on-blue)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><b>Calendar</b><span class="sync-state" id="calState"></span></summary>
+      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><b>Days</b><span class="sync-state" id="calState"></span></summary>
       <div class="card-body">
         <p class="card-desc">Choose how the day list looks.</p>
         <div class="set-row"><span>Week starts</span><div class="pills" id="csSeg" role="radiogroup" aria-label="First day of the week"><button class="pill" type="button" role="radio" data-cs="sat">Sat</button><button class="pill" type="button" role="radio" data-cs="sun">Sun</button><button class="pill" type="button" role="radio" data-cs="mon">Mon</button></div></div>
         <div class="set-row" hidden><span id="cvLabel">Slide open and close</span><button class="switch" type="button" role="switch" id="cvSwitch" aria-checked="true" aria-labelledby="cvLabel"></button></div>
-                        <div class="set-row"><span id="cyLabel">Year in day list</span><button class="switch" type="button" role="switch" id="cySwitch" aria-checked="false" aria-labelledby="cyLabel"></button></div>
         <div class="set-row"><span id="cnLabel">Week numbers</span><button class="switch" type="button" role="switch" id="cnSwitch" aria-checked="false" aria-labelledby="cnLabel"></button></div>
       </div>
     </details>
@@ -1156,7 +1174,7 @@ label.arow { cursor: text; }
     </details>
 
     <details class="card" id="presetCard" style="--tc:var(--amber);--on-tc:var(--on-amber)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></span><b>Preset</b><span class="sync-state" style="font-size:12px;letter-spacing:-.1px">Notes <span id="dkState"></span> · Files <span id="fpState"></span> · Calendar <span id="dsState"></span></span></summary>
+      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></span><b>Preset</b><span class="sync-state" style="font-size:12px;letter-spacing:-.1px">Notes <span id="dkState"></span> · Files <span id="fpState"></span> · Days <span id="dsState"></span></span></summary>
       <div class="card-body">
         <p class="card-desc">Choose the rule a new note, file or day starts with.</p>
         <div class="set-row ps-row"><div class="pills" id="psSeg" role="radiogroup" aria-label="Which presets to show"><button class="pill" type="button" role="radio" data-ps="notes" aria-checked="true">Notes</button><button class="pill" type="button" role="radio" data-ps="files" aria-checked="false">Files</button><button class="pill" type="button" role="radio" data-ps="cal" aria-checked="false">Calendar</button></div></div>
@@ -1263,7 +1281,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Constants ================= */
-  const APP_VERSION = '4.0';                           // shown in Settings > About; change it here only
+  const APP_VERSION = '5.0';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
   const COLORS = ['coral', 'amber', 'blue', 'green', 'violet', 'grey'];   // Ember, Honey, Ocean, Fern, Dusk, Stone
@@ -1274,7 +1292,7 @@ ${Nn(this.code(t,r))}
   const TRASH_SVG = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M261-120q-24.8 0-42.4-17.6Q201-155.2 201-180v-570h-11q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h158q0-13 8.6-21.5 8.6-8.5 21.4-8.5h204q12.8 0 21.4 8.6Q612-822.8 612-810h158q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5h-11v570q0 24.8-17.6 42.4Q723.8-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.6q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm166 0q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6ZM261-750v570-570Z"/></svg>`;
   let toastTimer = 0;
   /* The same speeds and curve as the CSS, for the few things done in script. A changed row gets a soft wash of its own colour that fades out. */
-  const MOTION = { base: 200, slow: 280, wash: 900, ease: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+  const MOTION = { base: 200, slow: 280, wash: 900, ease: 'cubic-bezier(0.2, 0.8, 0.2, 1)', spring: 'cubic-bezier(0.34, 1.5, 0.5, 1)' };
   const WASH = [{ backgroundColor: 'color-mix(in srgb, var(--nc) 30%, transparent)' }, { backgroundColor: 'transparent' }];
   /* A short message at the top for every major action, so you always see that something happened. */
   /* Feedback on touch: a buzz (Android phones only: a computer or an iPhone cannot vibrate from a web page) and/or a soft synthesised tick that works
@@ -1604,6 +1622,7 @@ ${Nn(this.code(t,r))}
   function visibleNotes() {
     const q = ui.query.trim().toLowerCase();
     return state.notes
+      .filter((n) => !(n.id === ui.activeId && isBlank(n)))   // a new note, page or day only gets a row once something is written in it
       .filter((n) => (ui.folder === ALL || n.folders?.includes(ui.folder)) && (!ui.color || n.color === ui.color) && (!ui.tag || tagsOf(n).includes(ui.tag)) && (!q || `${n.title}\n${info(n).text}\n${COLOR_NAME[n.color]}`.toLowerCase().includes(q)))
       .sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : b.updated - a.updated));   // pinned first, then the most recently edited
   }
@@ -1844,28 +1863,26 @@ ${Nn(this.code(t,r))}
   /* One list of commands drives the toolbar buttons and the keyboard shortcuts. */
   const COMMANDS = {
     kind:       { label: 'List',      def: { code: 'KeyL', mod: 'alt' }, isOn: () => lineKind() !== 'text',               run: cycleKind },
-    plain:      { label: 'Text',      def: { code: 'Digit0', mod: 'alt' },   isOn: () => false,                                    run: plainText },
+    plain:      { label: 'Text',      isOn: () => false,                                    run: plainText },
     heading:    { label: 'Heading',   def: { code: 'Digit1', mod: 'alt' },   isOn: isHeading,                                    run: () => lineFormat('header', 1, (f) => typeof f.header === 'number') },
     bold:       { label: 'Bold',      def: { code: 'KeyB', mod: 'ctrl' },                isOn: () => fmt.bold === true,                    run: bold },
-    right:      { label: 'Align',     def: { code: 'KeyR', mod: 'alt' },   isOn: isRight,                                       run: toggleRight },
-    pagebreak:  { label: 'Page break', def: { code: 'Enter', mod: 'alt' },             isOn: () => false,                                run: pageBreak },
-    typewriter: { label: 'Follow',     def: { code: 'KeyF', mod: 'alt' },   isOn: typewriterOn,                                 run: toggleTypewriter }
+    right:      { label: 'Align',     isOn: isRight,                                       run: toggleRight },
+    pagebreak:  { label: 'Page break', isOn: () => false,                                run: pageBreak },
+    typewriter: { label: 'Follow',     isOn: typewriterOn,                                 run: toggleTypewriter }
   };
   const SHORTCUT_IDS = Object.keys(COMMANDS).filter((id) => COMMANDS[id].def);
   /* Keys for the whole app. They sit in Settings with the text ones and can be changed the same way. */
   const APP = {
     newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $($('app').dataset.tab === 'files' ? 'addFile' : 'newNote').click() },
-    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } },
-    delete:    { label: 'Delete', def: { code: 'Delete', mod: 'alt' }, run: () => { if (pg) deletePage(); else { const n = activeNote(); if (n) deleteNote(n.id); } } }
+    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } }
   };
-  /* Keys for a file page. They only work while a page is open, and each one presses the button of the same name on its toolbar.
-     Align, Follow and Share are not repeated here: a file page uses the same keys as a note (FILE_SAME). */
-  const FILE_SAME = { right: 'apAlign', typewriter: 'apFollow', sharepdf: 'apShare' };
+  /* Only the keys that are really used stay: New, Share, List, Heading, Bold and Attach. The rest are on the toolbar.
+     A key for a file page only works while a page is open, and presses the button of the same name on its toolbar.
+     Share is not repeated here: a file page uses the same key as a note (FILE_SAME). */
+  const FILE_SAME = { sharepdf: 'apShare' };
   const pressPg = (id) => () => { if (pg && keyShown(id)) $(id).click(); };
   const FILE = {
-    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: pressPg('apAttach') },
-    fcontext: { label: 'Context',        def: { code: 'KeyC', mod: 'alt' }, btn: 'apContext', run: pressPg('apContext') },
-    fsort:    { label: 'Sort',           def: { code: 'KeyD', mod: 'alt' }, btn: 'apSort',    run: pressPg('apSort') }
+    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: pressPg('apAttach') }
   };
   const APP_IDS = Object.keys(APP), FILE_IDS = Object.keys(FILE), ALL_IDS = [...SHORTCUT_IDS, ...APP_IDS, ...FILE_IDS], cmdOf = (id) => COMMANDS[id] || APP[id] || FILE[id];
 
@@ -1936,7 +1953,7 @@ ${Nn(this.code(t,r))}
 
   function renderTags() {
     const have = new Set(state.notes.filter((n) => ui.folder === ALL || n.folders?.includes(ui.folder)).map((n) => n.color));
-    const html = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-tag="${c}" aria-pressed="${ui.color === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
+    const html = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-tag="${c}"${have.has(c) || ui.color === c ? '' : ' aria-disabled="true"'} aria-pressed="${ui.color === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
     if ($('tags')._h !== html) { $('tags').innerHTML = html; $('tags')._h = html; }
     paintColours();
   }
@@ -1944,37 +1961,16 @@ ${Nn(this.code(t,r))}
   function renderWords() {
     const all = usedTags();
     if (ui.tag && !all.includes(ui.tag)) ui.tag = '';
-    const html = all.length ? all.map((t) => `<button type="button" class="word" data-word="${esc(t)}" aria-pressed="${ui.tag === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
-    if ($('words')._h !== html) { $('words').innerHTML = html; $('words')._h = html; }
+    paintWords('words', 'word', all, ui.tag);
   }
-  function renderFolders() {
-    const counts = new Map();
-    state.notes.forEach((n) => n.folders?.forEach((f) => counts.set(f, (counts.get(f) || 0) + 1)));
-    const items = [{ id: ALL, name: state.allName, count: state.notes.length }, ...state.folders.map((f) => ({ id: f.id, name: f.name, count: counts.get(f.id) || 0 }))];
-    const fhtml = items.map((f) => {
-      const inner = ui.renaming === f.id
-        ? `<input id="folderInput" type="text" maxlength="24" value="${esc(f.name)}" aria-label="Folder name">`
-        : `<span class="folder-name">${esc(f.name)}</span><span class="folder-count">${f.count}</span>`;
-      return `<div class="folder" role="tab" tabindex="0" data-folder="${f.id}" aria-selected="${ui.folder === f.id}">${inner}</div>`;
-    }).join('');
-    if (el.folders._h !== fhtml) { el.folders.innerHTML = fhtml; el.folders._h = fhtml; }
-    if (ui.renaming) { const input = $('folderInput'); if (input && document.activeElement !== input) { input.focus(); input.select(); } }
-  }
+  /* A tab's name box is exactly as wide as its text, so renaming never makes the tab longer. */
+  function renderFolders() { paintFolderBar(FB.folder); }
 
   /* Overview under the list: follows the folder that is open. "Edited" means the text was written in (not a colour, pin or folder change). */
   function renderStats() {
-    const today = dayKey(Date.now()), weekAgo = Date.now() - 7 * 864e5;
-    let open = 0, words = 0, newToday = 0, editedToday = 0, editedWeek = 0;
-    for (const n of state.notes) {
-      if (ui.folder !== ALL && !n.folders?.includes(ui.folder)) continue;
-      const i = info(n); open += i.total - i.done; words += i.words;
-      if (dayKey(n.created) === today) newToday++;
-      if (dayKey(n.updated) === today) editedToday++;
-      if (n.updated >= weekAgo) editedWeek++;
-    }
-    const cell = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
-    const shtml = cell(newToday, 'New') + cell(editedToday, 'Edited') + cell(editedWeek, '7 days') + cell(open, 'Tasks').replace('<div>', open ? '<div class="warm">' : '<div>') + cell(words.toLocaleString(), 'Words');
-    if (el.stats._h !== shtml) { el.stats.innerHTML = shtml; el.stats._h = shtml; }
+    let open = 0, words = 0; const inFolder = state.notes.filter((n) => ui.folder === ALL || n.folders?.includes(ui.folder));
+    for (const n of inFolder) { const i = info(n); open += i.total - i.done; words += i.words; }
+    paintInfoBar('stats', inFolder.map((n) => ({ created: n.created, edited: n.updated })), [[open, 'Tasks', open > 0], [words.toLocaleString(), 'Words']]);
   }
 
   /* The list is grouped by day (Pinned, Today, Yesterday, ...) the way most note apps do, by the date each note was last edited, the only order (newest first, pinned on top), like a messaging app. */
@@ -1983,6 +1979,21 @@ ${Nn(this.code(t,r))}
   const listRow = (o) => `<li class="item" data-${o.key}="${o.id}" style="--nc:var(--${o.color});--on-nc:var(--on-${o.color})"><button class="row" type="button" ${o.rowAttr} aria-current="${!!o.current}"><span class="av-gap"></span><span class="row-main">` +
     `<span class="row-top"><span class="row-title${o.titleCls || ''}">${o.title}</span><span class="row-time">${esc(o.time || '')}</span></span>` +
     `<span class="row-bot">${o.lead || ''}<span class="row-snip">${o.where ? `<b>${esc(o.where)}</b> ` : ''}${esc(o.snip || '')}</span>${o.badge || ''}${o.pinned ? PIN_ICON : ''}</span></span></button>${o.more}</li>`;
+  /* Patch element a to look like element b, touching only what differs (attributes, text, children); same-looking parts are left alone. */
+  function morph(a, b) {
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+    for (const at of b.attributes) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    const ac = a.childNodes, bc = b.childNodes;
+    for (let i = 0; i < bc.length; i++) {
+      const x = ac[i], y = bc[i];
+      if (!x) a.appendChild(y.cloneNode(true));
+      else if (x.isEqualNode(y)) continue;
+      else if (x.nodeType === 1 && y.nodeType === 1 && x.nodeName === y.nodeName) morph(x, y);
+      else if (x.nodeType === 3 && y.nodeType === 3) x.nodeValue = y.nodeValue;
+      else x.replaceWith(y.cloneNode(true));
+    }
+    while (a.childNodes.length > bc.length) a.lastChild.remove();
+  }
   function syncList(ul, key, entries, made) {   // entries: [{ id, html }]; made(id, li) runs for each row that was just built
     if (!ul.firstElementChild?.dataset[key]) ul.textContent = '';
     const have = new Map();
@@ -1996,9 +2007,9 @@ ${Nn(this.code(t,r))}
       let li = have.get(e.id);
       if (!li || li._h !== e.html) {
         tpl.innerHTML = e.html;
-        const m = tpl.content.firstElementChild; m._h = e.html;
-        if (li) li.replaceWith(m); else if (have.size) fresh.add(e.id);
-        li = m; if (made) made(e.id, li);
+        const m = tpl.content.firstElementChild;
+        if (li) morph(li, m); else { li = m; if (have.size) fresh.add(e.id); }   // a row that only changed a little (it was chosen, it was renamed) is patched in place, so its avatar never blinks
+        li._h = e.html; if (made) made(e.id, li);
       }
       next.push(li);
     }
@@ -2008,7 +2019,7 @@ ${Nn(this.code(t,r))}
     if (smooth) {
       const lh = ul.clientHeight;
       for (const li of next) {
-        if (fresh.has(li.dataset[key])) { li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease }); continue; }
+        if (fresh.has(li.dataset[key])) { li.animate([{ opacity: 0, transform: 'translateY(12px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: MOTION.spring }); continue; }
         const was = before.get(li.dataset[key]); if (was === undefined) continue;
         const d = was - li.offsetTop;
         if (d && Math.abs(d) < lh * 1.5) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: MOTION.slow, easing: MOTION.ease });
@@ -2041,16 +2052,7 @@ ${Nn(this.code(t,r))}
     const notes = visibleNotes();
     $('searchClear').hidden = !ui.query;
     if (!notes.length) {
-      const [title, text, action, label] = ui.query
-        ? ['Nothing found', 'Try a different word.', 'clear', 'Clear search']
-        : ui.color
-          ? [`No ${COLOR_NAME[ui.color]} notes`, 'Nothing has this colour tag here yet.', 'tag', 'Show all']
-        : ui.tag
-          ? [`No "${ui.tag}" notes`, 'Nothing has this tag here yet.', 'tag', 'Show all']
-        : state.notes.length
-          ? ['This folder is empty', 'Write a note and it will be saved in here.', 'new', 'New note']
-          : ['A clean page', 'Write your first note. It saves on this device, even offline.', 'new', 'Write a note'];
-      el.list.innerHTML = `<li class="empty-list"><strong>${title}</strong>${text}<br><button class="btn solid" type="button" data-empty="${action}">${label}</button></li>`;
+      paintEmpty(el.list, 'notes', { query: ui.query, color: ui.color, tag: ui.tag, any: state.notes.length });
       return;
     }
     /* Rows are kept between renders. Only a row whose text changed is rebuilt, the rest are just put in the right order,
@@ -2160,15 +2162,36 @@ ${Nn(this.code(t,r))}
     try { pendingBack++; history.go(-n); clearTimeout(backTimer); backTimer = setTimeout(flush, 400); } catch { pendingBack = 0; }
   }
   function closeLayerUi(kind) {
-    if (kind === 'ed') { applyView('list'); if (!phoneMQ.matches && ui.activeId) { ui.activeId = null; renderEditor(); renderList(); } }   // on a wide screen, Back also closes the open note
-    else if (kind === 'dlg') hideDlg();
+    if (kind === 'dlg') hideDlg();
     else if (kind === 'menu') hideMenu();
-    else if (kind === 'pg') closePgUi();      // a file page: Back returns to the Files list
-    else if (kind === 'fv') closeFileUi();    // the file viewer: Back returns to where it was opened
+    else SCREENS[kind]?.ui();
+  }
+  /* Every screen that opens over (or beside) a list (note, file page, file viewer, day page, date picker) opens and closes the same way:
+     opening shows it, adds a history step and fades the content in; closing (button, Escape or the phone's Back) hides it and drops that step. */
+  const boxOf = (id) => ({ isOpen: () => $(id).classList.contains('show'), show: () => $(id).classList.add('show'), body: () => $(id).querySelector('.ed-scroll, #cdStack, .cp-grid') });
+  const SCREENS = {
+    ed: { isOpen: () => true, show: () => applyView('editor'), body: () => $('edScroll'),
+      ui: () => { const open = ui.activeId; applyView('list'); if (open) dropBlank(open); if (!phoneMQ.matches && ui.activeId) { ui.activeId = null; renderEditor(); renderList(); } } },   // an empty new note goes; on a wide screen Back also closes the open note
+    pg: { ...boxOf('apage'), ui: () => closePgUi() },
+    fv: { ...boxOf('fview'), ui: () => closeFileUi() },
+    cd: { ...boxOf('cdayPage'), ui: () => closeDayUi() },
+    cp: { ...boxOf('cPicker'), ui: () => closePickerUi() },
+  };
+  function openScreen(kind) {
+    const sc = SCREENS[kind]; sc.show(); pushLayer(kind);
+    const body = sc.body(); if (body && motionOK()) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
+  }
+  function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); dropLayer(kind); }
+  /* A note you opened and left with nothing in it is not kept, like an empty page or day. A pinned note stays: you chose it. */
+  const isBlank = (n) => !n.pinned && !n.title.trim() && n.content.every((op) => typeof op.insert === 'string' && !op.insert.trim());
+  function dropBlank(id) {
+    const n = state.notes.find((x) => x.id === id); if (!n || !isBlank(n)) return false;
+    state.gone[id] = Date.now(); state.notes = state.notes.filter((x) => x.id !== id);
+    if (ui.activeId === id) { ui.activeId = null; renderEditor(); }
+    commit(); renderList(); return true;
   }
   function setView(v) {
-    applyView(v);
-    if (v === 'editor') pushLayer('ed'); else dropLayer('ed');
+    if (v === 'editor') openScreen('ed'); else closeScreen('ed');
   }
   window.addEventListener('popstate', () => {
     if (pendingBack) pendingBack--;
@@ -2209,13 +2232,13 @@ ${Nn(this.code(t,r))}
   }
   function openNote(id) {
     const prev = ui.activeId;
+    if (prev && prev !== id && dropBlank(prev)) { /* the blank one is gone */ }
     ui.activeId = id; lastId = id; try { localStorage.setItem(LAST_KEY, id); } catch { /* blocked */ } renderCont();
     renderEditor();
     const found = markRow(id, true); if (prev && prev !== id) markRow(prev, false);
     if (!found) renderList();
     setView('editor');
     applyTypewriter(true);
-    if (motionOK()) $('edScroll').animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
   }
   /* A random accent for each new note, never the same as the newest note's, so neighbours in the list look different. */
   function newNote(kind) {   // 'notes' (a plain page), 'dlist' or 'chat'; no kind means the one chosen in Settings
@@ -2227,8 +2250,10 @@ ${Nn(this.code(t,r))}
     if (ui.folder !== ALL) n.folders = [ui.folder];
     state.notes.unshift(n);
     ui.query = ''; el.search.value = '';
+    const was = ui.activeId; if (was) dropBlank(was);
+    ui.activeId = n.id;   // set first, so the list knows this empty note has no row yet
     commit(); openNote(n.id);
-    el.title.focus();
+    el.title.focus({ preventScroll: true });   // like a new file page: focusing must not drag the sliding screen about
   }
   function restoreNote(n, reopen) {
     delete state.gone[n.id];
@@ -2250,21 +2275,6 @@ ${Nn(this.code(t,r))}
   function selectFolder(id) {
     ui.folder = id; renderFolders(); renderTags(); renderWords(); renderStats(); renderList();
     if (motionOK()) el.list.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
-  }
-  function startRename(id) { ui.renaming = id; renderFolders(); }
-  function newFolder() {
-    const f = { id: uid(), name: 'New folder', updated: Date.now() };
-    state.folders.push(f); store.save(); toast('Folder created');
-    ui.folder = f.id; ui.renaming = f.id;
-    refreshAll();
-    $('folders').querySelector(`[data-folder="${f.id}"]`)?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
-  }
-  function finishRename(save) {
-    const id = ui.renaming; if (!id) return;
-    const name = $('folderInput')?.value.trim() ?? '';
-    ui.renaming = null;
-    if (save && name) { if (id === ALL) state.allName = name; else { const f = findFolder(id); if (f) { f.name = name; f.updated = Date.now(); } } store.save(); toast('Renamed'); }
-    renderFolders(); renderList();
   }
   function deleteFolder(id) {
     state.notes.forEach((n) => { if (n.folders?.includes(id)) { n.folders = n.folders.filter((f) => f !== id); if (!n.folders.length) delete n.folders; } });
@@ -2307,9 +2317,9 @@ ${Nn(this.code(t,r))}
   function paintKeys() { $('krows').querySelectorAll('[data-rec]').forEach((i) => { i.value = recording === i.dataset.rec ? '' : keyText(i.dataset.rec); }); }
   /* The shortcut list is in three groups: Common keys work in Notes and in Files, the others only in their own tab. */
   const SC_GROUPS = [
-    ['Common', ['newnote', 'sharepdf', 'right', 'typewriter', 'delete']],
-    ['Notes', ['plain', 'heading', 'bold', 'kind', 'pagebreak']],
-    ['Files', ['fattach', 'fcontext', 'fsort']]
+    ['Common', ['newnote', 'sharepdf']],
+    ['Notes', ['heading', 'bold', 'kind']],
+    ['Files', ['fattach']]
   ];
   function renderDialog() {
     const row = (id) => `<label class="krow"><span>${esc(cmdOf(id).label)}</span><input class="kbtn" type="text" inputmode="none" placeholder="Type keys" data-rec="${id}" autocomplete="off" aria-label="Shortcut for ${esc(cmdOf(id).label)}"></label>`;
@@ -2322,7 +2332,7 @@ ${Nn(this.code(t,r))}
     $('aboutVer').textContent = 'Version ' + APP_VERSION; $('aboutVerRow').textContent = APP_VERSION;
   }
   function openDialog() { recording = null; fillAbout(); el.dlg.querySelectorAll('details[open]').forEach((d) => { d.open = false; });   // always opens tidy, every tile closed
-    say(''); renderDialog(); renderSync(); resetDialogView(); clearTimeout(dlgTimer); el.dlg.classList.remove('closing'); el.dlg.hidden = false; pushLayer('dlg'); el.dlg.querySelector('.dlg-panel').scrollTop = 0; $('kDone').focus(); }
+    say(''); renderDialog(); renderSync(); resetDialogView(); clearTimeout(dlgTimer); morphReset(mDlg, el.dlg.querySelector('.dlg-panel')); el.dlg.classList.remove('closing'); el.dlg.hidden = false; pushLayer('dlg'); el.dlg.querySelector('.dlg-panel').scrollTop = 0; revealUp(el.dlg, true); $('kDone').focus(); }
   /* Settings always opens the same way: at the top, every card closed, Notes shown in Preset, no preset form or question left open. Your settings themselves stay as they are. */
   function resetDialogView() {
     $('psSeg').querySelector('[data-ps="notes"]').click();
@@ -2331,12 +2341,21 @@ ${Nn(this.code(t,r))}
   }
   /* Settings and the note menu fade out for a moment instead of vanishing. */
   let dlgTimer = 0, menuTimer = 0;
+  /* Settings rises up from the bottom edge to open and drops back down to close; the dimmed backdrop fades in and out. */
+  function revealUp(box, open, done) {
+    const panel = box.querySelector('.dlg-panel'), dist = Math.max(120, innerHeight - panel.getBoundingClientRect().top);
+    const move = [{ transform: `translateY(${dist}px)` }, { transform: 'none' }], t = { duration: 360, easing: MOTION.ease, fill: 'both' };
+    if (!motionOK()) { done?.(); return; }
+    const fade = box.animate(open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'both' });
+    const a = panel.animate(open ? move : [...move].reverse(), t);
+    a.onfinish = () => { done?.(); a.cancel(); fade.cancel(); };
+  }
   function hideDlg() {
     recording = null;
     if (el.dlg.hidden || el.dlg.classList.contains('closing')) return;
     if (!motionOK()) { el.dlg.hidden = true; return; }
     el.dlg.classList.add('closing');
-    clearTimeout(dlgTimer); dlgTimer = setTimeout(() => { el.dlg.hidden = true; el.dlg.classList.remove('closing'); }, 120);
+    revealUp(el.dlg, false, () => { el.dlg.hidden = true; el.dlg.classList.remove('closing'); });
   }
   function closeDialog() { hideDlg(); dropLayer('dlg'); $('settingsBtn').focus(); }
   
@@ -2460,27 +2479,26 @@ ${Nn(this.code(t,r))}
     /* One profile menu for a note, a file page and a day: the avatar and colour name with Pin and Delete, then Colour and Folders. Only the data behind each differs. */
     const profile = (o) => {
       if (menu.confirm) { m.innerHTML = `<div class="mh">Delete this ${o.what}?</div><div class="mrow">${button('btn', 'keep', 'Keep it')}${button('btn danger solid', o.del, `Delete ${o.what}`)}</div>`; return; }
-      const swatches = o.setColour ? `<div class="mcolors" role="radiogroup" aria-label="${o.what} colour">${COLORS.map((c) => `<button type="button" class="sw" style="background:var(--${c})" role="radio" data-act="${o.setColour}" data-v="${c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}" aria-checked="${o.colour === c}"></button>`).join('')}</div>` : `<div class="mnote">Unavailable: a ${o.what}'s colour follows its weekday.</div>`;
+      const swatches = `<div class="mcolors${o.setColour ? '' : ' off'}" role="radiogroup" aria-label="${o.what} colour"${o.setColour ? '' : ` title="A ${o.what}'s colour follows its weekday"`}>${COLORS.map((c) => `<button type="button" class="sw" style="background:var(--${c})" role="radio"${o.setColour ? ` data-act="${o.setColour}" data-v="${c}"` : ' aria-disabled="true"'} aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}" aria-checked="${o.colour === c}"></button>`).join('')}</div>`;   // a day shows the same six colours, greyed out: its colour follows its weekday
       const chips = o.folders.length ? `<div class="mfolders">${o.folders.map((g) => `<button type="button" class="mchip" data-act="${o.setFolder}" data-v="${g.id}" aria-pressed="${o.inFolder(g.id)}">${esc(g.name)}</button>`).join('')}</div>` : `<div class="mnote">Add a folder with + to organise ${o.plural}.</div>`;
       const pin = o.pinned ? 'Unpin' : 'Pin to top';
       m.style.setProperty('--nc', `var(--${o.colour})`); m.style.setProperty('--on-nc', `var(--on-${o.colour})`);
-      m.innerHTML = `<div class="mhead"><span class="mav">${o.av}</span><div class="mtitle"><span id="mcolor">${COLOR_NAME[o.colour]}</span></div>` +
+      m.innerHTML = `<div class="mhead"><div class="mtitle"><span id="mcolor">${COLOR_NAME[o.colour]}</span></div>` +
         `<button class="mpin" type="button" data-act="${o.pin}" aria-pressed="${!!o.pinned}" aria-label="${pin}" title="${pin}">${PIN_SVG}</button><button class="mdel" type="button" data-act="ask" aria-label="Delete ${o.what}" title="Delete ${o.what}">${TRASH_SVG}</button></div>` +
         `<div class="ml">Colour</div>${swatches}<div class="ml">${o.folderLabel}</div>${chips}`;
     };
     if (menu.kind === 'cday') {
       const r = state.days[menu.id]; if (!r) return closeMenu();
       const { y, m: mo, d } = parseKey(menu.id), col = dayCol(menu.id);
-      return profile({ what: 'day', plural: 'days', del: 'ddelete', pin: 'dpin', pinned: r.pinned, colour: col, folderLabel: 'Folder', folders: cfs.folders, setFolder: 'dfolder', inFolder: (id) => dayFolders(r).includes(id),
-        av: `<span class="cal-av" style="position:static;width:36px;height:36px;font-size:0.75rem;--nc:var(--${col});--on-nc:var(--on-${col})">${WEEKDAYS[new Date(y, mo, d).getDay()].slice(0, 3)}</span>` });
+      return profile({ what: 'day', plural: 'days', del: 'ddelete', pin: 'dpin', pinned: r.pinned, colour: col, folderLabel: 'Folder', folders: cfs.folders, setFolder: 'dfolder', inFolder: (id) => dayFolders(r).includes(id) });
     }
     if (menu.kind === 'page') {
       const r = menuRec(); if (!r) return closeMenu();
-      return profile({ what: 'page', plural: 'files', del: 'pdelete', pin: 'ppin', pinned: r.pinned, colour: r.color, setColour: 'pcolor', folderLabel: 'Folder', folders: fs.folders, setFolder: 'pfolder', inFolder: (id) => !!r.folders?.includes(id), av: avatar({ title: r.name, color: r.color }, 36) });
+      return profile({ what: 'page', plural: 'files', del: 'pdelete', pin: 'ppin', pinned: r.pinned, colour: r.color, setColour: 'pcolor', folderLabel: 'Folder', folders: fs.folders, setFolder: 'pfolder', inFolder: (id) => !!r.folders?.includes(id) });
     }
     const n = findNote(menu.id);
     if (!n) return closeMenu();
-    profile({ what: 'note', plural: 'notes', del: 'delete-note', pin: 'pin', pinned: n.pinned, colour: n.color, setColour: 'color', folderLabel: 'Folders', folders: state.folders, setFolder: 'folder', inFolder: (id) => !!n.folders?.includes(id), av: avatar(n, 36) });
+    profile({ what: 'note', plural: 'notes', del: 'delete-note', pin: 'pin', pinned: n.pinned, colour: n.color, setColour: 'color', folderLabel: 'Folders', folders: state.folders, setFolder: 'folder', inFolder: (id) => !!n.folders?.includes(id) });
   }
 
   function setNoteColor(n, c) {
@@ -2495,32 +2513,61 @@ ${Nn(this.code(t,r))}
     const t = e.target.closest?.('button, [role="button"], [role="radio"], [role="tab"], [role="switch"], summary, .row, .folder, .dock-i, .tool, .pill, .mi, .mchip, .sw');
     if (t && !t.disabled) haptic(8, e.pointerType === 'mouse');
   }, { passive: true });
-  function openMenu(kind, id, x, y) {
+  /* One way for anything to open: it grows out of the thing that was pressed (the + button, an avatar, the gear) and shrinks back into it.
+     Only scale and opacity change, so it runs on the graphics chip and never re-lays out the page; one animation per panel, cancelled cleanly if you act mid-way. */
+  const makeMorph = () => ({ anim: null, from: null, s: 0.3, o: '50% 50%' });
+  function morphReset(st, panel) {
+    if (st.anim) { st.anim.cancel(); st.anim = null; }
+    if (st.from) { st.from.classList.remove('morphed'); st.from = null; }
+    panel.style.transformOrigin = '';
+  }
+  function morphOpen(st, panel, from, hide, px, py) {   // call once the panel is shown and in place
+    morphReset(st, panel);
+    if (!motionOK() || !panel.animate) return;
+    const P = panel.getBoundingClientRect(); if (!P.width) return;
+    let cx = px, cy = py, s = 0.3;
+    if (from && from.isConnected) { const T = from.getBoundingClientRect(); cx = T.left + T.width / 2; cy = T.top + T.height / 2; s = Math.max(0.3, Math.min(0.85, Math.max(T.width / P.width, T.height / P.height))); }
+    if (cx === undefined) { cx = P.left + P.width / 2; cy = P.top + P.height / 2; }
+    st.s = s; st.o = `${Math.max(0, Math.min(cx - P.left, P.width))}px ${Math.max(0, Math.min(cy - P.top, P.height))}px`;
+    panel.style.transformOrigin = st.o;
+    if (hide && from && from.isConnected) { from.classList.add('morphed'); st.from = from; }
+    st.anim = panel.animate([{ transform: `scale(${s})`, opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: MOTION.spring });
+    st.anim.onfinish = () => { st.anim = null; };
+  }
+  function morphClose(st, panel, done) {
+    if (!motionOK() || !panel.animate) { morphReset(st, panel); done(); return; }
+    if (st.anim) st.anim.cancel();
+    const a = panel.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `scale(${st.s})`, opacity: 0 }], { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.7, 0.2)', fill: 'forwards' });
+    st.anim = a; let ended = false;
+    const end = () => { if (ended) return; ended = true; if (st.anim === a) { st.anim = null; a.cancel(); } done(); morphReset(st, panel); };
+    a.onfinish = end; setTimeout(end, 320);   // a safety net: it always ends, even if the browser skips the animation
+  }
+  const mMenu = makeMorph(), mDlg = makeMorph();
+  const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal' };   // the three + buttons and the menu each one holds
+  function openMenu(kind, id, x, y, from) {
     haptic(16);
     if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
-    const m = el.menu; clearTimeout(menuTimer); m.classList.remove('closing'); m.hidden = false; pushLayer('menu');
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const m = el.menu; clearTimeout(menuTimer); morphReset(mMenu, m); delete m.dataset.closing; m.hidden = false; pushLayer('menu');
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, px = x, py = y;   // px, py: where it was pressed
     if (kind === 'lkind') { const b = document.querySelector('#tools [data-cmd="kind"]').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }
-    if (kind === 'cnew') { const f = $('addCal'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }
-    if (kind === 'fnew') { const f = $('addFile'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner as the notes +
     if (kind === 'sort') { const b = $('apSort').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }   // opens on the side of the button that has room
     if (kind === 'share') { const b = $(dayShareOn ? 'cdShare' : 'apShare').getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom + 6; }   // right edge under the Share button
-    if (kind === 'new') { const f = $('newNote'); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // grows out of the button, same corner
-    const below = kind === 'sort' || kind === 'lkind' ? y >= (document.querySelector(kind === 'sort' ? '#apSort' : '#tools [data-cmd="kind"]')?.getBoundingClientRect().bottom || 0) : false;
-    m.style.transformOrigin = kind === 'new' || kind === 'fnew' || kind === 'cnew' ? 'bottom right' : kind === 'sort' || kind === 'lkind' ? (below ? 'top left' : 'bottom left') : '';   // the menu grows out of the button it belongs to
+    if (FAB[kind]) { const f = $(FAB[kind]); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // Notes, Files and Days: the + menu grows out of its button, same corner
     m.style.left = `${Math.max(8, Math.min(x, vw - m.offsetWidth - 8))}px`;
     m.style.top = `${Math.max(8, Math.min(y, vh - m.offsetHeight - 8))}px`;
+    const fab = FAB[kind];
+    const trigger = fab ? $(fab) : kind === 'sort' ? $('apSort') : kind === 'lkind' ? document.querySelector('#tools [data-cmd="kind"]') : kind === 'share' ? $(dayShareOn ? 'cdShare' : 'apShare') : from;
+    morphOpen(mMenu, m, trigger, !!fab || (!!from && kind !== 'sort' && kind !== 'lkind' && kind !== 'share'), px, py);
     m.querySelector('button')?.focus({ preventScroll: true });
   }
   function hideMenu() {
-    $('newNote').classList.remove('open'); $('addFile').classList.remove('open'); $('addCal').classList.remove('open');
+    for (const b of Object.values(FAB)) $(b).classList.remove('open');
     Object.assign(menu, { kind: null, id: null, confirm: false });
-    if (el.menu.hidden || el.menu.classList.contains('closing')) return;
-    if (!motionOK()) { el.menu.hidden = true; return; }
-    el.menu.classList.add('closing');
-    clearTimeout(menuTimer); menuTimer = setTimeout(() => { el.menu.hidden = true; el.menu.classList.remove('closing'); }, 120);
+    if (el.menu.hidden || el.menu.dataset.closing) return;
+    el.menu.dataset.closing = '1';
+    morphClose(mMenu, el.menu, () => { delete el.menu.dataset.closing; if (!menu.kind) el.menu.hidden = true; });
   }
   function closeMenu() { hideMenu(); dropLayer('menu'); }
 
@@ -2534,10 +2581,10 @@ ${Nn(this.code(t,r))}
     fmake:           (n, v) => { closeMenu(); openPage(undefined, v); },
     sortby:          (n, v) => { if (!pg) return; pg.sort = v; closeMenu(); savePg(true); paintPg(); },
     make:            (n, v) => { closeMenu(); newNote(v); },
-    rename:          () => { const id = menu.id, k = menu.kind; closeMenu(); k === 'cfolder' ? startCRename(id) : k === 'ffolder' ? startFRename(id) : startRename(id); },
+    rename:          () => { const id = menu.id, k = menu.kind; closeMenu(); FB[k].start(id); },
     ask:             () => { if (menu.kind === 'note') { const id = menu.id; closeMenu(); deleteNote(id); return; } menu.confirm = true; renderMenu(); },   // a note goes at once and can be undone; a folder still asks
     keep:            () => { menu.confirm = false; renderMenu(); },
-    'delete-folder': () => { const id = menu.id, k = menu.kind; closeMenu(); k === 'cfolder' ? deleteCFolder(id) : k === 'ffolder' ? deleteFFolder(id) : deleteFolder(id); },
+    'delete-folder': () => { const id = menu.id, k = menu.kind; closeMenu(); FB[k].remove(id); },
     'delete-note':   () => { const id = menu.id; closeMenu(); deleteNote(id); },
     pcolor:          (n, v) => {
       const r = menuRec(); if (!r || r.color === v) return; r.color = v;
@@ -2643,44 +2690,19 @@ ${Nn(this.code(t,r))}
     if ($('fcBtn')._h !== html) { $('fcBtn').innerHTML = html; $('fcBtn')._h = html; }
   }
   function renderFStats(inFolder) {   // the same overview strip as notes: new, edited, last 7 days, attachments, size
-    const today = dayKey(Date.now()), weekAgo = Date.now() - 7 * 864e5;
-    let nw = 0, ed = 0, wk = 0, att = 0, size = 0;
-    for (const f of inFolder) { const e = f.edited || f.added; if (dayKey(f.created || f.added) === today) nw++; if (dayKey(e) === today) ed++; if (e >= weekAgo) wk++; att += f.items.length; size += f.size || 0; }
-    const cell = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
-    const h = cell(nw, 'New') + cell(ed, 'Edited') + cell(wk, '7 days') + cell(att, 'Files') + cell(fsize(size), 'Size');
-    const st = $('fstats'); if (st._h !== h) { st.innerHTML = h; st._h = h; }
+    paintInfoBar('fstats', inFolder.map((f) => ({ created: f.created || f.added, edited: f.edited || f.added })), [[inFolder.reduce((a, f) => a + f.items.length, 0), 'Files'], [fsize(inFolder.reduce((a, f) => a + (f.size || 0), 0)), 'Size']]);
   }
   function renderFFilters(inFolder) {
     const have = new Set(inFolder.filter((f) => f.kind === 'page').map((f) => f.color));
-    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ftag="${c}" aria-pressed="${fColor === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
+    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ftag="${c}"${have.has(c) || fColor === c ? '' : ' aria-disabled="true"'} aria-pressed="${fColor === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
     const ft = $('ftags'); if (ft._h !== ch) { ft.innerHTML = ch; ft._h = ch; }
     paintFColours();
     const all = [...new Set(files.flatMap(fTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (fTag && !all.includes(fTag)) fTag = '';
-    const w = all.length ? all.map((t) => `<button type="button" class="word" data-fword="${esc(t)}" aria-pressed="${fTag === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
-    const fw = $('fwords'); if (fw._h !== w) { fw.innerHTML = w; fw._h = w; }
+    paintWords('fwords', 'fword', all, fTag);
   }
   const ffLabel = (id) => (id === ALL ? fs.all : fs.folders.find((x) => x.id === id)?.name);
-  function renderFFolders() {
-    const counts = new Map(); files.forEach((f) => (f.folders || []).forEach((id) => counts.set(id, (counts.get(id) || 0) + 1)));
-    const items = [{ id: ALL, name: fs.all, count: files.length }, ...fs.folders.map((g) => ({ id: g.id, name: g.name, count: counts.get(g.id) || 0 }))];
-    const html = items.map((g) => {
-      const inner = fRenaming === g.id
-        ? `<input id="ffolderInput" type="text" maxlength="24" value="${esc(g.name)}" aria-label="Folder name">`
-        : `<span class="folder-name">${esc(g.name)}</span><span class="folder-count">${g.count}</span>`;
-      return `<div class="folder" role="tab" tabindex="0" data-ffolder="${g.id}" aria-selected="${fFolder === g.id}">${inner}</div>`;
-    }).join('');
-    const box = $('ffolders'); if (box._h !== html) { box.innerHTML = html; box._h = html; }
-    if (fRenaming) { const i = $('ffolderInput'); if (i && document.activeElement !== i) { i.focus(); i.select(); } }
-  }
-  function startFRename(id) { fRenaming = id; renderFFolders(); }
-  function finishFRename(save) {
-    const id = fRenaming; if (!id) return;
-    const name = $('ffolderInput')?.value.trim() ?? '';
-    fRenaming = null;
-    if (save && name) { if (id === ALL) fs.all = name; else { const g = fs.folders.find((x) => x.id === id); if (g) g.name = name; } fsSave(); toast('Renamed'); }
-    renderFiles();
-  }
+  function renderFFolders() { paintFolderBar(FB.ffolder); }
   function deleteFFolder(id) {
     files.forEach((f) => { if (f.folders && f.folders.includes(id)) { f.folders = f.folders.filter((x) => x !== id); if (!f.folders.length) delete f.folders; fTx('readwrite', (st) => st.put(f)).catch(() => {}); } });
     fs.folders = fs.folders.filter((x) => x.id !== id); fsSave();
@@ -2698,12 +2720,7 @@ ${Nn(this.code(t,r))}
       .sort((a, b) => (!!b.pinned - !!a.pinned) || ((b.edited || b.added) - (a.edited || a.added)));   // pinned first, then the most recently edited
     const fl = $('flist'); $('fSearchClear').hidden = !fq;
     if (!list.length) {
-      const [title, text, action, label] = fq ? ['Nothing found', 'Try a different word.', 'clear', 'Clear search']
-        : fColor ? [`No ${COLOR_NAME[fColor]} pages`, 'Nothing has this colour tag here yet.', 'tag', 'Show all']
-        : fTag ? [`No "${fTag}" pages`, 'Nothing has this tag here yet.', 'tag', 'Show all']
-        : files.length ? ['This folder is empty', 'Add a page and it will be saved in here.', 'new', 'New page']
-        : ['A clean page', 'Attach your first files. They stay on this device only.', 'new', 'New page'];
-      fl.innerHTML = `<li class="empty-list"><strong>${title}</strong>${text}<br><button class="btn solid" type="button" data-fempty="${action}">${label}</button></li>`;
+      paintEmpty(fl, 'files', { query: fq, color: fColor, tag: fTag, any: files.length });
     } else {
       syncList(fl, 'fid', list.map((f) => {
         const name = f.name || 'Untitled page';
@@ -2725,6 +2742,103 @@ ${Nn(this.code(t,r))}
   const cfs = (() => { try { const j = JSON.parse(localStorage.getItem(CF_KEY)); if (j && Array.isArray(j.folders)) return { all: String(j.all || 'All'), folders: j.folders.filter((x) => x && x.id && x.name) }; } catch (e) {} return { all: 'All', folders: [] }; })();
   const cfSave = () => { try { localStorage.setItem(CF_KEY, JSON.stringify(cfs)); } catch (e) {} };
   let cFolder = ALL, cRenaming = null, cTag = '';
+
+  /* One folder bar for Notes, Files and Days. The tabs, new, rename, tap, double tap, keys and the hold menu all come from here;
+     each tab only says where its folders live and what to redraw. */
+  const FB = {
+    folder: { cur: () => ui.folder, setCur: (v) => { ui.folder = v; }, ren: () => ui.renaming, setRen: (v) => { ui.renaming = v; }, all: () => state.allName, setAll: (n) => { state.allName = n; }, list: () => state.folders, save: () => store.save(),
+      total: () => state.notes.length, ids: () => state.notes.map((n) => n.folders || []), make: () => ({ id: uid(), name: 'New folder', updated: Date.now() }),
+      redraw: () => renderFolders(), pick: (id) => selectFolder(id), shown: () => refreshAll(), settled: () => { renderFolders(); renderList(); }, remove: (id) => deleteFolder(id) },
+    ffolder: { cur: () => fFolder, setCur: (v) => { fFolder = v; }, ren: () => fRenaming, setRen: (v) => { fRenaming = v; }, all: () => fs.all, setAll: (n) => { fs.all = n; }, list: () => fs.folders, save: () => fsSave(),
+      total: () => files.length, ids: () => files.map((f) => f.folders || []), make: () => ({ id: uid(), name: 'New folder' }),
+      redraw: () => renderFFolders(), pick: (id) => { fFolder = id; renderFiles(); }, shown: () => renderFiles(), settled: () => renderFiles(), remove: (id) => deleteFFolder(id) },
+    afolder: { cur: () => ALL, setCur() {}, ren: () => null, setRen() {}, all: () => 'All', setAll() {}, list: () => [], save() {}, total: () => allItems().length, ids: () => [], make: () => ({}), redraw() {}, pick() {}, shown() {}, settled() {}, remove() {} },   // the All tab has one fixed tab
+    cfolder: { keys: [], cur: () => cFolder, setCur: (v) => { cFolder = v; }, ren: () => cRenaming, setRen: (v) => { cRenaming = v; }, all: () => cfs.all, setAll: (n) => { cfs.all = n; }, list: () => cfs.folders, save: () => cfSave(),
+      total: () => FB.cfolder.keys.length, ids: () => FB.cfolder.keys.map((k) => dayFolders(state.days[k])), make: () => ({ id: uid(), name: 'New folder' }),
+      redraw: () => renderCal(), pick: (id) => { cFolder = id; renderCal(); }, shown: () => renderCal(), settled: () => renderCal(), remove: (id) => deleteCFolder(id) },
+  };
+  for (const [attr, c] of Object.entries(FB)) {
+    c.attr = attr;
+    c.start = (id) => { c.setRen(id); c.redraw(); };
+    c.add = () => {
+      const g = c.make(); c.list().push(g); c.save(); c.setCur(g.id); c.setRen(g.id); c.shown(); toast('Folder created');
+      $(attr + 's').querySelector(`[data-${attr}="${g.id}"]`)?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
+    };
+    c.finish = (save) => {
+      const id = c.ren(); if (!id) return;
+      const name = $(attr + 'Input')?.value.trim() ?? ''; c.setRen(null);
+      if (save && name) { if (id === ALL) c.setAll(name); else { const g = c.list().find((x) => x.id === id); if (g) { g.name = name; if ('updated' in g) g.updated = Date.now(); } } c.save(); toast('Renamed'); }
+      c.settled();
+    };
+  }
+  /* The overview strip under every list: the first three cells (New, Edited, 7 days) are worked out the same way for notes, files and days;
+     each tab adds its own last two. items: [{ created, edited }]; extra: [[value, label, warm?], ...]. */
+  function paintInfoBar(id, items, extra) {
+    const today = dayKey(Date.now()), weekAgo = Date.now() - 7 * 864e5;
+    let nw = 0, ed = 0, wk = 0;
+    for (const x of items) { if (x.created && dayKey(x.created) === today) nw++; if (x.edited && dayKey(x.edited) === today) ed++; if (x.edited >= weekAgo) wk++; }
+    const cell = (v, label, warm) => `<div${warm ? ' class="warm"' : ''}><b>${v}</b><span>${label}</span></div>`;
+    const h = cell(nw, 'New') + cell(ed, 'Edited') + cell(wk, '7 days') + extra.map(([v, l, w]) => cell(v, l, w)).join('');
+    const st = $(id); if (st._h !== h) { st.innerHTML = h; st._h = h; }
+  }
+  /* Search box of every tab: typing filters, the x clears it and keeps the cursor in the box. */
+  function bindSearch(id, get, set, redraw) {
+    const box = $(id), x = $(id + 'Clear');
+    box.addEventListener('input', (e) => { set(e.target.value); x.hidden = !get(); redraw(); });
+    x.addEventListener('click', () => { set(''); box.value = ''; x.hidden = true; redraw(); box.focus(); });
+  }
+  /* The empty screen of every list: the same words and the same button on Notes, Files, Days and All. */
+  const EMPTY = {
+    notes: { noun: 'notes', first: ['New note', 'Write your first note. It saves on this device, even offline.', 'Write a note'], folder: ['Write a note and it will be saved in here.', 'New note'] },
+    files: { noun: 'pages', first: ['New file', 'Attach your first files. They stay on this device only.', 'Attach files'], folder: ['Add a page and it will be saved in here.', 'New page'] },
+    days:  { noun: 'days', first: ['New day', 'Plan your first day. It saves on this device.', 'Plan a day'], folder: ['Plan a day and it will be saved in here.', 'New day'] },
+    all:   { noun: 'items', first: ['A clean page', 'Notes, files and days all show up here once you add some.', ''], folder: null },
+  };
+  function paintEmpty(ul, name, w) {   // w: { query, color, tag, any }; any = this tab has items that are just not shown now
+    const t = EMPTY[name];
+    const [title, text, action, label] = w.query ? ['Nothing found', 'Try a different word.', 'clear', 'Clear search']
+      : w.color ? [`No ${COLOR_NAME[w.color]} ${t.noun}`, 'Nothing has this colour tag here yet.', 'tag', 'Show all']
+      : w.tag ? [`No "${w.tag}" ${t.noun}`, 'Nothing has this tag here yet.', 'tag', 'Show all']
+      : w.any && t.folder ? ['This folder is empty', t.folder[0], 'new', t.folder[1]]
+      : [t.first[0], t.first[1], t.first[2] ? 'new' : '', t.first[2]];
+    ul.innerHTML = `<li class="empty-list"><strong>${title}</strong>${text}${action ? `<br><button class="btn solid" type="button" data-empty="${action}">${label}</button>` : ''}</li>`;
+  }
+  const bindEmpty = (ul, fns) => ul.addEventListener('click', (e) => { const b = e.target.closest('[data-empty]'); if (b) fns[b.dataset.empty]?.(); });
+  /* The + button: tap makes the default one, hold (or right-click) opens the menu. Same on Notes, Files and Days. */
+  function bindPlus(id, kind, tap) {
+    $(id).addEventListener('click', () => { if (!swallowPressTap()) tap(); });
+    bindMenu($(id), kind, () => kind);
+  }
+  /* The #tag chips under the search box, same on every tab. */
+  function paintWords(id, attr, tags, cur) {
+    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
+    const box = $(id); if (box._h !== html) { box.innerHTML = html; box._h = html; }
+  }
+  function paintFolderBar(c) {
+    const counts = new Map(); c.ids().forEach((a) => a.forEach((id) => counts.set(id, (counts.get(id) || 0) + 1)));
+    const items = [{ id: ALL, name: c.all(), count: c.total() }, ...c.list().map((g) => ({ id: g.id, name: g.name, count: counts.get(g.id) || 0 }))];
+    const html = items.map((g) => {
+      const inner = c.ren() === g.id
+        ? `<input id="${c.attr}Input" type="text" maxlength="24" value="${esc(g.name)}" aria-label="Folder name"><span class="folder-count">${g.count}</span>`
+        : `<span class="folder-name">${esc(g.name)}</span><span class="folder-count">${g.count}</span>`;
+      return `<div class="folder" role="tab" tabindex="0" data-${c.attr}="${g.id}" aria-selected="${c.cur() === g.id}">${inner}</div>`;
+    }).join('');
+    const box = $(c.attr + 's'); if (box._h !== html) { box.innerHTML = html; box._h = html; }
+    if (c.ren()) { const i = $(c.attr + 'Input'); if (i && document.activeElement !== i) { i.focus(); i.select(); } }
+  }
+  function bindFolderBar(c) {
+    const box = $(c.attr + 's'), at = (e) => e.target.closest(`[data-${c.attr}]`);
+    $(c.attr + 'Add').addEventListener('click', () => c.add());
+    box.addEventListener('click', (e) => { if (e.target.closest('input') || swallowPressTap()) return; const g = at(e); if (g) c.pick(g.dataset[c.attr]); });
+    box.addEventListener('dblclick', (e) => { const g = at(e); if (g && !e.target.closest('input')) c.start(g.dataset[c.attr]); });
+    box.addEventListener('keydown', (e) => {
+      if (e.target.id === c.attr + 'Input') { if (e.key === 'Enter') { e.preventDefault(); c.finish(true); } else if (e.key === 'Escape') c.finish(false); return; }
+      const g = at(e); if (!g) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.pick(g.dataset[c.attr]); } else if (e.key === 'F2') { e.preventDefault(); c.start(g.dataset[c.attr]); }
+    });
+    box.addEventListener('focusout', (e) => { if (e.target.id === c.attr + 'Input') c.finish(true); });
+    bindMenu(box, c.attr, (e) => (e.target.closest('input') ? null : at(e)?.dataset[c.attr]));
+  }
   const dayFolders = (r) => (r.folders || []).filter((id) => cfs.folders.some((g) => g.id === id));   // a day sits in any number of folders; ids of folders that were deleted are ignored
   const dayTags = (r) => [...new Set(r.widgets.flatMap((w) => (w.type === 'tag' ? w.tags : w.type === 'jot' ? hashtags(' ' + w.text) : [])))];   // the Tag widget's tags, and #words in a jot
   const cfLabel = (id) => (id === ALL ? cfs.all : cfs.folders.find((x) => x.id === id)?.name);
@@ -2734,13 +2848,12 @@ ${Nn(this.code(t,r))}
   const isoWeek = (d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
   const parseKey = (k) => { const [y, m, d] = k.split('-').map(Number); return { y, m: m - 1, d }; };
   const dayCol = (k) => { const { y, m, d } = parseKey(k); return dayColour(new Date(y, m, d).getDay()); };   // a day's colour is its weekday's
-  const dayKeys = () => Object.keys(state.days).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && (dayHas(state.days[k]) || (cal.day && k === dv.key))).sort().reverse();   // newest first
+  const dayKeys = () => Object.keys(state.days).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && dayHas(state.days[k])).sort().reverse();   // newest first
   const dayTextPlain = (r) => dayText({ widgets: r.widgets.filter((w) => w.type !== 'tag') });
   const dayText = (r) => r.widgets.map((w) => (w.type === 'jot' ? w.text : w.type === 'cal' ? '' : w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : '') : w.type === 'tag' ? w.tags.map((t) => '#' + t).join(' ') : (w.items || []).map((i) => i.text || i.title || '').join(' '))).join(' ').replace(/\s+/g, ' ').trim();
   function paintCalSet() {
     $('csSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cs === settings.calStart)));
     $('cnSwitch').setAttribute('aria-checked', String(settings.calWeeks));
-    $('cySwitch').setAttribute('aria-checked', String(!!settings.calYear));
     $('calState').textContent = 'Starts ' + cap(settings.calStart);   // the value on the right, like Toolbar and About
   }
   function paintCalColours() {
@@ -2751,26 +2864,10 @@ ${Nn(this.code(t,r))}
     const html = cal.col ? `<span class="cdot" style="--c:var(--${cal.col})"></span>` : pal;
     if ($('ccBtn')._h !== html) { $('ccBtn').innerHTML = html; $('ccBtn')._h = html; }
     const have = new Set(dayKeys().map((k) => { const { y, m, d } = parseKey(k); return dayCol(k); }));
-    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ctag="${c}" aria-pressed="${cal.col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
+    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ctag="${c}"${have.has(c) || cal.col === c ? '' : ' aria-disabled="true"'} aria-pressed="${cal.col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
     if ($('ctags')._h !== ch) { $('ctags').innerHTML = ch; $('ctags')._h = ch; }
   }
-  function renderCFolders(keys) {
-    const counts = new Map(); keys.forEach((k) => dayFolders(state.days[k]).forEach((id) => counts.set(id, (counts.get(id) || 0) + 1)));
-    const items = [{ id: ALL, name: cfs.all, count: keys.length }, ...cfs.folders.map((g) => ({ id: g.id, name: g.name, count: counts.get(g.id) || 0 }))];
-    const html = items.map((g) => {
-      const inner = cRenaming === g.id ? `<input id="cfolderInput" type="text" maxlength="24" value="${esc(g.name)}" aria-label="Folder name">` : `<span class="folder-name">${esc(g.name)}</span><span class="folder-count">${g.count}</span>`;
-      return `<div class="folder" role="tab" tabindex="0" data-cfolder="${g.id}" aria-selected="${cFolder === g.id}">${inner}</div>`;
-    }).join('');
-    const box = $('cfolders'); if (box._h !== html) { box.innerHTML = html; box._h = html; }
-    if (cRenaming) { const i = $('cfolderInput'); if (i && document.activeElement !== i) { i.focus(); i.select(); } }
-  }
-  const startCRename = (id) => { cRenaming = id; renderCal(); };
-  function finishCRename(save) {
-    const id = cRenaming; if (!id) return;
-    const name = $('cfolderInput')?.value.trim() ?? ''; cRenaming = null;
-    if (save && name) { if (id === ALL) cfs.all = name; else { const g = cfs.folders.find((x) => x.id === id); if (g) g.name = name; } cfSave(); toast('Renamed'); }
-    renderCal();
-  }
+  function renderCFolders(keys) { FB.cfolder.keys = keys; paintFolderBar(FB.cfolder); }
   function deleteCFolder(id) {
     for (const r of Object.values(state.days)) { if ((r.folders || []).includes(id)) { r.folders = r.folders.filter((x) => x !== id); if (!r.folders.length) delete r.folders; r.updated = Date.now(); } }
     cfs.folders = cfs.folders.filter((x) => x.id !== id); cfSave(); store.saveSoon();
@@ -2783,15 +2880,12 @@ ${Nn(this.code(t,r))}
     renderCFolders(all);
     const tags = [...new Set(all.flatMap((k) => dayTags(state.days[k])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (cTag && !tags.includes(cTag)) cTag = '';
-    const wh = tags.length ? tags.map((t) => `<button type="button" class="word" data-cword="${esc(t)}" aria-pressed="${cTag === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
-    const wb = $('cwords'); if (wb._h !== wh) { wb.innerHTML = wh; wb._h = wh; }
+    paintWords('cwords', 'cword', tags, cTag);
     const inFolder = all.filter((k) => cFolder === ALL || dayFolders(state.days[k]).includes(cFolder));
     {   // the overview strip: New, Edited and 7 days like Notes and Files, then the open tasks and the events
-      const today = dayKey(Date.now()), weekAgo = Date.now() - 7 * 864e5;
-      let nw = 0, ed = 0, wk = 0, tasks = 0, events = 0;
-      for (const k of inFolder) { const r = state.days[k]; if (r.created && dayKey(r.created) === today) nw++; if (r.updated && dayKey(r.updated) === today) ed++; if (r.updated >= weekAgo) wk++; r.widgets.forEach((w) => { if (w.type === 'check') tasks += w.items.filter((t) => !t.done).length; else if (w.type === 'event') events += w.items.length; }); }
-      const cell = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`, h = cell(nw, 'New') + cell(ed, 'Edited') + cell(wk, '7 days') + cell(tasks, 'Tasks').replace('<div>', tasks ? '<div class="warm">' : '<div>') + cell(events, 'Agenda');
-      const st = $('calStats'); if (st._h !== h) { st.innerHTML = h; st._h = h; }
+      let tasks = 0, events = 0;
+      for (const k of inFolder) state.days[k].widgets.forEach((w) => { if (w.type === 'check') tasks += w.items.filter((t) => !t.done).length; else if (w.type === 'event') events += w.items.length; });
+      paintInfoBar('calStats', inFolder.map((k) => ({ created: state.days[k].created, edited: state.days[k].updated })), [[tasks, 'Tasks', tasks > 0], [events, 'Agenda']]);
     }
     const keys = all.filter((k) => (cFolder === ALL || dayFolders(state.days[k]).includes(cFolder)) && (!cTag || dayTags(state.days[k]).includes(cTag)));
     keys.sort((a, b) => !!state.days[b].pinned - !!state.days[a].pinned);   // pinned days first, then newest
@@ -2802,14 +2896,15 @@ ${Nn(this.code(t,r))}
       if (q && !`${name} ${d} ${MONTHS[m]} ${y} ${txt}`.toLowerCase().includes(q)) continue;
       const md = moodOf(r);
       entries.push({ id: k, html: listRow({ key: 'ckey', id: k, color: c, current: cal.day === d && cal.year === y && cal.month === m, rowAttr: `data-cdate="${y}-${m}-${d}"`,
-        title: `${d} ${MONTHS[m].slice(0, 3)}${settings.calYear || y !== now.getFullYear() ? ' ' + y : ''}`, titleCls: we.includes(wd) ? ' wknd' : '',
+        title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`,   // the same text as the page title
+        titleCls: we.includes(wd) ? ' wknd' : '',
         time: [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · '),
         lead: md ? `<span class="row-mood" style="color:var(--${md[1]})" title="${md[0]}">${md[2].replace(/width="28" height="28"/, 'width="18" height="18"')}</span>` : '',
         where: cFolder === ALL && dayFolders(r).length ? dayFolders(r).map(cfLabel).join(', ') : '', snip: r.widgets.some((w) => w.type !== 'tag') ? dayTextPlain(r) : '', pinned: r.pinned,
         more: `<button class="cal-av" type="button" data-cmore="${k}" aria-label="Options for ${d} ${MONTHS[m]}" title="Options">${name.slice(0, 3)}</button>` }) });
     }
     if (entries.length) syncList($('cdays'), 'ckey', entries);
-    else $('cdays').innerHTML = `<li class="cal-none">${all.length ? (cFolder === ALL && !cTag ? 'No day matches' : 'No days here') : 'No days yet. Tap + to add one.'}</li>`;
+    else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), tag: cTag, any: all.length });
   }
   function renderCal() { paintCalSet(); paintCalColours(); renderDays(); }
   /* A day opens its page: beside the list on PC, sliding in like a note on a phone. */
@@ -2822,7 +2917,7 @@ ${Nn(this.code(t,r))}
   const moodOf = (r) => { const w = r && r.widgets.find((x) => x.type === 'mood'); return w && w.mood ? MOODS[w.mood - 1] : null; };
   const dayGet = (make) => state.days[dv.key] || (make ? (state.days[dv.key] = { widgets: [], updated: 0, created: Date.now() }) : null);
   const dayHas = (r) => !!r && r.widgets.some((w) => (w.type === 'cal' ? false : w.type === 'jot' ? w.text.trim() : w.type === 'tag' ? w.tags.length : w.type === 'mood' ? w.mood > 0 : w.items.length));
-  const dayEdit = () => { const r = state.days[dv.key]; if (r) r.updated = Date.now(); store.saveSoon(); if ($('cdCount')) paintInfo(); };
+  const dayEdit = () => { const r = state.days[dv.key]; if (r) r.updated = Date.now(); store.saveSoon(); if ($('cdCount')) paintInfo(); if (r && dayHas(r) && !$('cdays').querySelector(`[data-ckey="${dv.key}"]`)) renderCal(); };   // the first thing written gives the day its row
   const byTime = (a, b) => a.time.localeCompare(b.time) || a.title.localeCompare(b.title);
   const plus = (name) => `<div class="cd-add">${name}<button class="cd-go" type="button" data-act="add" aria-label="Add">${I_ADD}</button></div>`;
   function calStrip() {   // a preview of the days around this one: tap a day to open it; a dot marks a day that holds something
@@ -2839,7 +2934,7 @@ ${Nn(this.code(t,r))}
   function widgetHtml(w, i, all) {
     const same = all.filter((x) => x.type === w.type), name = WNAME[w.type] + (same.length > 1 ? ' ' + (same.indexOf(w) + 1) : '');
     const meta = w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : 'Not set') : w.type === 'tag' ? `${w.tags.length}/${TAG_MAX}` : w.type === 'cal' ? `${MONTHS[+dv.key.slice(5, 7) - 1].slice(0, 3)} ${dv.key.slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
-    const head = `<div class="cd-head"><span class="cd-grip" aria-hidden="true"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="M349.91-160q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm-260-250q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm-260-250q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Z"/></svg></span><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
+    const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
     const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
     let body = '';
     if (w.type === 'jot') body = `<textarea class="cd-jot" rows="1" maxlength="${JOT_MAX}" placeholder="What's on your mind?" aria-label="Thought">${esc(w.text)}</textarea>`;
@@ -2886,10 +2981,10 @@ ${Nn(this.code(t,r))}
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
     const nx = cal.next; cal.next = '';
     const old = state.days[dv.key];
-    if (!old) { const st = dpOf(nx || settings.dayDefault).start; if (st || nx) state.days[dv.key] = { widgets: st ? [mkWidget(st)] : [], updated: 0, created: Date.now(), ...(nx ? { preset: nx } : {}) }; }   // a new day opens with the preset's starting widget
+    if (!old) { const st = dpOf(nx || settings.dayDefault).start; state.days[dv.key] = { widgets: st ? [mkWidget(st)] : [], updated: 0, created: Date.now(), ...(nx ? { preset: nx } : {}) }; }   // a new day shows its row at once, like a new note (and goes again if you leave it empty)   // a new day opens with the preset's starting widget
     else if (nx) { old.preset = nx; old.updated = Date.now(); store.saveSoon(); }   // a new day opens with the preset's starting widget
     paintDay(); paintDayTb(); $('cdStack').scrollTop = 0;
-    $('cdayPage').classList.add('show'); renderCal();
+    openScreen('cd'); renderCal();
   }
   let dayShareOn = false;   // the share list below belongs to the day page, not to a file page
   const dayShareItems = () => {   // one entry per widget that holds something, in page order
@@ -2990,7 +3085,12 @@ ${Nn(this.code(t,r))}
   });
   $('cdStack').addEventListener('change', (e) => { const { w, it } = hit(e); if (w && it && e.target.classList.contains('cd-time')) { it.time = e.target.value; dayEdit(); paintDay(); } });
   function dropEmpty() { const r = state.days[dv.key]; if (cal.day && r && !dayHas(r) && !r.updated) { delete state.days[dv.key]; store.saveSoon(); } }   // a day you opened and left blank never joins the list
-  function closeDay() { dropEmpty(); cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
+  function closeDayUi() { dropEmpty(); cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
+  const closeDay = () => closeScreen('cd');
+  bindEmpty($('alist'), { clear: () => { aq.q = ''; aq.tag = ''; $('aSearch').value = ''; renderAll(); }, tag: () => { aq.q = ''; aq.tag = ''; $('aSearch').value = ''; renderAll(); } });
+  bindEmpty($('cdays'), { new: () => { cal.next = ''; openPicker(); }, clear: () => { cal.q = ''; $('cSearch').value = ''; renderCal(); }, tag: () => { cTag = ''; renderCal(); } });
+  bindEmpty($('flist'), { new: () => openPage(), clear: () => { fq = ''; $('fSearch').value = ''; renderFiles(); }, tag: () => { fColor = ''; fTag = ''; renderFiles(); } });
+  bindEmpty(el.list, { new: () => newNote(), clear: () => clearSearch(), tag: () => { ui.color = ''; ui.tag = ''; renderWords(); renderTags(); renderStats(); renderList(); } });
   $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cdate]'); if (!b) return; const [y, m, d] = b.dataset.cdate.split('-').map(Number); cal.year = y; cal.month = m; openDay(d); });
   $('cdBack').addEventListener('click', closeDay);
   /* + opens the date picker; the clock button opens today; Recent opens the last day you had open. */
@@ -3029,33 +3129,21 @@ ${Nn(this.code(t,r))}
   }
   function openPicker() {
     const n = new Date(); pk.y = cal.day ? cal.year : n.getFullYear(); pk.m = cal.day ? cal.month : n.getMonth(); pk.mode = 'days';
-    paintPicker(); $('cPicker').classList.add('show');
+    paintPicker(); openScreen('cp');
   }
-  function closePicker() { $('cPicker').classList.remove('show'); }
+  function closePickerUi() { $('cPicker').classList.remove('show'); }
+  const closePicker = () => closeScreen('cp');
   const pickStep = (dir) => {
     if (pk.mode === 'months') pk.y = Math.min(CAL_MAX, Math.max(CAL_MIN, pk.y + dir));
     else { const d = new Date(pk.y, pk.m + dir, 1); if (d.getFullYear() < CAL_MIN || d.getFullYear() > CAL_MAX) return; pk.y = d.getFullYear(); pk.m = d.getMonth(); }
     paintPicker();
   };
-  $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cmore]'); if (!b) return; e.stopPropagation(); const r = b.getBoundingClientRect(); openMenu('cday', b.dataset.cmore, r.left, r.bottom + 6); });
-  $('cdIcon').addEventListener('click', (e) => { if (!dv.key) return; dayGet(true); const r = e.currentTarget.getBoundingClientRect(); openMenu('cday', dv.key, r.left, r.bottom + 6); });
+  $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cmore]'); if (!b) return; e.stopPropagation(); const r = b.getBoundingClientRect(); openMenu('cday', b.dataset.cmore, r.left, r.bottom + 6, b); });
+  $('cdIcon').addEventListener('click', (e) => { if (!dv.key) return; dayGet(true); const r = e.currentTarget.getBoundingClientRect(); openMenu('cday', dv.key, r.left, r.bottom + 6, e.currentTarget); });
   bindMenu($('cdays'), 'cday', (e) => e.target.closest('.item[data-ckey]')?.dataset.ckey);   // hold (or right-click) a day to put it in folders
   $('cwords').addEventListener('click', (e) => { const b = e.target.closest('[data-cword]'); if (!b) return; cTag = cTag === b.dataset.cword ? '' : b.dataset.cword; renderCal(); });
-  $('cfolderAdd').addEventListener('click', () => {
-    const g = { id: uid(), name: 'New folder' }; cfs.folders.push(g); cfSave(); cFolder = g.id; cRenaming = g.id; renderCal(); toast('Folder created');
-    $('cfolders').querySelector(`[data-cfolder="${g.id}"]`)?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
-  });
-  $('cfolders').addEventListener('click', (e) => { if (e.target.closest('input') || swallowPressTap()) return; const g = e.target.closest('[data-cfolder]'); if (g) { cFolder = g.dataset.cfolder; renderCal(); } });
-  $('cfolders').addEventListener('dblclick', (e) => { const g = e.target.closest('[data-cfolder]'); if (g && !e.target.closest('input')) startCRename(g.dataset.cfolder); });
-  $('cfolders').addEventListener('keydown', (e) => {
-    if (e.target.id === 'cfolderInput') { if (e.key === 'Enter') { e.preventDefault(); finishCRename(true); } else if (e.key === 'Escape') finishCRename(false); return; }
-    const g = e.target.closest('[data-cfolder]'); if (!g) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cFolder = g.dataset.cfolder; renderCal(); } else if (e.key === 'F2') { e.preventDefault(); startCRename(g.dataset.cfolder); }
-  });
-  $('cfolders').addEventListener('focusout', (e) => { if (e.target.id === 'cfolderInput') finishCRename(true); });
-  bindMenu($('cfolders'), 'cfolder', (e) => (e.target.closest('input') ? null : e.target.closest('[data-cfolder]')?.dataset.cfolder));
-  $('addCal').addEventListener('click', () => { if (swallowPressTap()) return; cal.next = ''; openPicker(); });
-  bindMenu($('addCal'), 'cnew', () => 'cnew');   // hold (or right-click) turns the button into the preset menu, like Files and Notes
+  bindFolderBar(FB.cfolder);
+  bindPlus('addCal', 'cnew', () => { cal.next = ''; openPicker(); });
   $('calToday').addEventListener('click', goToday);
   $('cpBack').addEventListener('click', () => { cal.next = ''; closePicker(); }); $('cpClose').addEventListener('click', () => { cal.next = ''; closePicker(); });
   $('cpPrev').addEventListener('click', () => pickStep(-1)); $('cpNext').addEventListener('click', () => pickStep(1));
@@ -3072,15 +3160,14 @@ ${Nn(this.code(t,r))}
     let last = null; try { last = /^(\d+)-(\d+)-(\d+)$/.exec(localStorage.getItem('daybook-lastday') || ''); } catch { /* ignore */ }
     if (last) goDate(+last[1], +last[2], +last[3]); else goToday();
   });
-  $('cSearch').addEventListener('input', (e) => { cal.q = e.target.value; $('cSearchClear').hidden = !cal.q; renderDays(); });
-  $('cSearchClear').addEventListener('click', () => { cal.q = ''; $('cSearch').value = ''; $('cSearchClear').hidden = true; $('cSearch').focus(); renderDays(); });
+  bindSearch('cSearch', () => cal.q, (v) => { cal.q = v; }, () => renderDays());
   $('ccBtn').addEventListener('click', () => { cal.colOpen = !cal.colOpen; paintCalColours(); });
-  $('ctags').addEventListener('click', (e) => { const b = e.target.closest('[data-ctag]'); if (!b) return; cal.col = cal.col === b.dataset.ctag ? '' : b.dataset.ctag; paintCalColours(); renderDays(); });
+  $('ctags').addEventListener('click', (e) => { const b = e.target.closest('[data-ctag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ cal.col = cal.col === b.dataset.ctag ? '' : b.dataset.ctag; paintCalColours(); renderDays(); });
   $('csSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-cs]'); if (!b) return; settings.calStart = b.dataset.cs; store.save(); renderCal(); });
-  $('cySwitch').addEventListener('click', () => { settings.calYear = !settings.calYear; store.save(); renderCal(); });
   $('cnSwitch').addEventListener('click', () => { settings.calWeeks = !settings.calWeeks; store.save(); renderCal(); });
   paintCalSet();
-  /* The dock: the pill sits under the chosen button; changing section glides it there (and stretches it a little on the way), dragging along the bar moves it with the finger. */
+  /* The dock: the pill sits under the chosen button and glides (no bounce) when the section changes. Touch the bar and the pill glides to your finger at once and follows it;
+     the section is only chosen when you let go, and it is always the button nearest your finger. */
   const dockIn = document.querySelector('.dock-in'), pill = $('dockPill');
   const dockBtn = () => dockIn.querySelector('.dock-i[aria-current="page"]') || dockIn.querySelector('.dock-i');
   function putPill(x, y, w, h) { pill.style.width = w + 'px'; pill.style.height = h + 'px'; pill.style.transform = `translate(${x}px, ${y}px)`; }
@@ -3089,48 +3176,105 @@ ${Nn(this.code(t,r))}
     const go = !!animate && dockReady && motionOK();
     pill.classList.toggle('glide', go);
     putPill(b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight);
-    if (go) pill.animate([{ scale: '1 1' }, { scale: '1.14 0.9', offset: 0.4 }, { scale: '1 1' }], { duration: 480, easing: 'ease-out' });
   }
   new ResizeObserver(() => movePill(false)).observe(dockIn);
   let dockReady = false; setTimeout(() => { dockReady = true; }, 900);   // the first paint, and a saved section being restored, do not glide
-  const dockDrag = { on: false, id: -1, x: 0, y: 0, moved: false };
-  dockIn.addEventListener('pointerdown', (e) => { if (e.button) return; Object.assign(dockDrag, { on: true, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false }); });
-  dockIn.addEventListener('pointermove', (e) => {
-    if (!dockDrag.on || e.pointerId !== dockDrag.id) return;
-    const col = getComputedStyle(dockIn).flexDirection === 'column', d = col ? e.clientY - dockDrag.y : e.clientX - dockDrag.x;
-    if (!dockDrag.moved && Math.abs(d) < 8) return;
-    if (!dockDrag.moved) { dockDrag.moved = true; pill.classList.remove('glide'); try { dockIn.setPointerCapture(e.pointerId); } catch {} }
-    const r = dockIn.getBoundingClientRect(), cur = dockBtn(), w = cur.offsetWidth, h = cur.offsetHeight;
-    const x = col ? cur.offsetLeft : Math.max(0, Math.min(e.clientX - r.left - w / 2, dockIn.clientWidth - w));
-    const y = col ? Math.max(0, Math.min(e.clientY - r.top - h / 2, dockIn.clientHeight - h)) : cur.offsetTop;
-    pill.classList.remove('glide'); putPill(x, y, w, h);
-    clearTimeout(dockDrag.t); const cx = e.clientX, cy = e.clientY; dockDrag.t = setTimeout(() => dockSnap(cx, cy), 240);   // slide, then hold still: it snaps onto that button and selects it
-  });
+  const dockDrag = { on: false, id: -1, swallow: false, near: null, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, raf: 0, last: 0 };
+  const dockCol = () => getComputedStyle(dockIn).flexDirection === 'column';
   function dockNear(x, y) {
     let best = null, bd = 1e9;
     for (const b of dockIn.querySelectorAll('.dock-i')) { const q = b.getBoundingClientRect(), dx = x - (q.left + q.width / 2), dy = y - (q.top + q.height / 2), dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = b; } }
     return best;
   }
-  function dockSnap(x, y) {
-    if (!dockDrag.on || !dockDrag.moved) return;
-    const best = dockNear(x, y); if (!best || best.dataset.dock === $('app').dataset.tab) return;
-    haptic(10); setTab(best.dataset.dock);   // setTab glides the pill onto the button
+  function dockStep(now) {   // the pill eases toward where it is aimed: a smooth glide that can never overshoot
+    const d = dockDrag, k = 1 - Math.exp(-Math.min(48, now - d.last) / 55); d.last = now;
+    d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; putPill(d.x, d.y, d.w, d.h);
+    d.raf = d.on || Math.abs(d.tx - d.x) > 0.3 || Math.abs(d.ty - d.y) > 0.3 ? requestAnimationFrame(dockStep) : 0;
   }
+  function dockAim(x, y, b) {
+    const d = dockDrag; d.tx = x; d.ty = y; d.w = b.offsetWidth; d.h = b.offsetHeight;
+    if (!motionOK()) { d.x = x; d.y = y; putPill(x, y, d.w, d.h); return; }
+    if (!d.raf) { d.last = performance.now(); d.raf = requestAnimationFrame(dockStep); }
+  }
+  dockIn.addEventListener('pointerdown', (e) => {
+    if (e.button || dockDrag.on) return;
+    const b = dockNear(e.clientX, e.clientY); if (!b) return;
+    const m = new DOMMatrix(getComputedStyle(pill).transform);   // where the pill is right now, even in the middle of a glide
+    Object.assign(dockDrag, { on: true, id: e.pointerId, near: b, x: m.m41, y: m.m42, w: pill.offsetWidth || b.offsetWidth, h: pill.offsetHeight || b.offsetHeight });
+    pill.classList.remove('glide'); putPill(dockDrag.x, dockDrag.y, dockDrag.w, dockDrag.h);
+    dockIn.dataset.drag = '1'; try { dockIn.setPointerCapture(e.pointerId); } catch {}
+    dockAim(b.offsetLeft, b.offsetTop, b);                      // first touch: glide to the button under the finger
+  });
+  dockIn.addEventListener('pointermove', (e) => {
+    if (!dockDrag.on || e.pointerId !== dockDrag.id) return;
+    const r = dockIn.getBoundingClientRect(), col = dockCol(), b = dockNear(e.clientX, e.clientY) || dockDrag.near, w = b.offsetWidth, h = b.offsetHeight;
+    if (b !== dockDrag.near) { dockDrag.near = b; haptic(6); }   // a light tick each time the finger crosses onto another button
+    dockAim(col ? b.offsetLeft : Math.max(0, Math.min(e.clientX - r.left - w / 2, dockIn.clientWidth - w)),
+            col ? Math.max(0, Math.min(e.clientY - r.top - h / 2, dockIn.clientHeight - h)) : b.offsetTop, b);
+  });
   const dockEnd = (e) => {
-    clearTimeout(dockDrag.t);
     if (!dockDrag.on || e.pointerId !== dockDrag.id) return; dockDrag.on = false;
-    if (!dockDrag.moved) return;
-    const best = dockNear(e.clientX, e.clientY);
+    cancelAnimationFrame(dockDrag.raf); dockDrag.raf = 0; delete dockIn.dataset.drag;
     dockDrag.swallow = true; setTimeout(() => { dockDrag.swallow = false; }, 0);
-    if (best) { if (best.dataset.dock === $('app').dataset.tab) movePill(true); else setTab(best.dataset.dock); }
+    if (e.type === 'pointercancel') { movePill(true); return; }   // the system took the touch over: nothing is chosen
+    const best = dockNear(e.clientX, e.clientY);                 // let go: the nearest button is chosen
+    if (best && best.dataset.dock !== $('app').dataset.tab) setTab(best.dataset.dock); else movePill(true);
   };
   dockIn.addEventListener('pointerup', dockEnd); dockIn.addEventListener('pointercancel', dockEnd);
+  /* The bar's size follows scrolling: down = small, up or at the top = full. Changing size moves the lists, so for a moment after each change scrolling is ignored. */
+  const dockEl = $('dock'), lastTop = new WeakMap(); let dockLock = 0;
+  const setCompact = (on) => { if (!!dockEl.dataset.compact === on) return; if (on) dockEl.dataset.compact = '1'; else delete dockEl.dataset.compact; dockLock = Date.now() + 520; };
+  document.addEventListener('scroll', (e) => {
+    const t = e.target; if (!(t instanceof Element)) return;
+    const y = t.scrollTop, d = y - (lastTop.get(t) || 0); lastTop.set(t, y);
+    if (!phoneMQ.matches || Date.now() < dockLock) return;
+    if (y <= 24 || d < -6) setCompact(false); else if (d > 10 && y > 60) setCompact(true);
+  }, true);
+
+  /* All: notes, files and days in one list, newest first, with one search box and one tag bar. */
+  const aq = { q: '', tag: '' };
+  function allItems() {
+    const out = [];
+    for (const n of state.notes) out.push({ kind: 'note', id: n.id, t: n.updated || n.created || 0, c: n.created, title: n.title.trim() || untitled(n), snip: snippet(n), text: `${n.title}\n${info(n).text}`, tags: tagsOf(n), color: n.color, av: (n.title.trim().charAt(0) || 'N').toUpperCase(), label: 'Note' });
+    for (const f of files) {
+      const page = f.kind === 'page', name = page ? pgName(f) : f.name;
+      out.push({ kind: 'file', id: f.id, t: f.edited || f.added || 0, c: f.created || f.added, title: name || 'Untitled page', snip: (f.items || []).map((i) => i.name).join(' · '), text: `${name}\n${(f.items || []).map((i) => `${i.name} ${i.comment || ''}`).join('\n')}`, tags: fTags(f), color: page ? f.color : DEFAULT_COLOR, av: page ? (name.trim().charAt(0) || 'P').toUpperCase() : (fext(f) || 'F').slice(0, 3).toUpperCase(), label: page ? 'Page' : 'File' });
+    }
+    for (const k of Object.keys(state.days)) {
+      const r = state.days[k]; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !dayHas(r)) continue;
+      const { y, m, d } = parseKey(k), dt = new Date(y, m, d), wd = dt.getDay();
+      out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), label: 'Day' });
+    }
+    return out.sort((a, b) => b.t - a.t);
+  }
+  function renderAll() {
+    const items = allItems(), q = aq.q.trim().toLowerCase();
+    const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    if (aq.tag && !tags.includes(aq.tag)) aq.tag = '';
+    paintWords('awords', 'aword', tags, aq.tag);
+    $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder);
+    paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
+    const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
+    if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), tag: aq.tag, any: false }); return; }
+    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: `<span class="cal-av" aria-hidden="true">${esc(x.av)}</span>` }) })));
+  }
+  $('alist').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-akind]'); if (!b) return; const id = b.dataset.aid;
+    if (b.dataset.akind === 'note') { setTab('notes'); openNote(id); }
+    else if (b.dataset.akind === 'file') { setTab('files'); openFile(id); }
+    else { const { y, m, d } = parseKey(id); setTab('calendar'); cal.year = y; cal.month = m; openDay(d); }
+  });
+  bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
+  $('awords').addEventListener('click', (e) => { const b = e.target.closest('[data-aword]'); if (!b) return; aq.tag = aq.tag === b.dataset.aword ? '' : b.dataset.aword; renderAll(); });
   function setTab(t) {
+    setCompact(false);
+    if (t !== 'notes' && ui.activeId) dropBlank(ui.activeId);
     $('app').dataset.tab = t;
     movePill(true);
     document.querySelectorAll('[data-dock]').forEach((b) => (b.dataset.dock === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     if (t === 'files') renderFiles();
     if (t === 'calendar') renderCal();
+    if (t === 'food') renderAll();
   }
   /* What a file is: a colour for its badge, and whether we can draw a small preview of it. */
   const EXT = (f) => (f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : '');
@@ -3211,7 +3355,7 @@ ${Nn(this.code(t,r))}
   }
   function saveBlob(f) { const u = URL.createObjectURL(f.blob), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
   let fvRec = null, fvText = '', fvHits = [], fvCur = -1;
-  function closeFile() { closeFileUi(); dropLayer('fv'); }
+  const closeFile = () => closeScreen('fv');
   function closeFileUi() { $('fvFindBar').hidden = true; $('fvFindIn').value = ''; fvText = ''; fvHits = []; $('fview').classList.remove('show'); $('fvBody').textContent = ''; if (fvUrl) URL.revokeObjectURL(fvUrl); fvUrl = ''; fvId = null; fvRec = null; }
   function showFile(f, item) {   // item: an attachment of a page (nothing to delete here)
     fvRec = f; fvId = item ? null : f.id; fvUrl = URL.createObjectURL(f.blob);
@@ -3228,7 +3372,7 @@ ${Nn(this.code(t,r))}
     else mk('div', { textContent: `${fsize(f.size)} · ${EXT(f).toUpperCase() || 'File'}. Use Open to view it.` });
     $('fvName').textContent = f.name; $('fvMeta').textContent = `${EXT(f) || 'file'} · ${fsize(f.size)}`;
     const fvEl = $('fview'); fvEl.style.setProperty('--nc', item && pg ? `var(--${pg.color})` : 'var(--blue)');   // the bar takes the colour of its page
-    fvEl.classList.add('show'); pushLayer('fv');
+    openScreen('fv');
   }
   /* Continue (Files): same small clock button as Notes. It reopens the page or file you opened last, remembered on this device only. */
   const FLAST_KEY = 'daybook:lastfile';
@@ -3344,11 +3488,11 @@ ${Nn(this.code(t,r))}
       const fp = fpOf(presetId || settings.fileDefault); pg.preset = fp.id; pg.align = fp.align || 'left'; if (fp.sort) pg.sort = fp.sort; }   // a new page starts the way its preset says
     pgEdit = null; pgContext = false;
     $('apTitle').value = pg.title ?? pg.name ?? '';
-    $('apage').classList.add('show'); pushLayer('pg'); paintPg(); toEndPg();
+    paintPg(); openScreen('pg'); toEndPg();
     if (pgFresh) $('apTitle').focus({ preventScroll: true });
   }
   function closePgUi() { savePg(true); $('apage').classList.remove('show'); pg = null; renderFiles(); }
-  function closePg() { closePgUi(); dropLayer('pg'); }
+  const closePg = () => closeScreen('pg');
   function deletePage() {
     const gone = pg, fresh = pgFresh; if (!gone) return;
     clearTimeout(pgTimer); pg = null; $('apage').classList.remove('show'); dropLayer('pg');
@@ -3387,7 +3531,6 @@ ${Nn(this.code(t,r))}
     picked.forEach((b) => pg.items.push({ name: uniqueName(b.name), type: b.type, size: b.size, blob: b }));
     savePg(true); paintPg(); toEndPg(); toast(picked.length > 1 ? `${picked.length} files attached` : 'File attached');
   }
-  $('addFile').addEventListener('click', () => { if (!swallowPressTap()) openPage(); });   // tap: the default preset; hold (or right-click): choose one
   $('apBack').addEventListener('click', closePg);
   $('apSaved').innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON.saved}</svg>`;
   $('cdSaved').innerHTML = $('apSaved').innerHTML; $('cdSaved').title = 'Saved on this device'; $('cdSaved').setAttribute('aria-label', 'Saved on this device');
@@ -3476,7 +3619,7 @@ ${Nn(this.code(t,r))}
   bindMenu($('apSort'), 'sort', () => (pg ? pg.id : null));
 
   $('apFollow').addEventListener('click', () => { if (!pg) return; pg.follow = !pgFollow(); savePg(true); paintPg(); toEndPg(); });
-  $('apAvatar').addEventListener('click', (e) => { if (!pg) return; const r = e.currentTarget.getBoundingClientRect(); openMenu('page', pg.id, r.left, r.bottom + 6); });
+  $('apAvatar').addEventListener('click', (e) => { if (!pg) return; const r = e.currentTarget.getBoundingClientRect(); openMenu('page', pg.id, r.left, r.bottom + 6, e.currentTarget); });
   /* The page body is quietly editable, but only so the browser offers its own Paste (right-click, or long-press on empty space). The attachments in it are not
      editable, so nothing can be typed or dropped as text. A paste that carries files is attached by the page-wide paste handler above; one with only text is refused. */
   $('apItems').addEventListener('beforeinput', (e) => { if (!e.target.closest('textarea, input')) e.preventDefault(); });
@@ -3531,36 +3674,19 @@ ${Nn(this.code(t,r))}
   $('apItems').addEventListener('pointerup', (e) => endSwipe(e, false));
   $('apItems').addEventListener('pointercancel', (e) => endSwipe(e, true));
   ['dragover', 'drop'].forEach((ev) => $('apage').addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop') attachToPage([...(e.dataTransfer?.files || [])]); }));
-  $('fSearch').addEventListener('input', (e) => { fq = e.target.value; renderFiles(); });
-  $('ftags').addEventListener('click', (e) => { const b = e.target.closest('[data-ftag]'); if (!b) return; fColor = fColor === b.dataset.ftag ? '' : b.dataset.ftag; renderFiles(); });
+  bindSearch('fSearch', () => fq, (v) => { fq = v; }, () => renderFiles());
+  $('ftags').addEventListener('click', (e) => { const b = e.target.closest('[data-ftag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ fColor = fColor === b.dataset.ftag ? '' : b.dataset.ftag; renderFiles(); });
   $('fcBtn').addEventListener('click', () => { fColOpen = !fColOpen; paintFColours(); });
   $('fSearchBox').addEventListener('click', () => { if (fColOpen) $('fSearch').focus(); });
   $('fSearch').addEventListener('focus', () => { if (fColOpen) { fColOpen = false; paintFColours(); } });
   $('fwords').addEventListener('click', (e) => { const b = e.target.closest('[data-fword]'); if (!b) return; fTag = fTag === b.dataset.fword ? '' : b.dataset.fword; renderFiles(); });
   $('flist').addEventListener('click', (e) => {
     if (swallowPressTap()) return;
-    const em = e.target.closest('[data-fempty]');
-    if (em) { if (em.dataset.fempty === 'new') openPage(); else if (em.dataset.fempty === 'clear') { fq = ''; $('fSearch').value = ''; renderFiles(); } else { fColor = ''; fTag = ''; renderFiles(); } return; }
-    const mo = e.target.closest('[data-fmore]'); if (mo) { const b = mo.getBoundingClientRect(); openMenu('page', mo.dataset.fmore, b.left, b.bottom + 6); return; }
+    const mo = e.target.closest('[data-fmore]'); if (mo) { const b = mo.getBoundingClientRect(); openMenu('page', mo.dataset.fmore, b.left, b.bottom + 6, mo); return; }
     const r = e.target.closest('.row[data-fid]'); if (r) openFile(r.dataset.fid);
   });
   bindMenu($('flist'), 'page', (e) => e.target.closest('.item[data-fid]')?.dataset.fid);   // hold (or right-click) a page: the same menu as its avatar
-  $('fSearchClear').addEventListener('click', () => { fq = ''; $('fSearch').value = ''; renderFiles(); $('fSearch').focus(); });        // hold (or right-click) a file to move it into a folder
-  $('ffolderAdd').addEventListener('click', () => {
-    const g = { id: uid(), name: 'New folder' }; fs.folders.push(g); fsSave();
-    fFolder = g.id; fRenaming = g.id; renderFiles(); toast('Folder created');
-    $('ffolders').querySelector(`[data-ffolder="${g.id}"]`)?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
-  });
-  $('ffolders').addEventListener('click', (e) => { if (e.target.closest('input') || swallowPressTap()) return; const g = e.target.closest('[data-ffolder]'); if (g) { fFolder = g.dataset.ffolder; renderFiles(); } });
-  $('ffolders').addEventListener('dblclick', (e) => { const g = e.target.closest('[data-ffolder]'); if (g && !e.target.closest('input')) startFRename(g.dataset.ffolder); });
-  $('ffolders').addEventListener('keydown', (e) => {
-    if (e.target.id === 'ffolderInput') { if (e.key === 'Enter') { e.preventDefault(); finishFRename(true); } else if (e.key === 'Escape') finishFRename(false); return; }
-    const g = e.target.closest('[data-ffolder]'); if (!g) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fFolder = g.dataset.ffolder; renderFiles(); }
-    else if (e.key === 'F2') { e.preventDefault(); startFRename(g.dataset.ffolder); }
-  });
-  $('ffolders').addEventListener('focusout', (e) => { if (e.target.id === 'ffolderInput') finishFRename(true); });
-  bindMenu($('ffolders'), 'ffolder', (e) => (e.target.closest('input') ? null : e.target.closest('[data-ffolder]')?.dataset.ffolder));
+  bindFolderBar(FB.ffolder);
   $('fvClose').addEventListener('click', closeFile);
   /* The top bar: Back, name, search inside (text), print (photos and text), download. */
   function fvFindRun(keep) {
@@ -3605,21 +3731,17 @@ ${Nn(this.code(t,r))}
     closeFile(); files = files.filter((x) => x !== f); fTx('readwrite', (s) => s.delete(f.id)).catch(() => {}); renderFiles();
     toast('File deleted', { label: 'Undo', run: () => { files.push(f); fTx('readwrite', (s) => s.put(f)).catch(() => {}); renderFiles(); } });
   });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('fview').classList.contains('show')) closeFile(); else if ($('cPicker').classList.contains('show')) closePicker(); else if ($('apage').classList.contains('show')) closePg(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; for (const k of ['fv', 'cp', 'cd', 'pg']) if (SCREENS[k].isOpen()) { closeScreen(k); break; } });   // Escape closes the screen on top, the same on every tab
   fTx('readonly', (s) => s.getAll()).then((a) => { files = normFiles(a); renderFiles(); resumeAfterPdf(); }).catch(() => {});
   $('dock').addEventListener('click', (e) => { if (dockDrag.swallow) return; const b = e.target.closest('[data-dock]'); if (!b) return; const d = b.dataset.dock; setTab(d); });
-  $('newNote').addEventListener('click', () => { if (!swallowPressTap()) newNote(settings.defaultKind); });
-  bindMenu($('newNote'), 'new', () => 'new');                                    // hold (or right-click) turns the button into the kind menu
+  bindPlus('newNote', 'new', () => newNote(settings.defaultKind));
   $('back').addEventListener('click', () => setView('list'));
-  el.search.addEventListener('input', (e) => { ui.query = e.target.value; renderList(); });
+  bindSearch('search', () => ui.query, (v) => { ui.query = v; }, () => renderList());
 
   function clearSearch() { ui.query = ''; el.search.value = ''; renderList(); }
-  $('searchClear').addEventListener('click', () => { clearSearch(); el.search.focus(); });
   el.list.addEventListener('click', (e) => {
     const more = e.target.closest('[data-more]');
-    if (more) { const r = more.getBoundingClientRect(); openMenu('note', more.dataset.more, r.left, r.bottom + 4); return; }
-    const empty = e.target.closest('[data-empty]');
-    if (empty) { if (empty.dataset.empty === 'new') newNote(); else if (empty.dataset.empty === 'tag') { ui.color = ''; ui.tag = ''; renderWords(); renderTags(); renderStats(); renderList(); } else clearSearch(); return; }
+    if (more) { const r = more.getBoundingClientRect(); openMenu('note', more.dataset.more, r.left, r.bottom + 4, more); return; }
     if (swallowPressTap()) return;
     const row = e.target.closest('[data-id]'); if (row) openNote(row.dataset.id);
   });
@@ -3652,7 +3774,7 @@ ${Nn(this.code(t,r))}
   });
   bindMenu(el.tools, 'lkind', (e) => { const b = e.target.closest('[data-cmd="kind"]'); return b && !b.disabled && activeNote() ? activeNote().id : null; });
 
-  $('folderAdd').addEventListener('click', newFolder);
+  bindFolderBar(FB.folder);
   /* Up and Down move through the note list, so it works with arrow keys or a controller. */
   el.list.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -3660,25 +3782,7 @@ ${Nn(this.code(t,r))}
     if (i < 0) return;
     e.preventDefault(); rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
   });
-  el.folders.addEventListener('click', (e) => {
-    if (e.target.closest('input') || swallowPressTap()) return;
-    const f = e.target.closest('[data-folder]'); if (f) selectFolder(f.dataset.folder);
-  });
-  el.folders.addEventListener('dblclick', (e) => { const f = e.target.closest('[data-folder]'); if (f && !e.target.closest('input')) startRename(f.dataset.folder); });
-  el.folders.addEventListener('keydown', (e) => {
-    if (e.target.id === 'folderInput') {
-      if (e.key === 'Enter') { e.preventDefault(); finishRename(true); }
-      else if (e.key === 'Escape') finishRename(false);
-      return;
-    }
-    const f = e.target.closest('[data-folder]'); if (!f) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFolder(f.dataset.folder); }
-    else if (e.key === 'F2') { e.preventDefault(); startRename(f.dataset.folder); }
-  });
-  el.folders.addEventListener('focusout', (e) => { if (e.target.id === 'folderInput') finishRename(true); });
-
-  $('edAvatar').addEventListener('click', (e) => { if (!ui.activeId) return; const r = e.currentTarget.getBoundingClientRect(); openMenu('note', ui.activeId, r.left, r.bottom + 6); });
-  bindMenu(el.folders, 'folder', (e) => (e.target.closest('input') ? null : e.target.closest('[data-folder]')?.dataset.folder));
+  $('edAvatar').addEventListener('click', (e) => { if (!ui.activeId) return; const r = e.currentTarget.getBoundingClientRect(); openMenu('note', ui.activeId, r.left, r.bottom + 6, e.currentTarget); });
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
@@ -3690,7 +3794,7 @@ ${Nn(this.code(t,r))}
   $('settingsBtn').addEventListener('click', openDialog);
   $('kDone').addEventListener('click', closeDialog);
   el.dlg.addEventListener('click', (e) => { if (e.target === el.dlg) closeDialog(); });
-  $('tags').addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (!b) return; ui.color = ui.color === b.dataset.tag ? '' : b.dataset.tag; renderTags(); renderStats(); renderList(); });
+  $('tags').addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ ui.color = ui.color === b.dataset.tag ? '' : b.dataset.tag; renderTags(); renderStats(); renderList(); });
   /* The colour button: one tap opens the six colours (the search bar folds to a round magnifier); × or the magnifier folds them away. */
   const PALETTE = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".35" stop-color="var(--violet)"/><stop offset=".65" stop-color="var(--coral)"/><stop offset="1" stop-color="var(--amber)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="none" stroke="url(#cring)" stroke-width="3.2"/></svg>';
   function paintColours() {
@@ -3788,7 +3892,7 @@ ${Nn(this.code(t,r))}
   $('fpBar').addEventListener('click', (e) => { const b = e.target.closest('[data-fpb]'); if (b) { fpDraft.bar = b.dataset.fpb; paintFpForm(); } });
   $('fpName').addEventListener('input', fpFoot);
   $('fpName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('fpReset').disabled) { e.preventDefault(); $('fpReset').click(); } });
-  bindMenu($('addFile'), 'fnew', () => 'fnew');
+  bindPlus('addFile', 'fnew', () => openPage());   // tap: the default preset; hold (or right-click): choose one
   buildFPreset();
   /* ---- Calendar presets in Settings: pick the default, add your own (a name, the toolbar keys, the widget a day starts with, a toolbar position) ---- */
   let dpDraft = null;
