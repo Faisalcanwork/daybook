@@ -1299,14 +1299,36 @@ ${Nn(this.code(t,r))}
      everywhere. A short one for every button, a firmer one when a menu opens or a long-press fires. Settings > Toolbar > Feedback.
      THIS IS THE ONLY PLACE THAT VIBRATES OR TICKS. Every button already gets the short one from the pointerdown listener, so code never
      calls it for a plain tap. Call haptic(16) only for a firmer moment (long-press fired, a threshold crossed, a menu opened). */
-  let actx = null;
+  let actx = null, bufs = null, idle = 0;
+  /* The lightest possible sound: two tiny sounds (a soft brush of air with a faint note) are drawn ONCE into small buffers (a few KB), then each tap just plays
+     one buffer through one volume knob. No echo, no limiter, no live filters. The audio engine is woken on the first touch (phones keep it asleep until then)
+     and put back to sleep 4 seconds after the last sound, so it costs nothing while you read or write. */
+  function audio() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      actx = new AC({ latencyHint: 'interactive' });
+      const make = (len, hz, note, peak) => {   // butter and cloud: a low, silky puff of air and a soft round note, both swelling in slowly and melting away, all normalised to one gentle level
+        const sr = actx.sampleRate, n = Math.ceil(sr * len), buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0), k = hz / sr * 6.28; let y = 0, y2 = 0, y3 = 0, ph = 0, top = 0;
+        for (let i = 0; i < n; i++) {
+          const p = i / n, att = Math.min(1, p / 0.6), env = Math.pow(0.5 - 0.5 * Math.cos(Math.PI * att), 1.5) * Math.pow(1 - p, 1.8);
+          y += k * ((Math.random() * 2 - 1) - y); y2 += k * (y - y2); y3 += k * (y2 - y3);
+          ph += 6.283 * note / sr;
+          d[i] = (y3 * 40 + Math.sin(ph) * 0.35) * env; top = Math.max(top, Math.abs(d[i]));
+        }
+        for (let i = 0; i < n; i++) d[i] *= peak / top;
+        return buf;
+      };
+      bufs = { soft: make(0.36, 700, 523, 0.14), firm: make(0.62, 520, 392, 0.2) };
+    }
+    if (actx.state !== 'running') actx.resume?.();
+    clearTimeout(idle); idle = setTimeout(() => actx?.suspend?.(), 4000);
+    return actx;
+  }
+  for (const ev of ['pointerdown', 'keydown', 'touchend', 'click']) document.addEventListener(ev, () => { if (settings.sound) audio(); }, { capture: true, passive: true });
   const tick = (strong) => {
     try {
-      actx ||= new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime, f = strong ? 640 : 1500, d = strong ? 0.045 : 0.02, o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + d);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(strong ? 0.07 : 0.04, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+      const c = audio(); if (!c) return;
+      const n = c.createBufferSource(), g = c.createGain(); n.buffer = strong ? bufs.firm : bufs.soft; g.gain.value = 0.9; n.connect(g); g.connect(c.destination); n.start();
     } catch { /* no audio: stay silent */ }
   };
   /* Vibration reaches an Android phone (navigator.vibrate) and any connected game controller (Gamepad rumble). */
@@ -2531,7 +2553,8 @@ ${Nn(this.code(t,r))}
     st.s = s; st.o = `${Math.max(0, Math.min(cx - P.left, P.width))}px ${Math.max(0, Math.min(cy - P.top, P.height))}px`;
     panel.style.transformOrigin = st.o;
     if (hide && from && from.isConnected) { from.classList.add('morphed'); st.from = from; }
-    st.anim = panel.animate([{ transform: `scale(${s})`, opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: MOTION.spring });
+    // a button that turns into its menu shows as that button first (full opacity), waits a beat while its colour changes, then grows
+    st.anim = panel.animate([{ transform: `scale(${s})`, opacity: hide ? 1 : 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, delay: hide ? 170 : 0, fill: 'backwards', easing: MOTION.spring });
     st.anim.onfinish = () => { st.anim = null; };
   }
   function morphClose(st, panel, done) {
@@ -2541,6 +2564,17 @@ ${Nn(this.code(t,r))}
     st.anim = a; let ended = false;
     const end = () => { if (ended) return; ended = true; if (st.anim === a) { st.anim = null; a.cancel(); } done(); morphReset(st, panel); };
     a.onfinish = end; setTimeout(end, 320);   // a safety net: it always ends, even if the browser skips the animation
+  }
+  /* The + menu: it pops out of the button's corner (scale and fade) and shrinks back into it. Nothing else. */
+  function fabGrow(panel, fab, opening, done) {
+    panel._shift?.forEach((a) => a.cancel()); panel._shift = [];
+    panel.style.transformOrigin = 'bottom right';
+    if (!motionOK() || !panel.animate) { done?.(); return; }
+    const k = [{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
+    const a = panel.animate(opening ? k : [...k].reverse(), { duration: opening ? 220 : 150, easing: 'ease-out', fill: opening ? 'none' : 'forwards' });
+    panel._shift.push(a);
+    a.onfinish = () => { done?.(); a.cancel(); panel._shift = []; };
+    if (!opening) setTimeout(() => { if (panel._shift.includes(a)) a.onfinish?.(); }, 270);   // a safety net: it always ends
   }
   const mMenu = makeMorph(), mDlg = makeMorph();
   const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal' };   // the three + buttons and the menu each one holds
@@ -2559,15 +2593,17 @@ ${Nn(this.code(t,r))}
     m.style.top = `${Math.max(8, Math.min(y, vh - m.offsetHeight - 8))}px`;
     const fab = FAB[kind];
     const trigger = fab ? $(fab) : kind === 'sort' ? $('apSort') : kind === 'lkind' ? document.querySelector('#tools [data-cmd="kind"]') : kind === 'share' ? $(dayShareOn ? 'cdShare' : 'apShare') : from;
-    morphOpen(mMenu, m, trigger, !!fab || (!!from && kind !== 'sort' && kind !== 'lkind' && kind !== 'share'), px, py);
+    if (fab) { morphReset(mMenu, m); fabGrow(m, $(fab), true); } else morphOpen(mMenu, m, trigger, false, px, py);   // only a + button turns into its menu; an avatar stays in view, so picking a colour shows at once
     m.querySelector('button')?.focus({ preventScroll: true });
   }
   function hideMenu() {
+    const closingFab = FAB[menu.kind];
     for (const b of Object.values(FAB)) $(b).classList.remove('open');
     Object.assign(menu, { kind: null, id: null, confirm: false });
     if (el.menu.hidden || el.menu.dataset.closing) return;
     el.menu.dataset.closing = '1';
-    morphClose(mMenu, el.menu, () => { delete el.menu.dataset.closing; if (!menu.kind) el.menu.hidden = true; });
+    const finish = () => { delete el.menu.dataset.closing; if (!menu.kind) el.menu.hidden = true; };
+    if (closingFab) fabGrow(el.menu, $(closingFab), false, finish); else morphClose(mMenu, el.menu, finish);
   }
   function closeMenu() { hideMenu(); dropLayer('menu'); }
 
@@ -3953,7 +3989,7 @@ ${Nn(this.code(t,r))}
     location.reload();   // the whole app redraws from the defaults
   }));
   $('vbSwitch').addEventListener('click', () => { settings.vibe = !settings.vibe; store.save(); paintFeel(); if (feelVibe()) haptic(16); });   // a test buzz when turned on
-  $('snSwitch').addEventListener('click', () => { settings.sound = !settings.sound; store.save(); paintFeel(); });
+  $('snSwitch').addEventListener('click', () => { settings.sound = !settings.sound; store.save(); paintFeel(); if (settings.sound) tick(true); });   // turning it on plays it, so you can hear it works
   $('blSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-bl]'); if (!b) return; settings.bullet = b.dataset.bl; store.save(); applyBullet(); });
   $('nlSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-nl]'); if (!b) return; settings.number = b.dataset.nl; store.save(); applyBullet(); });
   $('fsSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-fs]'); if (!b) return; settings.fileSort = b.dataset.fs; store.save(); applyToolbar(); if (pg) paintPg(); });   // the order a page starts in; a page you sorted yourself keeps its own
