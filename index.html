@@ -3292,7 +3292,7 @@ ${Nn(this.code(t,r))}
     const end = async () => {
       if (!on) return; on = false;
       if (pull < GO) { if (pull) { bar.setAttribute('data-settle', ''); set(0); } pull = 0; return; }
-      refreshing = true; bar.setAttribute('data-settle', ''); bar.setAttribute('data-busy', ''); set(GO, true);
+      refreshing = true; bar.setAttribute('data-settle', ''); bar.setAttribute('data-busy', ''); set(Math.max(pull, GO), true);   // it keeps spinning where you let go, so it never jumps up
       try { await refreshNow(); } finally { bar.removeAttribute('data-busy'); set(0); pull = 0; setTimeout(() => { refreshing = false; bar.removeAttribute('data-settle'); }, 320); }
     };
     ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
