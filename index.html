@@ -506,9 +506,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-foot { flex: none; display: flex; gap: 8px; justify-content: flex-end; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: var(--panel); }
 
 .cal-dayinfo { margin: 0; padding: 24px 20px; color: var(--ink-2); }
-.cal-av[data-cmore], #cdIcon { pointer-events: auto; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
-.cal-av[data-cmore]:hover, #cdIcon:hover { filter: brightness(1.15); }
-.cal-av[data-cmore]:focus-visible, #cdIcon:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cal-av[data-cmore], .cal-av[data-amore], #cdIcon { pointer-events: auto; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.cal-av[data-cmore]:hover, .cal-av[data-amore]:hover, #cdIcon:hover { filter: brightness(1.15); }
+.cal-av[data-cmore]:focus-visible, .cal-av[data-amore]:focus-visible, #cdIcon:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cal-av { position: absolute; left: 12px; top: 8px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); font-size: 0.8125rem; font-weight: 700; pointer-events: none; }
 .folder-arrow:disabled { opacity: 0.3; cursor: default; }
 .folder-arrow:disabled:hover { color: var(--ink-2); }
@@ -2120,7 +2120,7 @@ ${Nn(this.code(t,r))}
   function closeLayerUi(kind) {
     if (kind === 'dlg') hideDlg();
     else if (kind === 'menu') hideMenu();
-    else SCREENS[kind]?.ui();
+    else { SCREENS[kind]?.ui(); returnToAll(kind); }
   }
   /* Every screen that opens over (or beside) a list (note, file page, file viewer, day page, date picker) opens and closes the same way:
      opening shows it, adds a history step and fades the content in; closing (button, Escape or the phone's Back) hides it and drops that step. */
@@ -2137,7 +2137,10 @@ ${Nn(this.code(t,r))}
     const sc = SCREENS[kind]; sc.show(); pushLayer(kind);
     const body = sc.body(); if (body && motionOK()) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
   }
-  function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); dropLayer(kind); }
+  function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); returnToAll(kind); dropLayer(kind); }
+  /* A note, file page or day that you opened from the All tab goes back to All when you close it (on the phone). */
+  let fromAll = false;
+  function returnToAll(kind) { if (fromAll && phoneMQ.matches && (kind === 'ed' || kind === 'pg' || kind === 'cd')) setTab('food'); }
   /* A note you opened and left with nothing in it is not kept, like an empty page or day. A pinned note stays: you chose it. */
   const isBlank = (n) => !n.pinned && !n.title.trim() && n.content.every((op) => typeof op.insert === 'string' && !op.insert.trim());
   function dropBlank(id) {
@@ -3243,13 +3246,16 @@ ${Nn(this.code(t,r))}
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), tag: aq.tag || aq.col, any: false }); return; }
-    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: `<span class="cal-av" aria-hidden="true">${esc(x.av)}</span>` }) })));
+    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: `<button class="cal-av" type="button" data-amore="${x.kind}:${esc(x.id)}" aria-label="Options for ${esc(x.title)}" title="Options">${esc(x.av)}</button>` }) })));
   }
   $('alist').addEventListener('click', (e) => {
+    const mb = e.target.closest('[data-amore]');
+    if (mb) { const [k, ...r] = mb.dataset.amore.split(':'); openProfile({ note: 'note', file: 'page', day: 'cday' }[k], r.join(':'), mb); return; }
     const b = e.target.closest('[data-akind]'); if (!b) return; const id = b.dataset.aid;
     if (b.dataset.akind === 'note') { setTab('notes'); openNote(id); }
     else if (b.dataset.akind === 'file') { setTab('files'); openFile(id); }
     else { const { y, m, d } = parseKey(id); setTab('calendar'); cal.year = y; cal.month = m; openDay(d); }
+    fromAll = true;
   });
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   $('awords').addEventListener('click', (e) => { const b = e.target.closest('[data-aword]'); if (!b) return; aq.tag = aq.tag === b.dataset.aword ? '' : b.dataset.aword; renderAll(); });
@@ -3303,6 +3309,7 @@ ${Nn(this.code(t,r))}
     ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
   });
   function setTab(t) {
+    fromAll = false;
     setCompact(false);
     if (t !== 'notes' && ui.activeId) dropBlank(ui.activeId);
     $('app').dataset.tab = t;
@@ -3824,6 +3831,7 @@ ${Nn(this.code(t,r))}
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
     if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
   });
+  el.menu.addEventListener('click', (e) => { if (e.target.closest('[data-act]') && el.app.dataset.tab === 'food') setTimeout(renderAll, 80); });   // a menu opened from All keeps that list up to date
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
   window.addEventListener('resize', closeMenu);
 
