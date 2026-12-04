@@ -3263,7 +3263,8 @@ ${Nn(this.code(t,r))}
     const t0 = Date.now();
     if (sync.cfg) { try { await runSync(); } catch (e) { /* the sync status shows the error */ } }
     paint();
-    const wait = 600 - (Date.now() - t0); if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    const wait = 800 - (Date.now() - t0);
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));   // at least one full turn of the spinner
   }
   ['list', 'flist', 'cdays', 'alist'].forEach((id) => {
     const ul = $(id), bar = document.createElement('div');
@@ -3293,7 +3294,11 @@ ${Nn(this.code(t,r))}
       if (!on) return; on = false;
       if (pull < GO) { if (pull) { bar.setAttribute('data-settle', ''); set(0); } pull = 0; return; }
       refreshing = true; bar.setAttribute('data-settle', ''); bar.setAttribute('data-busy', ''); set(Math.max(pull, GO), true);   // it keeps spinning where you let go, so it never jumps up
-      try { await refreshNow(); } finally { bar.removeAttribute('data-busy'); set(0); pull = 0; setTimeout(() => { refreshing = false; bar.removeAttribute('data-settle'); }, 320); }
+      try {
+        await refreshNow();
+        const an = bar.querySelector('svg').getAnimations()[0];   // let the turn in progress finish before it slides away
+        if (an && an.currentTime !== null) { const f = Number(an.currentTime) % 800; if (f > 30) await new Promise((r) => setTimeout(r, 800 - f)); }
+      } finally { bar.removeAttribute('data-busy'); set(0); pull = 0; setTimeout(() => { refreshing = false; bar.removeAttribute('data-settle'); }, 320); }
     };
     ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
   });
