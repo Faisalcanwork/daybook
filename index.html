@@ -166,6 +166,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { height: 100dvh; font-size: clamp(16px, calc(21px - 0.6vw), 19px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overscroll-behavior: none; }   /* the app itself never rubber-bands or reloads on a pull; only the list does its own refresh */
 body {
   height: 100dvh;
   margin: 0;
@@ -260,7 +261,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .word-bar::-webkit-scrollbar { display: none; }
 .word { flex: none; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 .word[aria-pressed="true"], .word[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
-.folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }   /* the tabs sit in a slightly darker strip */
+.folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }   /* the tabs share the page background, with a line above and below */
 .folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 6px; }
 .folder-list::-webkit-scrollbar { display: none; }
 .folder {
@@ -283,7 +284,16 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .anchor { position: relative; flex: none; height: 0; z-index: 5; }   /* the + and Recent buttons live in here: at the right edge of the list, above its stats */
 .cont:hover { filter: brightness(1.15); }
 .cont:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.list { contain: layout style; flex: 1; overflow-y: auto; padding-bottom: 64px; }
+.list { contain: layout style; flex: 1; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 64px; }
+/* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
+.ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
+.ptr[data-settle] { transition: transform var(--t-med) var(--spring), opacity var(--t-fast) var(--ease); }
+.ptr svg { width: 22px; height: 22px; transform: rotate(calc(var(--p, 0) * 270deg)); }
+.ptr[data-ready] { color: var(--blue); }
+.ptr[data-busy] { color: var(--blue); }
+.ptr[data-busy] svg { animation: ptr-spin 0.8s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptr[data-settle] { transition: none; } .ptr[data-busy] svg { animation: none; } }
 .item { position: relative; content-visibility: auto; contain-intrinsic-size: auto 64px; }
 .item::after { content: ""; position: absolute; left: 72px; right: 0; bottom: 0; height: 1px; background: var(--line); }
 .row {
@@ -999,13 +1009,34 @@ window.pageHead=function(c){
 (function(){
 var BAR="<div class=\"set-row\"><span>Override toolbar</span><div class=\"pills\" id=\"@ID@\" role=\"radiogroup\" aria-label=\"Override the toolbar position for this preset\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-@A@=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/></svg></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-@A@=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-@A@=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-@A@=\"follow\" aria-label=\"Follow\" title=\"Follow: bottom while Follow is on\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/></svg></button></div></div>";
 function q(t){return String(t).replace(/"/g,'&quot;')}
-window.presetForm=function(c){
+window.presetHTML=function(c){
   var h='<div id="'+c.wrap+'"'+(c.hidden?' hidden':'')+'>'
    +'<div class="dk-list" id="'+c.seg+'" role="radiogroup" aria-label="'+q(c.segLabel)+'"></div>'
    +'<div class="cf" id="'+c.form+'" hidden><label class="arow"><span>Name</span><input id="'+c.name+'" class="aval" type="text" maxlength="16" placeholder="'+q(c.ph)+'" aria-label="'+q(c.nameLabel)+'" autocomplete="off" spellcheck="false"></label>'
    +'<div class="cf-label">'+c.keysLabel+'</div><div class="tools cf-tools" id="'+c.tools+'" role="group" aria-label="'+q(c.toolsLabel)+'"></div>'
    +c.extra+BAR.replace('@ID@',c.bar).replace(/@A@/g,c.attr)+'</div>'
    +'<div class="dk-foot"><button class="reset" type="button" id="'+c.add+'">'+c.addText+'</button><button class="reset" type="button" id="'+c.reset+'" hidden>'+c.resetText+'</button></div></div>';
+  return h;
+};
+window.presetForm=function(c){document.currentScript.insertAdjacentHTML('beforebegin',presetHTML(c));};
+})();
+</script>
+<script>
+/* One template builds every card in Settings: icon, title, state, text, then rows (switch, choice, info, preset, or plain markup). */
+(function(){
+function q(t){return String(t).replace(/"/g,'&quot;')}
+function row(i){
+  if(typeof i==='string') return i;
+  if(i.sw){var w=i.sw;return '<div class="set-row"'+(w.hidden?' hidden':'')+'><span id="'+w.lid+'">'+w.label+'</span><button class="switch" type="button" role="switch" id="'+w.id+'" aria-checked="'+w.on+'" aria-labelledby="'+w.lid+'"></button></div>';}
+  if(i.seg){var g=i.seg;return '<div class="set-row"><span>'+g.label+'</span><div class="pills" id="'+g.id+'" role="radiogroup" aria-label="'+q(g.aria)+'">'+g.btns+'</div></div>';}
+  if(i.info){var n=i.info;return '<div class="arow"><span>'+n.label+'</span><b'+(n.id?' id="'+n.id+'"':'')+'>'+n.value+'</b></div>';}
+  if(i.preset) return presetHTML(i.preset);
+  return '';
+}
+window.settingsCard=function(c){
+  var h='<details class="card"'+(c.id?' id="'+c.id+'"':'')+' style="--tc:var(--'+c.tc+');--on-tc:var(--on-'+c.tc+')"><summary><span class="chip">'+c.icon+'</span><b>'+c.title+'</b>'
+   +'<span class="sync-state"'+(c.stateId?' id="'+c.stateId+'"':'')+(c.stateStyle?' style="'+c.stateStyle+'"':'')+'>'+c.state+'</span></summary>'
+   +'<div class="card-body"'+(c.bodyId?' id="'+c.bodyId+'"':'')+'>'+(c.desc?'<p class="card-desc">'+c.desc+'</p>':'')+c.body.map(row).join('')+'</div></details>';
   document.currentScript.insertAdjacentHTML('beforebegin',h);
 };
 })();
@@ -1077,7 +1108,7 @@ window.tabShell=function(c){
   </section>
 
   <section class="food" id="food" aria-label="All">
-    <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": false, "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
+    <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
   </section>
 
   <nav class="dock" id="dock" aria-label="Sections">
@@ -1101,99 +1132,19 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <details class="card" id="syncDet" style="--tc:var(--blue);--on-tc:var(--on-blue)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z"/></svg></span><b>Sync</b><span class="sync-state" id="syncState">Off</span></summary>
-      <div class="card-body">
-        <p class="card-desc">Back up and sync your notes.</p>
-        <div id="syncForm">
-          <label class="arow"><span>Link</span><input id="syncUrl" class="aval" type="url" placeholder="Tap to paste" aria-label="Link from your setup" autocomplete="off" spellcheck="false"></label>
-          <label class="arow"><span>Secret key</span><input id="syncSecret" class="aval" type="password" placeholder="Tap to paste" aria-label="Secret key" autocomplete="off" spellcheck="false"></label>
-          <div class="pills"><button class="pill solid" type="button" id="syncConnect"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z"/></svg>Connect</button></div>
-        </div>
-        <div id="syncOn" hidden>
-          <div class="arow"><span>Status</span><b id="syncStatusVal"></b></div>
-          <div class="arow"><span>Last synced</span><b id="syncLastVal"></b></div>
-          <div class="pills"><button class="pill danger" type="button" id="syncOff">Disconnect</button><button class="pill solid" type="button" id="syncNow"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z"/></svg>Sync now</button></div>
-        </div>
-      </div>
-    </details>
+    <script>settingsCard({"id": "syncDet", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync", "stateId": "syncState", "state": "Off", "desc": "Back up and sync your notes.", "body": ["<div id=\"syncForm\">\n          <label class=\"arow\"><span>Link<\/span><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Tap to paste\" aria-label=\"Link from your setup\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <label class=\"arow\"><span>Secret key<\/span><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Tap to paste\" aria-label=\"Secret key\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <div class=\"pills\"><button class=\"pill solid\" type=\"button\" id=\"syncConnect\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Disconnect<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
 
-    <details class="card" style="--tc:var(--coral);--on-tc:var(--on-coral)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z"/></svg></span><b>Toolbar</b><span class="sync-state" id="tbState"></span></summary>
-      <div class="card-body">
-        <p class="card-desc">Toolbar position, sort and list styles.</p>
-        <div class="set-row"><span>Position</span>
-        <div class="pills" id="tbSeg" role="radiogroup" aria-label="Toolbar position">
-          <button class="pill glyph" type="button" role="radio" data-tb="top" aria-label="Top" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="3.5" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="bottom" aria-label="Bottom" title="Bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><rect x="4" y="16" width="16" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button><button class="pill glyph" type="button" role="radio" data-tb="typewriter" aria-label="Follow" title="Follow"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button>
-        </div></div>
-        <div class="set-row"><span>Sort</span>
-        <div class="pills" id="fsSeg" role="radiogroup" aria-label="Default sort for file pages">
-          <button class="pill glyph" type="button" role="radio" data-fs="date" aria-label="Date" title="Date"></button><button class="pill glyph" type="button" role="radio" data-fs="type" aria-label="Type" title="Type"></button><button class="pill glyph" type="button" role="radio" data-fs="az" aria-label="A to Z" title="A to Z"></button>
-        </div></div>
-        <div class="set-row"><span>Bullet</span>
-        <div class="pills" id="blSeg" role="radiogroup" aria-label="Bullet look">
-          <button class="pill glyph" type="button" role="radio" data-bl="point" aria-label="Point">&#8226;</button><button class="pill glyph" type="button" role="radio" data-bl="dash" aria-label="Dash">&#8211;</button><button class="pill glyph" type="button" role="radio" data-bl="square" aria-label="Square">&#9642;</button>
-        </div></div>
-        <div class="set-row"><span>Number</span>
-        <div class="pills" id="nlSeg" role="radiogroup" aria-label="Number look">
-          <button class="pill glyph" type="button" role="radio" data-nl="decimal" aria-label="Numbers">1</button><button class="pill glyph" type="button" role="radio" data-nl="alpha" aria-label="Letters">a</button><button class="pill glyph" type="button" role="radio" data-nl="roman" aria-label="Roman">i</button>
-        </div></div>
-      </div>
-    </details>
+    <script>settingsCard({"tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z\"/><\/svg>", "title": "Toolbar", "stateId": "tbState", "state": "", "desc": "Toolbar position, sort and list styles.", "body": [{"seg": {"label": "Position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}]})</script>
 
-    <details class="card" id="fbCard" style="--tc:var(--amber);--on-tc:var(--on-amber)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z"/></svg></span><b>Feedback</b><span class="sync-state" id="fbState"></span></summary>
-      <div class="card-body">
-        <p class="card-desc">Choose what a touch gives you.</p>
-        <div class="set-row"><span id="vbLabel">Vibration</span><button class="switch" type="button" role="switch" id="vbSwitch" aria-checked="false" aria-labelledby="vbLabel"></button></div>
-        <div class="set-row"><span id="snLabel">Sound</span><button class="switch" type="button" role="switch" id="snSwitch" aria-checked="false" aria-labelledby="snLabel"></button></div>
-      </div>
-    </details>
+    <script>settingsCard({"id": "fbCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z\"/><\/svg>", "title": "Feedback", "stateId": "fbState", "state": "", "desc": "Choose what a touch gives you.", "body": [{"sw": {"hidden": false, "lid": "vbLabel", "label": "Vibration", "id": "vbSwitch", "on": "false"}}, {"sw": {"hidden": false, "lid": "snLabel", "label": "Sound", "id": "snSwitch", "on": "false"}}]})</script>
 
-    <details class="card" id="calCard" style="--tc:var(--blue);--on-tc:var(--on-blue)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></span><b>Days</b><span class="sync-state" id="calState"></span></summary>
-      <div class="card-body">
-        <p class="card-desc">Choose how the day list looks.</p>
-        <div class="set-row"><span>Week starts</span><div class="pills" id="csSeg" role="radiogroup" aria-label="First day of the week"><button class="pill" type="button" role="radio" data-cs="sat">Sat</button><button class="pill" type="button" role="radio" data-cs="sun">Sun</button><button class="pill" type="button" role="radio" data-cs="mon">Mon</button></div></div>
-        <div class="set-row" hidden><span id="cvLabel">Slide open and close</span><button class="switch" type="button" role="switch" id="cvSwitch" aria-checked="true" aria-labelledby="cvLabel"></button></div>
-        <div class="set-row"><span id="cnLabel">Week numbers</span><button class="switch" type="button" role="switch" id="cnSwitch" aria-checked="false" aria-labelledby="cnLabel"></button></div>
-      </div>
-    </details>
+    <script>settingsCard({"id": "calCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z\"/><\/svg>", "title": "Days", "stateId": "calState", "state": "", "desc": "Choose how the day list looks.", "body": [{"seg": {"label": "Week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Week numbers", "id": "cnSwitch", "on": "false"}}]})</script>
 
-    <details class="card" style="--tc:var(--green);--on-tc:var(--on-green)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z"/></svg></span><b>Shortcuts</b><span class="sync-state">Tap keys to edit</span></summary>
-      <div class="card-body">
-        <p class="card-desc">Ctrl for usual keys, Alt for the rest.</p>
-        <div class="set-row"><span id="scLabel">Pause shortcuts</span><button class="switch" type="button" role="switch" id="scSwitch" aria-checked="false" aria-labelledby="scLabel"></button></div>
-        <div id="krows"></div>
-        <div class="kmsg" id="kmsg" role="status"></div>
-        <div class="dk-foot"><button class="reset" type="button" id="kReset">Reset</button></div>
-      </div>
-    </details>
+    <script>settingsCard({"tc": "green", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z\"/><\/svg>", "title": "Shortcuts", "state": "Tap keys to edit", "desc": "Ctrl for usual keys, Alt for the rest.", "body": [{"sw": {"hidden": false, "lid": "scLabel", "label": "Pause shortcuts", "id": "scSwitch", "on": "false"}}, "<div id=\"krows\"><\/div>\n        <div class=\"kmsg\" id=\"kmsg\" role=\"status\"><\/div>\n        <div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"kReset\">Reset<\/button><\/div>"]})</script>
 
-    <details class="card" id="presetCard" style="--tc:var(--amber);--on-tc:var(--on-amber)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></span><b>Preset</b><span class="sync-state" style="font-size:12px;letter-spacing:-.1px">Notes <span id="dkState"></span> · Files <span id="fpState"></span> · Days <span id="dsState"></span></span></summary>
-      <div class="card-body">
-        <p class="card-desc">Choose the rule a new note, file or day starts with.</p>
-        <div class="set-row ps-row"><div class="pills" id="psSeg" role="radiogroup" aria-label="Which presets to show"><button class="pill" type="button" role="radio" data-ps="notes" aria-checked="true">Notes</button><button class="pill" type="button" role="radio" data-ps="files" aria-checked="false">Files</button><button class="pill" type="button" role="radio" data-ps="cal" aria-checked="false">Calendar</button></div></div>
-        <script>presetForm({"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles</span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"></div></div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"})</script>
-        <script>presetForm({"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"})</script>
-        <script>presetForm({"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort</span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/></svg></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"></button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"></button></div></div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"})</script>
-      </div>
-    </details>
+    <script>settingsCard({"id": "presetCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z\"/><\/svg>", "title": "Preset", "stateStyle": "font-size:12px;letter-spacing:-.1px", "state": "Notes <span id=\"dkState\"><\/span> · Files <span id=\"fpState\"><\/span> · Days <span id=\"dsState\"><\/span>", "desc": "Choose the rule a new note, file or day starts with.", "body": ["<div class=\"set-row ps-row\"><div class=\"pills\" id=\"psSeg\" role=\"radiogroup\" aria-label=\"Which presets to show\"><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"notes\" aria-checked=\"true\">Notes<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"files\" aria-checked=\"false\">Files<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"cal\" aria-checked=\"false\">Calendar<\/button><\/div><\/div>", {"preset": {"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles<\/span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"><\/div><\/div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"}}, {"preset": {"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort<\/span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button><\/div><\/div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"}}]})</script>
 
-    <details class="card" style="--tc:var(--violet);--on-tc:var(--on-violet)">
-      <summary><span class="chip"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z"/></svg></span><b>About</b><span class="sync-state" id="aboutVer"></span></summary>
-      <div class="card-body" id="aboutBody">
-        <p class="card-desc">The version, storage and credits.</p>
-        <div class="arow"><span>Version</span><b id="aboutVerRow"></b></div>
-        <div class="arow"><span>Made by</span><b>faicalcanwork</b></div>
-        <div class="arow"><span>Stored on this device</span><b id="aboutSize"></b></div>
-        <div class="arow"><span>Editor</span><b>Quill 2.0.3 (BSD-3)</b></div>
-        <div class="arow"><span>Icons</span><b>Material Symbols (Apache 2.0)</b></div>
-        <div class="dk-foot"><button class="reset" type="button" id="resetSet">Reset settings</button></div>
-      </div>
-    </details>
+    <script>settingsCard({"tc": "violet", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z\"/><\/svg>", "title": "About", "stateId": "aboutVer", "state": "", "bodyId": "aboutBody", "desc": "The version, storage and credits.", "body": [{"info": {"label": "Version", "id": "aboutVerRow", "value": ""}}, {"info": {"label": "Made by", "id": null, "value": "faicalcanwork"}}, {"info": {"label": "Stored on this device", "id": "aboutSize", "value": ""}}, {"info": {"label": "Editor", "id": null, "value": "Quill 2.0.3 (BSD-3)"}}, {"info": {"label": "Icons", "id": null, "value": "Material Symbols (Apache 2.0)"}}, "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"resetSet\">Reset settings<\/button><\/div>"]})</script>
   </div>
 </div>
 
@@ -1854,28 +1805,42 @@ ${Nn(this.code(t,r))}
   /* One list of commands drives the toolbar buttons and the keyboard shortcuts. */
   const COMMANDS = {
     kind:       { label: 'List',      def: { code: 'KeyL', mod: 'alt' }, isOn: () => lineKind() !== 'text',               run: cycleKind },
-    plain:      { label: 'Text',      isOn: () => false,                                    run: plainText },
+    plain:      { label: 'Text',      def: { code: 'Digit0', mod: 'alt' },   isOn: () => false,                                    run: plainText },
     heading:    { label: 'Heading',   def: { code: 'Digit1', mod: 'alt' },   isOn: isHeading,                                    run: () => lineFormat('header', 1, (f) => typeof f.header === 'number') },
     bold:       { label: 'Bold',      def: { code: 'KeyB', mod: 'ctrl' },                isOn: () => fmt.bold === true,                    run: bold },
-    right:      { label: 'Align',     isOn: isRight,                                       run: toggleRight },
-    pagebreak:  { label: 'Page break', isOn: () => false,                                run: pageBreak },
-    typewriter: { label: 'Follow',     isOn: typewriterOn,                                 run: toggleTypewriter }
+    right:      { label: 'Align',     def: { code: 'KeyR', mod: 'alt' },   isOn: isRight,                                       run: toggleRight },
+    pagebreak:  { label: 'Page break', def: { code: 'Enter', mod: 'alt' },             isOn: () => false,                                run: pageBreak },
+    typewriter: { label: 'Follow',     def: { code: 'KeyF', mod: 'alt' },   isOn: typewriterOn,                                 run: toggleTypewriter }
   };
   const SHORTCUT_IDS = Object.keys(COMMANDS).filter((id) => COMMANDS[id].def);
   /* Keys for the whole app. They sit in Settings with the text ones and can be changed the same way. */
   const APP = {
-    newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $($('app').dataset.tab === 'files' ? 'addFile' : 'newNote').click() },
-    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } }
+    newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $({ files: 'addFile', calendar: 'addCal' }[$('app').dataset.tab] || 'newNote').click() },
+    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } },
+    delete:    { label: 'Delete',     def: { code: 'Delete', mod: 'alt' }, run: () => { if (pg) deletePage(); else { const n = activeNote(); if (n) deleteNote(n.id); } } },
+    caltoday:  { label: 'Today',      def: { code: 'KeyT', mod: 'alt' },   run: () => { if ($('app').dataset.tab === 'calendar') $('calToday').click(); } }
   };
-  /* Only the keys that are really used stay: New, Share, List, Heading, Bold and Attach. The rest are on the toolbar.
-     A key for a file page only works while a page is open, and presses the button of the same name on its toolbar.
-     Share is not repeated here: a file page uses the same key as a note (FILE_SAME). */
-  const FILE_SAME = { sharepdf: 'apShare' };
+  /* A key for a file page only works while a page is open, and presses the button of the same name on its toolbar.
+     Align, Follow and Share are not repeated here: a file page uses the same keys as a note (FILE_SAME). */
+  const FILE_SAME = { right: 'apAlign', typewriter: 'apFollow', sharepdf: 'apShare' };
   const pressPg = (id) => () => { if (pg && keyShown(id)) $(id).click(); };
   const FILE = {
-    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: pressPg('apAttach') }
+    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: pressPg('apAttach') },
+    fcontext: { label: 'Context',        def: { code: 'KeyC', mod: 'alt' }, btn: 'apContext', run: pressPg('apContext') },
+    fsort:    { label: 'Sort',           def: { code: 'KeyD', mod: 'alt' }, btn: 'apSort',    run: pressPg('apSort') }
   };
-  const APP_IDS = Object.keys(APP), FILE_IDS = Object.keys(FILE), ALL_IDS = [...SHORTCUT_IDS, ...APP_IDS, ...FILE_IDS], cmdOf = (id) => COMMANDS[id] || APP[id] || FILE[id];
+  /* Keys for a day. They only work while a day is open, and each one presses the matching key on the day toolbar. */
+  const dayOpen = () => $('cdayPage').classList.contains('show');
+  const pressDay = (v) => () => { if (dayOpen()) $('cdTools').querySelector(`[data-cdv="${v}"]`)?.click(); };
+  const DAY = {
+    dthought: { label: 'Thought',  def: { code: 'KeyJ', mod: 'alt' }, v: 'jot',   run: pressDay('jot') },
+    dlist:    { label: 'Daylist',  def: { code: 'KeyK', mod: 'alt' }, v: 'check', run: pressDay('check') },
+    dagenda:  { label: 'Agenda',   def: { code: 'KeyG', mod: 'alt' }, v: 'event', run: pressDay('event') },
+    dmood:    { label: 'Mood',     def: { code: 'KeyM', mod: 'alt' }, v: 'mood',  run: pressDay('mood') },
+    dtag:     { label: 'Tag',      def: { code: 'KeyH', mod: 'alt' }, v: 'tag',   run: pressDay('tag') },
+    dglance:  { label: 'Glance',   def: { code: 'KeyQ', mod: 'alt' }, v: 'cal',   run: pressDay('cal') }
+  };
+  const APP_IDS = Object.keys(APP), FILE_IDS = Object.keys(FILE), DAY_IDS = Object.keys(DAY), ALL_IDS = [...SHORTCUT_IDS, ...APP_IDS, ...FILE_IDS, ...DAY_IDS], cmdOf = (id) => COMMANDS[id] || APP[id] || FILE[id] || DAY[id];
 
   function renderEditorTools() { const n = activeNote(); if (n?.kind === 'dlist' || isCustomKind(n?.kind)) { const a = toolsFor(n); if (a) enforceKind(Quill.sources.API, a); } syncTools(); }
   function syncTools() {
@@ -2306,11 +2271,12 @@ ${Nn(this.code(t,r))}
   const say = (t) => { $('kmsg').textContent = t || ''; };
   const keyText = (id) => shortcutText(shortcutFor(id)).replace(/ \+ /g, '+');
   function paintKeys() { $('krows').querySelectorAll('[data-rec]').forEach((i) => { i.value = recording === i.dataset.rec ? '' : keyText(i.dataset.rec); }); }
-  /* The shortcut list is in three groups: Common keys work in Notes and in Files, the others only in their own tab. */
+  /* The shortcut list is in four groups: Common keys work in Notes, Files and Days, the others only in their own tab. */
   const SC_GROUPS = [
-    ['Common', ['newnote', 'sharepdf']],
-    ['Notes', ['heading', 'bold', 'kind']],
-    ['Files', ['fattach']]
+    ['Common', ['newnote', 'sharepdf', 'right', 'typewriter', 'delete']],
+    ['Notes', ['plain', 'heading', 'bold', 'kind', 'pagebreak']],
+    ['Files', ['fattach', 'fcontext', 'fsort']],
+    ['Days', ['caltoday', 'dthought', 'dlist', 'dagenda', 'dmood', 'dtag', 'dglance']]
   ];
   function renderDialog() {
     const row = (id) => `<label class="krow"><span>${esc(cmdOf(id).label)}</span><input class="kbtn" type="text" inputmode="none" placeholder="Type keys" data-rec="${id}" autocomplete="off" aria-label="Shortcut for ${esc(cmdOf(id).label)}"></label>`;
@@ -3095,7 +3061,7 @@ ${Nn(this.code(t,r))}
   function dropEmpty() { const r = state.days[dv.key]; if (cal.day && r && !dayHas(r) && !r.updated) { delete state.days[dv.key]; store.saveSoon(); } }   // a day you opened and left blank never joins the list
   function closeDayUi() { dropEmpty(); cal.last = dv.key; cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
   const closeDay = () => closeScreen('cd');
-  bindEmpty($('alist'), { clear: () => { aq.q = ''; aq.tag = ''; $('aSearch').value = ''; renderAll(); }, tag: () => { aq.q = ''; aq.tag = ''; $('aSearch').value = ''; renderAll(); } });
+  bindEmpty($('alist'), { clear: () => { aq.q = ''; aq.tag = ''; aq.col = ''; $('aSearch').value = ''; renderAll(); }, tag: () => { aq.q = ''; aq.tag = ''; aq.col = ''; $('aSearch').value = ''; renderAll(); } });
   bindEmpty($('cdays'), { new: () => { cal.next = ''; openPicker(); }, clear: () => { cal.q = ''; $('cSearch').value = ''; renderCal(); }, tag: () => { cTag = ''; renderCal(); } });
   bindEmpty($('flist'), { new: () => openPage(), clear: () => { fq = ''; $('fSearch').value = ''; renderFiles(); }, tag: () => { fColor = ''; fTag = ''; renderFiles(); } });
   bindEmpty(el.list, { new: () => newNote(), clear: () => clearSearch(), tag: () => { ui.color = ''; ui.tag = ''; renderWords(); renderTags(); renderStats(); renderList(); } });
@@ -3240,7 +3206,7 @@ ${Nn(this.code(t,r))}
   }, true);
 
   /* All: notes, files and days in one list, newest first, with one search box and one tag bar. */
-  const aq = { q: '', tag: '' };
+  const aq = { q: '', tag: '', col: '', colOpen: false };
   function allItems() {
     const out = [];
     for (const n of state.notes) out.push({ kind: 'note', id: n.id, t: n.updated || n.created || 0, c: n.created, title: n.title.trim() || untitled(n), snip: snippet(n), text: `${n.title}\n${info(n).text}`, tags: tagsOf(n), color: n.color, av: (n.title.trim().charAt(0) || 'N').toUpperCase(), label: 'Note' });
@@ -3255,15 +3221,28 @@ ${Nn(this.code(t,r))}
     }
     return out.sort((a, b) => b.t - a.t);
   }
+  function paintAllColours(items) {     // the colour wheel and dots, the same as in the other tabs
+    $('aSearchRow').dataset.colours = aq.colOpen ? 'open' : 'closed';
+    $('acBtn').setAttribute('aria-expanded', String(!!aq.colOpen));
+    $('acBtn').setAttribute('aria-label', aq.colOpen ? 'Close colours' : aq.col ? `Colour filter: ${COLOR_NAME[aq.col]}` : 'Filter by colour');
+    let pal = ''; try { pal = PALETTE.replace(/cring/g, 'aring'); } catch (e) {}
+    const html = aq.col ? `<span class="cdot" style="--c:var(--${aq.col})"></span>` : pal;
+    if ($('acBtn')._h !== html) { $('acBtn').innerHTML = html; $('acBtn')._h = html; }
+    const have = new Set(items.map((x) => x.color));
+    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-atag="${c}"${have.has(c) || aq.col === c ? '' : ' aria-disabled="true"'} aria-pressed="${aq.col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
+    if ($('atags')._h !== ch) { $('atags').innerHTML = ch; $('atags')._h = ch; }
+  }
+  $('acBtn').addEventListener('click', () => { aq.colOpen = !aq.colOpen; renderAll(); });
+  $('atags').addEventListener('click', (e) => { const b = e.target.closest('[data-atag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; aq.col = aq.col === b.dataset.atag ? '' : b.dataset.atag; renderAll(); });
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (aq.tag && !tags.includes(aq.tag)) aq.tag = '';
     paintWords('awords', 'aword', tags, aq.tag);
-    $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder);
+    $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder); paintAllColours(items);
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
-    const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
-    if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), tag: aq.tag, any: false }); return; }
+    const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
+    if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), tag: aq.tag || aq.col, any: false }); return; }
     syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: `<span class="cal-av" aria-hidden="true">${esc(x.av)}</span>` }) })));
   }
   $('alist').addEventListener('click', (e) => {
@@ -3274,6 +3253,50 @@ ${Nn(this.code(t,r))}
   });
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   $('awords').addEventListener('click', (e) => { const b = e.target.closest('[data-aword]'); if (!b) return; aq.tag = aq.tag === b.dataset.aword ? '' : b.dataset.aword; renderAll(); });
+
+  /* ===== Pull down to refresh: Notes, Files, Days and All. With Sync on it syncs; otherwise it reloads the list. ===== */
+  const REFRESH_SVG = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>';
+  let refreshing = false;
+  async function refreshNow() {
+    const t = $('app').dataset.tab;
+    const paint = () => { if (t === 'files') renderFiles(); else if (t === 'calendar') renderCal(); else if (t === 'food') renderAll(); else renderList(); };
+    const t0 = Date.now();
+    if (sync.cfg) { try { await runSync(); } catch (e) { /* the sync status shows the error */ } }
+    paint();
+    const wait = 600 - (Date.now() - t0); if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  }
+  ['list', 'flist', 'cdays', 'alist'].forEach((id) => {
+    const ul = $(id), bar = document.createElement('div');
+    bar.className = 'ptr'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = REFRESH_SVG; document.body.append(bar);
+    const MAX = 72, GO = 56;
+    let y0 = 0, x0 = 0, pull = 0, on = false, cx = 0, from = 0, rest = 0;
+    const set = (h, busy) => {      // h = how far down the button has come, 0 to MAX
+      const p = Math.min(1, h / GO);
+      bar.style.setProperty('--x', `${cx - 20}px`); bar.style.setProperty('--y', `${from + (rest - from) * (h / GO)}px`);   // it comes down from the top of the app and rests just under the header
+      bar.style.setProperty('--p', p); bar.style.setProperty('--s', busy ? 1 : 0.6 + 0.4 * p); bar.style.opacity = busy ? 1 : p;
+      if (h >= GO) bar.setAttribute('data-ready', ''); else bar.removeAttribute('data-ready');
+    };
+    ul.addEventListener('touchstart', (e) => {
+      if (refreshing || e.touches.length !== 1 || ul.scrollTop > 0) { on = false; return; }
+      const r = ul.getBoundingClientRect(), a = $('app').getBoundingClientRect(), hd = document.querySelector('.topbar').getBoundingClientRect(); cx = r.left + r.width / 2; from = a.top - 44; rest = hd.bottom + 8;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; pull = 0; on = true; bar.removeAttribute('data-settle');
+    }, { passive: true });
+    ul.addEventListener('touchmove', (e) => {
+      if (!on) return;
+      const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+      if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) { if (pull) { pull = 0; set(0); } if (dy <= 0) on = false; return; }
+      if (ul.scrollTop > 0) { on = false; set(0); return; }
+      if (e.cancelable) e.preventDefault();
+      pull = Math.min(MAX, dy * 0.5); set(pull);
+    }, { passive: false });
+    const end = async () => {
+      if (!on) return; on = false;
+      if (pull < GO) { if (pull) { bar.setAttribute('data-settle', ''); set(0); } pull = 0; return; }
+      refreshing = true; bar.setAttribute('data-settle', ''); bar.setAttribute('data-busy', ''); set(GO, true);
+      try { await refreshNow(); } finally { bar.removeAttribute('data-busy'); set(0); pull = 0; setTimeout(() => { refreshing = false; bar.removeAttribute('data-settle'); }, 320); }
+    };
+    ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
+  });
   function setTab(t) {
     setCompact(false);
     if (t !== 'notes' && ui.activeId) dropBlank(ui.activeId);
@@ -3979,6 +4002,8 @@ ${Nn(this.code(t,r))}
     const mod = modOf(e); if (!mod || settings.shortcutsPaused) return;
     const id = APP_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
     if (id) { e.preventDefault(); APP[id].run(); return; }
+    const did = dayOpen() && DAY_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
+    if (did) { e.preventDefault(); DAY[did].run(); return; }
     if (!pg) return;                                                                          // the rest work only while a file page is open
     const fid = FILE_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
     if (fid) { e.preventDefault(); FILE[fid].run(); return; }
