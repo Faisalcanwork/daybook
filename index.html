@@ -132,6 +132,12 @@
   --spring: cubic-bezier(0.34, 1.5, 0.5, 1);   /* things that pop in, press and settle: a small overshoot, like iOS */
   --glide: cubic-bezier(0.22, 1, 0.36, 1);   /* whole screens: a long soft stop, no overshoot */
   --t-fast: 120ms; --t-base: 200ms; --t-slow: 280ms;
+  /* The motion set: every animation in the app is one of these. Change a number here and the whole app follows (the script reads these too).
+       press = a button sinks and springs back   pop = something appears or resizes with a small overshoot
+       slide = a whole screen comes or goes      move = something changes place or size      exit = something leaves */
+  --ease-in: cubic-bezier(0.4, 0, 0.7, 0.2);
+  --m-press: 380ms; --m-pop: 400ms; --m-slide: 360ms; --m-move: 280ms; --m-exit: 200ms;
+  --mo-press: var(--m-press) var(--spring); --pop: var(--m-pop) var(--spring); --slide: var(--m-slide) var(--glide); --move: var(--m-move) var(--ease);
   --press: rgba(255, 255, 255, 0.11);
   --bg: #080B12;
   --panel: #111723;
@@ -233,7 +239,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .searchrow[data-colours="open"] .cpill { flex: 1 1 0; }
 .searchrow[data-colours="open"] .ctags { display: flex; animation: fade var(--t-base) var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
-  .searchbox, .cpill { transition: flex .3s var(--ease); }
+  .searchbox, .cpill { transition: flex var(--move); }
 }
 .searchbox { position: relative; display: flex; align-items: center; min-width: 0; }
 .searchbox > svg { position: absolute; left: 10px; width: 20px; height: 20px; color: var(--grey); pointer-events: none; transition: color var(--t-fast) var(--ease); }
@@ -247,7 +253,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .search-clear:hover { color: var(--ink); }
 
 /* Folder tabs: plain text with a blue underline on the open one, and a small count badge. */
-.tag { flex: none; width: 26px; height: 26px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--c); cursor: pointer; transition: transform .12s, opacity .12s; }
+.tag { flex: none; width: 26px; height: 26px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--c); cursor: pointer; transition: transform var(--t-fast), opacity var(--t-fast); }
 /* A colour that cannot be used (a day's colour in its menu, or a colour no item has) stays in full colour; while you hover or press it, a × shows. */
 .tag.none, .sw[aria-disabled="true"] { position: relative; cursor: not-allowed; }
 .tag.none::before, .sw[aria-disabled="true"]::before { content: ""; position: absolute; inset: 0; border: 0; margin: 0; width: auto; height: auto; transform: none; background: var(--bg); opacity: 0; transition: opacity var(--t-fast) var(--ease); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z%22/%3E%3C/svg%3E") center / 70% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z%22/%3E%3C/svg%3E") center / 70% no-repeat; mix-blend-mode: normal; pointer-events: none; }
@@ -269,7 +275,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   color: var(--ink-2); font-size: 0.875rem; font-weight: 600; transition: color var(--t-fast) var(--ease);
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.folder::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--blue); transform: scaleX(0.4); opacity: 0; transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease); }   /* the bar under the chosen tab grows from the middle */
+.folder::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--blue); transform: scaleX(0.4); opacity: 0; transition: transform var(--m-move) var(--ease), opacity var(--t-fast) var(--ease); }   /* the bar under the chosen tab grows from the middle */
 
 .folder:hover { color: var(--ink); }
 .folder[aria-selected="true"] { color: var(--blue); }
@@ -287,7 +293,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .list { contain: layout style; flex: 1; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 64px; }
 /* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
 .ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
-.ptr[data-settle] { transition: transform var(--t-med) var(--spring), opacity var(--t-fast) var(--ease); }
+.ptr[data-settle] { transition: transform var(--pop), opacity var(--t-fast) var(--ease); }
 .ptr svg { width: 22px; height: 22px; transform: rotate(calc(var(--p, 0) * 270deg)); }
 .ptr[data-ready] { color: var(--blue); }
 .ptr[data-busy] { color: var(--blue); }
@@ -335,7 +341,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 }
 .dock { flex: none; display: flex; justify-content: center; padding: 8px 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
 .dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform 380ms var(--spring); }
+.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press); }
 .dock-i svg { flex: none; width: 22px; height: 22px; }
 .dock-i span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 .dock-i:active { transform: scale(0.96); }
@@ -344,16 +350,16 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .dock-in { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dock-i { position: relative; z-index: 1; }
 .dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
-.dock-pill.glide { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1), height 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dock-pill.glide { transition: transform var(--slide), width var(--slide), height var(--slide); }
 @media (prefers-reduced-motion: reduce) { .dock-pill.glide { transition: none; } }
 .dock-in[data-drag] .dock-i { transform: none; color: var(--grey); }   /* while you slide, only the highlight moves; nothing looks chosen until you let go */
 .dock-in[data-drag] .dock-i[aria-current="page"] { color: var(--blue); }
 /* Phone: the bar shrinks to a small icon-only pill while you scroll down and grows back when you scroll up. */
 @media (max-width: 900px) {
-  .dock { transition: padding 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
-  .dock-in { transition: width 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
-  .dock-i { transition: background-color .2s, color .2s, border-color .2s, transform 380ms var(--spring), height 460ms cubic-bezier(0.34, 1.3, 0.5, 1), gap 460ms; }
-  .dock-i span { max-height: 1.2em; transition: opacity 200ms, max-height 460ms cubic-bezier(0.34, 1.3, 0.5, 1); }
+  .dock { transition: padding var(--pop); }
+  .dock-in { transition: width var(--pop); }
+  .dock-i { transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press), height var(--pop), gap var(--pop); }
+  .dock-i span { max-height: 1.2em; transition: opacity var(--t-base), max-height var(--pop); }
   .dock[data-compact="1"] { padding-top: 4px; padding-bottom: 6px; }
   .dock[data-compact="1"] .dock-in { width: 248px; }
   .dock[data-compact="1"] .dock-i { height: 40px; gap: 0; }
@@ -366,10 +372,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fblank { display: none; }
 @media (min-width: 901px) {
   .files { position: relative; }
-  .files-head, #flist, #fstats, .files > .anchor, .cal-head, #cdays, #calStats, .cal > .anchor { width: 300px; flex: none; }
-  #flist, #cdays { flex: 1 1 auto; border-right: 1px solid var(--line); }
+  .files-head, .files > .list, .files > .stats, .files > .anchor, .cal-head, .cal > .list, .cal > .stats, .cal > .anchor { width: 300px; flex: none; }
+  .files > .list, .cal > .list { flex: 1 1 auto; border-right: 1px solid var(--line); }
   .files-head, .cal-head { border-right: 1px solid var(--line); }
-  #fstats, #calStats { border-right: 1px solid var(--line); }
+  .files > .stats, .cal > .stats { border-right: 1px solid var(--line); }
   .cal .folder-bar { width: 300px; border-right: 1px solid var(--line); }
   .cal #cdayPage, .cal #cPicker { inset: 0 0 0 300px; z-index: 6; }
   .fblank { display: grid; place-items: center; position: absolute; left: 300px; right: 0; top: 0; bottom: 0; color: var(--ink-2); font-size: 0.875rem; background: var(--surface); }
@@ -387,15 +393,14 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* Files tab: its own list and viewer, kept on this device only. */
 .files { flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="files"] .files { display: flex; }
-.app[data-tab="files"] .panes, .app[data-tab="files"] #newNote, .app[data-tab="files"] #cont, .app:not([data-tab="files"]) #addFile, .app:not([data-tab="files"]) #fcont { display: none; }
+/* Each tab's section (.panes, .files, .cal, .food) is hidden unless it is the open tab, and its buttons live inside it, so they go with it. */
+.app:is([data-tab="files"], [data-tab="calendar"], [data-tab="food"]) .panes { display: none; }
 /* Calendar tab: years are the folders, months are the list (same rows as Notes and Files). */
 .cal { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="calendar"] .cal { display: flex; }
-.app[data-tab="calendar"] .panes, .app[data-tab="calendar"] .files, .app[data-tab="calendar"] #newNote, .app[data-tab="calendar"] #cont, .app[data-tab="calendar"] #addFile, .app[data-tab="calendar"] #fcont { display: none; }
 /* All tab: notes, files and days in one list. */
 .food { flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="food"] .food { display: flex; }
-.app[data-tab="food"] .panes, .app[data-tab="food"] .files, .app[data-tab="food"] .cal, .app[data-tab="food"] #newNote, .app[data-tab="food"] #cont, .app[data-tab="food"] #addFile, .app[data-tab="food"] #fcont { display: none; }
 #cdays { position: relative; }
 #cdays .item { content-visibility: visible; }
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
@@ -506,9 +511,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-foot { flex: none; display: flex; gap: 8px; justify-content: flex-end; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: var(--panel); }
 
 .cal-dayinfo { margin: 0; padding: 24px 20px; color: var(--ink-2); }
-.cal-av[data-cmore], .cal-av[data-amore], #cdIcon { pointer-events: auto; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
-.cal-av[data-cmore]:hover, .cal-av[data-amore]:hover, #cdIcon:hover { filter: brightness(1.15); }
-.cal-av[data-cmore]:focus-visible, .cal-av[data-amore]:focus-visible, #cdIcon:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cal-av[data-profile], #cdIcon { pointer-events: auto; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.cal-av[data-profile]:hover, .cal-av[data-profile]:hover, #cdIcon:hover { filter: brightness(1.15); }
+.cal-av[data-profile]:focus-visible, .cal-av[data-profile]:focus-visible, #cdIcon:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cal-av { position: absolute; left: 12px; top: 8px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); font-size: 0.8125rem; font-weight: 700; pointer-events: none; }
 .folder-arrow:disabled { opacity: 0.3; cursor: default; }
 .folder-arrow:disabled:hover { color: var(--ink-2); }
@@ -631,7 +636,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .menu[data-kind="share"] .sh-chk .mfi { width: 32px; height: 32px; font-size: 0.55rem; }
 .menu[data-kind="share"] .mrow { gap: 6px; padding: 6px 0 0; }
 .menu[data-kind="share"] .mrow .zipping, .menu[data-kind="share"] .mrow .zipping:disabled { position: relative; overflow: hidden; opacity: 1; color: var(--ink); }
-.menu[data-kind="share"] .mrow .zipping::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: color-mix(in srgb, var(--blue) 28%, transparent); transition: width 0.3s var(--ease, ease); }
+.menu[data-kind="share"] .mrow .zipping::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: color-mix(in srgb, var(--blue) 28%, transparent); transition: width var(--move); }
 .menu[data-kind="share"] .mrow .zipping > * { position: relative; }
 .menu[data-kind="share"] .mrow .zipping.done { color: var(--green); }
 .zspin { flex: none; width: 14px; height: 14px; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; border-radius: 50%; animation: zspin 0.7s linear infinite; }
@@ -864,7 +869,7 @@ label.arow { cursor: text; }
 .cf-tools .tool[data-cmd="right"] .i-right { display: none !important; } .cf-tools .tool[data-cmd="right"] .i-left { display: block !important; }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: 0.8125rem; color: var(--ink-2); }
 .switch { flex: none; position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--grey); }
-.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 420ms var(--spring); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform var(--pop); }
 .switch[aria-checked="true"] { background: var(--tc, var(--blue)); }
 .switch[aria-checked="true"]::after { transform: translateX(16px); }
 .kgroup { margin-top: 10px; padding-bottom: 2px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
@@ -931,7 +936,7 @@ label.arow { cursor: text; }
 .gate > svg { width: 112px; height: 112px; }
 .gate-foot { position: absolute; left: 0; right: 0; bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px)); display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-2); font-size: 0.8125rem; }
 .gate-foot b { color: var(--ink); font-weight: 700; }
-.gate.out { opacity: 0; transition: opacity 200ms var(--ease); }
+.gate.out { opacity: 0; transition: opacity var(--m-exit) var(--ease); }
 @media (prefers-reduced-motion: reduce) { .gate.out { transition: none; } }
 .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
 .toast.show { opacity: 1; visibility: visible; }
@@ -940,28 +945,28 @@ label.arow { cursor: text; }
 .toast-act:hover { background: var(--bg); }
 @media (prefers-reduced-motion: no-preference) {
   /* Every control answers a touch the same way: a quick colour change, and a dim while pressed. */
-  .row, .folder, .folder-count, .btn, .tool, .fab, .folder-add, .av-btn, .icon-btn, .mchip, .sw { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease); }
+  .row, .folder, .folder-count, .btn, .tool, .fab, .folder-add, .av-btn, .cal-av[data-profile], .icon-btn, .mchip, .sw { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease); }
   /* One press feedback for everything: whatever you touch gets a little lighter, in its own shape, and fades back. */
   :is(.folder, .icon-btn, .folder-add, .tool, .mchip, .btn, .row):active { box-shadow: inset 0 0 0 999px var(--press); }
   .fab:active { box-shadow: inset 0 0 0 999px var(--press), 0 4px 14px rgba(0, 0, 0, 0.45); }
-  :is(.av-btn, .sw):active { filter: brightness(1.2); }
+  :is(.av-btn, .cal-av[data-profile], .sw):active { filter: brightness(1.2); }
   /* Buttons also sink a little while pressed and spring back (the `scale` property, so it never fights a button's own transform). */
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale 380ms var(--spring); }
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, #pdf, #apShare, #cdShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--mo-press); }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
   :is(.mi, .pill, .mchip, .btn):not(:disabled):active { scale: 0.96; }
   .folder::after { transition: opacity var(--t-base) var(--ease); }
   /* Everything that appears or disappears fades, at the same speed. */
-  .toast { transform: translate(-50%, -14px) scale(0.92); transition: opacity var(--t-base) var(--ease), transform 460ms var(--spring), visibility 0s linear var(--t-base); }
+  .toast { transform: translate(-50%, -14px) scale(0.92); transition: opacity var(--t-base) var(--ease), transform var(--pop), visibility 0s linear var(--t-base); }
   .toast.show { transform: translate(-50%, 0); }
   .toast.show { transition-delay: 0s; }
   .dlg:not([hidden]) { animation: fade var(--t-base) var(--ease); }   /* the dark background fades; the panel itself grows out of the gear (see morphOpen) */
   .dlg.closing { pointer-events: none; }
   /* Screens are the only thing that moves. */
   @media (max-width: 900px) {
-    .editor { transition: transform 360ms var(--glide), visibility 0s linear 360ms; }
-    .app[data-view="editor"] .editor { transition: transform 360ms var(--glide), visibility 0s; }
-    .fview { transition: transform 360ms var(--glide), visibility 0s linear 360ms; }
-    .fview.show { transition: transform 360ms var(--glide), visibility 0s; }
+    .editor { transition: transform var(--slide), visibility 0s linear var(--m-slide); }
+    .app[data-view="editor"] .editor { transition: transform var(--slide), visibility 0s; }
+    .fview { transition: transform var(--slide), visibility 0s linear var(--m-slide); }
+    .fview.show { transition: transform var(--slide), visibility 0s; }
   }
   @keyframes fade { from { opacity: 0; } }
   @keyframes fadeOut { to { opacity: 0; } }
@@ -1066,7 +1071,7 @@ window.tabShell=function(c){
 })();
 </script>
 <section class="listpane" aria-label="Notes">
-      <script>tabShell({"inHead": true, "head": "listhead", "row": "searchRow", "box": "searchBox", "input": "search", "clear": "searchClear", "find": "Search notes", "colours": true, "pill": "cPill", "tags": "tags", "cbtn": "cBtn", "words": "words", "folders": "folders", "folderLabel": "Note folders", "add": "folderAdd", "list": "list", "stats": "stats", "buttons": [{"cls": "fab", "id": "newNote", "label": "New note", "title": "New note (hold or right-click for more)", "menu": true, "icon": "plus"}, {"cls": "cont", "id": "cont", "hidden": true, "icon": "recent"}]})</script>
+      <script>tabShell({"inHead": true, "head": "listhead", "row": "searchRow", "box": "searchBox", "input": "search", "clear": "searchClear", "find": "Search notes", "colours": true, "pill": "cPill", "tags": "tags", "cbtn": "cBtn", "words": "words", "folders": "folders", "folderLabel": "Note folders", "add": "folderAdd", "list": "list", "stats": "stats", "buttons": [{"cls": "fab", "id": "newNote", "label": "New note", "title": "New note (hold or right-click for more)", "menu": true, "icon": "plus"}, {"cls": "cont", "id": "cont", "label": "Last opened note", "title": "Last opened note", "hidden": true, "icon": "recent"}]})</script>
     </section>
 
     <main class="editor" id="editor" aria-label="Note editor">
@@ -1095,13 +1100,13 @@ window.tabShell=function(c){
   </div>
 
   <section class="files" id="files" aria-label="Files">
-    <script>tabShell({"head": "files-head", "row": "fSearchRow", "box": "fSearchBox", "input": "fSearch", "clear": "fSearchClear", "find": "Search files", "colours": true, "pill": "fcPill", "tags": "ftags", "cbtn": "fcBtn", "words": "fwords", "folders": "ffolders", "folderLabel": "File folders", "add": "ffolderAdd", "list": "flist", "stats": "fstats", "buttons": [{"cls": "fab", "id": "addFile", "label": "Attach a file", "title": "Attach a file", "icon": "plus"}, {"cls": "cont", "id": "fcont", "hidden": true, "icon": "recent"}]})</script>
+    <script>tabShell({"head": "files-head", "row": "fSearchRow", "box": "fSearchBox", "input": "fSearch", "clear": "fSearchClear", "find": "Search files", "colours": true, "pill": "fcPill", "tags": "ftags", "cbtn": "fcBtn", "words": "fwords", "folders": "ffolders", "folderLabel": "File folders", "add": "ffolderAdd", "list": "flist", "stats": "fstats", "buttons": [{"cls": "fab", "id": "addFile", "label": "Attach a file", "title": "Attach a file", "icon": "plus"}, {"cls": "cont", "id": "fcont", "label": "Last opened page", "title": "Last opened page", "hidden": true, "icon": "recent"}]})</script>
     <div class="fblank" aria-hidden="true">Open a page to see it here</div>
     <div class="fview" id="apage" role="dialog" aria-label="File page"><script>pageHead({"back": {"id": "apBack", "label": "Back to files", "style": "display:block"}, "av": {"id": "apAvatar", "label": "Page options", "title": "Page options"}, "title": {"id": "apTitle", "ph": "Untitled page", "label": "Page title", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "apSaved", "tab": true}, "share": {"id": "apShare", "title": "Share the attachments"}})</script><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
   </section>
 
   <section class="cal" id="cal" aria-label="Days">
-    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
+    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
     <div class="fblank" aria-hidden="true">Open a day to see it here</div>
     <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><script>pageHead({"back": {"id": "cdBack", "label": "Back to the days"}, "av": {"id": "cdIcon", "cls": "cal-av", "label": "Day options", "title": "Options"}, "title": {"id": "cdTitle", "label": "Date", "x": " readonly"}, "saved": {"id": "cdSaved", "tab": true}, "share": {"id": "cdShare", "title": "Share this day"}})</script><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a thought" title="Add a thought"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a daylist" title="Add a daylist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add an agenda" title="Add an agenda"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a glance" title="Add a glance"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="tag" aria-label="Add a tag" title="Add a tag"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg></button><button class="tool icon" type="button" data-cdv="mood" aria-label="Add a mood" title="Add a mood"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div><div class="ed-foot"><span id="cdCount"></span></div></div>
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
@@ -1212,7 +1217,11 @@ ${Nn(this.code(t,r))}
   const TRASH_SVG = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M261-120q-24.8 0-42.4-17.6Q201-155.2 201-180v-570h-11q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h158q0-13 8.6-21.5 8.6-8.5 21.4-8.5h204q12.8 0 21.4 8.6Q612-822.8 612-810h158q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5h-11v570q0 24.8-17.6 42.4Q723.8-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.6q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm166 0q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6ZM261-750v570-570Z"/></svg>`;
   let toastTimer = 0;
   /* The same speeds and curve as the CSS, for the few things done in script. A changed row gets a soft wash of its own colour that fades out. */
-  const MOTION = { base: 200, slow: 280, wash: 900, ease: 'cubic-bezier(0.2, 0.8, 0.2, 1)', spring: 'cubic-bezier(0.34, 1.5, 0.5, 1)' };
+  /* The script reads the motion set from the CSS, so there is one place to change it. */
+  const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const ms = (n) => parseFloat(cssVar(n)) || 0;
+  const MOTION = { fast: ms('--t-fast'), base: ms('--t-base'), slow: ms('--t-slow'), press: ms('--m-press'), pop: ms('--m-pop'), slide: ms('--m-slide'), move: ms('--m-move'), exit: ms('--m-exit'), wash: 900,
+    ease: cssVar('--ease'), spring: cssVar('--spring'), glide: cssVar('--glide'), out: cssVar('--ease-in') };
   const WASH = [{ backgroundColor: 'color-mix(in srgb, var(--nc) 30%, transparent)' }, { backgroundColor: 'transparent' }];
   /* A short message at the top for every major action, so you always see that something happened. */
   /* Feedback on touch: a buzz (Android phones only: a computer or an iPhone cannot vibrate from a web page) and/or a soft synthesised tick that works
@@ -1907,12 +1916,7 @@ ${Nn(this.code(t,r))}
     $('today').innerHTML = `<span class="date-long">${esc(f('long', 'long'))}</span><span class="date-short">${esc(f('short', 'short'))}</span>`;
   }
 
-  function renderTags() {
-    const have = new Set(state.notes.filter((n) => ui.folder === ALL || n.folders?.includes(ui.folder)).map((n) => n.color));
-    const html = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-tag="${c}"${have.has(c) || ui.color === c ? '' : ' aria-disabled="true"'} aria-pressed="${ui.color === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
-    if ($('tags')._h !== html) { $('tags').innerHTML = html; $('tags')._h = html; }
-    paintColours();
-  }
+  function renderTags() { NF.paint(); }
   const usedTags = () => [...new Set(state.notes.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   function renderWords() {
     const all = usedTags();
@@ -1975,10 +1979,10 @@ ${Nn(this.code(t,r))}
     if (smooth) {
       const lh = ul.clientHeight;
       for (const li of next) {
-        if (fresh.has(li.dataset[key])) { li.animate([{ opacity: 0, transform: 'translateY(12px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: MOTION.spring }); continue; }
+        if (fresh.has(li.dataset[key])) { li.animate([{ opacity: 0, transform: 'translateY(12px) scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.pop, easing: MOTION.spring }); continue; }
         const was = before.get(li.dataset[key]); if (was === undefined) continue;
         const d = was - li.offsetTop;
-        if (d && Math.abs(d) < lh * 1.5) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: MOTION.slow, easing: MOTION.ease });
+        if (d && Math.abs(d) < lh * 1.5) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: MOTION.move, easing: MOTION.ease });
       }
     }
   }
@@ -1995,14 +1999,18 @@ ${Nn(this.code(t,r))}
   const LAST_KEY = 'daybook:last';
   let lastId = null;
   try { lastId = localStorage.getItem(LAST_KEY); } catch { /* blocked */ }
-  function renderCont() {
-    const n = lastId && findNote(lastId), c = $('cont');
-    c.hidden = !n || !!(ui.query || ui.color || ui.tag) || (!phoneMQ.matches && ui.activeId === lastId);
-    if (c.hidden) return;
-    const name = n.title.trim() || untitled(n);
-    c.style.setProperty('--nc', `var(--${n.color})`); c.title = c.ariaLabel = `Continue: ${name}`;
+  /* The round "continue" button: it opens the last note or page you had open, and hides while a search or filter is on. Notes and Files use the same one. */
+  function bindRecent(o) {   // o: { btn, item(), hide(), name(item), color(item), open(item) }; returns the function that paints it
+    const btn = $(o.btn);
+    btn.addEventListener('click', () => { const it = o.item(); if (it) o.open(it); });
+    return () => {
+      const it = o.item(); btn.hidden = !it || o.hide(); if (btn.hidden) return;
+      btn.style.setProperty('--nc', `var(--${o.color(it)})`); btn.title = btn.ariaLabel = `Continue: ${o.name(it)}`;
+    };
   }
-  $('cont').addEventListener('click', () => { if (lastId && findNote(lastId)) openNote(lastId); });
+  const paintCont = bindRecent({ btn: 'cont', item: () => lastId && findNote(lastId), hide: () => !!(ui.query || ui.color || ui.tag) || (!phoneMQ.matches && ui.activeId === lastId),
+    name: (n) => n.title.trim() || untitled(n), color: (n) => n.color, open: (n) => openNote(n.id) });
+  function renderCont() { paintCont(); }
   function renderList() {
     renderCont();
     const notes = visibleNotes();
@@ -2017,7 +2025,7 @@ ${Nn(this.code(t,r))}
       const i = info(n), name = n.title || untitled(n);
       return { id: n.id, html: listRow({ key: 'nid', id: n.id, color: n.color, current: n.id === ui.activeId, rowAttr: `data-id="${n.id}"`, title: esc(name), time: rowTime(n), where: ui.folder === ALL && n.folders ? n.folders.map(folderLabel).join(', ') : '', snip: snippet(n),
         badge: i.total ? `<span class="badge${i.done === i.total ? ' done' : ''}" title="${i.done} of ${i.total} tasks done">${i.done}/${i.total}</span>` : '', pinned: n.pinned,
-        more: `<button class="av-btn" type="button" data-more="${n.id}" aria-label="Options for ${esc(name)}" title="Options">${avatar(n, 48)}</button>` }) };
+        more: profileBtn('note', n.id, name, 'av-btn', avatar(n, 48)) }) };
     }), (id, li) => { if (ui.pulse === id && motionOK()) { ui.pulse = null; requestAnimationFrame(() => li.animate(WASH, { duration: MOTION.wash, easing: MOTION.ease })); } });
   }
 
@@ -2138,6 +2146,35 @@ ${Nn(this.code(t,r))}
     const body = sc.body(); if (body && motionOK()) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
   }
   function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); returnToAll(kind); dropLayer(kind); }
+
+  /* Swipe back: on a phone, drag a note or file view from the left quarter of the screen and the page follows your finger.
+     Let go past a third of the width (or with a quick flick) and it slides the rest of the way out to the list; otherwise it springs back. */
+  function swipeBack(kind, panel) {
+    let t0 = null, dx = 0, lock = '';
+    const shown = () => (kind === 'ed' ? el.app.dataset.view === 'editor' : panel.classList.contains('show'));
+    panel.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      if (e.touches.length !== 1 || !phoneMQ.matches || !shown() || t.clientX > Math.max(60, panel.offsetWidth * 0.25)) { t0 = null; return; }
+      t0 = { x: t.clientX, y: t.clientY, at: Date.now() }; dx = 0; lock = '';
+    }, { passive: true });
+    panel.addEventListener('touchmove', (e) => {
+      if (!t0) return;
+      const t = e.touches[0], mx = t.clientX - t0.x, my = t.clientY - t0.y;
+      if (!lock) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; lock = Math.abs(mx) > Math.abs(my) && mx > 0 ? 'x' : 'y'; if (lock === 'x') panel.style.transition = 'none'; }
+      if (lock !== 'x') return;
+      e.preventDefault(); dx = Math.max(0, mx); panel.style.transform = `translateX(${dx}px)`;
+    }, { passive: false });
+    const end = () => {
+      if (!t0) return;
+      const go = lock === 'x' && (dx > panel.offsetWidth / 3 || dx / Math.max(1, Date.now() - t0.at) > 0.5);
+      const moved = lock === 'x'; t0 = null; lock = '';
+      if (!moved) return;
+      panel.style.transition = ''; panel.style.transform = '';
+      if (go) { closeScreen(kind); }
+    };
+    panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
+  }
+  swipeBack('ed', el.editor); swipeBack('fv', $('fview'));
   /* A note, file page or day that you opened from the All tab goes back to All when you close it (on the phone). */
   let fromAll = false;
   function returnToAll(kind) { if (fromAll && phoneMQ.matches && (kind === 'ed' || kind === 'pg' || kind === 'cd')) setTab('food'); }
@@ -2304,9 +2341,9 @@ ${Nn(this.code(t,r))}
   /* Settings rises up from the bottom edge to open and drops back down to close; the dimmed backdrop fades in and out. */
   function revealUp(box, open, done) {
     const panel = box.querySelector('.dlg-panel'), dist = Math.max(120, innerHeight - panel.getBoundingClientRect().top);
-    const move = [{ transform: `translateY(${dist}px)` }, { transform: 'none' }], t = { duration: 360, easing: MOTION.ease, fill: 'both' };
+    const move = [{ transform: `translateY(${dist}px)` }, { transform: 'none' }], t = { duration: MOTION.slide, easing: MOTION.glide, fill: 'both' };
     if (!motionOK()) { done?.(); return; }
-    const fade = box.animate(open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'both' });
+    const fade = box.animate(open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: MOTION.base, easing: MOTION.ease, fill: 'both' });
     const a = panel.animate(open ? move : [...move].reverse(), t);
     a.onfinish = () => { done?.(); a.cancel(); fade.cancel(); };
   }
@@ -2463,6 +2500,12 @@ ${Nn(this.code(t,r))}
 
   /* The one way to open a note, file or day profile menu: from a list row or from the page's own avatar. */
   function openProfile(kind, id, el) { const r = el.getBoundingClientRect(); openMenu(kind, id, r.left, r.bottom + 6, el); }
+  /* The avatar button on every list row (note, file page, day; also in All): one look of markup, one tap that opens that item's menu. */
+  const profileBtn = (kind, id, label, cls, inner) => `<button class="${cls}" type="button" data-profile="${kind}:${esc(id)}" aria-label="Options for ${esc(label)}" title="Options">${inner}</button>`;
+  ['list', 'flist', 'cdays', 'alist'].forEach((lid) => $(lid).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-profile]'); if (!b) return;
+    e.stopImmediatePropagation(); const [kind, ...rest] = b.dataset.profile.split(':'); openProfile(kind, rest.join(':'), b);
+  }, true));
 
   function setNoteColor(n, c) {
     if (n.color === c) return;
@@ -2495,13 +2538,13 @@ ${Nn(this.code(t,r))}
     panel.style.transformOrigin = st.o;
     if (hide && from && from.isConnected) { from.classList.add('morphed'); st.from = from; }
     // a button that turns into its menu shows as that button first (full opacity), waits a beat while its colour changes, then grows
-    st.anim = panel.animate([{ transform: `scale(${s})`, opacity: hide ? 1 : 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, delay: hide ? 170 : 0, fill: 'backwards', easing: MOTION.spring });
+    st.anim = panel.animate([{ transform: `scale(${s})`, opacity: hide ? 1 : 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: MOTION.pop, delay: hide ? 170 : 0, fill: 'backwards', easing: MOTION.spring });
     st.anim.onfinish = () => { st.anim = null; };
   }
   function morphClose(st, panel, done) {
     if (!motionOK() || !panel.animate) { morphReset(st, panel); done(); return; }
     if (st.anim) st.anim.cancel();
-    const a = panel.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `scale(${st.s})`, opacity: 0 }], { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.7, 0.2)', fill: 'forwards' });
+    const a = panel.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `scale(${st.s})`, opacity: 0 }], { duration: MOTION.exit, easing: MOTION.out, fill: 'forwards' });
     st.anim = a; let ended = false;
     const end = () => { if (ended) return; ended = true; if (st.anim === a) { st.anim = null; a.cancel(); } done(); morphReset(st, panel); };
     a.onfinish = end; setTimeout(end, 320);   // a safety net: it always ends, even if the browser skips the animation
@@ -2512,7 +2555,7 @@ ${Nn(this.code(t,r))}
     panel.style.transformOrigin = 'bottom right';
     if (!motionOK() || !panel.animate) { done?.(); return; }
     const k = [{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
-    const a = panel.animate(opening ? k : [...k].reverse(), { duration: opening ? 220 : 150, easing: 'ease-out', fill: opening ? 'none' : 'forwards' });
+    const a = panel.animate(opening ? k : [...k].reverse(), { duration: opening ? MOTION.base : MOTION.fast, easing: opening ? MOTION.ease : MOTION.out, fill: opening ? 'none' : 'forwards' });
     panel._shift.push(a);
     a.onfinish = () => { done?.(); a.cancel(); panel._shift = []; };
     if (!opening) setTimeout(() => { if (panel._shift.includes(a)) a.onfinish?.(); }, 270);   // a safety net: it always ends
@@ -2658,22 +2701,12 @@ ${Nn(this.code(t,r))}
   const fsSave = () => { try { localStorage.setItem(FF_KEY, JSON.stringify(fs)); } catch (e) {} };
   let fFolder = ALL, fRenaming = null, fColor = '', fTag = '', fColOpen = false;
   const fTags = (f) => { const t = new Set(hashtags(f.title || f.name || '')); (f.items || []).forEach((i) => hashtags(i.comment || '').forEach((x) => t.add(x))); return [...t]; };   // #tags in a page's title and context
-  function paintFColours() {
-    $('fSearchRow').dataset.colours = fColOpen ? 'open' : 'closed';
-    $('fcBtn').setAttribute('aria-expanded', String(fColOpen));
-    $('fcBtn').setAttribute('aria-label', fColOpen ? 'Close colours' : fColor ? `Colour filter: ${COLOR_NAME[fColor]}` : 'Filter by colour');
-    let pal = ''; try { pal = PALETTE.replace(/cring/g, 'fcring'); } catch (e) {}        // its own gradient id: the notes one hides with the notes tab
-    const html = fColor ? `<span class="cdot" style="--c:var(--${fColor})"></span>` : pal;
-    if ($('fcBtn')._h !== html) { $('fcBtn').innerHTML = html; $('fcBtn')._h = html; }
-  }
+  const paintFColours = () => FF.paint();
   function renderFStats(inFolder) {   // the same overview strip as notes: new, edited, last 7 days, attachments, size
     paintInfoBar('fstats', inFolder.map((f) => ({ created: f.created || f.added, edited: f.edited || f.added })), [[inFolder.reduce((a, f) => a + f.items.length, 0), 'Files'], [fsize(inFolder.reduce((a, f) => a + (f.size || 0), 0)), 'Size']]);
   }
   function renderFFilters(inFolder) {
-    const have = new Set(inFolder.filter((f) => f.kind === 'page').map((f) => f.color));
-    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ftag="${c}"${have.has(c) || fColor === c ? '' : ' aria-disabled="true"'} aria-pressed="${fColor === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
-    const ft = $('ftags'); if (ft._h !== ch) { ft.innerHTML = ch; ft._h = ch; }
-    paintFColours();
+    FF.paint(new Set(inFolder.filter((f) => f.kind === 'page').map((f) => f.color)));
     const all = [...new Set(files.flatMap(fTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (fTag && !all.includes(fTag)) fTag = '';
     paintWords('fwords', 'fword', all, fTag);
@@ -2704,7 +2737,7 @@ ${Nn(this.code(t,r))}
         return { id: f.id, html: listRow({ key: 'fid', id: f.id, color: f.color, current: pg ? pg.id === f.id : f.id === pgLast, rowAttr: `data-fid="${f.id}"`, title: esc(name), time: rowTime({ updated: f.edited || f.added }),
           where: fFolder === ALL && f.folders ? f.folders.map(ffLabel).filter(Boolean).join(', ') : '', snip: f.items.length ? f.items.map((i) => i.name).join(', ') : 'No files yet',
           badge: f.items.length ? `<span class="badge" title="${f.items.length} attached">${f.items.length}</span>` : '', pinned: f.pinned,
-          more: `<button class="av-btn" type="button" data-fmore="${f.id}" aria-label="Options for ${esc(name)}" title="Options">${avatar({ title: name, color: f.color }, 48)}</button>` }) };
+          more: profileBtn('page', f.id, name, 'av-btn', avatar({ title: name, color: f.color }, 48)) }) };
       }));
     }
     renderFStats(inFolder);
@@ -2722,6 +2755,8 @@ ${Nn(this.code(t,r))}
 
   /* One folder bar for Notes, Files and Days. The tabs, new, rename, tap, double tap, keys and the hold menu all come from here;
      each tab only says where its folders live and what to redraw. */
+  const noop = () => {};
+  const FIXED_BAR = { cur: () => ALL, setCur: noop, ren: () => null, setRen: noop, all: () => 'All', setAll: noop, list: () => [], save: noop, ids: () => [], make: () => ({}), redraw: noop, pick: noop, shown: noop, settled: noop, remove: noop };
   const FB = {
     folder: { cur: () => ui.folder, setCur: (v) => { ui.folder = v; }, ren: () => ui.renaming, setRen: (v) => { ui.renaming = v; }, all: () => state.allName, setAll: (n) => { state.allName = n; }, list: () => state.folders, save: () => store.save(),
       total: () => state.notes.length, ids: () => state.notes.map((n) => n.folders || []), make: () => ({ id: uid(), name: 'New folder', updated: Date.now() }),
@@ -2729,7 +2764,7 @@ ${Nn(this.code(t,r))}
     ffolder: { cur: () => fFolder, setCur: (v) => { fFolder = v; }, ren: () => fRenaming, setRen: (v) => { fRenaming = v; }, all: () => fs.all, setAll: (n) => { fs.all = n; }, list: () => fs.folders, save: () => fsSave(),
       total: () => files.length, ids: () => files.map((f) => f.folders || []), make: () => ({ id: uid(), name: 'New folder' }),
       redraw: () => renderFFolders(), pick: (id) => { fFolder = id; renderFiles(); }, shown: () => renderFiles(), settled: () => renderFiles(), remove: (id) => deleteFFolder(id) },
-    afolder: { cur: () => ALL, setCur() {}, ren: () => null, setRen() {}, all: () => 'All', setAll() {}, list: () => [], save() {}, total: () => allItems().length, ids: () => [], make: () => ({}), redraw() {}, pick() {}, shown() {}, settled() {}, remove() {} },   // the All tab has one fixed tab
+    afolder: { ...FIXED_BAR, total: () => allItems().length },   // the All tab has one fixed tab
     cfolder: { keys: [], cur: () => cFolder, setCur: (v) => { cFolder = v; }, ren: () => cRenaming, setRen: (v) => { cRenaming = v; }, all: () => cfs.all, setAll: (n) => { cfs.all = n; }, list: () => cfs.folders, save: () => cfSave(),
       total: () => FB.cfolder.keys.length, ids: () => FB.cfolder.keys.map((k) => dayFolders(state.days[k])), make: () => ({ id: uid(), name: 'New folder' }),
       redraw: () => renderCal(), pick: (id) => { cFolder = id; renderCal(); }, shown: () => renderCal(), settled: () => renderCal(), remove: (id) => deleteCFolder(id) },
@@ -2780,13 +2815,21 @@ ${Nn(this.code(t,r))}
       : [t.first[0], t.first[1], t.first[2] ? 'new' : '', t.first[2]];
     ul.innerHTML = `<li class="empty-list"><strong>${title}</strong>${text}${action ? `<br><button class="btn solid" type="button" data-empty="${action}">${label}</button>` : ''}</li>`;
   }
-  const bindEmpty = (ul, fns) => ul.addEventListener('click', (e) => { const b = e.target.closest('[data-empty]'); if (b) fns[b.dataset.empty]?.(); });
+  /* The button in an empty list: New makes one, Clear search and Show all reset what hides the items. Each tab says how (query, filters) and how to redraw. */
+  const bindEmpty = (ul, o) => ul.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-empty]'); if (!b) return; const k = b.dataset.empty;
+    if (k === 'new') o.new?.(); else { (k === 'clear' ? o.query : o.filters)(); o.redraw(); }
+  });
   /* The + button: tap makes the default one, hold (or right-click) opens the menu. Same on Notes, Files and Days. */
   function bindPlus(id, kind, tap) {
     $(id).addEventListener('click', () => { if (!swallowPressTap()) tap(); });
     bindMenu($(id), kind, () => kind);
   }
   /* The #tag chips under the search box, same on every tab. */
+  /* Tapping one of your #tags under the search bar: it filters, and tapping it again clears. The same in every tab. */
+  function bindWords(id, attr, get, set, redraw) {
+    $(id).addEventListener('click', (e) => { const b = e.target.closest(`[data-${attr}]`); if (!b) return; set(get() === b.dataset[attr] ? '' : b.dataset[attr]); redraw(); });
+  }
   function paintWords(id, attr, tags, cur) {
     const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
     const box = $(id); if (box._h !== html) { box.innerHTML = html; box._h = html; }
@@ -2833,17 +2876,7 @@ ${Nn(this.code(t,r))}
     $('cnSwitch').setAttribute('aria-checked', String(settings.calWeeks));
     $('calState').textContent = 'Starts ' + cap(settings.calStart);   // the value on the right, like Toolbar and About
   }
-  function paintCalColours() {
-    $('cSearchRow').dataset.colours = cal.colOpen ? 'open' : 'closed';
-    $('ccBtn').setAttribute('aria-expanded', String(cal.colOpen));
-    $('ccBtn').setAttribute('aria-label', cal.colOpen ? 'Close colours' : cal.col ? `Colour filter: ${COLOR_NAME[cal.col]}` : 'Filter by colour');
-    let pal = ''; try { pal = PALETTE.replace(/cring/g, 'ccring'); } catch (e) {}        // its own gradient id, like the Files one
-    const html = cal.col ? `<span class="cdot" style="--c:var(--${cal.col})"></span>` : pal;
-    if ($('ccBtn')._h !== html) { $('ccBtn').innerHTML = html; $('ccBtn')._h = html; }
-    const have = new Set(dayKeys().map((k) => { const { y, m, d } = parseKey(k); return dayCol(k); }));
-    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-ctag="${c}"${have.has(c) || cal.col === c ? '' : ' aria-disabled="true"'} aria-pressed="${cal.col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
-    if ($('ctags')._h !== ch) { $('ctags').innerHTML = ch; $('ctags')._h = ch; }
-  }
+  function paintCalColours() { CF.paint(new Set(dayKeys().map((k) => dayCol(k)))); }
   function renderCFolders(keys) { FB.cfolder.keys = keys; paintFolderBar(FB.cfolder); }
   function deleteCFolder(id) {
     for (const r of Object.values(state.days)) { if ((r.folders || []).includes(id)) { r.folders = r.folders.filter((x) => x !== id); if (!r.folders.length) delete r.folders; r.updated = Date.now(); } }
@@ -2878,10 +2911,10 @@ ${Nn(this.code(t,r))}
         time: [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · '),
         lead: md ? `<span class="row-mood" style="color:var(--${md[1]})" title="${md[0]}">${md[2].replace(/width="28" height="28"/, 'width="18" height="18"')}</span>` : '',
         where: cFolder === ALL && dayFolders(r).length ? dayFolders(r).map(cfLabel).join(', ') : '', snip: r.widgets.some((w) => w.type !== 'tag') ? dayTextPlain(r) : '', pinned: r.pinned,
-        more: `<button class="cal-av" type="button" data-cmore="${k}" aria-label="Options for ${d} ${MONTHS[m]}" title="Options">${name.slice(0, 3)}</button>` }) });
+        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, 'cal-av', name.slice(0, 3)) }) });
     }
     if (entries.length) syncList($('cdays'), 'ckey', entries);
-    else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), tag: cTag, any: all.length });
+    else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), color: cal.col, tag: cTag, any: all.length });
   }
   function renderCal() { paintCalSet(); paintCalColours(); renderDays(); }
   /* A day opens its page: beside the list on PC, sliding in like a note on a phone. */
@@ -3064,10 +3097,10 @@ ${Nn(this.code(t,r))}
   function dropEmpty() { const r = state.days[dv.key]; if (cal.day && r && !dayHas(r) && !r.updated) { delete state.days[dv.key]; store.saveSoon(); } }   // a day you opened and left blank never joins the list
   function closeDayUi() { dropEmpty(); cal.last = dv.key; cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
   const closeDay = () => closeScreen('cd');
-  bindEmpty($('alist'), { clear: () => { aq.q = ''; aq.tag = ''; aq.col = ''; $('aSearch').value = ''; renderAll(); }, tag: () => { aq.q = ''; aq.tag = ''; aq.col = ''; $('aSearch').value = ''; renderAll(); } });
-  bindEmpty($('cdays'), { new: () => { cal.next = ''; openPicker(); }, clear: () => { cal.q = ''; $('cSearch').value = ''; renderCal(); }, tag: () => { cTag = ''; renderCal(); } });
-  bindEmpty($('flist'), { new: () => openPage(), clear: () => { fq = ''; $('fSearch').value = ''; renderFiles(); }, tag: () => { fColor = ''; fTag = ''; renderFiles(); } });
-  bindEmpty(el.list, { new: () => newNote(), clear: () => clearSearch(), tag: () => { ui.color = ''; ui.tag = ''; renderWords(); renderTags(); renderStats(); renderList(); } });
+  bindEmpty($('alist'), { query: () => { aq.q = ''; $('aSearch').value = ''; }, filters: () => { aq.tag = ''; aq.col = ''; }, redraw: () => renderAll() });
+  bindEmpty($('cdays'), { new: () => { cal.next = ''; openPicker(); }, query: () => { cal.q = ''; $('cSearch').value = ''; }, filters: () => { cTag = ''; cal.col = ''; }, redraw: () => renderCal() });
+  bindEmpty($('flist'), { new: () => openPage(), query: () => { fq = ''; $('fSearch').value = ''; }, filters: () => { fColor = ''; fTag = ''; }, redraw: () => renderFiles() });
+  bindEmpty(el.list, { new: () => newNote(), query: () => { ui.query = ''; el.search.value = ''; }, filters: () => { ui.color = ''; ui.tag = ''; }, redraw: () => { renderWords(); renderTags(); renderStats(); renderList(); } });
   $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cdate]'); if (!b) return; const [y, m, d] = b.dataset.cdate.split('-').map(Number); cal.year = y; cal.month = m; openDay(d); });
   $('cdBack').addEventListener('click', closeDay);
   /* + opens the date picker; the clock button opens today; Recent opens the last day you had open. */
@@ -3115,10 +3148,9 @@ ${Nn(this.code(t,r))}
     else { const d = new Date(pk.y, pk.m + dir, 1); if (d.getFullYear() < CAL_MIN || d.getFullYear() > CAL_MAX) return; pk.y = d.getFullYear(); pk.m = d.getMonth(); }
     paintPicker();
   };
-  $('cdays').addEventListener('click', (e) => { const b = e.target.closest('[data-cmore]'); if (!b) return; e.stopPropagation(); openProfile('cday', b.dataset.cmore, b); });
   $('cdIcon').addEventListener('click', (e) => { if (!dv.key) return; dayGet(true); openProfile('cday', dv.key, e.currentTarget); });
   bindMenu($('cdays'), 'cday', (e) => e.target.closest('.item[data-ckey]')?.dataset.ckey);   // hold (or right-click) a day to put it in folders
-  $('cwords').addEventListener('click', (e) => { const b = e.target.closest('[data-cword]'); if (!b) return; cTag = cTag === b.dataset.cword ? '' : b.dataset.cword; renderCal(); });
+  bindWords('cwords', 'cword', () => cTag, (v) => { cTag = v; }, () => renderCal());
   bindFolderBar(FB.cfolder);
   bindPlus('addCal', 'cnew', () => { cal.next = ''; openPicker(); });
   $('calToday').addEventListener('click', goToday);
@@ -3138,8 +3170,8 @@ ${Nn(this.code(t,r))}
     if (last) goDate(+last[1], +last[2], +last[3]); else goToday();
   });
   bindSearch('cSearch', () => cal.q, (v) => { cal.q = v; }, () => renderDays());
-  $('ccBtn').addEventListener('click', () => { cal.colOpen = !cal.colOpen; paintCalColours(); });
-  $('ctags').addEventListener('click', (e) => { const b = e.target.closest('[data-ctag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ cal.col = cal.col === b.dataset.ctag ? '' : b.dataset.ctag; paintCalColours(); renderDays(); });
+  const CF = colourFilter({ row: 'cSearchRow', box: 'cSearchBox', input: 'cSearch', pill: 'ccPill', btn: 'ccBtn', tags: 'ctags', attr: 'data-ctag', ring: 'ccring',
+    get: () => cal.col, set: (c) => { cal.col = c; }, isOpen: () => cal.colOpen, setOpen: (b) => { cal.colOpen = b; }, changed: () => { paintCalColours(); renderDays(); } });
   $('csSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-cs]'); if (!b) return; settings.calStart = b.dataset.cs; store.save(); renderCal(); });
   $('cnSwitch').addEventListener('click', () => { settings.calWeeks = !settings.calWeeks; store.save(); renderCal(); });
   paintCalSet();
@@ -3224,19 +3256,9 @@ ${Nn(this.code(t,r))}
     }
     return out.sort((a, b) => b.t - a.t);
   }
-  function paintAllColours(items) {     // the colour wheel and dots, the same as in the other tabs
-    $('aSearchRow').dataset.colours = aq.colOpen ? 'open' : 'closed';
-    $('acBtn').setAttribute('aria-expanded', String(!!aq.colOpen));
-    $('acBtn').setAttribute('aria-label', aq.colOpen ? 'Close colours' : aq.col ? `Colour filter: ${COLOR_NAME[aq.col]}` : 'Filter by colour');
-    let pal = ''; try { pal = PALETTE.replace(/cring/g, 'aring'); } catch (e) {}
-    const html = aq.col ? `<span class="cdot" style="--c:var(--${aq.col})"></span>` : pal;
-    if ($('acBtn')._h !== html) { $('acBtn').innerHTML = html; $('acBtn')._h = html; }
-    const have = new Set(items.map((x) => x.color));
-    const ch = COLORS.map((c) => `<button type="button" class="tag${have.has(c) ? '' : ' none'}" style="--c:var(--${c})" data-atag="${c}"${have.has(c) || aq.col === c ? '' : ' aria-disabled="true"'} aria-pressed="${aq.col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
-    if ($('atags')._h !== ch) { $('atags').innerHTML = ch; $('atags')._h = ch; }
-  }
-  $('acBtn').addEventListener('click', () => { aq.colOpen = !aq.colOpen; renderAll(); });
-  $('atags').addEventListener('click', (e) => { const b = e.target.closest('[data-atag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; aq.col = aq.col === b.dataset.atag ? '' : b.dataset.atag; renderAll(); });
+  function paintAllColours(items) { AF.paint(new Set(items.map((x) => x.color))); }
+  const AF = colourFilter({ row: 'aSearchRow', box: 'aSearchBox', input: 'aSearch', pill: 'acPill', btn: 'acBtn', tags: 'atags', attr: 'data-atag', ring: 'aring',
+    get: () => aq.col, set: (c) => { aq.col = c; }, isOpen: () => aq.colOpen, setOpen: (b) => { aq.colOpen = b; }, changed: () => renderAll() });
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -3245,12 +3267,10 @@ ${Nn(this.code(t,r))}
     $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder); paintAllColours(items);
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
-    if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), tag: aq.tag || aq.col, any: false }); return; }
-    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: `<button class="cal-av" type="button" data-amore="${x.kind}:${esc(x.id)}" aria-label="Options for ${esc(x.title)}" title="Options">${esc(x.av)}</button>` }) })));
+    if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
+    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
   }
   $('alist').addEventListener('click', (e) => {
-    const mb = e.target.closest('[data-amore]');
-    if (mb) { const [k, ...r] = mb.dataset.amore.split(':'); openProfile({ note: 'note', file: 'page', day: 'cday' }[k], r.join(':'), mb); return; }
     const b = e.target.closest('[data-akind]'); if (!b) return; const id = b.dataset.aid;
     if (b.dataset.akind === 'note') { setTab('notes'); openNote(id); }
     else if (b.dataset.akind === 'file') { setTab('files'); openFile(id); }
@@ -3258,7 +3278,7 @@ ${Nn(this.code(t,r))}
     fromAll = true;
   });
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
-  $('awords').addEventListener('click', (e) => { const b = e.target.closest('[data-aword]'); if (!b) return; aq.tag = aq.tag === b.dataset.aword ? '' : b.dataset.aword; renderAll(); });
+  bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
 
   /* ===== Pull down to refresh: Notes, Files, Days and All. With Sync on it syncs; otherwise it reloads the list. ===== */
   const REFRESH_SVG = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>';
@@ -3421,14 +3441,9 @@ ${Nn(this.code(t,r))}
   const FLAST_KEY = 'daybook:lastfile';
   let fLast = null;
   try { fLast = localStorage.getItem(FLAST_KEY); } catch { /* blocked */ }
-  function renderFCont() {
-    const f = fLast && files.find((x) => x.id === fLast), c = $('fcont');
-    c.hidden = !f || !!(fq || fColor || fTag);
-    if (c.hidden) return;
-    const name = f.kind === 'page' ? pgName(f) : f.name;
-    c.style.setProperty('--nc', `var(--${f.kind === 'page' ? f.color : DEFAULT_COLOR})`); c.title = c.ariaLabel = `Continue: ${name}`;
-  }
-  $('fcont').addEventListener('click', () => { if (fLast) openFile(fLast); });
+  const paintFCont = bindRecent({ btn: 'fcont', item: () => fLast && files.find((x) => x.id === fLast), hide: () => !!(fq || fColor || fTag),
+    name: (f) => f.kind === 'page' ? pgName(f) : f.name, color: (f) => f.kind === 'page' ? f.color : DEFAULT_COLOR, open: (f) => openFile(f.id) });
+  function renderFCont() { paintFCont(); }
   function openFile(id) {
     const f = files.find((x) => x.id === id); if (!f) return;
     fLast = id; try { localStorage.setItem(FLAST_KEY, id); } catch { /* blocked */ } renderFCont();
@@ -3718,14 +3733,11 @@ ${Nn(this.code(t,r))}
   $('apItems').addEventListener('pointercancel', (e) => endSwipe(e, true));
   ['dragover', 'drop'].forEach((ev) => $('apage').addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop') attachToPage([...(e.dataTransfer?.files || [])]); }));
   bindSearch('fSearch', () => fq, (v) => { fq = v; }, () => renderFiles());
-  $('ftags').addEventListener('click', (e) => { const b = e.target.closest('[data-ftag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ fColor = fColor === b.dataset.ftag ? '' : b.dataset.ftag; renderFiles(); });
-  $('fcBtn').addEventListener('click', () => { fColOpen = !fColOpen; paintFColours(); });
-  $('fSearchBox').addEventListener('click', () => { if (fColOpen) $('fSearch').focus(); });
-  $('fSearch').addEventListener('focus', () => { if (fColOpen) { fColOpen = false; paintFColours(); } });
-  $('fwords').addEventListener('click', (e) => { const b = e.target.closest('[data-fword]'); if (!b) return; fTag = fTag === b.dataset.fword ? '' : b.dataset.fword; renderFiles(); });
+  const FF = colourFilter({ row: 'fSearchRow', box: 'fSearchBox', input: 'fSearch', pill: 'fcPill', btn: 'fcBtn', tags: 'ftags', attr: 'data-ftag', ring: 'fcring',
+    get: () => fColor, set: (c) => { fColor = c; }, isOpen: () => fColOpen, setOpen: (b) => { fColOpen = b; }, changed: () => renderFiles() });
+  bindWords('fwords', 'fword', () => fTag, (v) => { fTag = v; }, () => renderFiles());
   $('flist').addEventListener('click', (e) => {
     if (swallowPressTap()) return;
-    const mo = e.target.closest('[data-fmore]'); if (mo) { openProfile('page', mo.dataset.fmore, mo); return; }
     const r = e.target.closest('.row[data-fid]'); if (r) openFile(r.dataset.fid);
   });
   bindMenu($('flist'), 'page', (e) => e.target.closest('.item[data-fid]')?.dataset.fid);   // hold (or right-click) a page: the same menu as its avatar
@@ -3783,8 +3795,6 @@ ${Nn(this.code(t,r))}
 
   function clearSearch() { ui.query = ''; el.search.value = ''; renderList(); }
   el.list.addEventListener('click', (e) => {
-    const more = e.target.closest('[data-more]');
-    if (more) { openProfile('note', more.dataset.more, more); return; }
     if (swallowPressTap()) return;
     const row = e.target.closest('[data-id]'); if (row) openNote(row.dataset.id);
   });
@@ -3838,22 +3848,41 @@ ${Nn(this.code(t,r))}
   $('settingsBtn').addEventListener('click', openDialog);
   $('kDone').addEventListener('click', closeDialog);
   el.dlg.addEventListener('click', (e) => { if (e.target === el.dlg) closeDialog(); });
-  $('tags').addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (!b) return; if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return; /* a colour nothing uses cannot be picked; the one already picked can still be switched off */ ui.color = ui.color === b.dataset.tag ? '' : b.dataset.tag; renderTags(); renderStats(); renderList(); });
   /* The colour button: one tap opens the six colours (the search bar folds to a round magnifier); × or the magnifier folds them away. */
   const PALETTE = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".35" stop-color="var(--violet)"/><stop offset=".65" stop-color="var(--coral)"/><stop offset="1" stop-color="var(--amber)"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="none" stroke="url(#cring)" stroke-width="3.2"/></svg>';
-  function paintColours() {
-    $('searchRow').dataset.colours = ui.colours ? 'open' : 'closed';
-    $('cBtn').setAttribute('aria-expanded', String(ui.colours));
-    $('cBtn').setAttribute('aria-label', ui.colours ? 'Close colours' : ui.color ? `Colour filter: ${COLOR_NAME[ui.color]}` : 'Filter by colour');
-    const html = ui.color ? `<span class="cdot" style="--c:var(--${ui.color})"></span>` : PALETTE;       // the colour in use shows on the button
-    if ($('cBtn')._h !== html) { $('cBtn').innerHTML = html; $('cBtn')._h = html; }
+  /* The colour filter every tab shares: the round button (a wheel, or the colour in use), the six dots, and what a tap does.
+     A colour nothing uses shows the × style and cannot be picked; the one already picked can still be switched off. */
+  function colourFilter(o) {
+    const btn = $(o.btn), tags = $(o.tags); let last = new Set();
+    function paint(have) {
+      if (have) last = have; else if (o.have) last = o.have();
+      const on = !!o.isOpen(), col = o.get();
+      $(o.row).dataset.colours = on ? 'open' : 'closed';
+      btn.setAttribute('aria-expanded', String(on));
+      btn.setAttribute('aria-label', on ? 'Close colours' : col ? `Colour filter: ${COLOR_NAME[col]}` : 'Filter by colour');
+      const html = col ? `<span class="cdot" style="--c:var(--${col})"></span>` : PALETTE.replace(/cring/g, o.ring);   // its own gradient id in each tab
+      if (btn._h !== html) { btn.innerHTML = html; btn._h = html; }
+      const ch = COLORS.map((c) => `<button type="button" class="tag${last.has(c) ? '' : ' none'}" style="--c:var(--${c})" ${o.attr}="${c}"${last.has(c) || col === c ? '' : ' aria-disabled="true"'} aria-pressed="${col === c}" aria-label="${COLOR_NAME[c]}" title="${COLOR_NAME[c]}"></button>`).join('');
+      if (tags._h !== ch) { tags.innerHTML = ch; tags._h = ch; }
+    }
+    const close = () => { if (o.isOpen()) { o.setOpen(false); paint(); } };
+    btn.addEventListener('click', () => { o.setOpen(!o.isOpen()); paint(); });                    // the same button opens and closes
+    tags.addEventListener('click', (e) => {
+      const b = e.target.closest(`[${o.attr}]`); if (!b) return;
+      if (b.classList.contains('none') && b.getAttribute('aria-pressed') !== 'true') return;      // a colour nothing uses cannot be picked
+      const c = b.getAttribute(o.attr); o.set(o.get() === c ? '' : c); o.changed();
+    });
+    $(o.box).addEventListener('click', () => { if (o.isOpen()) $(o.input).focus(); });
+    $(o.input).addEventListener('focus', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && o.isOpen() && $(o.pill).contains(document.activeElement)) { e.stopPropagation(); close(); btn.focus(); } }, true);
+    return { paint };
   }
-  const setColours = (on) => { ui.colours = on; paintColours(); };
-  $('cBtn').addEventListener('click', () => setColours(!ui.colours));        // the same button opens and closes
-  $('searchBox').addEventListener('click', () => { if (ui.colours) $('search').focus(); });
-  $('search').addEventListener('focus', () => { if (ui.colours) setColours(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.colours && $('cPill').contains(document.activeElement)) { e.stopPropagation(); setColours(false); $('cBtn').focus(); } }, true);
-  $('words').addEventListener('click', (e) => { const b = e.target.closest('[data-word]'); if (!b) return; ui.tag = ui.tag === b.dataset.word ? '' : b.dataset.word; renderWords(); renderStats(); renderList(); });
+  const NF = colourFilter({ row: 'searchRow', box: 'searchBox', input: 'search', pill: 'cPill', btn: 'cBtn', tags: 'tags', attr: 'data-tag', ring: 'cring',
+    get: () => ui.color, set: (c) => { ui.color = c; }, isOpen: () => ui.colours, setOpen: (b) => { ui.colours = b; },
+    have: () => new Set(state.notes.filter((n) => ui.folder === ALL || n.folders?.includes(ui.folder)).map((n) => n.color)),
+    changed: () => { renderTags(); renderStats(); renderList(); } });
+  function paintColours() { NF.paint(); }
+  bindWords('words', 'word', () => ui.tag, (v) => { ui.tag = v; }, () => { renderWords(); renderStats(); renderList(); });
   $('dkSeg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-dk]'); if (!b || b.disabled) return;
     settings.defaultKind = b.dataset.dk; store.save(); applyDefaultKind();
@@ -4024,8 +4053,8 @@ ${Nn(this.code(t,r))}
     if (sid && keyShown(FILE_SAME[sid])) { e.preventDefault(); $(FILE_SAME[sid]).click(); }
   });
   document.addEventListener('keydown', (e) => {                                  // Escape closes the dialog or the menu; recording takes every key
-    if (!el.dlg.hidden) { if (recording) recordKey(e); else if (e.key === 'Escape') closeDialog(); return; }
-    if (e.key === 'Escape' && !el.menu.hidden) closeMenu();
+    if (!el.dlg.hidden) { if (recording) recordKey(e); else if (e.key === 'Escape') { closeDialog(); e.stopPropagation(); } return; }   // one Escape closes only the top layer: a page stays open behind a menu or Settings
+    if (e.key === 'Escape' && !el.menu.hidden) { closeMenu(); e.stopPropagation(); }
   }, true);
 
   /* Save what is pending when the page is hidden, and refresh the date after the page was in the background. */
@@ -4328,7 +4357,7 @@ ${Nn(this.code(t,r))}
   applyTypewriter();
   refreshAll();
   /* First look: the first rows rise in one after another. */
-  if (motionOK()) [...el.list.children].slice(0, 12).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * 40, easing: MOTION.ease, fill: 'backwards' }));
+  if (motionOK()) [...el.list.children].slice(0, 12).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.move, delay: i * 40, easing: MOTION.ease, fill: 'backwards' }));
   renderEditor();
   renderSync();
   if (sync.cfg) setTimeout(runSync, 400);
