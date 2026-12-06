@@ -218,12 +218,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .date-short { display: none; }
 .cal-soon { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); padding: 4px 8px; font-size: 0.7812rem; font-weight: 500; cursor: not-allowed; }
 .soon { font-family: var(--font-mono); font-size: 0.5938rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--blue); color: var(--on-blue); padding: 0 4px; border-radius: 3px; }
-.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.panes { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); }
 .panes > * { min-width: 0; min-height: 0; }
 
 /* ---------- Note list pane ---------- */
 /* Laid out like a chat list (Telegram, iMessage): folder tabs on top, then one row per note ordered by recent edit. */
-.listpane { display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--line); }
+.listpane { flex: 1; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--line); }
 .listhead { display: flex; flex-direction: column; gap: 0; }
 .searchrow { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px; }
 /* Search and colour share one row. Opening the colours grows the round colour button into a pill while the search bar shrinks to a round magnifier. */
@@ -368,22 +368,32 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 @media (prefers-reduced-motion: reduce) { .dock, .dock-in, .dock-i, .dock-i span { transition: none !important; } }
 @media (min-width: 901px) { .dock-in .dock-pill { border-radius: 14px; } }
 .dock-i:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-/* Desktop: Files uses the same two-pane layout as Notes. A 300px list on the left, the open page beside it. */
-.fblank { display: none; }
+/* Desktop: Notes, Files, Days and All share one two-pane layout. A 300px list on the left (each tab's own section),
+   and one right-hand pane, the stage, where the open note, file page or day shows. */
 @media (min-width: 901px) {
-  .files { position: relative; }
-  .files-head, .files > .list, .files > .stats, .files > .anchor, .cal-head, .cal > .list, .cal > .stats, .cal > .anchor { width: 300px; flex: none; }
-  .files > .list, .cal > .list { flex: 1 1 auto; border-right: 1px solid var(--line); }
+  .files, .food { position: relative; }
+  .files-head, .files > .list, .files > .stats, .files > .anchor, .cal-head, .cal > .list, .cal > .stats, .cal > .anchor, .food > .list, .food > .stats, .food > .anchor { width: 300px; flex: none; }
+  .files > .list, .cal > .list, .food > .list { flex: 1 1 auto; border-right: 1px solid var(--line); }
   .files-head, .cal-head { border-right: 1px solid var(--line); }
-  .files > .stats, .cal > .stats { border-right: 1px solid var(--line); }
+  .files > .stats, .cal > .stats, .food > .stats { border-right: 1px solid var(--line); }
   .cal .folder-bar { width: 300px; border-right: 1px solid var(--line); }
-  .cal #cdayPage, .cal #cPicker { inset: 0 0 0 300px; z-index: 6; }
-  .fblank { display: grid; place-items: center; position: absolute; left: 300px; right: 0; top: 0; bottom: 0; color: var(--ink-2); font-size: 0.875rem; background: var(--surface); }
-  .files #apage { inset: 0 0 0 300px; z-index: 6; }
+}
+/* The stage. data-stage on the app says which page it shows on a wide screen: the open tab's own page, or, in All, whichever you tapped. */
+.stage-blank { display: none; }
+@media (min-width: 901px) {
+  .app > .stage { grid-column: 3; grid-row: 2; position: relative; min-width: 0; min-height: 0; background: var(--surface); }
+  .stage-blank { display: grid; place-items: center; position: absolute; inset: 0; color: var(--ink-2); font-size: 0.875rem; }
+  .stage-blank::before { content: 'Open a note, file or day to see it here'; }
+  .app[data-tab="files"] .stage-blank::before { content: 'Open a page to see it here'; }
+  .app[data-tab="calendar"] .stage-blank::before { content: 'Open a day to see it here'; }
+  .stage > .editor { position: absolute; inset: 0; z-index: 1; display: none; }
+  .app[data-stage="note"] .stage > .editor { display: flex; }
+  .stage > .fview { z-index: 1; }
+  .app:not([data-stage="file"]) .stage > #apage, .app:not([data-stage="day"]) .stage > :is(#cdayPage, #cPicker) { display: none; }
 }
 /* Desktop: the section bar moves from the bottom to the left edge (same four buttons). Phone keeps it at the bottom. */
 @media (min-width: 901px) {
-  .app { display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app { display: grid; grid-template-columns: 76px 300px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app > .topbar { grid-column: 1 / -1; grid-row: 1; }
   .dock { grid-column: 1; grid-row: 2; align-items: center; padding: 10px 6px; border-top: 0; border-right: 1px solid var(--line); }
   .dock-in { flex-direction: column; max-width: none; gap: 6px; padding: 0; border: 0; background: transparent; box-shadow: none; }
@@ -918,7 +928,6 @@ label.arow { cursor: text; }
 @media (max-width: 900px) {
   body { padding-block: max(5px, env(safe-area-inset-top, 0px)) max(7px, env(safe-area-inset-bottom, 0px)); padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); }
   .search, .title, .folder input,   .body .ql-editor { font-size: 20px; }
-  .panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
   .listpane { border-right: 0; }
   .cal-soon, .date-long { display: none; }
   .date-short { display: inline; }
@@ -929,6 +938,8 @@ label.arow { cursor: text; }
   .app[data-view="editor"] .editor { transform: none; visibility: visible; }
   .fview { display: flex; transform: translateX(100%); visibility: hidden; box-shadow: -12px 0 24px rgba(0, 0, 0, 0.35); }   /* a file page and a file view slide in like a note */
   .fview.show { transform: none; visibility: visible; }
+  .stage { position: absolute; inset: 0; z-index: 6; pointer-events: none; }   /* on a phone the stage covers the whole screen; its pages slide over the list */
+  .stage > * { pointer-events: auto; }
   #fview { position: fixed; }   /* it waits off-screen: fixed, so it never widens the page (a wider page made phones zoom out) */
 }
 /* ---------- Message at the top after an action ---------- */
@@ -979,7 +990,7 @@ label.arow { cursor: text; }
 </div>
 <script>setTimeout(function () { var g = document.getElementById("gate"), a = document.getElementById("app"); if (g) g.hidden = true; if (a) a.inert = false; }, 8000);</script>
 
-<div class="app" id="app" data-view="list" inert>
+<div class="app" id="app" data-view="list" data-stage="note" inert>
   <header class="topbar">
     <div class="brand">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#12161e"/><defs><filter id="brs" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity=".6"/></filter><filter id="brp" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0.5" dy="1" stdDeviation=".7" flood-color="#000" flood-opacity=".75"/></filter></defs><g filter="url(#brs)"><rect x="8" y="8" width="16" height="19" rx="3.5" fill="#5B93FF" opacity=".55"/></g><g transform="rotate(5 16 17)" filter="url(#brs)"><rect x="8" y="7" width="16" height="19" rx="3.5" fill="#1f2737" stroke="#5B93FF" stroke-width="1.5"/><rect x="11.5" y="13" width="9" height="2.2" rx="1.1" fill="#5b6a88"/><rect x="11.5" y="17.5" width="5.4" height="2.2" rx="1.1" fill="#5b6a88"/><rect x="11.5" y="22" width="5.4" height="2.2" rx="1.1" fill="#5b6a88"/></g><g filter="url(#brp)"><circle cx="16.4" cy="6.6" r="1.6" fill="#5B93FF"/><circle cx="16.4" cy="6.6" r=".85" fill="#F2F5FA"/></g></svg>
@@ -1074,6 +1085,22 @@ window.tabShell=function(c){
       <script>tabShell({"inHead": true, "head": "listhead", "row": "searchRow", "box": "searchBox", "input": "search", "clear": "searchClear", "find": "Search notes", "colours": true, "pill": "cPill", "tags": "tags", "cbtn": "cBtn", "words": "words", "folders": "folders", "folderLabel": "Note folders", "add": "folderAdd", "list": "list", "stats": "stats", "buttons": [{"cls": "fab", "id": "newNote", "label": "New note", "title": "New note (hold or right-click for more)", "menu": true, "icon": "plus"}, {"cls": "cont", "id": "cont", "label": "Last opened note", "title": "Last opened note", "hidden": true, "icon": "recent"}]})</script>
     </section>
 
+  </div>
+
+  <section class="files" id="files" aria-label="Files">
+    <script>tabShell({"head": "files-head", "row": "fSearchRow", "box": "fSearchBox", "input": "fSearch", "clear": "fSearchClear", "find": "Search files", "colours": true, "pill": "fcPill", "tags": "ftags", "cbtn": "fcBtn", "words": "fwords", "folders": "ffolders", "folderLabel": "File folders", "add": "ffolderAdd", "list": "flist", "stats": "fstats", "buttons": [{"cls": "fab", "id": "addFile", "label": "Attach a file", "title": "Attach a file", "icon": "plus"}, {"cls": "cont", "id": "fcont", "label": "Last opened page", "title": "Last opened page", "hidden": true, "icon": "recent"}]})</script>
+  </section>
+
+  <section class="cal" id="cal" aria-label="Days">
+    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
+  </section>
+
+  <section class="food" id="food" aria-label="All">
+    <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
+  </section>
+
+  <!-- One right-hand pane for every tab: the note, file page, day page and date picker all open here (beside the list on a wide screen, over it on a phone). -->
+  <div class="stage" id="stage"><div class="stage-blank" aria-hidden="true"></div>
     <main class="editor" id="editor" aria-label="Note editor">
       <div class="blank" id="blank" hidden>
         <h2 id="blankTitle"></h2>
@@ -1097,24 +1124,11 @@ window.tabShell=function(c){
       </div>
       <div class="ed-foot" id="edFoot"><span id="count"></span></div>
     </main>
-  </div>
-
-  <section class="files" id="files" aria-label="Files">
-    <script>tabShell({"head": "files-head", "row": "fSearchRow", "box": "fSearchBox", "input": "fSearch", "clear": "fSearchClear", "find": "Search files", "colours": true, "pill": "fcPill", "tags": "ftags", "cbtn": "fcBtn", "words": "fwords", "folders": "ffolders", "folderLabel": "File folders", "add": "ffolderAdd", "list": "flist", "stats": "fstats", "buttons": [{"cls": "fab", "id": "addFile", "label": "Attach a file", "title": "Attach a file", "icon": "plus"}, {"cls": "cont", "id": "fcont", "label": "Last opened page", "title": "Last opened page", "hidden": true, "icon": "recent"}]})</script>
-    <div class="fblank" aria-hidden="true">Open a page to see it here</div>
     <div class="fview" id="apage" role="dialog" aria-label="File page"><script>pageHead({"back": {"id": "apBack", "label": "Back to files", "style": "display:block"}, "av": {"id": "apAvatar", "label": "Page options", "title": "Page options"}, "title": {"id": "apTitle", "ph": "Untitled page", "label": "Page title", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "apSaved", "tab": true}, "share": {"id": "apShare", "title": "Share the attachments"}})</script><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
-  </section>
-
-  <section class="cal" id="cal" aria-label="Days">
-    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
-    <div class="fblank" aria-hidden="true">Open a day to see it here</div>
     <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><script>pageHead({"back": {"id": "cdBack", "label": "Back to the days"}, "av": {"id": "cdIcon", "cls": "cal-av", "label": "Day options", "title": "Options"}, "title": {"id": "cdTitle", "label": "Date", "x": " readonly"}, "saved": {"id": "cdSaved", "tab": true}, "share": {"id": "cdShare", "title": "Share this day"}})</script><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a thought" title="Add a thought"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a daylist" title="Add a daylist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add an agenda" title="Add an agenda"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a glance" title="Add a glance"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="tag" aria-label="Add a tag" title="Add a tag"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg></button><button class="tool icon" type="button" data-cdv="mood" aria-label="Add a mood" title="Add a mood"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div><div class="ed-foot"><span id="cdCount"></span></div></div>
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
-  </section>
+  </div>
 
-  <section class="food" id="food" aria-label="All">
-    <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
-  </section>
 
   <nav class="dock" id="dock" aria-label="Sections">
     <div class="dock-in"><span class="dock-pill" id="dockPill" aria-hidden="true"></span>
@@ -2128,7 +2142,7 @@ ${Nn(this.code(t,r))}
   function closeLayerUi(kind) {
     if (kind === 'dlg') hideDlg();
     else if (kind === 'menu') hideMenu();
-    else { SCREENS[kind]?.ui(); returnToAll(kind); }
+    else { SCREENS[kind]?.ui(); }
   }
   /* Every screen that opens over (or beside) a list (note, file page, file viewer, day page, date picker) opens and closes the same way:
      opening shows it, adds a history step and fades the content in; closing (button, Escape or the phone's Back) hides it and drops that step. */
@@ -2145,16 +2159,16 @@ ${Nn(this.code(t,r))}
     const sc = SCREENS[kind]; sc.show(); pushLayer(kind);
     const body = sc.body(); if (body && motionOK()) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.base, easing: MOTION.ease });
   }
-  function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); returnToAll(kind); dropLayer(kind); }
+  function closeScreen(kind) { const sc = SCREENS[kind]; if (!sc.isOpen()) return; sc.ui(); dropLayer(kind); }
 
-  /* Swipe back: on a phone, drag a note or file view from the left quarter of the screen and the page follows your finger.
+  /* Swipe back: on a phone, drag a page to the right from anywhere and it follows your finger.
      Let go past a third of the width (or with a quick flick) and it slides the rest of the way out to the list; otherwise it springs back. */
-  function swipeBack(kind, panel) {
+  function swipeBack(kind, panel, close = () => closeScreen(kind)) {
     let t0 = null, dx = 0, lock = '';
     const shown = () => (kind === 'ed' ? el.app.dataset.view === 'editor' : panel.classList.contains('show'));
     panel.addEventListener('touchstart', (e) => {
       const t = e.touches[0];
-      if (e.touches.length !== 1 || !phoneMQ.matches || !shown() || t.clientX > Math.max(60, panel.offsetWidth * 0.25)) { t0 = null; return; }
+      if (e.touches.length !== 1 || !phoneMQ.matches || !shown() || e.target.closest?.('input, textarea, select')) { t0 = null; return; }
       t0 = { x: t.clientX, y: t.clientY, at: Date.now() }; dx = 0; lock = '';
     }, { passive: true });
     panel.addEventListener('touchmove', (e) => {
@@ -2170,14 +2184,14 @@ ${Nn(this.code(t,r))}
       const moved = lock === 'x'; t0 = null; lock = '';
       if (!moved) return;
       panel.style.transition = ''; panel.style.transform = '';
-      if (go) { closeScreen(kind); }
+      if (go) close();
     };
     panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
   }
-  swipeBack('ed', el.editor); swipeBack('fv', $('fview'));
+  // every sliding page uses the same swipe: [kind, page, the button that closes it normally]
+  [['ed', el.editor, null], ['fv', $('fview'), null], ['pg', $('apage'), 'apBack'], ['cd', $('cdayPage'), 'cdBack'], ['cp', $('cPicker'), 'cpBack']]
+    .forEach(([kind, page, back]) => swipeBack(kind, page, back ? () => $(back).click() : undefined));
   /* A note, file page or day that you opened from the All tab goes back to All when you close it (on the phone). */
-  let fromAll = false;
-  function returnToAll(kind) { if (fromAll && phoneMQ.matches && (kind === 'ed' || kind === 'pg' || kind === 'cd')) setTab('food'); }
   /* A note you opened and left with nothing in it is not kept, like an empty page or day. A pinned note stays: you chose it. */
   const isBlank = (n) => !n.pinned && !n.title.trim() && n.content.every((op) => typeof op.insert === 'string' && !op.insert.trim());
   function dropBlank(id) {
@@ -3259,6 +3273,13 @@ ${Nn(this.code(t,r))}
   function paintAllColours(items) { AF.paint(new Set(items.map((x) => x.color))); }
   const AF = colourFilter({ row: 'aSearchRow', box: 'aSearchBox', input: 'aSearch', pill: 'acPill', btn: 'acBtn', tags: 'atags', attr: 'data-atag', ring: 'aring',
     get: () => aq.col, set: (c) => { aq.col = c; }, isOpen: () => aq.colOpen, setOpen: (b) => { aq.colOpen = b; }, changed: () => renderAll() });
+  function allCurrent(x) {   // the row whose page the stage is showing
+    const st = $('app').dataset.stage;
+    if (x.kind === 'note') return st === 'note' && x.id === ui.activeId && el.app.dataset.view === 'editor';
+    if (x.kind === 'file') return st === 'file' && !!pg && pg.id === x.id;
+    if (st !== 'day' || cal.day === null) return false;
+    const k = parseKey(x.id); return x.kind === 'day' && k.y === cal.year && k.m === cal.month && k.d === cal.day;
+  }
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -3268,14 +3289,17 @@ ${Nn(this.code(t,r))}
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
-    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
+    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
   }
+  /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
+     return to the list. data-stage tells a wide screen which page the stage shows. */
   $('alist').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-akind]'); if (!b) return; const id = b.dataset.aid;
-    if (b.dataset.akind === 'note') { setTab('notes'); openNote(id); }
-    else if (b.dataset.akind === 'file') { setTab('files'); openFile(id); }
-    else { const { y, m, d } = parseKey(id); setTab('calendar'); cal.year = y; cal.month = m; openDay(d); }
-    fromAll = true;
+    const b = e.target.closest('[data-akind]'); if (!b) return;
+    const kind = b.dataset.akind, id = b.dataset.aid, app = $('app');
+    if (kind === 'note') { app.dataset.stage = 'note'; openNote(id); }
+    else if (kind === 'file') { const f = files.find((x) => x.id === id); if (f && f.kind === 'page') app.dataset.stage = 'file'; openFile(id); }
+    else { const { y, m, d } = parseKey(id); cal.year = y; cal.month = m; app.dataset.stage = 'day'; openDay(d); }
+    renderAll();
   });
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
@@ -3329,7 +3353,7 @@ ${Nn(this.code(t,r))}
     ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
   });
   function setTab(t) {
-    fromAll = false;
+    $('app').dataset.stage = { notes: 'note', files: 'file', calendar: 'day' }[t] || '';
     setCompact(false);
     if (t !== 'notes' && ui.activeId) dropBlank(ui.activeId);
     $('app').dataset.tab = t;
