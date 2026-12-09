@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#080B12">
 <title>Daybook</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -201,15 +201,15 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .btn.danger { color: var(--coral); }
 .btn.danger.solid { background: var(--coral); border-color: var(--coral); color: var(--on-coral); }
 /* Every round icon button: one size, one look. */
-.icon-btn, .folder-add, #saved, #pdf, #apSaved, #cdSaved, #apShare, #cdShare, .mpin, .mdel { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); }
-.icon-btn:hover, .folder-add:hover, #saved:hover, #pdf:hover, #apShare:hover, #cdShare:hover { background: var(--panel); color: var(--ink); }
+.icon-btn, .folder-add, #saved, #pdf, #apSaved, #cdSaved, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); }
+.icon-btn:hover, .folder-add:hover, #saved:hover, #pdf:hover, #apShare:hover, #cdShare:hover, #chShare:hover { background: var(--panel); color: var(--ink); }
 .mpin, .mdel { color: var(--grey); }
 .mpin:hover { background: var(--panel); color: var(--ink); }
 .mdel:hover { background: var(--panel); color: var(--coral); }
 .av { flex: none; display: block; }
 
 /* ---------- App shell and top bar ---------- */
-.app { position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.app { position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden; overflow: clip; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .topbar { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--bg); }
 .brand { flex: none; display: flex; align-items: center; gap: 8px; }
 .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; }
@@ -324,8 +324,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .av-btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: block; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .av-btn:hover .av, .av-btn:focus-visible .av { filter: brightness(1.15); }
 .av-btn:focus-visible, #edAvatar:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-#edAvatar, #apAvatar { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
-#edAvatar:hover .av, #apAvatar:hover .av { filter: brightness(1.15); }
+#edAvatar, #apAvatar, #chAvatar { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+#edAvatar:hover .av, #apAvatar:hover .av, #chAvatar:hover .av { filter: brightness(1.15); }
 .empty-list { padding: 36px 20px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; }
 .empty-list strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
 .empty-list .btn { margin-top: 16px; padding: 8px 16px; font-size: 0.8125rem; }
@@ -371,11 +371,11 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* Desktop: Notes, Files, Days and All share one two-pane layout. A 300px list on the left (each tab's own section),
    and one right-hand pane, the stage, where the open note, file page or day shows. */
 @media (min-width: 901px) {
-  .files, .food { position: relative; }
-  .files-head, .files > .list, .files > .stats, .files > .anchor, .cal-head, .cal > .list, .cal > .stats, .cal > .anchor, .food > .list, .food > .stats, .food > .anchor { width: 300px; flex: none; }
-  .files > .list, .cal > .list, .food > .list { flex: 1 1 auto; border-right: 1px solid var(--line); }
+  .files, .food, .chat { position: relative; }
+  .files-head, .files > .list, .files > .stats, .files > .anchor, .cal-head, .cal > .list, .cal > .stats, .cal > .anchor, .food > .list, .food > .stats, .food > .anchor, .chat > .list, .chat > .stats, .chat > .anchor { width: 300px; flex: none; }
+  .files > .list, .cal > .list, .food > .list, .chat > .list { flex: 1 1 auto; border-right: 1px solid var(--line); }
   .files-head, .cal-head { border-right: 1px solid var(--line); }
-  .files > .stats, .cal > .stats, .food > .stats { border-right: 1px solid var(--line); }
+  .files > .stats, .cal > .stats, .food > .stats, .chat > .stats { border-right: 1px solid var(--line); }
   .cal .folder-bar { width: 300px; border-right: 1px solid var(--line); }
 }
 /* The stage. data-stage on the app says which page it shows on a wide screen: the open tab's own page, or, in All, whichever you tapped. */
@@ -386,10 +386,11 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   .stage-blank::before { content: 'Open a note, file or day to see it here'; }
   .app[data-tab="files"] .stage-blank::before { content: 'Open a page to see it here'; }
   .app[data-tab="calendar"] .stage-blank::before { content: 'Open a day to see it here'; }
+  .app[data-tab="chat"] .stage-blank::before { content: 'Open a chat to see it here'; }
   .stage > .editor { position: absolute; inset: 0; z-index: 1; display: none; }
   .app[data-stage="note"] .stage > .editor { display: flex; }
   .stage > .fview { z-index: 1; }
-  .app:not([data-stage="file"]) .stage > #apage, .app:not([data-stage="day"]) .stage > :is(#cdayPage, #cPicker) { display: none; }
+  .app:not([data-stage="chat"]) .stage > #chatPage, .app:not([data-stage="file"]) .stage > #apage, .app:not([data-stage="day"]) .stage > :is(#cdayPage, #cPicker) { display: none; }
 }
 /* Desktop: the section bar moves from the bottom to the left edge (same four buttons). Phone keeps it at the bottom. */
 @media (min-width: 901px) {
@@ -398,16 +399,76 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   .dock { grid-column: 1; grid-row: 2; align-items: center; padding: 10px 6px; border-top: 0; border-right: 1px solid var(--line); }
   .dock-in { flex-direction: column; max-width: none; gap: 6px; padding: 0; border: 0; background: transparent; box-shadow: none; }
   .dock-i { height: 58px; border-radius: 14px; }
-  .app > .panes, .app > .files, .app > .cal, .app > .food { grid-column: 2; grid-row: 2; border-top: 0; }
+  .app > .panes, .app > .files, .app > .cal, .app > .food, .app > .chat { grid-column: 2; grid-row: 2; border-top: 0; }
 }
 /* Files tab: its own list and viewer, kept on this device only. */
 .files { flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="files"] .files { display: flex; }
 /* Each tab's section (.panes, .files, .cal, .food) is hidden unless it is the open tab, and its buttons live inside it, so they go with it. */
-.app:is([data-tab="files"], [data-tab="calendar"], [data-tab="food"]) .panes { display: none; }
+.app:is([data-tab="files"], [data-tab="calendar"], [data-tab="food"], [data-tab="chat"]) .panes { display: none; }
 /* Calendar tab: years are the folders, months are the list (same rows as Notes and Files). */
 .cal { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="calendar"] .cal { display: flex; }
+/* Chat tab: messages to yourself, several chats. A list like the other tabs; a chat opens in the stage.
+   Look: formal and flat (small corners, solid fills, a hairline border, almost no shadow), compact spacing. One block, no overrides. */
+.chat { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
+.app[data-tab="chat"] .chat { display: flex; }
+.chat .word-bar { display: none; }
+.ch-wrap { order: 2; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+.ch-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 8px max(12px, calc((100% - 46rem) / 2)) 8px; overscroll-behavior: contain; scroll-behavior: auto; }
+.ch-msgs > :first-child { margin-top: auto; }
+.ch-day { position: sticky; top: 4px; z-index: 2; align-self: center; margin: 12px 0 8px; padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 4px; background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-2); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.04em; box-shadow: none; text-transform: uppercase; margin-bottom: 4px; }
+.ch-msg { align-self: flex-end; max-width: min(86%, 32rem); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ch-msg.g-first { margin-top: 8px; }
+.ch-img, .ch-file { cursor: pointer; }
+.ch-bub { position: relative; padding: 5px 10px 5px 12px; border: 1px solid color-mix(in srgb, var(--nc) 34%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--nc) 20%, var(--panel)); color: var(--ink); font-size: 0.9rem; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2); transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-color: color-mix(in srgb, var(--nc) 30%, var(--line)); }
+.ch-msg.g-last .ch-bub { border-bottom-right-radius: 2px; }
+.ch-msg.sel .ch-bub { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 28%, var(--panel)); }
+.ch-bub .lnk { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ch-time { float: right; display: none; align-items: center; gap: 3px; margin: 7px 0 -3px 10px; color: color-mix(in srgb, var(--ink) 52%, transparent); font-size: 0.6875rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.ch-time svg { width: 14px; height: 14px; color: var(--green); opacity: 0.85; }
+.ch-msg.g-last .ch-time { display: inline-flex; }
+.ch-msg.sel .ch-time { display: inline-flex; }
+.ch-bub::after { content: ''; display: block; clear: both; }
+.ch-img { display: block; max-width: 100%; max-height: 20rem; margin: 0 0 4px; border-radius: 4px; object-fit: cover; }
+.ch-file { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.ch-fn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ch-fs { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
+.ch-selbar, .selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; align-items: center; gap: 2px; padding: 8px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
+.ch-selbar[hidden], .selbar[hidden] { display: none; }
+.ch-selN { flex: 1; min-width: 0; padding-left: 6px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+.ch-selbar .icon-btn[hidden] { display: none; }
+.ch-selbar .danger, .selbar .danger { color: var(--coral); }
+.files { position: relative; }
+.ch-more { align-self: center; margin: 4px 0; padding: 5px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink-2); font-size: 0.8125rem; }
+.ch-empty { margin: auto; padding: 24px 20px; max-width: 20rem; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
+.ch-eico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 8px; background: color-mix(in srgb, var(--nc) 18%, var(--panel)); color: var(--nc); border: 1px solid color-mix(in srgb, var(--nc) 30%, var(--line)); }
+.ch-eico svg { width: 28px; height: 28px; }
+.ch-empty strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.ch-jump { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); cursor: pointer; }
+.ch-jump[hidden] { display: none; }
+.ch-bar { order: 2; flex: none; padding: 6px 10px 8px; border-top: 1px solid var(--line); background: var(--bg); }
+.ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
+.ch-box { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 6px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); box-shadow: none; }
+.ch-box:focus-within { border-color: var(--nc); box-shadow: none; }
+.ch-attach { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 2px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); cursor: pointer; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.ch-attach:hover { color: var(--ink); border-color: var(--nc); }
+.ch-attach svg { width: 22px; height: 22px; }
+.ch-box textarea { flex: 1; min-width: 0; max-height: 140px; resize: none; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; line-height: 1.4; outline: none; caret-color: var(--nc); }
+.ch-send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 2px; padding: 0; border: 0; border-radius: 8px; background: var(--nc); color: var(--on-nc); cursor: pointer; transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.ch-send:not(:disabled) { background: var(--nc); box-shadow: none; }
+.ch-send:disabled { opacity: 0.28; transform: scale(0.88); cursor: default; }
+.ch-send:not(:disabled):active { transform: scale(0.9); }
+@media (prefers-reduced-motion: no-preference) {
+  .ch-msg.in { animation: ch-in 240ms var(--ease) both; }
+  @keyframes ch-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .ch-jump:not([hidden]) { animation: ch-in 180ms var(--ease) both; }
+}
+#chatPage .ed-foot { order: 3; }
+#chatPage .ch-msg.g-first:not(:first-child) { margin-top: 5px; }
+#chatPage .ch-day:not(:first-child) { margin-top: 8px; }
+
+#chatPage { --nc: var(--grey); --on-nc: var(--on-grey); }
 /* All tab: notes, files and days in one list. */
 .food { flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="food"] .food { display: flex; }
@@ -552,12 +613,19 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #apage .ed-scroll { overflow-x: hidden; }
 .pg-entry { position: relative; display: flex; flex-direction: column; align-items: inherit; gap: 0; max-width: 100%; }
 .pg-item { position: relative; touch-action: pan-y; background: var(--panel); }
-.pg-reply { position: absolute; left: 6px; top: 50%; width: 30px; height: 30px; margin-top: -15px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); opacity: var(--pull, 0); transform: scale(calc(0.6 + var(--pull, 0) * 0.4)); pointer-events: none; }
+.pg-reply { position: absolute; right: 6px; top: 50%; width: 30px; height: 30px; margin-top: -15px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); opacity: var(--pull, 0); transform: scale(calc(0.6 + var(--pull, 0) * 0.4)); pointer-events: none; }
 .pg-note { max-width: min(100%, 26rem); margin: 0 4px; padding: 6px 10px; border: 0; border-left: 3px solid var(--nc); border-radius: 10px; background: color-mix(in srgb, var(--nc) 14%, var(--panel)); color: var(--ink-2); font: inherit; font-size: 0.875rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
 .pg-note .lnk { color: var(--blue); cursor: pointer; }
 .pg-note.add { background: transparent; border-left-color: var(--line); color: var(--grey); }
-.pg-note.edit { width: min(100%, 26rem); padding: 0; cursor: text; }
-.pg-note.edit textarea { display: block; width: 100%; box-sizing: border-box; resize: none; padding: 6px 10px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; outline: none; -webkit-user-select: text; user-select: text; }
+.pg-body :is(textarea, input) { caret-color: var(--nc); }   /* only the page's own text has no caret; every field in it (rename, context) keeps one */
+.pg-note { text-align: left; cursor: default; }
+.pg-body[data-context="on"] .pg-note { cursor: pointer; }
+/* Editing a context: the note itself becomes the field, so the box, padding, colour and text are exactly the same as when it is shown.
+   The textarea sits on top of a hidden copy of its own text (data-v), which gives the box its size as you type. */
+.pg-note.edit { display: grid; min-width: 6rem; cursor: text; }
+.pg-note.edit::after, .pg-note.edit textarea { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; font: inherit; line-height: inherit; text-align: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg-note.edit::after { content: attr(data-v) ' '; visibility: hidden; }
+.pg-note.edit textarea { display: block; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: transparent; color: inherit; caret-color: var(--nc); outline: none; -webkit-user-select: text; user-select: text; }   /* the page hides the caret (it is not a text editor), so the context field turns it back on */
 .pg-pin { position: absolute; top: -7px; right: -5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--nc); color: var(--on-nc); pointer-events: none; box-shadow: 0 0 0 2px var(--surface); }
 .pg-pin svg { width: 12px; height: 12px; }
 /* Context mode: the files get a soft coloured edge, because a tap now writes a context instead of opening the file. */
@@ -573,7 +641,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fi[data-k="zip"], .fi[data-k="audio"] { color: var(--violet); }
 .fi[data-k="code"] { color: var(--grey); }
 .pg-rename { width: 100%; min-width: 8rem; box-sizing: border-box; padding: 2px 8px; border: 1px solid var(--blue); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; outline: none; -webkit-user-select: text; user-select: text; }
-#apSaved, #cdSaved { color: var(--green); pointer-events: none; }
+#apSaved, #cdSaved, #chSaved { color: var(--green); pointer-events: none; }
 .pg-empty { margin: auto; max-width: 18rem; text-align: center; color: var(--grey); }
 .fav { display: grid; place-items: center; width: 48px; height: 48px; }
 .fv-open { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
@@ -611,7 +679,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   background: var(--surface);
 }
 .editor ::selection { background: color-mix(in srgb, var(--nc) 38%, transparent); }
-.ed-top { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 2px solid var(--nc); background: var(--panel); }
+.ed-top { display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-bottom: 2px solid var(--nc); background: var(--panel); }
 .back { display: none; padding: 4px 8px 4px 0; border: 0; background: transparent; color: var(--nc); line-height: 1; }
 .ed-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .title {
@@ -668,7 +736,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .tool:disabled:hover { border-color: var(--line); color: var(--ink-2); }
 .tool[data-cmd="right"] .i-right, .tool[data-cmd="right"][aria-pressed="true"] .i-left { display: none; }
 .tool[data-cmd="right"][aria-pressed="true"] .i-right { display: block; }
-.ed-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 8px 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.6875rem; color: var(--grey); font-variant-numeric: tabular-nums; }
+.ed-foot span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ed-foot { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px 16px; padding: 5px 12px; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.625rem; color: var(--grey); font-variant-numeric: tabular-nums; }
 #pdf:disabled { opacity: 0.35; }
 #pdf:disabled:hover { background: transparent; color: var(--ink-2); }
 #saved.warn { color: var(--coral); }
@@ -749,14 +818,14 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .menu { position: fixed; z-index: 31; width: max(232px, 15rem); display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 .mh { margin-bottom: 4px; padding: 4px 8px 8px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--grey); }
 .mbar { display: flex; gap: 8px; padding: 2px; }
-.menu[data-kind="folder"], .menu[data-kind="ffolder"], .menu[data-kind="cfolder"] { width: auto; padding: 6px; }
+.menu[data-kind="folder"], .menu[data-kind="ffolder"], .menu[data-kind="cfolder"], .menu[data-kind="chfolder"] { width: auto; padding: 6px; }
 .mhead { display: flex; align-items: center; gap: 12px; padding: 4px 4px 8px; }
 .mav { flex: none; display: block; }
 .mfi { flex: none; width: 36px; height: 36px; font-size: 0.6rem; }
 .menu[data-kind="att"] { width: auto; min-width: 0; padding: 6px; }
 .menu[data-kind="att"] .mhead { padding: 2px; }
 .menu[data-kind="att"] .mtitle { display: none; }
-.menu[data-kind="att"] .mpin:hover, .menu:is([data-kind="folder"], [data-kind="ffolder"], [data-kind="cfolder"]) [data-act="rename"]:hover { background: var(--panel); color: var(--blue); }
+.menu[data-kind="att"] .mpin:hover, .menu:is([data-kind="folder"], [data-kind="ffolder"], [data-kind="cfolder"], [data-kind="chfolder"]) [data-act="rename"]:hover { background: var(--panel); color: var(--blue); }
 .mtitle { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .mtitle b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9062rem; }
 .mtitle span { font-size: 0.75rem; color: var(--ink-2); }
@@ -805,6 +874,13 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .dlg-panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; letter-spacing: -0.01em; }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 4px; }
 .dlg-x { margin-right: -8px; }
+/* Settings, flat and formal like the chat (Material Design 2): small corners, solid fills, a hairline border, almost no shadow. */
+.dlg-panel { border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.dlg .icon-btn, .dlg .folder-add { border-radius: 8px; }
+.dlg .card { border-radius: 8px; }
+.dlg .chip { border-radius: 8px; }
+.dlg .pill { border-radius: 8px; }
+.dlg .pill.glyph { border-radius: 8px; }
 .card { --tc: var(--blue); --on-tc: var(--on-blue); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); transition: border-color var(--t-fast) var(--ease); }
 .card[open] { border-color: var(--tc); }
 .card > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; list-style: none; cursor: pointer; }
@@ -921,7 +997,7 @@ label.arow { cursor: text; }
   .mchip { padding: 8px 16px; }
   .sw { width: 32px; height: 32px; }
   .btn { min-height: 40px; }
-  .icon-btn, .folder-add, #saved, #pdf, #apSaved, #cdSaved, #apShare, #cdShare, .mpin, .mdel { width: 44px; height: 44px; }
+  .icon-btn, .folder-add, #saved, #pdf, #apSaved, #cdSaved, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel { width: 44px; height: 44px; }
 }
 
 /* ---------- Phones and narrow windows: list first, then editor ---------- */
@@ -962,8 +1038,8 @@ label.arow { cursor: text; }
   .fab:active { box-shadow: inset 0 0 0 999px var(--press), 0 4px 14px rgba(0, 0, 0, 0.45); }
   :is(.av-btn, .cal-av[data-profile], .sw):active { filter: brightness(1.2); }
   /* Buttons also sink a little while pressed and spring back (the `scale` property, so it never fights a button's own transform). */
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--mo-press); }
-  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--mo-press); }
+  :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
   :is(.mi, .pill, .mchip, .btn):not(:disabled):active { scale: 0.96; }
   .folder::after { transition: opacity var(--t-base) var(--ease); }
   /* Everything that appears or disappears fades, at the same speed. */
@@ -1095,6 +1171,10 @@ window.tabShell=function(c){
     <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
   </section>
 
+  <section class="chat" id="chat" aria-label="Chat">
+    <script>tabShell({"head": "files-head chat-head", "row": "hSearchRow", "box": "hSearchBox", "input": "hSearch", "clear": "hSearchClear", "find": "Search chats", "colours": true, "pill": "hcPill", "tags": "htags", "cbtn": "hcBtn", "words": "hwords", "folders": "chfolders", "folderLabel": "Chat folders", "add": "chfolderAdd", "list": "chlist", "stats": "hstats", "buttons": [{"cls": "fab", "id": "addChat", "label": "New chat", "title": "New chat", "icon": "plus"}]})</script>
+  </section>
+
   <section class="food" id="food" aria-label="All">
     <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
   </section>
@@ -1126,6 +1206,21 @@ window.tabShell=function(c){
     </main>
     <div class="fview" id="apage" role="dialog" aria-label="File page"><script>pageHead({"back": {"id": "apBack", "label": "Back to files", "style": "display:block"}, "av": {"id": "apAvatar", "label": "Page options", "title": "Page options"}, "title": {"id": "apTitle", "ph": "Untitled page", "label": "Page title", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "apSaved", "tab": true}, "share": {"id": "apShare", "title": "Share the attachments"}})</script><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
     <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><script>pageHead({"back": {"id": "cdBack", "label": "Back to the days"}, "av": {"id": "cdIcon", "cls": "cal-av", "label": "Day options", "title": "Options"}, "title": {"id": "cdTitle", "label": "Date", "x": " readonly"}, "saved": {"id": "cdSaved", "tab": true}, "share": {"id": "cdShare", "title": "Share this day"}})</script><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a thought" title="Add a thought"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a daylist" title="Add a daylist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg></button><button class="tool icon" type="button" data-cdv="event" aria-label="Add an agenda" title="Add an agenda"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M528-248.18q-28-28.19-28-69Q500-358 528.18-386q28.19-28 69-28Q638-414 666-385.82q28 28.19 28 69Q694-276 665.82-248q-28.19 28-69 28Q556-220 528-248.18ZM180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a glance" title="Add a glance"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="tag" aria-label="Add a tag" title="Add a tag"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg></button><button class="tool icon" type="button" data-cdv="mood" aria-label="Add a mood" title="Add a mood"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div><div class="ed-foot"><span id="cdCount"></span></div></div>
+    <div class="fview" id="chatPage" role="dialog" aria-label="Chat"><script>pageHead({"back": {"id": "chBack", "label": "Back to chats", "style": "display:block"}, "av": {"id": "chAvatar", "label": "Chat options", "title": "Chat options"}, "title": {"id": "chTitle", "ph": "Untitled chat", "label": "Chat name", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "chSaved", "tab": true}, "share": {"id": "chShare", "title": "Share this chat"}})</script>
+      <div class="ch-selbar" id="chSelBar" role="toolbar" aria-label="Selected messages" hidden>
+        <button class="icon-btn" type="button" id="chSelX" aria-label="Cancel selection" title="Cancel"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></button><span class="ch-selN" id="chSelN" aria-live="polite"></span>
+        <button class="icon-btn" type="button" id="chSelCopy" aria-label="Copy" title="Copy"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg></button><button class="icon-btn" type="button" id="chSelSave" aria-label="Save file" title="Save file"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button><button class="icon-btn danger" type="button" id="chSelDel" aria-label="Delete" title="Delete"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></button>
+      </div>
+      <div class="ch-wrap"><div class="ch-msgs" id="chMsgs" aria-live="polite"></div><button class="ch-jump" type="button" id="chJump" aria-label="Jump to the latest message" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></button></div>
+      <form class="ch-bar" id="chBar" autocomplete="off"><div class="ch-row">
+        <button class="ch-attach" type="button" id="chAttach" aria-label="Attach files" title="Attach files"></button>
+        <div class="ch-box"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea>
+        </div>
+        <button class="ch-send" type="submit" id="chSend" aria-label="Send" title="Send" disabled><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button></div>
+        <input type="file" id="chFileIn" multiple hidden>
+      </form>
+      <div class="ed-foot"><span id="chCount"></span></div>
+    </div>
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
   </div>
 
@@ -1135,6 +1230,7 @@ window.tabShell=function(c){
       <button class="dock-i" type="button" data-dock="notes" aria-current="page"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-180h400v-170q0-12.8 8.6-21.4Q597.2-380 610-380h170v-400H180v600Zm0 60q-24.8 0-42.4-17.6Q120-155.2 120-180v-600q0-24.8 17.6-42.4Q155.2-840 180-840h600q24.8 0 42.4 17.6Q840-804.8 840-780v395q0 12.4-5 23.7T822-342L618-138q-8 8-19.3 13-11.3 5-23.7 5H180Zm260-300H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h110q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5Zm190-160H330q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h300q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5ZM180-180v-600 600Z"/></svg><span>Notes</span></button>
       <button class="dock-i" type="button" data-dock="files" aria-label="Files"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h256q12.44 0 23.72 5t19.37 13.09L481-740h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></svg><span>Files</span></button>
       <button class="dock-i" type="button" data-dock="calendar" aria-label="Days"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg><span>Days</span></button>
+      <button class="dock-i" type="button" data-dock="chat" aria-label="Chat"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg><span>Chat</span></button>
       <button class="dock-i" type="button" data-dock="food" aria-label="All"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M465.5-419.5Q459-421 452-425L90-619q-8-5-11.5-11.5T75-645q0-8 3.5-14.5T90-671l362-194q7-4 13.5-5.5T480-872q8 0 14.5 1.5T508-865l362 194q8 5 12 11.5t4 14.5q0 8-4 14.5T870-619L508-425q-7 4-13.5 5.5T480-418q-8 0-14.5-1.5ZM480-479l315-166-315-166-314 166 314 166Zm1-166Zm-1 332 339-181q2-1 14-3 12 0 21 8.5t9 21.5q0 8-4 14.5T847-441L508-260q-7 4-13.5 5.5T480-253q-8 0-14.5-1.5T452-260L114-441q-8-5-12-11.5T98-467q0-13 9-21.5t21-8.5q4 0 7.5 1t6.5 3l338 180Zm0 165 339-181q2-1 14-3 12 0 21 8.5t9 21.5q0 8-4 14.5T847-276L508-95q-7 4-13.5 5.5T480-88q-8 0-14.5-1.5T452-95L114-276q-8-5-12-11.5T98-302q0-13 9-21.5t21-8.5q4 0 7.5 1t6.5 3l338 180Z"/></svg><span>All</span></button>
     </div>
   </nav>
@@ -1838,7 +1934,7 @@ ${Nn(this.code(t,r))}
   const SHORTCUT_IDS = Object.keys(COMMANDS).filter((id) => COMMANDS[id].def);
   /* Keys for the whole app. They sit in Settings with the text ones and can be changed the same way. */
   const APP = {
-    newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $({ files: 'addFile', calendar: 'addCal' }[$('app').dataset.tab] || 'newNote').click() },
+    newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $({ files: 'addFile', calendar: 'addCal', chat: 'addChat' }[$('app').dataset.tab] || 'newNote').click() },
     sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } },
     delete:    { label: 'Delete',     def: { code: 'Delete', mod: 'alt' }, run: () => { if (pg) deletePage(); else { const n = activeNote(); if (n) deleteNote(n.id); } } },
     caltoday:  { label: 'Today',      def: { code: 'KeyT', mod: 'alt' },   run: () => { if ($('app').dataset.tab === 'calendar') $('calToday').click(); } }
@@ -2154,6 +2250,7 @@ ${Nn(this.code(t,r))}
     fv: { ...boxOf('fview'), ui: () => closeFileUi() },
     cd: { ...boxOf('cdayPage'), ui: () => closeDayUi() },
     cp: { ...boxOf('cPicker'), ui: () => closePickerUi() },
+    ch: { ...boxOf('chatPage'), ui: () => closeChatUi() },
   };
   function openScreen(kind) {
     const sc = SCREENS[kind]; sc.show(); pushLayer(kind);
@@ -2189,7 +2286,7 @@ ${Nn(this.code(t,r))}
     panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
   }
   // every sliding page uses the same swipe: [kind, page, the button that closes it normally]
-  [['ed', el.editor, null], ['fv', $('fview'), null], ['pg', $('apage'), 'apBack'], ['cd', $('cdayPage'), 'cdBack'], ['cp', $('cPicker'), 'cpBack']]
+  [['ed', el.editor, null], ['fv', $('fview'), null], ['pg', $('apage'), 'apBack'], ['cd', $('cdayPage'), 'cdBack'], ['cp', $('cPicker'), 'cpBack'], ['ch', $('chatPage'), 'chBack']]
     .forEach(([kind, page, back]) => swipeBack(kind, page, back ? () => $(back).click() : undefined));
   /* A note, file page or day that you opened from the All tab goes back to All when you close it (on the phone). */
   /* A note you opened and left with nothing in it is not kept, like an empty page or day. A pinned note stays: you chose it. */
@@ -2437,12 +2534,12 @@ ${Nn(this.code(t,r))}
       m.innerHTML = all.map(([id0, name, c, on, svg]) => { const id = id0.replace('custom:', ''); return `<button class="mi preset" type="button" data-act="make" data-v="${id}" role="menuitem">${kindIcon(c, svg)}<b>${esc(name)}</b>${id === 'chat' ? '<span class="pk-tag">Beta</span>' : ''}</button>`; }).join('');
       return;
     }
-    if (menu.kind === 'folder' || menu.kind === 'ffolder' || menu.kind === 'cfolder') {   // one menu for note, file and calendar folders
-      const ff = menu.kind === 'ffolder', cf = menu.kind === 'cfolder', name = cf ? cfLabel(menu.id) : ff ? ffLabel(menu.id) : folderLabel(menu.id);
+    if (menu.kind === 'folder' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder') {   // one menu for note, file, calendar and chat folders
+      const ff = menu.kind === 'ffolder', cf = menu.kind === 'cfolder', hf = menu.kind === 'chfolder', name = hf ? chfLabel(menu.id) : cf ? cfLabel(menu.id) : ff ? ffLabel(menu.id) : folderLabel(menu.id);
       if (name === undefined) return closeMenu();
       if (menu.confirm) {
-        const noun = cf ? 'day' : ff ? 'file' : 'note', home = cf ? cfs.all : ff ? fs.all : state.allName;
-        const count = cf ? Object.values(state.days).filter((r) => dayFolders(r).includes(menu.id)).length : ff ? files.filter((f) => f.folders && f.folders.includes(menu.id)).length : state.notes.filter((n) => n.folders?.includes(menu.id)).length;
+        const noun = hf ? 'chat' : cf ? 'day' : ff ? 'file' : 'note', home = hf ? chfs.all : cf ? cfs.all : ff ? fs.all : state.allName;
+        const count = hf ? chats.filter((c) => c.folders && c.folders.includes(menu.id)).length : cf ? Object.values(state.days).filter((r) => dayFolders(r).includes(menu.id)).length : ff ? files.filter((f) => f.folders && f.folders.includes(menu.id)).length : state.notes.filter((n) => n.folders?.includes(menu.id)).length;
         m.innerHTML = `<div class="mh">Delete this folder?</div><div class="mnote">${count ? `${count} ${count === 1 ? noun + ' stays' : noun + 's stay'} in ${esc(home)}.` : `It has no ${noun}s.`}</div>` +
           `<div class="mrow">${button('btn', 'keep', 'Keep it')}${button('btn danger solid', 'delete-folder', 'Delete folder')}</div>`;
         return;
@@ -2503,6 +2600,10 @@ ${Nn(this.code(t,r))}
       const { y, m: mo, d } = parseKey(menu.id), col = dayCol(menu.id);
       return profile({ what: 'day', plural: 'days', del: 'ddelete', pin: 'dpin', pinned: r.pinned, colour: col, folderLabel: 'Folders', folders: cfs.folders, setFolder: 'dfolder', inFolder: (id) => dayFolders(r).includes(id) });
     }
+    if (menu.kind === 'chat') {
+      const c = chOf(menu.id); if (!c) return closeMenu();
+      return profile({ what: 'chat', plural: 'chats', del: 'chdelete', pin: 'chpin', pinned: c.pinned, colour: chCol(c), setColour: 'chcolor', folderLabel: 'Folders', folders: chfs.folders, setFolder: 'chfolder', inFolder: (id) => !!c.folders?.includes(id) });
+    }
     if (menu.kind === 'page') {
       const r = menuRec(); if (!r) return closeMenu();
       return profile({ what: 'page', plural: 'files', del: 'pdelete', pin: 'ppin', pinned: r.pinned, colour: r.color, setColour: 'pcolor', folderLabel: 'Folders', folders: fs.folders, setFolder: 'pfolder', inFolder: (id) => !!r.folders?.includes(id) });
@@ -2516,7 +2617,7 @@ ${Nn(this.code(t,r))}
   function openProfile(kind, id, el) { const r = el.getBoundingClientRect(); openMenu(kind, id, r.left, r.bottom + 6, el); }
   /* The avatar button on every list row (note, file page, day; also in All): one look of markup, one tap that opens that item's menu. */
   const profileBtn = (kind, id, label, cls, inner) => `<button class="${cls}" type="button" data-profile="${kind}:${esc(id)}" aria-label="Options for ${esc(label)}" title="Options">${inner}</button>`;
-  ['list', 'flist', 'cdays', 'alist'].forEach((lid) => $(lid).addEventListener('click', (e) => {
+  ['list', 'flist', 'cdays', 'alist', 'chlist'].forEach((lid) => $(lid).addEventListener('click', (e) => {
     const b = e.target.closest('[data-profile]'); if (!b) return;
     e.stopImmediatePropagation(); const [kind, ...rest] = b.dataset.profile.split(':'); openProfile(kind, rest.join(':'), b);
   }, true));
@@ -2578,7 +2679,7 @@ ${Nn(this.code(t,r))}
   const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal' };   // the three + buttons and the menu each one holds
   function openMenu(kind, id, x, y, from) {
     haptic(16);
-    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
+    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
     const m = el.menu; clearTimeout(menuTimer); morphReset(mMenu, m); delete m.dataset.closing; m.hidden = false; pushLayer('menu');
@@ -2657,6 +2758,25 @@ ${Nn(this.code(t,r))}
       recSave(r); toast(r.pinned ? 'Pinned to top' : 'Unpinned');
     },
     pdelete:         () => { const r = menuRec(); closeMenu(); if (!r) return; if (r === pg) deletePage(); else deleteRecord(r); },
+    chcolor:         (n, v) => {
+      const c = chOf(menu.id); if (!c || c.color === v) return; c.color = v; chSave(c);
+      el.menu.style.setProperty('--nc', `var(--${v})`); el.menu.style.setProperty('--on-nc', `var(--on-${v})`);
+      const label = $('mcolor'); if (label) label.textContent = COLOR_NAME[v];
+      el.menu.querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.v === v)));
+      paintChatHead(); renderChats();
+    },
+    chpin:           () => {
+      const c = chOf(menu.id); if (!c) return; c.pinned = !c.pinned; if (!c.pinned) delete c.pinned; chSave(c);
+      const b = el.menu.querySelector('.mpin'); if (b) { b.setAttribute('aria-pressed', String(!!c.pinned)); b.title = c.pinned ? 'Unpin' : 'Pin to top'; b.setAttribute('aria-label', b.title); }
+      renderChats(); toast(c.pinned ? 'Pinned to top' : 'Unpinned');
+    },
+    chfolder:        (n, v) => {
+      const c = chOf(menu.id); if (!c) return; const on = !(c.folders || []).includes(v);
+      c.folders = on ? [...(c.folders || []), v] : (c.folders || []).filter((x) => x !== v); if (!c.folders.length) delete c.folders; chSave(c);
+      const b = el.menu.querySelector(`[data-act="chfolder"][data-v="${v}"]`); if (b) b.setAttribute('aria-pressed', String(on));
+      renderChats();
+    },
+    chdelete:        () => { const id = menu.id; closeMenu(); if (id === chOpen) chDeleteChat(); else chDeleteById(id); },
     ar:              () => { const [, i] = attOf(); closeMenu(); if (i !== undefined) { pgRename = i; paintItems(); } },
     shk:             (n, v) => { const i = +v; if (shareSel.has(i)) shareSel.delete(i); else shareSel.add(i); renderMenu(); },
     shall:           (n, v, btn) => runShareMenu(btn, 'share'),
@@ -2694,6 +2814,23 @@ ${Nn(this.code(t,r))}
   }
   /* A long-press that opened a menu must not also count as a tap. */
   const swallowPressTap = () => { if (press.fired) { press.fired = false; return true; } return false; };
+  /* Picking (chat messages, pages): hold a finger on one for half a second, or right-click it, to pick it. Once something is picked, a tap picks or unpicks others.
+     The press that picked an item never also counts as a tap. */
+  function bindPick(target, idOf, toggle) {
+    target.addEventListener('contextmenu', (e) => {
+      const id = idOf(e); if (!id) return; e.preventDefault();
+      if (press.fired) return; clearTimeout(press.timer); press.fired = true; toggle(id);
+    });
+    target.addEventListener('pointerdown', (e) => {
+      press.fired = false; clearTimeout(press.timer);
+      if (e.pointerType === 'mouse') return;
+      const id = idOf(e); if (!id) return;
+      press.x = e.clientX; press.y = e.clientY;
+      press.timer = setTimeout(() => { if (press.fired) return; press.fired = true; haptic(10); toggle(id); }, 450);
+    });
+    target.addEventListener('pointermove', (e) => { if (Math.abs(e.clientX - press.x) > 10 || Math.abs(e.clientY - press.y) > 10) clearTimeout(press.timer); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => target.addEventListener(ev, () => clearTimeout(press.timer)));
+  }
 
   const attOfId = (id) => { const k = String(id).lastIndexOf(':'), i = +String(id).slice(k + 1); return pg && pg.id === String(id).slice(0, k) && pg.items[i] ? [pg.items[i], i] : []; };
   const attOf = () => attOfId(menu.id);
@@ -2778,6 +2915,9 @@ ${Nn(this.code(t,r))}
     ffolder: { cur: () => fFolder, setCur: (v) => { fFolder = v; }, ren: () => fRenaming, setRen: (v) => { fRenaming = v; }, all: () => fs.all, setAll: (n) => { fs.all = n; }, list: () => fs.folders, save: () => fsSave(),
       total: () => files.length, ids: () => files.map((f) => f.folders || []), make: () => ({ id: uid(), name: 'New folder' }),
       redraw: () => renderFFolders(), pick: (id) => { fFolder = id; renderFiles(); }, shown: () => renderFiles(), settled: () => renderFiles(), remove: (id) => deleteFFolder(id) },
+    chfolder: { cur: () => chFolder, setCur: (v) => { chFolder = v; }, ren: () => chRenaming, setRen: (v) => { chRenaming = v; }, all: () => chfs.all, setAll: (n) => { chfs.all = n; }, list: () => chfs.folders, save: () => chfsSave(),
+      total: () => chats.length, ids: () => chats.map((c) => c.folders || []), make: () => ({ id: uid(), name: 'New folder' }),
+      redraw: () => paintFolderBar(FB.chfolder), pick: (id) => { chFolder = id; renderChats(); }, shown: () => renderChats(), settled: () => renderChats(), remove: (id) => deleteChFolder(id) },
     afolder: { ...FIXED_BAR, total: () => allItems().length },   // the All tab has one fixed tab
     cfolder: { keys: [], cur: () => cFolder, setCur: (v) => { cFolder = v; }, ren: () => cRenaming, setRen: (v) => { cRenaming = v; }, all: () => cfs.all, setAll: (n) => { cfs.all = n; }, list: () => cfs.folders, save: () => cfSave(),
       total: () => FB.cfolder.keys.length, ids: () => FB.cfolder.keys.map((k) => dayFolders(state.days[k])), make: () => ({ id: uid(), name: 'New folder' }),
@@ -2818,7 +2958,8 @@ ${Nn(this.code(t,r))}
     notes: { noun: 'notes', first: ['New note', 'Write your first note. It saves on this device, even offline.', 'Write a note'], folder: ['Write a note and it will be saved in here.', 'New note'] },
     files: { noun: 'pages', first: ['New file', 'Attach your first files. They stay on this device only.', 'Attach files'], folder: ['Add a page and it will be saved in here.', 'New page'] },
     days:  { noun: 'days', first: ['New day', 'Plan your first day. It saves on this device.', 'Plan a day'], folder: ['Plan a day and it will be saved in here.', 'New day'] },
-    all:   { noun: 'items', first: ['A clean page', 'Notes, files and days all show up here once you add some.', ''], folder: null },
+    chat:  { noun: 'chats', first: ['New chat', 'Message yourself. Text, files and pictures stay on this device.', 'Start a chat'], folder: null },
+    all:   { noun: 'items', first: ['A clean page', 'Notes, files, days and chats all show up here once you add some.', ''], folder: null },
   };
   function paintEmpty(ul, name, w) {   // w: { query, color, tag, any }; any = this tab has items that are just not shown now
     const t = EMPTY[name];
@@ -3031,12 +3172,9 @@ ${Nn(this.code(t,r))}
     const { blob, lost } = await textPdf(dayTitle(), ops);
     return { file: new File([blob], fileName($('cdTitle').value) + '.pdf', { type: 'application/pdf' }), lost };
   }
-  async function shareDayFile(items) {   // gives back 'ok', '' when cancelled, or the reason (no share menu: the PDF is downloaded)
+  async function shareDayFile(items) {   // gives back 'ok', '' when cancelled, or the reason (no share menu: asks, then downloads the PDF)
     const { file, lost } = await dayPdf(items);
-    const r = await nativeShare([file], $('cdTitle').value);
-    if (failed(r)) { askDownload(r, () => { saveBlob({ blob: file, name: file.name }); toast('Downloaded'); }); return ''; }
-    if (r === 'ok' && lost) toast('Some letters are not supported in PDF');
-    return r;
+    return sendOut({ files: [file], title: $('cdTitle').value, lost });
   }
   pressPair($('cdShare'), (b) => startShare('share', b, 'day'), (b) => startShare('save', b, 'day'));
   $('cdTools').addEventListener('click', (e) => {   // a button adds a new widget below the others (two of a kind at most)
@@ -3268,6 +3406,7 @@ ${Nn(this.code(t,r))}
       const { y, m, d } = parseKey(k), dt = new Date(y, m, d), wd = dt.getDay();
       out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), label: 'Day' });
     }
+    for (const c of chats) out.push({ kind: 'chat', id: c.id, t: c.updated || 0, c: c.created, title: c.title || 'Untitled chat', snip: c.last || '', text: `${c.title || ''}\n${c.idx || c.last || ''}`, tags: hashtags(`${c.title || ''} ${c.idx || ''}`), color: chCol(c), av: (c.title || 'Chat').trim().charAt(0).toUpperCase() || 'C', label: 'Chat' });
     return out.sort((a, b) => b.t - a.t);
   }
   function paintAllColours(items) { AF.paint(new Set(items.map((x) => x.color))); }
@@ -3277,6 +3416,7 @@ ${Nn(this.code(t,r))}
     const st = $('app').dataset.stage;
     if (x.kind === 'note') return st === 'note' && x.id === ui.activeId && el.app.dataset.view === 'editor';
     if (x.kind === 'file') return st === 'file' && !!pg && pg.id === x.id;
+    if (x.kind === 'chat') return st === 'chat' && x.id === chOpen && $('chatPage').classList.contains('show');
     if (st !== 'day' || cal.day === null) return false;
     const k = parseKey(x.id); return x.kind === 'day' && k.y === cal.year && k.m === cal.month && k.d === cal.day;
   }
@@ -3289,7 +3429,7 @@ ${Nn(this.code(t,r))}
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
-    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
+    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
      return to the list. data-stage tells a wide screen which page the stage shows. */
@@ -3298,6 +3438,7 @@ ${Nn(this.code(t,r))}
     const kind = b.dataset.akind, id = b.dataset.aid, app = $('app');
     if (kind === 'note') { app.dataset.stage = 'note'; openNote(id); }
     else if (kind === 'file') { const f = files.find((x) => x.id === id); if (f && f.kind === 'page') app.dataset.stage = 'file'; openFile(id); }
+    else if (kind === 'chat') { app.dataset.stage = 'chat'; openChat(id); }
     else { const { y, m, d } = parseKey(id); cal.year = y; cal.month = m; app.dataset.stage = 'day'; openDay(d); }
     renderAll();
   });
@@ -3309,7 +3450,7 @@ ${Nn(this.code(t,r))}
   let refreshing = false;
   async function refreshNow() {
     const t = $('app').dataset.tab;
-    const paint = () => { if (t === 'files') renderFiles(); else if (t === 'calendar') renderCal(); else if (t === 'food') renderAll(); else renderList(); };
+    const paint = () => { if (t === 'chat') renderChats(); else if (t === 'files') renderFiles(); else if (t === 'calendar') renderCal(); else if (t === 'food') renderAll(); else renderList(); };
     const t0 = Date.now();
     if (sync.cfg) { try { await runSync(); } catch (e) { /* the sync status shows the error */ } }
     paint();
@@ -3353,7 +3494,7 @@ ${Nn(this.code(t,r))}
     ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
   });
   function setTab(t) {
-    $('app').dataset.stage = { notes: 'note', files: 'file', calendar: 'day' }[t] || '';
+    $('app').dataset.stage = { notes: 'note', files: 'file', calendar: 'day', chat: 'chat' }[t] || '';
     setCompact(false);
     if (t !== 'notes' && ui.activeId) dropBlank(ui.activeId);
     $('app').dataset.tab = t;
@@ -3362,7 +3503,211 @@ ${Nn(this.code(t,r))}
     if (t === 'files') renderFiles();
     if (t === 'calendar') renderCal();
     if (t === 'food') renderAll();
+    if (t === 'chat') renderChats();
   }
+
+  /* ---------- Chat: messages to yourself. Several chats; each one holds text, files and pictures, newest at the bottom.
+     Kept on this device only, in its own IndexedDB ('daybook-chat'): one store for the chats, one for the messages (so a long chat never rewrites itself). ---------- */
+  const CDB = (() => { let p; return () => (p ||= new Promise((ok, no) => { const r = indexedDB.open('daybook-chat', 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('c', { keyPath: 'id' }); d.createObjectStore('m', { keyPath: 'id' }).createIndex('chat', 'chat'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })); })();
+  const cTx = (stores, mode, fn) => CDB().then((db) => new Promise((ok, no) => {
+    const t = db.transaction(stores, mode); let r;
+    try { r = fn(...[].concat(stores).map((n) => t.objectStore(n))); } catch (e) { no(e); return; }
+    t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+  }));
+  let chats = [], chq = '', chOpen = null, chMsgs = [], chShown = 100, chUrls = [], chTitleTimer = 0, chFolder = ALL, chRenaming = null, chColor = '', chColOpen = false, HF = null;
+  const CHF_KEY = 'daybook-chat-folders';
+  const chfs = (() => { try { const j = JSON.parse(localStorage.getItem(CHF_KEY)); if (j && Array.isArray(j.folders)) return { all: String(j.all || 'All'), folders: j.folders.filter((x) => x && x.id && x.name) }; } catch (e) {} return { all: 'All', folders: [] }; })();
+  const chfsSave = () => { try { localStorage.setItem(CHF_KEY, JSON.stringify(chfs)); } catch (e) {} };
+  const chfLabel = (id) => (id === ALL ? chfs.all : chfs.folders.find((x) => x.id === id)?.name);
+  const chCol = (c) => c.color || DEFAULT_COLOR;
+  const chSave = (c) => cTx('c', 'readwrite', (s) => s.put(c)).catch(() => toast("Couldn't save that"));
+  function deleteChFolder(id) {
+    chats.forEach((c) => { if (c.folders && c.folders.includes(id)) { c.folders = c.folders.filter((x) => x !== id); if (!c.folders.length) delete c.folders; chSave(c); } });
+    chfs.folders = chfs.folders.filter((x) => x.id !== id); chfsSave(); if (chFolder === id) chFolder = ALL; renderChats(); toast('Folder deleted');
+  }
+  const chOf = (id) => chats.find((x) => x.id === id);
+  const chIndex = () => chMsgs.map((m) => m.text || m.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000);   // what All and the chat search look through
+  const chPreview = (m) => (m ? (m.text ? m.text.replace(/\s+/g, ' ').slice(0, 80) : `File: ${m.file.name}`) : '');
+  function renderChats() {
+    if (chFolder !== ALL && !chfs.folders.some((x) => x.id === chFolder)) chFolder = ALL;
+    paintFolderBar(FB.chfolder);
+    const q = chq.trim().toLowerCase(), ul = $('chlist'); $('hSearchClear').hidden = !chq;
+    const inF = chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder));
+    HF?.paint(new Set(inF.map(chCol)));
+    const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
+      .sort((a, b) => (!!b.pinned - !!a.pinned) || b.updated - a.updated);   // pinned first, then the latest message
+    chRefreshAll();
+    paintInfoBar('hstats', chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder)).map((c) => ({ created: c.created, edited: c.updated })), [[chats.length, 'Chats'], [chats.filter((c) => c.pinned).length, 'Pinned', chats.some((c) => c.pinned)]]);
+    if (!list.length) { paintEmpty(ul, 'chat', { query: chq, color: chColor, any: chats.length }); return; }
+    const open = $('chatPage').classList.contains('show') ? chOpen : null;
+    syncList(ul, 'chid', list.map((c) => { const name = c.title || 'Untitled chat'; return { id: c.id, html: listRow({ key: 'chid', id: c.id, color: chCol(c), current: c.id === open, rowAttr: `data-chid="${c.id}"`, title: esc(name), time: rowTime({ updated: c.updated }),
+      where: chFolder === ALL && c.folders ? c.folders.map(chfLabel).filter(Boolean).join(', ') : '', snip: c.last || 'No messages yet', pinned: c.pinned,
+      more: profileBtn('chat', c.id, name, 'av-btn', avatar({ title: name, color: chCol(c) }, 48)) }) }; }));
+  }
+  const chRefreshAll = () => { if ($('app').dataset.tab === 'food') renderAll(); };
+  function paintChatHead() {
+    const c = chOf(chOpen); if (!c) return; const p = $('chatPage');
+    p.style.setProperty('--nc', `var(--${chCol(c)})`); p.style.setProperty('--on-nc', `var(--on-${chCol(c)})`);
+    $('chAvatar').innerHTML = avatar({ title: $('chTitle').value.trim() || 'Untitled chat', color: chCol(c) }, 32);
+  }
+  const dayLabel = (ms) => { const k = dayKey(ms); return k === dayKey(Date.now()) ? 'Today' : k === dayKey(Date.now() - 864e5) ? 'Yesterday' : new Date(ms).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); };
+  const chSel = new Set();   // the messages picked for Copy or Delete
+  let chFresh = '';   // the message that just arrived (it slides in)
+  function bubble(m, first, last) {
+    let body = '';
+    if (m.file) {
+      if ((m.file.type || '').startsWith('image/')) { const u = URL.createObjectURL(m.file.blob); chUrls.push(u); body += `<img class="ch-img" src="${u}" alt="${esc(m.file.name)}">`; }
+      else body += `<div class="ch-file"><span class="fi" data-k="${fkind(m.file)}">${esc(fext(m.file))}</span><span class="ch-fn">${esc(m.file.name)}</span><span class="ch-fs">${fsize(m.file.size)}</span></div>`;
+    }
+    if (m.text) body += linkify(m.text);
+    return `<div class="ch-msg${first ? ' g-first' : ''}${last ? ' g-last' : ''}${m.id === chFresh ? ' in' : ''}${chSel.has(m.id) ? ' sel' : ''}" data-mid="${m.id}"><div class="ch-bub" data-ch="pick">${body}<span class="ch-time">${fmtTime.format(m.t)}<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span></div></div>`;
+  }
+  const chJumpPaint = () => { const b = $('chMsgs'); $('chJump').hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 240; };
+  function paintChatInfo() {   // the same line as on every page: what is in it, then when it was made and last changed
+    const c = chOf(chOpen), n = chMsgs.length, f = chMsgs.filter((m) => m.file).length; if (!c) return;
+    $('chCount').textContent = infoLine(n ? `${n} ${n === 1 ? 'message' : 'messages'}` : 'no messages yet', f && `${f} ${f === 1 ? 'file' : 'files'}`, ...stamps(c.created, c.updated));
+  }
+  function paintMsgs(toEnd) {
+    paintChatInfo();
+    const box = $('chMsgs'); chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = [];
+    const list = chMsgs;
+    if (!chMsgs.length) { box.innerHTML = '<div class="ch-empty"><span class="ch-eico"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg></span><strong>Write to yourself</strong>Messages, files and pictures stay on this device.</div>'; chJumpPaint(); return; }
+    if (!list.length) { box.innerHTML = '<div class="ch-empty"><strong>No matches</strong>Try another word.</div>'; chJumpPaint(); return; }
+    const from = Math.max(0, list.length - chShown); let h = from > 0 ? '<button class="ch-more" type="button" data-ch="more">Show earlier messages</button>' : '', day = '';
+    for (let i = from; i < list.length; i++) {
+      const m = list[i], k = dayKey(m.t), prev = i > from ? list[i - 1] : null, next = list[i + 1];
+      if (k !== day) { day = k; h += `<div class="ch-day">${esc(dayLabel(m.t))}</div>`; }
+      const near = (o) => !!o && dayKey(o.t) === k && Math.abs(o.t - m.t) < 300000;   // messages within five minutes sit together as one group
+      h += bubble(m, !near(prev), !near(next));
+    }
+    const keep = box.scrollHeight - box.scrollTop; box.innerHTML = h; chFresh = '';
+    box.scrollTop = toEnd ? box.scrollHeight : box.scrollHeight - keep; chJumpPaint();
+  }
+  function leaveChat() {   // an empty, unnamed chat is not kept
+    clearTimeout(chTitleTimer); const c = chOf(chOpen);
+    if (c) { c.title = $('chTitle').value.trim().slice(0, 80); if (!chMsgs.length && !c.title) { chats = chats.filter((x) => x !== c); cTx('c', 'readwrite', (s) => s.delete(c.id)).catch(() => {}); } else cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); }
+    chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
+  }
+  function closeChatUi() { $('chatPage').classList.remove('show'); leaveChat(); renderChats(); }
+  async function openChat(id) {
+    const c = chOf(id); if (!c) return;
+    if (chOpen && chOpen !== id) leaveChat();
+    chOpen = id; chShown = 100; chMsgs = []; $('app').dataset.stage = 'chat';
+    $('chTitle').value = c.title || ''; paintChatHead(); $('chInput').value = ''; chFit(); $('chMsgs').innerHTML = '';
+    if (!$('chatPage').classList.contains('show')) openScreen('ch');
+    renderChats();
+    let got = []; try { got = await cTx('m', 'readonly', (s) => s.index('chat').getAll(IDBKeyRange.only(id))); } catch (e) { toast("Couldn't open this chat"); }
+    if (chOpen !== id) return;
+    chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
+    if (!phoneMQ.matches) $('chInput').focus({ preventScroll: true });
+  }
+  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chats.push(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); openChat(c.id); }
+  async function chSend(text, file) {
+    const c = chOf(chOpen); if (!c) return false;
+    const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (file) m.file = file;
+    const was = [c.updated, c.last];
+    c.updated = m.t; c.last = chPreview(m); chMsgs.push(m); c.idx = chIndex();
+    try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { ms.put(m); cs.put(c); }); }
+    catch (e) { chMsgs = chMsgs.filter((x) => x !== m); [c.updated, c.last] = was; c.idx = chIndex(); paintMsgs(true); toast("Couldn't save that message. The device may be out of space."); return false; }
+    if (chOpen === c.id) { chFresh = m.id; paintMsgs(true); } renderChats(); return true;
+  }
+  const chFit = () => { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; $('chSend').disabled = !t.value.trim(); };
+  async function chSendFiles(list) {
+    for (const f of list) { if (!f.size && !f.name) continue; if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) break; }
+  }
+  async function chDelete(id) { return chDeleteMany([id]); }
+  async function chDeleteMany(ids) {   // one or many messages: one write, one message, one Undo
+    const gone = chMsgs.filter((m) => ids.includes(m.id)); if (!gone.length) return;
+    chMsgs = chMsgs.filter((m) => !ids.includes(m.id)); const c = chOf(chOpen); if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); }
+    try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { gone.forEach((m) => ms.delete(m.id)); if (c) cs.put(c); }); } catch (e) { toast("Couldn't delete that"); }
+    paintMsgs(false); renderChats();
+    toast(gone.length === 1 ? 'Message deleted' : `${gone.length} messages deleted`, { label: 'Undo', run: async () => {
+      if (chOpen !== gone[0].chat) return; chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t);
+      if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); }
+      try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { gone.forEach((m) => ms.put(m)); if (c) cs.put(c); }); } catch (e) {}
+      paintMsgs(false); renderChats(); } });
+  }
+  /* Picking messages: tap one to pick it, tap more to add or remove them. The top bar turns into a bar with how many are picked, and Copy, Save (one file) and Delete.
+     Copy joins the picked texts in the order they were written; Delete removes them all together, and one Undo brings them all back. */
+  function chSelPaint() {
+    const n = chSel.size, picked = chMsgs.filter((m) => chSel.has(m.id)), texts = picked.filter((m) => m.text), files = picked.filter((m) => m.file);
+    $('chSelBar').hidden = !n; $('chSelN').textContent = n ? `${n} selected` : '';
+    $('chSelCopy').hidden = !texts.length; $('chSelSave').hidden = files.length !== 1;
+    $('chMsgs').querySelectorAll('.ch-msg').forEach((x) => x.classList.toggle('sel', chSel.has(x.dataset.mid)));
+  }
+  const chSelClear = () => { if (chSel.size) { chSel.clear(); chSelPaint(); } };
+  $('chSelX').addEventListener('click', chSelClear);
+  $('chSelCopy').addEventListener('click', () => {
+    const texts = chMsgs.filter((m) => chSel.has(m.id) && m.text).map((m) => m.text);
+    navigator.clipboard?.writeText(texts.join('\n')).then(() => toast(texts.length === 1 ? 'Copied' : `Copied ${texts.length} messages`), () => toast("Couldn't copy")); chSelClear();
+  });
+  $('chSelSave').addEventListener('click', () => { const m = chMsgs.find((x) => chSel.has(x.id) && x.file); if (m) chDownload(m.file); chSelClear(); });
+  $('chSelDel').addEventListener('click', () => { const ids = [...chSel]; chSel.clear(); chSelPaint(); chDeleteMany(ids); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chSel.size && $('chatPage').classList.contains('show')) { e.stopPropagation(); chSelClear(); } }, true);
+  $('chBack').addEventListener('click', (e) => { if (chSel.size) { e.stopImmediatePropagation(); chSelClear(); } }, true);
+  async function chDeleteById(id) {
+    const c = chOf(id); if (!c) return; chats = chats.filter((x) => x !== c);
+    try { await cTx(['c', 'm'], 'readwrite', (cs, ms) => { cs.delete(id); const r = ms.index('chat').openKeyCursor(IDBKeyRange.only(id)); r.onsuccess = () => { const cur = r.result; if (cur) { ms.delete(cur.primaryKey); cur.continue(); } }; return r; }); } catch (e) { toast("Couldn't delete that chat"); }
+    renderChats(); toast('Chat deleted');
+  }
+  function chDeleteChat() {
+    const id = chOpen; if (!chOf(id)) return;
+    clearTimeout(chTitleTimer); chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; $('chatPage').classList.remove('show'); dropLayer('ch');
+    chDeleteById(id);
+  }
+  const chDownload = (f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML;
+  $('addChat').addEventListener('click', newChat);
+  $('chlist').addEventListener('click', (e) => { const b = e.target.closest('[data-chid]'); if (b) openChat(b.dataset.chid); });
+  bindFolderBar(FB.chfolder);
+  bindSearch('hSearch', () => chq, (v) => { chq = v; }, () => renderChats());
+  HF = colourFilter({ row: 'hSearchRow', box: 'hSearchBox', input: 'hSearch', pill: 'hcPill', btn: 'hcBtn', tags: 'htags', attr: 'data-htag', ring: 'hcring',
+    get: () => chColor, set: (c) => { chColor = c; }, isOpen: () => chColOpen, setOpen: (b) => { chColOpen = b; }, changed: () => renderChats() });
+  bindEmpty($('chlist'), { new: () => newChat(), query: () => { chq = ''; $('hSearch').value = ''; }, filters: () => { chColor = ''; }, redraw: () => renderChats() });
+  $('chBack').addEventListener('click', () => closeScreen('ch'));
+  $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
+  $('chAvatar').addEventListener('click', (e) => { if (chOpen) openProfile('chat', chOpen, e.currentTarget); });
+  $('chInput').addEventListener('input', chFit);
+  $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chBar').requestSubmit(); } });
+  $('chBar').addEventListener('submit', (e) => { e.preventDefault(); const t = $('chInput'), v = t.value.trim(); if (!v) return; t.value = ''; chFit(); chSend(v); t.focus({ preventScroll: true }); });
+  $('chAttach').addEventListener('click', () => $('chFileIn').click());
+  $('chMsgs').addEventListener('scroll', chJumpPaint, { passive: true });
+  /* The phone keyboard now shrinks the page itself (see the viewport tag), so the message box and the send button ride on top of it with no tricks.
+     All that is left is to keep the newest message in view while the page changes height. */
+  let chEnd = true; $('chMsgs').addEventListener('scroll', () => { const b = $('chMsgs'); chEnd = b.scrollHeight - b.scrollTop - b.clientHeight < 80; }, { passive: true });
+  window.visualViewport?.addEventListener('resize', () => { if (chEnd && $('chatPage').classList.contains('show')) $('chMsgs').scrollTop = $('chMsgs').scrollHeight; });
+  $('chJump').addEventListener('click', () => $('chMsgs').scrollTo({ top: $('chMsgs').scrollHeight, behavior: motionOK() ? 'smooth' : 'auto' }));
+  /* Share, like notes, files and days: a tap sends the chat as a PDF through the share menu, a hold (or right-click) downloads it. */
+  async function chatPdf() {
+    const c = chOf(chOpen), name = (c && c.title || '').trim() || 'Chat', ops = []; let day = '';
+    for (const m of chMsgs) {
+      const d = new Date(m.t), k = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      if (k !== day) { day = k; ops.push({ insert: k }, { insert: '\n', attributes: { header: 2 } }); }
+      ops.push({ insert: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '  ', attributes: { bold: true } }, { insert: (m.text || 'File: ' + m.file.name) + '\n' });
+    }
+    const { blob, lost } = await textPdf(name, ops);
+    return { file: new File([blob], fileName(name) + '.pdf', { type: 'application/pdf' }), name, lost };
+  }
+  async function shareChat(save) {
+    if (!chOf(chOpen) || !chMsgs.length) { toast('Nothing to share yet'); return; }
+    const { file, name, lost } = await chatPdf();
+    await sendOut({ files: [file], title: name, save, lost });
+  }
+  pressPair($('chShare'), () => shareChat(), () => shareChat(true));
+  $('chFileIn').addEventListener('change', (e) => { const l = [...e.target.files]; e.target.value = ''; chSendFiles(l); });
+  $('chatPage').addEventListener('paste', (e) => { const l = [...(e.clipboardData?.files || [])]; if (l.length) { e.preventDefault(); chSendFiles(l); } });
+  ['dragover', 'drop'].forEach((ev) => $('chatPage').addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop') chSendFiles([...(e.dataTransfer?.files || [])]); }));
+  const chToggle = (id) => { if (chSel.has(id)) chSel.delete(id); else chSel.add(id); chSelPaint(); };
+  bindPick($('chMsgs'), (e) => e.target.closest('.ch-msg')?.dataset.mid, chToggle);
+  $('chMsgs').addEventListener('click', (e) => {
+    if (swallowPressTap()) return;
+    if (e.target.closest('[data-ch="more"]')) { chShown += 100; paintMsgs(false); return; }
+    const row = e.target.closest('.ch-msg');
+    if (row && chSel.size) { chToggle(row.dataset.mid); return; }   // something is picked: a tap picks or unpicks
+    const lk = e.target.closest('.lnk'); if (lk) { window.open(lk.dataset.url, '_blank', 'noopener,noreferrer'); return; }
+    const att = e.target.closest('.ch-img, .ch-file'); if (att && row) { const m = chMsgs.find((x) => x.id === row.dataset.mid); if (m && m.file) openAttachment(m.file); }   // the same viewer as the Files page
+  });
+  cTx('c', 'readonly', (s) => s.getAll()).then((a) => { chats = a || []; renderChats(); }).catch(() => {});
   /* What a file is: a colour for its badge, and whether we can draw a small preview of it. */
   const EXT = (f) => (f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : '');
   const TEXT_EXT = ['txt', 'md', 'csv', 'tsv', 'log', 'json', 'xml', 'yml', 'yaml', 'ini', 'js', 'ts', 'css', 'html', 'htm', 'py', 'sql', 'sh', 'srt'];
@@ -3461,6 +3806,9 @@ ${Nn(this.code(t,r))}
     const fvEl = $('fview'); fvEl.style.setProperty('--nc', item && pg ? `var(--${pg.color})` : 'var(--blue)');   // the bar takes the colour of its page
     openScreen('fv');
   }
+  /* One way to open an attached file, for a file page and for a chat: PDFs open in the browser's viewer; photos, text, video and audio open
+     here in the same viewer; anything else is saved. */
+  function openAttachment(f) { if (isPdf(f)) openInTab(f); else if (viewable(f)) showFile(f, true); else saveBlob(f); }
   /* Continue (Files): same small clock button as Notes. It reopens the page or file you opened last, remembered on this device only. */
   const FLAST_KEY = 'daybook:lastfile';
   let fLast = null;
@@ -3531,14 +3879,14 @@ ${Nn(this.code(t,r))}
     const box = $('apItems'); box.dataset.align = pg.align === 'right' ? 'right' : 'left'; box.dataset.context = pgContext ? 'on' : 'off'; box.dataset.follow = pgFollow() ? 'on' : 'off';
     box.innerHTML = pg.items.length
       ? pg.items.map((it, i) => i).sort(pgOrder).map((i) => { const it = pg.items[i];   // pinned files first, then by the page's Sort (date = the order they came)
-        const note = pgEdit === i ? `<div class="pg-note edit"><textarea data-ci="${i}" rows="1" maxlength="240" placeholder="Add context" aria-label="Context for ${esc(it.name)}"></textarea></div>`
-          : it.comment ? `<button class="pg-note" type="button" data-ci="${i}" data-pa="context" aria-label="Edit context">${linkify(it.comment)}</button>` : '';
+        const note = pgEdit === i ? `<div class="pg-note edit" data-v="${esc(it.comment || '')}"><textarea data-ci="${i}" rows="1" maxlength="240" placeholder="Add context" aria-label="Context for ${esc(it.name)}"></textarea></div>`
+          : it.comment ? `<div class="pg-note" data-ci="${i}"${pgContext ? ' data-pa="context" role="button" tabindex="0" aria-label="Edit context"' : ''}>${linkify(it.comment)}</div>` : '';   // a context is only edited in context mode
         return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span><div class="pg-item">${it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : ''}<${pgRename === i ? 'div' : 'button'} class="fv-open"${pgRename === i ? '' : ' type="button"'} data-pi="${i}" data-pa="open"><span class="fi" data-k="${fkind(it)}">${esc(fext(it))}</span><span>${pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : `<span class="fn">${esc(it.name)}</span>`}<span class="fs">${fsize(it.size)}</span></span></${pgRename === i ? 'div' : 'button'}><button class="icon-btn" type="button" data-pi="${i}" data-pa="dl" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div>${note}</div>`;
       }).join('')
       : '<p class="pg-empty" contenteditable="false">Tap the paperclip to add files or photos. You can also paste (Ctrl V) or drop files here.</p>';
     const rn = box.querySelector('.pg-rename'); if (rn) { rn.focus({ preventScroll: true }); rn.select(); }
     const ta = box.querySelector('textarea');
-    if (ta) { ta.value = pg.items[+ta.dataset.ci]?.comment || ''; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    if (ta) { ta.value = pg.items[+ta.dataset.ci]?.comment || ''; ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }
     const total = pg.items.reduce((t, i) => t + i.size, 0);
     $('apCount').textContent = infoLine(pg.items.length ? `${pg.items.length} ${pg.items.length === 1 ? 'file' : 'files'}` : 'no files yet', pg.items.length && fsize(total), ...stamps(pg.created || pg.added, pg.edited || pg.created || pg.added));
   }
@@ -3616,6 +3964,7 @@ ${Nn(this.code(t,r))}
   $('apBack').addEventListener('click', closePg);
   $('apSaved').innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON.saved}</svg>`;
   $('cdSaved').innerHTML = $('apSaved').innerHTML; $('cdSaved').title = 'Saved on this device'; $('cdSaved').setAttribute('aria-label', 'Saved on this device');
+  $('chSaved').innerHTML = $('apSaved').innerHTML; $('chSaved').title = 'Saved on this device'; $('chSaved').setAttribute('aria-label', 'Saved on this device');
   $('apSaved').title = 'Saved on this device'; $('apSaved').setAttribute('aria-label', 'Saved on this device');
   /* Share: the button opens a list of the page's files, each with a tick and its own share button; "Share all" sends the ticked ones. It only ever opens the phone's share menu. If that cannot be done it says so and does nothing else. A file with no known type gets one from its name (a phone refuses files without a type). */
   const MIME = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', txt: 'text/plain', csv: 'text/csv', json: 'application/json', mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', zip: 'application/zip', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' };
@@ -3624,9 +3973,7 @@ ${Nn(this.code(t,r))}
   async function shareItems(items) {   // gives back 'ok' when shared, '' when cancelled, or the reason it could not
     if (dayShareOn) return shareDayFile(items);
     const files = items.map((it) => new File([it.blob], it.name, { type: mimeOf(it) }));
-    const r = await nativeShare(files, pg ? pg.name : 'Files');
-    if (failed(r)) { askDownload(r, () => deliver(items, 'save')); return ''; }
-    return r;
+    return sendOut({ files, title: pg ? pg.name : 'Files', keep: () => deliver(items, 'save') });
   }
   /* Share and Download from the share menu run through this one routine, so they behave alike: the button shows its work (a spinner, and a count while zipping),
      then Done and the menu closes, or Failed and the menu goes back to normal. Only one runs at a time; if the menu is closed or replaced meanwhile the work
@@ -3715,7 +4062,7 @@ ${Nn(this.code(t,r))}
     if (b.dataset.pa === 'dl') { saveBlob(it); return; }
     if (b.dataset.pa === 'rm') { removeItem(i); return; }
     if (b.dataset.pa === 'open' && pgContext) { startContext(+b.dataset.pi); return; }   // context mode: a tap writes the context instead of opening the file
-    if (b.dataset.pa === 'open' && isPdf(it)) openInTab(it); else if (b.dataset.pa === 'open' && viewable(it)) showFile(it, true); else saveBlob(it);   // PDFs open in the browser; photos, text, video and audio open here; the rest is saved
+    if (b.dataset.pa === 'open') openAttachment(it); else saveBlob(it);
   });
   bindMenu($('apItems'), 'att', (e) => { const c = e.target.closest('.pg-entry'); return pg && c && !e.target.closest('textarea, input') ? `${pg.id}:${c.dataset.i}` : null; });   // hold (or right-click) an attachment
   $('apItems').addEventListener('keydown', (e) => {
@@ -3725,9 +4072,10 @@ ${Nn(this.code(t,r))}
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitContext(+ta.dataset.ci, ta.value); }
     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pgEdit = null; paintItems(); }
   });
-  $('apItems').addEventListener('input', (e) => { const ta = e.target.closest('textarea'); if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
+  $('apItems').addEventListener('input', (e) => { const ta = e.target.closest('textarea'); if (ta && ta.parentElement.dataset.v !== undefined) ta.parentElement.dataset.v = ta.value; });
   $('apItems').addEventListener('focusout', (e) => { const ri = e.target.closest('.pg-rename'); if (ri) { renameItem(+ri.dataset.ri, ri.value); return; } const ta = e.target.closest('textarea'); if (ta) commitContext(+ta.dataset.ci, ta.value); });
-  /* Swipe an attachment to the right, like replying to a message: a reply arrow follows the card, and letting go past the mark opens its context. */
+  /* Swipe an attachment to the left, like replying to a message: a reply arrow shows at the right edge, and letting go past the mark opens its context.
+     (A swipe to the right is the page's own swipe back, so the two never clash.) */
   let sw = null;
   $('apItems').addEventListener('pointerdown', (e) => {
     const card = e.target.closest('.pg-item'); if (!card || e.button > 0) return;
@@ -3738,11 +4086,11 @@ ${Nn(this.code(t,r))}
     const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
     if (!sw.on) {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }   // that is a scroll
-      if (!(dx > 10 && dx > Math.abs(dy))) return;
+      if (!(dx < -10 && -dx > Math.abs(dy))) return;
       sw.on = true; sw.card.style.transition = 'none'; try { sw.card.setPointerCapture(e.pointerId); } catch (err) {}
     }
-    sw.dx = Math.max(0, dx);
-    sw.card.style.transform = `translateX(${90 * (1 - Math.exp(-sw.dx / 90))}px)`;
+    sw.dx = Math.max(0, -dx);
+    sw.card.style.transform = `translateX(${-90 * (1 - Math.exp(-sw.dx / 90))}px)`;
     sw.entry.style.setProperty('--pull', String(Math.min(1, sw.dx / 64)));
     if (sw.dx >= 64 && !sw.hit) { sw.hit = true; haptic(16); } else if (sw.dx < 64) sw.hit = false;
   });
@@ -3751,7 +4099,7 @@ ${Nn(this.code(t,r))}
     const s = sw; sw = null; if (!s.on) return;
     swipedAt = Date.now();
     s.card.style.transition = 'transform var(--t-fast) var(--ease)'; s.card.style.transform = ''; s.entry.style.setProperty('--pull', '0');
-    if (!cancelled && s.dx >= 64) { pgContext = true; paintHead(); startContext(+s.entry.dataset.i); }   // a swipe to the right turns context mode on and opens that file's context
+    if (!cancelled && s.dx >= 64) { pgContext = true; paintHead(); startContext(+s.entry.dataset.i); }   // a swipe to the left turns context mode on and opens that file's context
   };
   $('apItems').addEventListener('pointerup', (e) => endSwipe(e, false));
   $('apItems').addEventListener('pointercancel', (e) => endSwipe(e, true));
@@ -3764,7 +4112,6 @@ ${Nn(this.code(t,r))}
     if (swallowPressTap()) return;
     const r = e.target.closest('.row[data-fid]'); if (r) openFile(r.dataset.fid);
   });
-  bindMenu($('flist'), 'page', (e) => e.target.closest('.item[data-fid]')?.dataset.fid);   // hold (or right-click) a page: the same menu as its avatar
   bindFolderBar(FB.ffolder);
   $('fvClose').addEventListener('click', closeFile);
   /* The top bar: Back, name, search inside (text), print (photos and text), download. */
@@ -3863,7 +4210,7 @@ ${Nn(this.code(t,r))}
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
-    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
+    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder' || menu.kind === 'chat' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
   });
   el.menu.addEventListener('click', (e) => { if (e.target.closest('[data-act]') && el.app.dataset.tab === 'food') setTimeout(renderAll, 80); });   // a menu opened from All keeps that list up to date
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
@@ -4328,10 +4675,16 @@ ${Nn(this.code(t,r))}
     try { await navigator.share({ files, title }); } catch (e) { return e && e.name === 'AbortError' ? '' : 'Could not share'; }
     return 'ok';
   }
-  async function give(data, onFail) {
-    const r = await nativeShare(data.files, data.title);
-    if (failed(r)) { askDownload(r, onFail); return; }   // no way to share here (a computer, or Firefox): it asks before downloading
-    if (r && r !== 'ok') toast(r);   // closing the share menu is not a failure
+  /* The one share routine for notes, days, chats and files. A tap shares through the phone's share menu; a hold (or right-click) downloads.
+     If the phone cannot share, it asks first and downloads only if you tap Download. Gives back 'ok', '' (closed or already told) or nothing to add.
+     keep: how to download when it is not simply the files as they are (several files zipped). */
+  async function sendOut({ files, title, save, lost, keep }) {
+    const download = async () => { if (keep) await keep(); else { files.forEach((f) => saveBlob({ blob: f, name: f.name })); toast('Downloaded'); } };
+    if (save) { await download(); return ''; }
+    const r = await nativeShare(files, title);
+    if (failed(r)) { askDownload(r, download); return ''; }
+    if (r === 'ok' && lost) toast('Some letters are not supported in PDF');
+    return r;
   }
   /* One rule for every Share key: a tap shares, a hold (or right-click) downloads. One thing goes straight out; several open a list to tick. */
   function pressPair(b, share, save) {
@@ -4359,16 +4712,8 @@ ${Nn(this.code(t,r))}
   }
   async function shareNote(save) {
     const n = activeNote(); if (!n) return;
-    const title = n.title.trim();
     const made = pdfReady && pdfReady.key === pdfKey(n) ? pdfReady : await buildPdf(n);   // ready already: the share starts inside the tap
-    const { file, lost } = made;
-    if (save) { saveBlob({ blob: file, name: file.name }); toast('Downloaded'); return; }
-    await give({ files: [file], title: title || 'Note' }, async () => {   // only a device with no share menu at all downloads the file
-      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      toast('Downloaded');
-    });
-    if (lost) toast('Some letters are not supported in PDF');
+    await sendOut({ files: [made.file], title: n.title.trim() || 'Note', save, lost: made.lost });
   }
   pressPair($('pdf'), () => shareNote(), () => shareNote(true));   // the note goes out as a PDF: tap shares, hold downloads
   window.addEventListener('online', () => runSync());
@@ -4410,7 +4755,12 @@ ${Nn(this.code(t,r))}
 <script>
 /* Installable and offline: the service worker keeps a copy of the app on the device. Only runs on a real web address, not when the file is opened directly. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  window.addEventListener('load', () => {
+    // updateViaCache none: always check GitHub for a new sw.js. When a new worker takes over, reload once so the new version shows at once.
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+    let had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); had = true; });
+  });
 }
 /* Ask the browser not to clear the notes when it is short of space. */
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* not available */ }
