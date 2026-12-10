@@ -158,9 +158,9 @@
   /* One spacing scale, a 4px grid: every gap and padding is one of these. */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
 
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 24px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 8px;
   --r-pill: 999px;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-body: "DM Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -216,7 +216,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .topbar-right { margin-left: auto; flex: none; display: flex; align-items: center; gap: 12px; }
 .today { font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .date-short { display: none; }
-.cal-soon { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); padding: 4px 8px; font-size: 0.7812rem; font-weight: 500; cursor: not-allowed; }
+.cal-soon { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); padding: 4px 8px; font-size: 0.7812rem; font-weight: 500; cursor: not-allowed; }
 .soon { font-family: var(--font-mono); font-size: 0.5938rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--blue); color: var(--on-blue); padding: 0 4px; border-radius: 3px; }
 .panes { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); }
 .panes > * { min-width: 0; min-height: 0; }
@@ -228,8 +228,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .searchrow { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px; }
 /* Search and colour share one row. Opening the colours grows the round colour button into a pill while the search bar shrinks to a round magnifier. */
 .searchrow .searchbox { flex: 1 1 0; min-width: 0; }
-.cpill { flex: 0 0 40px; display: flex; align-items: center; justify-content: flex-end; min-width: 0; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); }
-.cbtn { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.cpill { flex: 0 0 40px; display: flex; align-items: center; justify-content: flex-end; min-width: 0; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.cbtn { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .cbtn:hover { color: var(--ink); }
 .cdot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
 .ctags { display: none; flex: 1 1 0; align-items: center; justify-content: space-around; min-width: 0; overflow: hidden; }
@@ -245,11 +245,11 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .searchbox > svg { position: absolute; left: 10px; width: 20px; height: 20px; color: var(--grey); pointer-events: none; transition: color var(--t-fast) var(--ease); }
 .searchbox:focus-within > svg { color: var(--blue); }
 /* Search: a quiet field with a thin border that turns blue while you type. */
-.search { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--r-pill); padding: 0 40px 0 40px; font-size: 0.875rem; outline: none; transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.search { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 0 40px 0 40px; font-size: 0.875rem; outline: none; transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
 .search:hover { border-color: var(--grey); }
 .search:focus { border-color: var(--blue); background: var(--bg); }
 .search::-webkit-search-cancel-button { display: none; }
-.search-clear { position: absolute; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--grey); }
+.search-clear { position: absolute; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--grey); }
 .search-clear:hover { color: var(--ink); }
 
 /* Folder tabs: plain text with a blue underline on the open one, and a small count badge. */
@@ -265,7 +265,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .word-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-height: 34px; padding: 2px 12px 8px; overflow-x: auto; scrollbar-width: none; }
 .word-hint { color: var(--grey); font-size: 0.75rem; white-space: nowrap; }
 .word-bar::-webkit-scrollbar { display: none; }
-.word { flex: none; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.word { flex: none; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 .word[aria-pressed="true"], .word[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
 .folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }   /* the tabs share the page background, with a line above and below */
 .folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 6px; }
@@ -281,18 +281,43 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .folder[aria-selected="true"] { color: var(--blue); }
 .folder[aria-selected="true"]::after { transform: none; opacity: 1; }
 .folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.folder-count { min-width: 18px; padding: 0 5px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.folder-count { min-width: 18px; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .folder[aria-selected="true"] .folder-count { background: color-mix(in srgb, var(--blue) 24%, transparent); color: var(--blue); }
 .folder-list .folder input { width: 60px; height: 24px; padding: 0; margin: 0; border: 0; background: transparent; outline: none; font: inherit; font-size: 16px; line-height: 24px; color: inherit; -webkit-user-select: text; user-select: text; }   /* 16px so phones do not zoom in; the tab is a fixed 44px tall, so renaming never changes it */
 
-.cont { position: absolute; right: 22px; bottom: 74px; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--nc, var(--grey)); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); cursor: pointer; }
+.cont { position: absolute; right: 22px; bottom: 74px; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--nc, var(--grey)); box-shadow: none; cursor: pointer; }
 .cont[hidden] { display: none; }
 .anchor { position: relative; flex: none; height: 0; z-index: 5; }   /* the + and Recent buttons live in here: at the right edge of the list, above its stats */
 .cont:hover { filter: brightness(1.15); }
 .cont:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .list { contain: layout style; flex: 1; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 64px; }
+/* All, the Explore way: sections of cards above the full list. Flat, like the rest. */
+.exp { display: block; padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
+.x-h { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 12px 6px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.x-h em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; font-family: var(--font-mono); }
+.x-row { display: flex; gap: 8px; padding: 0 12px 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: 12px; scrollbar-width: none; }
+.x-row::-webkit-scrollbar { display: none; }
+.x-c { position: relative; flex: none; display: flex; flex-direction: column; gap: 2px; width: 140px; min-height: 92px; padding: 10px 10px 8px; border: 1px solid var(--line); border-top: 2px solid var(--nc); border-radius: 8px; background: var(--panel); color: var(--ink); text-align: left; scroll-snap-align: start; }
+.x-c:active { background: color-mix(in srgb, var(--nc) 12%, var(--panel)); }
+.x-k { display: flex; align-items: center; gap: 4px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nc); }
+.x-k svg { width: 12px; height: 12px; }
+.x-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; font-size: 0.875rem; line-height: 1.25; }
+.x-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--ink-2); }
+.x-w { margin-top: auto; font-size: 0.6875rem; color: var(--ink-2); font-family: var(--font-mono); }
+.x-c.today { width: 180px; }
+.x-c.today.empty { border-style: dashed; border-top-style: dashed; }
+.x-tasks { display: flex; flex-direction: column; margin: 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.x-task { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 0; border-top: 1px solid var(--line); border-left: 3px solid var(--nc); background: transparent; color: var(--ink); text-align: left; }
+.x-task:first-child { border-top: 0; }
+.x-task span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.8125rem; }
+.x-task b { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
+.x-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
+.x-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 0.8125rem; }
+.x-tag i { font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
+.x-tag:active { border-color: var(--blue); }
+.x-all { margin: 12px 12px 2px; }
 /* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
-.ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
+.ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
 .ptr[data-settle] { transition: transform var(--pop), opacity var(--t-fast) var(--ease); }
 .ptr svg { width: 22px; height: 22px; transform: rotate(calc(var(--p, 0) * 270deg)); }
 .ptr[data-ready] { color: var(--blue); }
@@ -317,7 +342,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .row-snip { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); font-size: 0.8438rem; }
 .row-snip b { color: var(--ink); font-weight: 600; }
 .pin { flex: none; color: var(--blue); }
-.badge { flex: none; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--grey); color: var(--surface); font-size: 0.6875rem; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.badge { flex: none; min-width: 20px; padding: 0 6px; border-radius: 4px; background: var(--grey); color: var(--surface); font-size: 0.6875rem; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
 .badge { background: var(--blue); color: var(--on-blue); }
 .badge.done { background: var(--line); color: var(--ink-2); }
 .stats .warm b { color: var(--blue); }
@@ -337,11 +362,11 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 
 .fab {
   position: absolute; right: 16px; bottom: 12px; z-index: 5; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
-  border: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  border: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); box-shadow: none;
 }
 .dock { flex: none; display: flex; justify-content: center; padding: 8px 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
-.dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press); }
+.dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: none; }
+.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press); }
 .dock-i svg { flex: none; width: 22px; height: 22px; }
 .dock-i span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 .dock-i:active { transform: scale(0.96); }
@@ -349,7 +374,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* The highlight is one pill that glides to the chosen button, like iOS; drag along the bar and it follows the finger. */
 .dock-in { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dock-i { position: relative; z-index: 1; }
-.dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
+.dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 6px; background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
 .dock-pill.glide { transition: transform var(--slide), width var(--slide), height var(--slide); }
 @media (prefers-reduced-motion: reduce) { .dock-pill.glide { transition: none; } }
 .dock-in[data-drag] .dock-i { transform: none; color: var(--grey); }   /* while you slide, only the highlight moves; nothing looks chosen until you let go */
@@ -398,7 +423,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   .app > .topbar { grid-column: 1 / -1; grid-row: 1; }
   .dock { grid-column: 1; grid-row: 2; align-items: center; padding: 10px 6px; border-top: 0; border-right: 1px solid var(--line); }
   .dock-in { flex-direction: column; max-width: none; gap: 6px; padding: 0; border: 0; background: transparent; box-shadow: none; }
-  .dock-i { height: 58px; border-radius: 14px; }
+  .dock-i { height: 58px; border-radius: 6px; }
   .app > .panes, .app > .files, .app > .cal, .app > .food, .app > .chat { grid-column: 2; grid-row: 2; border-top: 0; }
 }
 /* Files tab: its own list and viewer, kept on this device only. */
@@ -413,15 +438,22 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
    Look: formal and flat (small corners, solid fills, a hairline border, almost no shadow), compact spacing. One block, no overrides. */
 .chat { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="chat"] .chat { display: flex; }
-.chat .word-bar { display: none; }
 .ch-wrap { order: 2; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
 .ch-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 8px max(12px, calc((100% - 46rem) / 2)) 8px; overscroll-behavior: contain; scroll-behavior: auto; }
 .ch-msgs > :first-child { margin-top: auto; }
 .ch-day { position: sticky; top: 4px; z-index: 2; align-self: center; margin: 12px 0 8px; padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 4px; background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-2); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.04em; box-shadow: none; text-transform: uppercase; margin-bottom: 4px; }
 .ch-msg { align-self: flex-end; max-width: min(86%, 32rem); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .ch-msg.g-first { margin-top: 8px; }
-.ch-img, .ch-file { cursor: pointer; }
-.ch-bub { position: relative; padding: 5px 10px 5px 12px; border: 1px solid color-mix(in srgb, var(--nc) 34%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--nc) 20%, var(--panel)); color: var(--ink); font-size: 0.9rem; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2); transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-color: color-mix(in srgb, var(--nc) 30%, var(--line)); }
+.att { display: flex; align-items: center; gap: 4px; max-width: 100%; }
+.att-open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.att-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.att-s { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
+.att-dl { flex: none; width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--ink-2); }   /* a plain icon, like the overflow button of a Play Music row */
+.att-pic { position: relative; flex-direction: column; align-items: stretch; gap: 0; min-height: 44px; }
+.att-cap { display: flex; align-items: center; gap: 4px; }
+.att-pic .att-open { padding: 4px 0; }
+.att-img { display: block; max-width: 100%; max-height: 20rem; margin: 2px 0; border-radius: 4px; object-fit: cover; cursor: pointer; }
+.ch-bub, .att-box { position: relative; padding: 5px 10px 5px 12px; border: 1px solid color-mix(in srgb, var(--nc) 34%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--nc) 20%, var(--panel)); color: var(--ink); font-size: 0.9rem; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; box-shadow: none; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-color: color-mix(in srgb, var(--nc) 30%, var(--line)); }
 .ch-msg.g-last .ch-bub { border-bottom-right-radius: 2px; }
 .ch-msg.sel .ch-bub { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 28%, var(--panel)); }
 .ch-bub .lnk { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
@@ -430,11 +462,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-msg.g-last .ch-time { display: inline-flex; }
 .ch-msg.sel .ch-time { display: inline-flex; }
 .ch-bub::after { content: ''; display: block; clear: both; }
-.ch-img { display: block; max-width: 100%; max-height: 20rem; margin: 0 0 4px; border-radius: 4px; object-fit: cover; }
-.ch-file { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
-.ch-fn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.ch-fs { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
-.ch-selbar, .selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; align-items: center; gap: 2px; padding: 8px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
+.ch-selbar, .selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 5px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
 .ch-selbar[hidden], .selbar[hidden] { display: none; }
 .ch-selN { flex: 1; min-width: 0; padding-left: 6px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
 .ch-selbar .icon-btn[hidden] { display: none; }
@@ -445,7 +473,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-eico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 8px; background: color-mix(in srgb, var(--nc) 18%, var(--panel)); color: var(--nc); border: 1px solid color-mix(in srgb, var(--nc) 30%, var(--line)); }
 .ch-eico svg { width: 28px; height: 28px; }
 .ch-empty strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
-.ch-jump { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); cursor: pointer; }
+.ch-jump { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); box-shadow: none; cursor: pointer; }
 .ch-jump[hidden] { display: none; }
 .ch-bar { order: 2; flex: none; padding: 6px 10px 8px; border-top: 1px solid var(--line); background: var(--bg); }
 .ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
@@ -456,9 +484,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-attach svg { width: 22px; height: 22px; }
 .ch-box textarea { flex: 1; min-width: 0; max-height: 140px; resize: none; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; line-height: 1.4; outline: none; caret-color: var(--nc); }
 .ch-send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 2px; padding: 0; border: 0; border-radius: 8px; background: var(--nc); color: var(--on-nc); cursor: pointer; transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
-.ch-send:not(:disabled) { background: var(--nc); box-shadow: none; }
-.ch-send:disabled { opacity: 0.28; transform: scale(0.88); cursor: default; }
-.ch-send:not(:disabled):active { transform: scale(0.9); }
+.ch-send { box-shadow: none; }
+.ch-send.idle { opacity: 0.28; transform: scale(0.88); }
+.ch-send:not(.idle):active { transform: scale(0.9); }
 @media (prefers-reduced-motion: no-preference) {
   .ch-msg.in { animation: ch-in 240ms var(--ease) both; }
   @keyframes ch-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -487,73 +515,72 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* day widgets: one small connected box, widgets joined by thin dividers */
 #cdStack { gap: 0; padding: 10px 12px; }
 .cd-group { flex: none; display: flex; flex-direction: column; }
-.cd-panel { position: relative; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--nc) 7%, var(--panel)), var(--panel) 70px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); transition: border-color var(--t-fast) var(--ease); }
+.cd-panel { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); transition: border-color var(--t-fast) var(--ease); }
 .cd-panel:focus-within { border-color: var(--nc); }
 #cdStack.reorder .cd-panel { border-style: dashed; border-color: var(--nc); }
-.cd-panel + .cd-panel { margin-top: 12px; }
-.cd-panel + .cd-panel::before { content: ""; position: absolute; left: 22px; top: -13px; width: 2px; height: 12px; border-radius: 1px; background: var(--nc); opacity: 0.55; }   /* a short link joins each widget to the one above */
-.cd-head { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px 4px; }
-.cd-chip { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--nc); color: var(--on-nc); }
+.cd-panel + .cd-panel { margin-top: 8px; }
+.cd-head { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 2px; border-bottom: 1px solid var(--line); }
+.cd-chip { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--nc); color: var(--on-nc); }
 .cd-chip svg { width: 16px; height: 16px; }
 .cd-ttl { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.01em; }
 .cd-panel:focus-within .cd-ttl { color: var(--nc); }
-.cd-meta { margin-left: auto; padding: 2px 9px; border-radius: var(--r-pill); background: var(--bg); color: var(--ink-2); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.cd-meta { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: var(--bg); color: var(--ink-2); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
 .cd-mv { display: none; margin-left: auto; gap: 2px; }
 #cdStack.reorder .cd-mv { display: flex; }
 #cdStack.reorder .cd-meta { display: none; }
-.cd-mv button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; }
+.cd-mv button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
 .cd-mv button svg { width: 18px; height: 18px; }
 .cd-mv button:disabled { opacity: 0.3; cursor: default; }
 #cdStack.reorder .cd-panel { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform var(--t-fast) var(--ease); }
 #cdStack.reorder .cd-body { pointer-events: none; }
 #cdStack.reorder .cd-panel * { user-select: none; }
-#cdStack.reorder .cd-panel.drag { z-index: 3; cursor: grabbing; transition: none; scale: 1.03; border-style: solid; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
-.cd-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; font-size: 0.875rem; }
+#cdStack.reorder .cd-panel.drag { z-index: 3; cursor: grabbing; transition: none; border-style: solid; box-shadow: none; }
+.cd-body { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; font-size: 0.875rem; }
 .cd-hint { margin: 28px 16px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
-.cd-jot { width: 100%; box-sizing: border-box; min-height: 2.6em; resize: none; overflow: hidden; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; line-height: 1.45; }
-.cd-jot:focus, .cd-new:focus, .cd-newtime:focus { outline: 0; background: color-mix(in srgb, var(--nc) 10%, var(--bg)); }
+.cd-jot { width: 100%; box-sizing: border-box; min-height: 2.6em; resize: none; overflow: hidden; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; line-height: 1.45; }
+.cd-jot:focus, .cd-new:focus, .cd-newtime:focus { outline: 0; border-color: var(--nc); }
 .cd-add { display: flex; align-items: center; gap: 6px; }
-.cd-new, .cd-newtime { box-sizing: border-box; height: 36px; min-width: 0; padding: 0 12px; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
+.cd-new, .cd-newtime { box-sizing: border-box; height: 36px; min-width: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
 .cd-new { flex: 1; }
 .cd-newtime { flex: none; width: 6.2em; font-weight: 600; }
-.cd-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--nc); color: var(--on-nc); cursor: pointer; }
+.cd-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: var(--nc); color: var(--on-nc); cursor: pointer; }
 .cd-go svg { width: 18px; height: 18px; }
 .cd-list { list-style: none; margin: 0; padding: 0; }
-.cd-row { display: flex; align-items: center; gap: 4px; min-height: 38px; border-radius: 12px; }
+.cd-row { display: flex; align-items: center; gap: 4px; min-height: 38px; border-radius: 6px; }
 .cd-row:hover { background: color-mix(in srgb, var(--bg) 60%, transparent); }
 .cd-list { display: flex; flex-direction: column; gap: 2px; }
-.cd-box, .cd-x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.cd-box, .cd-x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .cd-box svg { width: 20px; height: 20px; }
 .cd-x svg { width: 18px; height: 18px; }
 .cd-box[aria-checked="true"] { color: var(--nc); }
 .cd-x:hover { color: var(--ink); background: var(--bg); }
-.cd-text, .cd-time { min-width: 0; height: 32px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; }
+.cd-text, .cd-time { min-width: 0; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; }
 .cd-text { flex: 1; }
 .cd-text:focus, .cd-time:focus { outline: 0; background: var(--bg); }
 .cd-row.done .cd-text { color: var(--grey); text-decoration: line-through; }
 .cd-time { flex: none; width: 6em; padding: 0 4px; font-size: 0.75rem; font-weight: 700; color: var(--nc); }
 .cd-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.cd-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 5px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; }
+.cd-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 5px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; }
 .cd-cell span { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .cd-cell b { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
-.cd-cell i { width: 5px; height: 5px; border-radius: 50%; background: var(--nc); }
+.cd-cell i { width: 5px; height: 5px; border-radius: 1px; background: var(--nc); }
 .cd-cell i.off { visibility: hidden; }
 .cd-cell.today { background: color-mix(in srgb, var(--nc) 16%, transparent); }
 .cd-cell[aria-current="true"] { background: var(--nc); }
 .cd-cell[aria-current="true"] span, .cd-cell[aria-current="true"] b { color: var(--on-nc); }
 .cd-cell[aria-current="true"] i { background: var(--on-nc); }
 .cd-time::-webkit-calendar-picker-indicator, .cd-newtime::-webkit-calendar-picker-indicator { display: none; }
-.cd-chips .word { border: 0; background: var(--bg); color: var(--ink); max-width: none; padding: 5px 10px; }
+.cd-chips .word { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); max-width: none; padding: 5px 10px; }
 .cd-moods { display: flex; justify-content: space-between; gap: 6px; }
-.cd-mood { flex: 1; display: grid; place-items: center; height: 46px; padding: 0; border: 0; border-radius: 14px; background: var(--bg); color: var(--c); opacity: 0.55; cursor: pointer; transition: opacity var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), scale var(--t-fast) var(--ease); }
+.cd-mood { flex: 1; display: grid; place-items: center; height: 46px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: var(--bg); color: var(--c); opacity: 0.55; cursor: pointer; transition: opacity var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
 .cd-mood:hover { opacity: 0.9; }
-.cd-mood[aria-checked="true"] { opacity: 1; background: color-mix(in srgb, var(--c) 22%, var(--bg)); scale: 1.06; }
+.cd-mood[aria-checked="true"] { opacity: 1; background: color-mix(in srgb, var(--c) 22%, var(--bg)); border-color: var(--c); }
 .cd-mood svg { width: 28px; height: 28px; }
 .row-mood { flex: none; display: grid; place-items: center; margin-right: 6px; }
 .cd-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
 .cd-empty { margin: 0; padding: 12px 4px; color: var(--grey); font-size: 0.875rem; }
 .cp-top { gap: 2px; }
-.cp-title { flex: 1; min-width: 0; padding: 6px 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
+.cp-title { flex: 1; min-width: 0; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
 .cp-title:hover { background: var(--bg); }
 .cp-title svg { vertical-align: -5px; margin-left: 2px; color: var(--nc); transition: rotate var(--t-fast) var(--ease); }
 .cp-title[aria-expanded="true"] svg { rotate: 180deg; }
@@ -565,7 +592,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-wk span::after { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--nc); }
 .cp-wk span.wknd { color: var(--coral); }
 .cp-grid { flex: 1; grid-auto-rows: minmax(44px, 1fr); max-height: 420px; }
-.cp-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.cp-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
 .cp-day:hover { background: var(--bg); }
 .cp-day.out { color: var(--grey); font-weight: 400; }
 .cp-day.wknd { color: var(--coral); }
@@ -575,7 +602,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-day[aria-current="true"] { background: var(--nc); color: var(--on-nc); }
 .cp-day[aria-current="true"] i { background: var(--on-nc); }
 .cp-months { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(56px, 1fr); gap: 8px; max-height: 420px; }
-.cp-mon { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.cp-mon { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .cp-mon:hover { filter: brightness(1.12); }
 .cp-mon.now { border-color: var(--blue); color: var(--blue); }
 .cp-mon[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
@@ -598,7 +625,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .frow { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 8px 16px 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .frow:hover { background: var(--panel); }
 .frow:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.fi { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--blue); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; }
+.fi { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--blue); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; }
 .fn, .fs { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fn { font-weight: 700; font-size: 0.9375rem; }
 .fs { margin-top: 4px; color: var(--ink-2); font-size: 0.8125rem; }
@@ -608,13 +635,13 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #apage ::selection { background: color-mix(in srgb, var(--nc) 38%, transparent); }
 .pg-body { caret-color: transparent; outline: none; -webkit-tap-highlight-color: transparent; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
 .pg-body[data-align="right"] { align-items: flex-end; }
-.pg-item { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 2px 6px 2px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); }
-.pg-item .fn { color: var(--ink); }
+.pg-item { box-sizing: border-box; width: max-content; max-width: 100%; }   /* its box is .att-box, the same one a chat message sits in */
+.pg-item.att-pic { margin-bottom: 0; }
 #apage .ed-scroll { overflow-x: hidden; }
 .pg-entry { position: relative; display: flex; flex-direction: column; align-items: inherit; gap: 0; max-width: 100%; }
-.pg-item { position: relative; touch-action: pan-y; background: var(--panel); }
+.pg-item { position: relative; touch-action: pan-y; }
 .pg-reply { position: absolute; right: 6px; top: 50%; width: 30px; height: 30px; margin-top: -15px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); opacity: var(--pull, 0); transform: scale(calc(0.6 + var(--pull, 0) * 0.4)); pointer-events: none; }
-.pg-note { max-width: min(100%, 26rem); margin: 0 4px; padding: 6px 10px; border: 0; border-left: 3px solid var(--nc); border-radius: 10px; background: color-mix(in srgb, var(--nc) 14%, var(--panel)); color: var(--ink-2); font: inherit; font-size: 0.875rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
+.pg-note { max-width: min(100%, 26rem); margin: 0 4px; padding: 6px 10px; border: 0; border-left: 3px solid var(--nc); border-radius: 6px; background: color-mix(in srgb, var(--nc) 14%, var(--panel)); color: var(--ink-2); font: inherit; font-size: 0.875rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
 .pg-note .lnk { color: var(--blue); cursor: pointer; }
 .pg-note.add { background: transparent; border-left-color: var(--line); color: var(--grey); }
 .pg-body :is(textarea, input) { caret-color: var(--nc); }   /* only the page's own text has no caret; every field in it (rename, context) keeps one */
@@ -630,7 +657,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .pg-pin svg { width: 12px; height: 12px; }
 /* Context mode: the files get a soft coloured edge, because a tap now writes a context instead of opening the file. */
 .pg-body[data-context="on"] .pg-item { border-color: color-mix(in srgb, var(--nc) 55%, var(--line)); }
-.pg-body[data-context="on"] .fv-open { cursor: text; }
+.pg-body[data-context="on"] .att-open { cursor: text; }
 #apage[data-tb="bottom"] .tools { order: 3; border-bottom: 0; border-top: 1px solid var(--line); }
 .pg-body[data-follow="on"] > :first-child { margin-top: auto; }
 .fi[data-k="pdf"], .fi[data-k="video"] { color: var(--coral); }
@@ -642,9 +669,34 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fi[data-k="code"] { color: var(--grey); }
 .pg-rename { width: 100%; min-width: 8rem; box-sizing: border-box; padding: 2px 8px; border: 1px solid var(--blue); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; outline: none; -webkit-user-select: text; user-select: text; }
 #apSaved, #cdSaved, #chSaved { color: var(--green); pointer-events: none; }
-.pg-empty { margin: auto; max-width: 18rem; text-align: center; color: var(--grey); }
+/* File page, the premium look. Every file is one even card: a tinted type tile (or the picture), the name above its size, a quiet download button,
+   and the context hanging under the card like a caption. Scoped to this page, so the chat keeps its own bubbles. */
+.pg-body { gap: 12px; padding: 16px 14px 20px; }
+.pg-body .pg-entry { width: min(100%, 25rem); }
+.pg-body .pg-item.att-box { width: 100%; padding: 8px 8px 8px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: none; font-size: 0.9375rem; }
+.pg-body .pg-item.att-box:active { transform: scale(0.99); }
+.pg-body .pg-item .att-open { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tile name" "tile size"; column-gap: 12px; row-gap: 1px; align-items: center; padding: 0; }
+.pg-body .pg-item .fi { grid-area: tile; width: 44px; height: 44px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 26%, transparent); background: color-mix(in srgb, currentColor 13%, var(--surface)); font-size: 0.625rem; letter-spacing: 0.06em; }
+.pg-body .pg-item .att-n { grid-area: name; align-self: end; font-size: 0.9375rem; line-height: 1.25; }
+.pg-body .pg-item .att-s { grid-area: size; align-self: start; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.02em; color: var(--ink-2); }
+.pg-body .pg-item .att-dl { width: 36px; height: 36px; border-radius: 8px; color: var(--ink-2); }
+.pg-body .pg-item .att-dl:hover { background: color-mix(in srgb, var(--nc) 14%, transparent); color: var(--ink); }
+.pg-body .pg-item.att-pic { padding: 6px 6px 4px; }
+.pg-body .pg-item .att-img { width: 100%; max-height: 17rem; margin: 0 0 6px; border-radius: 7px; object-fit: cover; }
+.pg-body .pg-item.att-pic .att-cap { padding: 0 2px 0 6px; }
+.pg-body .pg-item.att-pic .att-open { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 4px; }
+.pg-body .pg-item.att-pic .att-s { align-self: baseline; }
+.pg-body .pg-item.att-box { display: flex; flex-wrap: wrap; align-items: center; overflow: hidden; }
+.pg-body .pg-item .att-open { flex: 1 1 0; }
+.pg-body .pg-item .pg-note { flex: 0 0 calc(100% + 16px); width: calc(100% + 16px); max-width: none; box-sizing: border-box; margin: 8px -8px -8px; padding: 9px 14px 10px 12px; border: 0; border-top: 1px solid var(--line); border-left: 3px solid var(--nc); border-radius: 0; background: color-mix(in srgb, var(--nc) 9%, var(--surface)); font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2); }
+.pg-body .pg-note.add { border-left-color: var(--line); }
+.pg-body .pg-pin { top: 6px; right: 6px; width: 18px; height: 18px; box-shadow: none; }
+.pg-body[data-context="on"] .pg-item.att-box { border-color: color-mix(in srgb, var(--nc) 55%, var(--line)); }
+.pg-empty { margin: auto; max-width: 17rem; padding: 24px 16px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
+.pg-empty .pg-eico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--nc) 30%, var(--line)); background: color-mix(in srgb, var(--nc) 14%, var(--panel)); color: var(--nc); }
+.pg-empty .pg-eico svg { width: 26px; height: 26px; }
+.pg-empty strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
 .fav { display: grid; place-items: center; width: 48px; height: 48px; }
-.fv-open { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
 .ap-to { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .ap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .fv-top { flex: none; display: flex; align-items: center; gap: 2px; padding: 8px 8px 8px 6px; background: var(--surface); border-bottom: 2px solid var(--nc, var(--blue)); }
@@ -654,7 +706,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .fv-title small { margin-top: 1px; color: var(--ink-2); font: 0.6875rem var(--font-mono); letter-spacing: 0.02em; text-transform: uppercase; }
 .fv-find { flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line); }
 .fv-find[hidden] { display: none; }
-.fv-find input { flex: 1; min-width: 0; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); color: var(--ink); font: inherit; outline: none; -webkit-user-select: text; user-select: text; }
+.fv-find input { flex: 1; min-width: 0; height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; outline: none; -webkit-user-select: text; user-select: text; }
 .fv-find input:focus { border-color: var(--blue); }
 .fv-find .cnt { min-width: 3.4em; text-align: center; color: var(--ink-2); font: 0.75rem var(--font-mono); }
 .fv-body mark { border-radius: 3px; background: color-mix(in srgb, var(--amber) 45%, transparent); color: inherit; }
@@ -694,7 +746,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
    which lets a page break run from the left edge to the right edge. */
 .ed-inner { --px: max(var(--edge, 26px), calc((100cqw - 48rem) / 2)); container-type: inline-size; flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 9px; }
 .tools { order: 1; flex: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 4px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
-.tool { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; }
+.tool { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; }
 .tool:hover { background: var(--surface); color: var(--ink); }
 /* Icon buttons, and their pressed state, are circles. Follow is a pill. */
 .tool.icon { flex: none; justify-content: center; width: 36px; height: 36px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
@@ -704,10 +756,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .tool[aria-pressed="true"] { background: var(--nc); border-color: var(--nc); color: var(--on-nc); }
 .tool[data-cmd="pagebreak"] { margin-left: auto; }
 #apFollow { margin-left: auto; }   /* Follow sits at the right end, as in notes */
-.menu:is([data-kind="sort"], [data-kind="lkind"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 24px; }
+.menu:is([data-kind="sort"], [data-kind="lkind"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 8px; }
 .mck { flex: none; width: 18px; height: 18px; color: var(--blue); }
 .mck svg { width: 18px; height: 18px; }
-.menu[data-kind="share"] { width: auto; min-width: 13rem; max-width: min(17rem, calc(100vw - 16px)); padding: 6px; gap: 0; border-radius: 24px; }
+.menu[data-kind="share"] { width: auto; min-width: 13rem; max-width: min(17rem, calc(100vw - 16px)); padding: 6px; gap: 0; border-radius: 8px; }
 .menu[data-kind="share"] .mh { display: none; }
 .menu[data-kind="share"] .sh-row { display: block; }
 .menu[data-kind="share"] .sh-chk { width: 100%; gap: 10px; padding: 5px 12px 5px 5px; }
@@ -815,7 +867,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ql-editor li[data-list="ordered"].ql-align-right { padding-left: 0; padding-right: 2.3em; }
 
 /* ---------- Options menu (notes and folders) ---------- */
-.menu { position: fixed; z-index: 31; width: max(232px, 15rem); display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+.menu { position: fixed; z-index: 31; width: max(232px, 15rem); display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none; }
 .mh { margin-bottom: 4px; padding: 4px 8px 8px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--grey); }
 .mbar { display: flex; gap: 8px; padding: 2px; }
 .menu[data-kind="folder"], .menu[data-kind="ffolder"], .menu[data-kind="cfolder"], .menu[data-kind="chfolder"] { width: auto; padding: 6px; }
@@ -832,8 +884,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .mpin[aria-pressed="true"] { color: var(--blue); }
 .mi { padding: 8px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 0.8438rem; }
 .mi:hover { background: var(--panel); }
-.menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="cnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 24px; }
-.mi.preset { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: var(--r-pill); }
+.menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="cnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 8px; }
+.mi.preset { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 6px; }
 .mi.preset b { flex: 1; font-size: 0.875rem; font-weight: 600; }
 .pk { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
 .pk svg { width: 20px; height: 20px; }
@@ -844,9 +896,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ml { padding: 8px 8px 4px; font-family: var(--font-mono); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); }
 .sh-row { display: flex; align-items: center; gap: 2px; }
 .sh-chk .mfi { width: 32px; height: 32px; font-size: 0.55rem; }
-.sh-chk { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 600; text-align: left; cursor: pointer; }
+.sh-chk { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 600; text-align: left; cursor: pointer; }
 .sh-chk:hover { background: var(--panel); }
-.sh-box { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 50%; color: transparent; }
+.sh-box { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 4px; color: transparent; }
 .sh-box svg { width: 14px; height: 14px; }
 .sh-chk[aria-checked="true"] .sh-box { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
 .sh-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -862,7 +914,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .sw[aria-checked="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
 .sw[aria-checked="true"]::after { content: ""; position: absolute; left: 50%; top: 46%; width: 5px; height: 10px; margin: -6px 0 0 -2.5px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); mix-blend-mode: normal; }
 .mfolders { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 8px 8px; }
-.mchip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font-size: 0.7812rem; }
+.mchip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font-size: 0.7812rem; }
 .mchip:hover { border-color: var(--grey); color: var(--ink); }
 .mchip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 700; }
 .mrow { display: flex; gap: 8px; padding: 4px 8px 8px; }
@@ -870,12 +922,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* ---------- Settings dialog ---------- */
 /* One floating panel for every screen. Each setting is a tile with its own colour; tiles open in place and nothing moves except the arrow. */
 .dlg { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 14, 22, 0.5); }
-.dlg-panel { width: min(22rem, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+.dlg-panel { width: min(22rem, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: none; }
 .dlg-panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; letter-spacing: -0.01em; }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 4px; }
 .dlg-x { margin-right: -8px; }
 /* Settings, flat and formal like the chat (Material Design 2): small corners, solid fills, a hairline border, almost no shadow. */
-.dlg-panel { border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.dlg-panel { border-radius: 8px; box-shadow: none; }
 .dlg .icon-btn, .dlg .folder-add { border-radius: 8px; }
 .dlg .card { border-radius: 8px; }
 .dlg .chip { border-radius: 8px; }
@@ -916,7 +968,7 @@ label.arow { cursor: text; }
 .set-row .pill.glyph { width: 28px; padding: 0; }
 @media (max-width: 360px) { .card-body .set-row .pills { gap: 3px; } .card-body .set-row .pill { padding: 0 5px; font-size: 0.75rem; } .card-body .set-row .pill.glyph { padding: 0; } }
 @media (max-width: 360px) { .set-row { gap: 6px; } .set-row .pills { gap: 3px; } .set-row .pill { padding: 0 7px; font-size: 0.75rem; } } /* very narrow phones: keep the label and the buttons on one line */
-.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; font-weight: 600; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; font-weight: 600; }
 .pill svg { width: 20px; height: 20px; }
 .pill.solid { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
 .pill.danger { color: var(--coral); }
@@ -965,7 +1017,7 @@ label.arow { cursor: text; }
 .krow .kbtn, .aval { flex: none; width: 9.5rem; height: 32px; padding: 0 10px 0 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%238E98AB'%3E%3Cpath d='M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm629-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z'/%3E%3C/svg%3E") no-repeat 8px center / 18px 18px; color: var(--ink); font: inherit; font-weight: 600; text-align: right; cursor: text; }
 .krow .kbtn:hover, .aval:hover { border-color: var(--grey); }
 .krow .kbtn:focus, .aval:focus { outline: none; border-color: var(--tc); color: var(--tc); }
-.reset { align-self: flex-end; min-height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-size: 0.75rem; font-weight: 600; }
+.reset { align-self: flex-end; min-height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.75rem; font-weight: 600; }
 .dk-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 2px; border-top: 1px solid var(--line); }
 .dk-foot .reset:only-child, .dk-foot #dkReset, .dk-foot #kReset, .dk-foot #resetSet { margin-left: auto; }
 .reset.danger { color: var(--coral); border-color: var(--coral); }
@@ -1010,9 +1062,9 @@ label.arow { cursor: text; }
   .back { display: inline-flex; }
   .ed-inner { --edge: 26px; }
   .flist { padding-bottom: 90px; }
-  .editor { position: absolute; inset: 0; z-index: 6; transform: translateX(100%); visibility: hidden; box-shadow: -12px 0 24px rgba(0, 0, 0, 0.35); }
+  .editor { position: absolute; inset: 0; z-index: 6; transform: translateX(100%); visibility: hidden; box-shadow: none; }
   .app[data-view="editor"] .editor { transform: none; visibility: visible; }
-  .fview { display: flex; transform: translateX(100%); visibility: hidden; box-shadow: -12px 0 24px rgba(0, 0, 0, 0.35); }   /* a file page and a file view slide in like a note */
+  .fview { display: flex; transform: translateX(100%); visibility: hidden; box-shadow: none; }   /* a file page and a file view slide in like a note */
   .fview.show { transform: none; visibility: visible; }
   .stage { position: absolute; inset: 0; z-index: 6; pointer-events: none; }   /* on a phone the stage covers the whole screen; its pages slide over the list */
   .stage > * { pointer-events: auto; }
@@ -1025,17 +1077,17 @@ label.arow { cursor: text; }
 .gate-foot b { color: var(--ink); font-weight: 700; }
 .gate.out { opacity: 0; transition: opacity var(--m-exit) var(--ease); }
 @media (prefers-reduced-motion: reduce) { .gate.out { transition: none; } }
-.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
 .toast.show { opacity: 1; visibility: visible; }
 .toast.act { pointer-events: auto; }
-.toast-act { margin-left: 14px; padding: 4px 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+.toast-act { margin-left: 14px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
 .toast-act:hover { background: var(--bg); }
 @media (prefers-reduced-motion: no-preference) {
   /* Every control answers a touch the same way: a quick colour change, and a dim while pressed. */
   .row, .folder, .folder-count, .btn, .tool, .fab, .folder-add, .av-btn, .cal-av[data-profile], .icon-btn, .mchip, .sw { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease); }
   /* One press feedback for everything: whatever you touch gets a little lighter, in its own shape, and fades back. */
   :is(.folder, .icon-btn, .folder-add, .tool, .mchip, .btn, .row):active { box-shadow: inset 0 0 0 999px var(--press); }
-  .fab:active { box-shadow: inset 0 0 0 999px var(--press), 0 4px 14px rgba(0, 0, 0, 0.45); }
+  .fab:active { box-shadow: inset 0 0 0 999px var(--press); }
   :is(.av-btn, .cal-av[data-profile], .sw):active { filter: brightness(1.2); }
   /* Buttons also sink a little while pressed and spring back (the `scale` property, so it never fights a button's own transform). */
   :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--mo-press); }
@@ -1172,7 +1224,7 @@ window.tabShell=function(c){
   </section>
 
   <section class="chat" id="chat" aria-label="Chat">
-    <script>tabShell({"head": "files-head chat-head", "row": "hSearchRow", "box": "hSearchBox", "input": "hSearch", "clear": "hSearchClear", "find": "Search chats", "colours": true, "pill": "hcPill", "tags": "htags", "cbtn": "hcBtn", "words": "hwords", "folders": "chfolders", "folderLabel": "Chat folders", "add": "chfolderAdd", "list": "chlist", "stats": "hstats", "buttons": [{"cls": "fab", "id": "addChat", "label": "New chat", "title": "New chat", "icon": "plus"}]})</script>
+    <script>tabShell({"head": "files-head chat-head", "row": "hSearchRow", "box": "hSearchBox", "input": "hSearch", "clear": "hSearchClear", "find": "Search chats", "colours": true, "pill": "hcPill", "tags": "htags", "cbtn": "hcBtn", "words": "hwords", "folders": "chfolders", "folderLabel": "Chat folders", "add": "chfolderAdd", "list": "chlist", "stats": "hstats", "buttons": [{"cls": "fab", "id": "addChat", "label": "New chat", "title": "New chat", "icon": "plus"}, {"cls": "cont", "id": "hcont", "label": "Last opened chat", "title": "Last opened chat", "hidden": true, "icon": "recent"}]})</script>
   </section>
 
   <section class="food" id="food" aria-label="All">
@@ -1216,7 +1268,7 @@ window.tabShell=function(c){
         <button class="ch-attach" type="button" id="chAttach" aria-label="Attach files" title="Attach files"></button>
         <div class="ch-box"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea>
         </div>
-        <button class="ch-send" type="submit" id="chSend" aria-label="Send" title="Send" disabled><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button></div>
+        <button class="ch-send" type="submit" id="chSend" aria-label="Send" title="Send"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button></div>
         <input type="file" id="chFileIn" multiple hidden>
       </form>
       <div class="ed-foot"><span id="chCount"></span></div>
@@ -2885,7 +2937,7 @@ ${Nn(this.code(t,r))}
     } else {
       syncList(fl, 'fid', list.map((f) => {
         const name = f.name || 'Untitled page';
-        return { id: f.id, html: listRow({ key: 'fid', id: f.id, color: f.color, current: pg ? pg.id === f.id : f.id === pgLast, rowAttr: `data-fid="${f.id}"`, title: esc(name), time: rowTime({ updated: f.edited || f.added }),
+        return { id: f.id, html: listRow({ key: 'fid', id: f.id, color: f.color, current: pg ? pg.id === f.id : fvId ? fvId === f.id : f.id === pgLast, rowAttr: `data-fid="${f.id}"`, title: esc(name), time: rowTime({ updated: f.edited || f.added }),
           where: fFolder === ALL && f.folders ? f.folders.map(ffLabel).filter(Boolean).join(', ') : '', snip: f.items.length ? f.items.map((i) => i.name).join(', ') : 'No files yet',
           badge: f.items.length ? `<span class="badge" title="${f.items.length} attached">${f.items.length}</span>` : '', pinned: f.pinned,
           more: profileBtn('page', f.id, name, 'av-btn', avatar({ title: name, color: f.color }, 48)) }) };
@@ -3396,7 +3448,7 @@ ${Nn(this.code(t,r))}
   const aq = { q: '', tag: '', col: '', colOpen: false };
   function allItems() {
     const out = [];
-    for (const n of state.notes) out.push({ kind: 'note', id: n.id, t: n.updated || n.created || 0, c: n.created, title: n.title.trim() || untitled(n), snip: snippet(n), text: `${n.title}\n${info(n).text}`, tags: tagsOf(n), color: n.color, av: (n.title.trim().charAt(0) || 'N').toUpperCase(), label: 'Note' });
+    for (const n of state.notes) out.push({ kind: 'note', id: n.id, t: n.updated || n.created || 0, c: n.created, title: n.title.trim() || untitled(n), snip: snippet(n), text: `${n.title}\n${info(n).text}`, tags: tagsOf(n), color: n.color, av: (n.title.trim().charAt(0) || 'N').toUpperCase(), label: 'Note', pinned: n.pinned });
     for (const f of files) {
       const page = f.kind === 'page', name = page ? pgName(f) : f.name;
       out.push({ kind: 'file', id: f.id, t: f.edited || f.added || 0, c: f.created || f.added, title: name || 'Untitled page', snip: (f.items || []).map((i) => i.name).join(' · '), text: `${name}\n${(f.items || []).map((i) => `${i.name} ${i.comment || ''}`).join('\n')}`, tags: fTags(f), color: page ? f.color : DEFAULT_COLOR, av: page ? (name.trim().charAt(0) || 'P').toUpperCase() : (fext(f) || 'F').slice(0, 3).toUpperCase(), label: page ? 'Page' : 'File' });
@@ -3420,6 +3472,27 @@ ${Nn(this.code(t,r))}
     if (st !== 'day' || cal.day === null) return false;
     const k = parseKey(x.id); return x.kind === 'day' && k.y === cal.year && k.m === cal.month && k.d === cal.day;
   }
+  /* The Explore part of All: a few sections of cards before the full list. It shows only while nothing is searched or filtered. */
+  const XICON = { note: 'notes', file: 'files', day: 'calendar', chat: 'chat' };
+  const xk = (x) => `<span class="x-k">${document.querySelector(`[data-dock="${XICON[x.kind]}"] svg`)?.outerHTML || ''}${esc(x.label)}</span>`;
+  const xcard = (x, cls = '') => `<button class="x-c${cls}" type="button" style="--nc:var(--${x.color})" data-akind="${x.kind}" data-aid="${esc(x.id)}">${xk(x)}<span class="x-t">${esc(x.title)}</span><span class="x-s">${esc(x.snip || '')}</span><span class="x-w">${esc(rowTime({ updated: x.t }))}</span></button>`;
+  function exploreHtml(items) {
+    const out = [], todayKey = dayKey(Date.now());
+    const day = items.find((x) => x.kind === 'day' && x.id === todayKey);
+    const todayCard = day ? xcard(day, ' today') : `<button class="x-c today empty" type="button" style="--nc:var(--green)" data-akind="day" data-aid="${todayKey}"><span class="x-k">${document.querySelector('[data-dock="calendar"] svg')?.outerHTML || ''}Today</span><span class="x-t">Nothing yet</span><span class="x-s">Tap to start today</span></button>`;
+    out.push(`<div class="x-h">Today</div><div class="x-row">${todayCard}</div>`);
+    const recent = [...items].sort((a, b) => b.t - a.t).slice(0, 8);
+    if (recent.length) out.push(`<div class="x-h">Pick up again</div><div class="x-row">${recent.map((x) => xcard(x)).join('')}</div>`);
+    const pinned = items.filter((x) => x.pinned).slice(0, 8);
+    if (pinned.length) out.push(`<div class="x-h">Pinned</div><div class="x-row">${pinned.map((x) => xcard(x)).join('')}</div>`);
+    const open = state.notes.map((n) => ({ n, i: info(n) })).filter((o) => o.i.total && o.i.done < o.i.total).sort((a, b) => (b.n.updated || 0) - (a.n.updated || 0)).slice(0, 3);
+    if (open.length) out.push(`<div class="x-h">Open tasks</div><div class="x-tasks">${open.map(({ n, i }) => `<button class="x-task" type="button" style="--nc:var(--${n.color})" data-akind="note" data-aid="${esc(n.id)}"><span>${esc(n.title.trim() || untitled(n))}</span><b>${i.total - i.done} left</b></button>`).join('')}</div>`);
+    const counts = new Map(); for (const x of items) for (const t of x.tags) counts.set(t, (counts.get(t) || 0) + 1);
+    const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 14);
+    if (tags.length) out.push(`<div class="x-h">Tags</div><div class="x-tags">${tags.map(([t, n]) => `<button class="x-tag" type="button" data-xtag="${esc(t)}">#${esc(t)}<i>${n}</i></button>`).join('')}</div>`);
+    out.push('<div class="x-h x-all">Everything</div>');
+    return `<li class="exp" data-akey="__exp">${out.join('')}</li>`;
+  }
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -3429,7 +3502,8 @@ ${Nn(this.code(t,r))}
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
-    syncList($('alist'), 'akey', list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) })));
+    const xp = !q && !aq.tag && !aq.col ? [{ id: '__exp', html: exploreHtml(items) }] : [];
+    syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) }))));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
      return to the list. data-stage tells a wide screen which page the stage shows. */
@@ -3442,6 +3516,7 @@ ${Nn(this.code(t,r))}
     else { const { y, m, d } = parseKey(id); cal.year = y; cal.month = m; app.dataset.stage = 'day'; openDay(d); }
     renderAll();
   });
+  $('alist').addEventListener('click', (e) => { const t = e.target.closest('[data-xtag]'); if (t) { aq.tag = t.dataset.xtag; renderAll(); } });   // a tag in the Explore part filters the list
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
 
@@ -3514,7 +3589,7 @@ ${Nn(this.code(t,r))}
     try { r = fn(...[].concat(stores).map((n) => t.objectStore(n))); } catch (e) { no(e); return; }
     t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
   }));
-  let chats = [], chq = '', chOpen = null, chMsgs = [], chShown = 100, chUrls = [], chTitleTimer = 0, chFolder = ALL, chRenaming = null, chColor = '', chColOpen = false, HF = null;
+  let chats = [], chq = '', chOpen = null, chMsgs = [], chShown = 100, chUrls = [], chTitleTimer = 0, chFolder = ALL, chRenaming = null, chColor = '', chTag = '', chColOpen = false, HF = null;
   const CHF_KEY = 'daybook-chat-folders';
   const chfs = (() => { try { const j = JSON.parse(localStorage.getItem(CHF_KEY)); if (j && Array.isArray(j.folders)) return { all: String(j.all || 'All'), folders: j.folders.filter((x) => x && x.id && x.name) }; } catch (e) {} return { all: 'All', folders: [] }; })();
   const chfsSave = () => { try { localStorage.setItem(CHF_KEY, JSON.stringify(chfs)); } catch (e) {} };
@@ -3528,17 +3603,27 @@ ${Nn(this.code(t,r))}
   const chOf = (id) => chats.find((x) => x.id === id);
   const chIndex = () => chMsgs.map((m) => m.text || m.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000);   // what All and the chat search look through
   const chPreview = (m) => (m ? (m.text ? m.text.replace(/\s+/g, ' ').slice(0, 80) : `File: ${m.file.name}`) : '');
+  const chTags = (c) => [...new Set([...hashtags(c.title || ''), ...hashtags(c.idx || c.last || '')])];   // #tags in a chat's title and its messages
+  /* Continue (Chat): the same small clock button as Notes, Files and Days. It reopens the chat you opened last, remembered on this device only. */
+  const HLAST_KEY = 'daybook:lastchat';
+  let hLast = null;
+  try { hLast = localStorage.getItem(HLAST_KEY); } catch { /* blocked */ }
+  const paintHCont = bindRecent({ btn: 'hcont', item: () => hLast && chats.find((x) => x.id === hLast), hide: () => !!(chq || chColor || chTag),
+    name: (c) => c.title || 'Untitled chat', color: chCol, open: (c) => openChat(c.id) });
   function renderChats() {
     if (chFolder !== ALL && !chfs.folders.some((x) => x.id === chFolder)) chFolder = ALL;
-    paintFolderBar(FB.chfolder);
+    paintFolderBar(FB.chfolder); paintHCont();
     const q = chq.trim().toLowerCase(), ul = $('chlist'); $('hSearchClear').hidden = !chq;
     const inF = chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder));
     HF?.paint(new Set(inF.map(chCol)));
-    const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
+    const allTags = [...new Set(chats.flatMap(chTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    if (chTag && !allTags.includes(chTag)) chTag = '';
+    paintWords('hwords', 'hword', allTags, chTag);
+    const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && (!chTag || chTags(c).includes(chTag)) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
       .sort((a, b) => (!!b.pinned - !!a.pinned) || b.updated - a.updated);   // pinned first, then the latest message
     chRefreshAll();
     paintInfoBar('hstats', chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder)).map((c) => ({ created: c.created, edited: c.updated })), [[chats.length, 'Chats'], [chats.filter((c) => c.pinned).length, 'Pinned', chats.some((c) => c.pinned)]]);
-    if (!list.length) { paintEmpty(ul, 'chat', { query: chq, color: chColor, any: chats.length }); return; }
+    if (!list.length) { paintEmpty(ul, 'chat', { query: chq, color: chColor, tag: chTag, any: chats.length }); return; }
     const open = $('chatPage').classList.contains('show') ? chOpen : null;
     syncList(ul, 'chid', list.map((c) => { const name = c.title || 'Untitled chat'; return { id: c.id, html: listRow({ key: 'chid', id: c.id, color: chCol(c), current: c.id === open, rowAttr: `data-chid="${c.id}"`, title: esc(name), time: rowTime({ updated: c.updated }),
       where: chFolder === ALL && c.folders ? c.folders.map(chfLabel).filter(Boolean).join(', ') : '', snip: c.last || 'No messages yet', pinned: c.pinned,
@@ -3553,11 +3638,22 @@ ${Nn(this.code(t,r))}
   const dayLabel = (ms) => { const k = dayKey(ms); return k === dayKey(Date.now()) ? 'Today' : k === dayKey(Date.now() - 864e5) ? 'Yesterday' : new Date(ms).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); };
   const chSel = new Set();   // the messages picked for Copy or Delete
   let chFresh = '';   // the message that just arrived (it slides in)
+  /* One attachment card for Files and Chat: a badge (or a small photo), the name and the size. Files wraps it with pin, rename and download; Chat adds a download button. */
+  const DL_SVG = '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>';
+  /* The one attachment row, in Chat and on a Files page: a badge, the name and size on one line, and a download button.
+     opts: open (attributes of the part you tap to open), dl (attributes of the download button), name (replaces the name, for rename), pin. */
+  const attItem = (f, o = {}) => {
+    const dl = `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
+    if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div></div>`;   // a photo is shown as a picture
+    return `<div class="att${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
+  };
+  // One tap rule for an attachment, used by Chat and Files: its button downloads, the picture or the name opens it. Returns true when it was an attachment.
+  const attAct = (e, f) => { const dl = e.target.closest('.att-dl'), op = e.target.closest('.att-img, .att-open'); if (!dl && !op) return false; if (dl) saveBlob(f); else openAttachment(f); return true; };
+  const attUrls = [], attUrl = (f, keep) => { if (!(f.type || '').startsWith('image/') || !f.blob) return ''; const u = URL.createObjectURL(f.blob); keep.push(u); return u; };
   function bubble(m, first, last) {
     let body = '';
     if (m.file) {
-      if ((m.file.type || '').startsWith('image/')) { const u = URL.createObjectURL(m.file.blob); chUrls.push(u); body += `<img class="ch-img" src="${u}" alt="${esc(m.file.name)}">`; }
-      else body += `<div class="ch-file"><span class="fi" data-k="${fkind(m.file)}">${esc(fext(m.file))}</span><span class="ch-fn">${esc(m.file.name)}</span><span class="ch-fs">${fsize(m.file.size)}</span></div>`;
+      body += attItem(m.file, { url: attUrl(m.file, chUrls), open: 'data-ch="open"', dl: 'data-ch="dl"' });
     }
     if (m.text) body += linkify(m.text);
     return `<div class="ch-msg${first ? ' g-first' : ''}${last ? ' g-last' : ''}${m.id === chFresh ? ' in' : ''}${chSel.has(m.id) ? ' sel' : ''}" data-mid="${m.id}"><div class="ch-bub" data-ch="pick">${body}<span class="ch-time">${fmtTime.format(m.t)}<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span></div></div>`;
@@ -3589,8 +3685,9 @@ ${Nn(this.code(t,r))}
     chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
   }
   function closeChatUi() { $('chatPage').classList.remove('show'); leaveChat(); renderChats(); }
-  async function openChat(id) {
+  async function openChat(id, fresh) {
     const c = chOf(id); if (!c) return;
+    hLast = id; try { localStorage.setItem(HLAST_KEY, id); } catch { /* blocked */ }
     if (chOpen && chOpen !== id) leaveChat();
     chOpen = id; chShown = 100; chMsgs = []; $('app').dataset.stage = 'chat';
     $('chTitle').value = c.title || ''; paintChatHead(); $('chInput').value = ''; chFit(); $('chMsgs').innerHTML = '';
@@ -3599,19 +3696,28 @@ ${Nn(this.code(t,r))}
     let got = []; try { got = await cTx('m', 'readonly', (s) => s.index('chat').getAll(IDBKeyRange.only(id))); } catch (e) { toast("Couldn't open this chat"); }
     if (chOpen !== id) return;
     chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
-    if (!phoneMQ.matches) $('chInput').focus({ preventScroll: true });
+    if (!fresh && !phoneMQ.matches) $('chInput').focus({ preventScroll: true });
   }
-  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chats.push(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); openChat(c.id); }
+  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chats.push(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); openChat(c.id, true); $('chTitle').focus({ preventScroll: true }); }
+  function chAppend(m) {   // add one bubble at the end: no repaint, so photos do not reload and sending is instant
+    const box = $('chMsgs'), n = chMsgs.length, prev = n > 1 ? chMsgs[n - 2] : null, last = box.lastElementChild;
+    if (n < 2 || !last || !last.classList.contains('ch-msg') || chMsgs.length > chShown) { paintMsgs(true); return; }
+    const k = dayKey(m.t), same = dayKey(prev.t) === k, near = same && m.t - prev.t < 300000;
+    if (near) last.classList.remove('g-last');
+    chFresh = m.id; box.insertAdjacentHTML('beforeend', (same ? '' : `<div class="ch-day">${esc(dayLabel(m.t))}</div>`) + bubble(m, !near, true)); chFresh = '';
+    paintChatInfo(); box.scrollTop = box.scrollHeight; chJumpPaint();
+  }
   async function chSend(text, file) {
     const c = chOf(chOpen); if (!c) return false;
     const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (file) m.file = file;
-    const was = [c.updated, c.last];
-    c.updated = m.t; c.last = chPreview(m); chMsgs.push(m); c.idx = chIndex();
+    const was = [c.updated, c.last, c.idx];
+    c.updated = m.t; c.last = chPreview(m); c.idx = ((c.idx || '') + ' ' + (m.text || m.file.name)).replace(/\s+/g, ' ').slice(-4000); chMsgs.push(m);
+    chAppend(m); renderChats();   // shown at once; it is written to the device right after
     try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { ms.put(m); cs.put(c); }); }
-    catch (e) { chMsgs = chMsgs.filter((x) => x !== m); [c.updated, c.last] = was; c.idx = chIndex(); paintMsgs(true); toast("Couldn't save that message. The device may be out of space."); return false; }
-    if (chOpen === c.id) { chFresh = m.id; paintMsgs(true); } renderChats(); return true;
+    catch (e) { chMsgs = chMsgs.filter((x) => x !== m); [c.updated, c.last, c.idx] = was; if (chOpen === c.id) paintMsgs(true); renderChats(); toast("Couldn't save that message. The device may be out of space."); return false; }
+    return true;
   }
-  const chFit = () => { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; $('chSend').disabled = !t.value.trim(); };
+  const chFit = () => { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; $('chSend').classList.toggle('idle', !t.value.trim()); };
   async function chSendFiles(list) {
     for (const f of list) { if (!f.size && !f.name) continue; if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) break; }
   }
@@ -3632,6 +3738,7 @@ ${Nn(this.code(t,r))}
   function chSelPaint() {
     const n = chSel.size, picked = chMsgs.filter((m) => chSel.has(m.id)), texts = picked.filter((m) => m.text), files = picked.filter((m) => m.file);
     $('chSelBar').hidden = !n; $('chSelN').textContent = n ? `${n} selected` : '';
+    if (n) $('chSelBar').style.height = $('chatPage').querySelector('.ed-top').offsetHeight + 'px';   // takes the place of the top bar, the same height
     $('chSelCopy').hidden = !texts.length; $('chSelSave').hidden = files.length !== 1;
     $('chMsgs').querySelectorAll('.ch-msg').forEach((x) => x.classList.toggle('sel', chSel.has(x.dataset.mid)));
   }
@@ -3663,11 +3770,14 @@ ${Nn(this.code(t,r))}
   bindSearch('hSearch', () => chq, (v) => { chq = v; }, () => renderChats());
   HF = colourFilter({ row: 'hSearchRow', box: 'hSearchBox', input: 'hSearch', pill: 'hcPill', btn: 'hcBtn', tags: 'htags', attr: 'data-htag', ring: 'hcring',
     get: () => chColor, set: (c) => { chColor = c; }, isOpen: () => chColOpen, setOpen: (b) => { chColOpen = b; }, changed: () => renderChats() });
-  bindEmpty($('chlist'), { new: () => newChat(), query: () => { chq = ''; $('hSearch').value = ''; }, filters: () => { chColor = ''; }, redraw: () => renderChats() });
+  bindEmpty($('chlist'), { new: () => newChat(), query: () => { chq = ''; $('hSearch').value = ''; }, filters: () => { chColor = ''; chTag = ''; }, redraw: () => renderChats() });
+  bindWords('hwords', 'hword', () => chTag, (v) => { chTag = v; }, () => renderChats());
   $('chBack').addEventListener('click', () => closeScreen('ch'));
+  $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('chInput').focus(); } });   // like a note: Enter moves on from the title
   $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
   $('chAvatar').addEventListener('click', (e) => { if (chOpen) openProfile('chat', chOpen, e.currentTarget); });
   $('chInput').addEventListener('input', chFit);
+  $('chSend').addEventListener('pointerdown', (e) => e.preventDefault());   // tapping send keeps the keyboard open
   $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chBar').requestSubmit(); } });
   $('chBar').addEventListener('submit', (e) => { e.preventDefault(); const t = $('chInput'), v = t.value.trim(); if (!v) return; t.value = ''; chFit(); chSend(v); t.focus({ preventScroll: true }); });
   $('chAttach').addEventListener('click', () => $('chFileIn').click());
@@ -3705,7 +3815,7 @@ ${Nn(this.code(t,r))}
     const row = e.target.closest('.ch-msg');
     if (row && chSel.size) { chToggle(row.dataset.mid); return; }   // something is picked: a tap picks or unpicks
     const lk = e.target.closest('.lnk'); if (lk) { window.open(lk.dataset.url, '_blank', 'noopener,noreferrer'); return; }
-    const att = e.target.closest('.ch-img, .ch-file'); if (att && row) { const m = chMsgs.find((x) => x.id === row.dataset.mid); if (m && m.file) openAttachment(m.file); }   // the same viewer as the Files page
+    if (row) { const m = chMsgs.find((x) => x.id === row.dataset.mid); if (m && m.file) attAct(e, m.file); }   // the photo or file opens in the Files viewer; its button downloads
   });
   cTx('c', 'readonly', (s) => s.getAll()).then((a) => { chats = a || []; renderChats(); }).catch(() => {});
   /* What a file is: a colour for its badge, and whether we can draw a small preview of it. */
@@ -3788,7 +3898,7 @@ ${Nn(this.code(t,r))}
   function saveBlob(f) { const u = URL.createObjectURL(f.blob), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
   let fvRec = null, fvText = '', fvHits = [], fvCur = -1;
   const closeFile = () => closeScreen('fv');
-  function closeFileUi() { $('fvFindBar').hidden = true; $('fvFindIn').value = ''; fvText = ''; fvHits = []; $('fview').classList.remove('show'); $('fvBody').textContent = ''; if (fvUrl) URL.revokeObjectURL(fvUrl); fvUrl = ''; fvId = null; fvRec = null; }
+  function closeFileUi() { $('fvFindBar').hidden = true; $('fvFindIn').value = ''; fvText = ''; fvHits = []; $('fview').classList.remove('show'); $('fvBody').textContent = ''; if (fvUrl) URL.revokeObjectURL(fvUrl); fvUrl = ''; fvId = null; fvRec = null; renderFiles(); }
   function showFile(f, item) {   // item: an attachment of a page (nothing to delete here)
     fvRec = f; fvId = item ? null : f.id; fvUrl = URL.createObjectURL(f.blob);
     const url = fvUrl, body = $('fvBody'), t = f.type || '';
@@ -3804,7 +3914,7 @@ ${Nn(this.code(t,r))}
     else mk('div', { textContent: `${fsize(f.size)} · ${EXT(f).toUpperCase() || 'File'}. Use Open to view it.` });
     $('fvName').textContent = f.name; $('fvMeta').textContent = `${EXT(f) || 'file'} · ${fsize(f.size)}`;
     const fvEl = $('fview'); fvEl.style.setProperty('--nc', item && pg ? `var(--${pg.color})` : 'var(--blue)');   // the bar takes the colour of its page
-    openScreen('fv');
+    openScreen('fv'); if (!item) renderFiles();   // the list behind marks the open file
   }
   /* One way to open an attached file, for a file page and for a chat: PDFs open in the browser's viewer; photos, text, video and audio open
      here in the same viewer; anything else is saved. */
@@ -3874,16 +3984,18 @@ ${Nn(this.code(t,r))}
       || (mode === 'az' ? x.name.localeCompare(y.name, undefined, { numeric: true, sensitivity: 'base' }) : 0)
       || a - b;
   }
+  let pgUrls = [];   // the photos shown on this page; let go of them when it is drawn again
   function paintItems() {
+    pgUrls.forEach((u) => URL.revokeObjectURL(u)); pgUrls = [];
     if (!pg) return;
     const box = $('apItems'); box.dataset.align = pg.align === 'right' ? 'right' : 'left'; box.dataset.context = pgContext ? 'on' : 'off'; box.dataset.follow = pgFollow() ? 'on' : 'off';
     box.innerHTML = pg.items.length
       ? pg.items.map((it, i) => i).sort(pgOrder).map((i) => { const it = pg.items[i];   // pinned files first, then by the page's Sort (date = the order they came)
         const note = pgEdit === i ? `<div class="pg-note edit" data-v="${esc(it.comment || '')}"><textarea data-ci="${i}" rows="1" maxlength="240" placeholder="Add context" aria-label="Context for ${esc(it.name)}"></textarea></div>`
           : it.comment ? `<div class="pg-note" data-ci="${i}"${pgContext ? ' data-pa="context" role="button" tabindex="0" aria-label="Edit context"' : ''}>${linkify(it.comment)}</div>` : '';   // a context is only edited in context mode
-        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span><div class="pg-item">${it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : ''}<${pgRename === i ? 'div' : 'button'} class="fv-open"${pgRename === i ? '' : ' type="button"'} data-pi="${i}" data-pa="open"><span class="fi" data-k="${fkind(it)}">${esc(fext(it))}</span><span>${pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : `<span class="fn">${esc(it.name)}</span>`}<span class="fs">${fsize(it.size)}</span></span></${pgRename === i ? 'div' : 'button'}><button class="icon-btn" type="button" data-pi="${i}" data-pa="dl" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div>${note}</div>`;
+        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span>${attItem(it, { cls: 'pg-item att-box', pin: it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : '', after: note, open: `data-pi="${i}" data-pa="open"`, dl: `data-pi="${i}" data-pa="dl"`, name: pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : '' })}</div>`;   // a photo is a file row like any other: tap to open. The context sits inside the card, under a hairline.
       }).join('')
-      : '<p class="pg-empty" contenteditable="false">Tap the paperclip to add files or photos. You can also paste (Ctrl V) or drop files here.</p>';
+      : `<div class="pg-empty" contenteditable="false"><span class="pg-eico">${$('apAttach').innerHTML}</span><strong>No files yet</strong>Tap the paperclip to add files or photos. You can also paste (Ctrl V) or drop them here.</div>`;
     const rn = box.querySelector('.pg-rename'); if (rn) { rn.focus({ preventScroll: true }); rn.select(); }
     const ta = box.querySelector('textarea');
     if (ta) { ta.value = pg.items[+ta.dataset.ci]?.comment || ''; ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }
@@ -3918,7 +4030,7 @@ ${Nn(this.code(t,r))}
       const fp = fpOf(presetId || settings.fileDefault); pg.preset = fp.id; pg.align = fp.align || 'left'; if (fp.sort) pg.sort = fp.sort; }   // a new page starts the way its preset says
     pgEdit = null; pgContext = false;
     $('apTitle').value = pg.title ?? pg.name ?? '';
-    paintPg(); openScreen('pg'); toEndPg();
+    paintPg(); openScreen('pg'); toEndPg(); if (!pgFresh) renderFiles();   // the list behind marks the open page now, not only after Back
     if (pgFresh) $('apTitle').focus({ preventScroll: true });
   }
   function closePgUi() { savePg(true); $('apage').classList.remove('show'); pgLast = pg ? pg.id : null; pg = null; renderFiles(); }
@@ -4059,10 +4171,9 @@ ${Nn(this.code(t,r))}
     const cm = e.target.closest('[data-pa="context"]'); if (cm && pg) { startContext(+cm.dataset.ci); return; }
     const b = e.target.closest('[data-pi]'); if (!b || !pg) return;
     const i = +b.dataset.pi, it = pg.items[i]; if (!it) return;
-    if (b.dataset.pa === 'dl') { saveBlob(it); return; }
     if (b.dataset.pa === 'rm') { removeItem(i); return; }
     if (b.dataset.pa === 'open' && pgContext) { startContext(+b.dataset.pi); return; }   // context mode: a tap writes the context instead of opening the file
-    if (b.dataset.pa === 'open') openAttachment(it); else saveBlob(it);
+    attAct(e, it);   // the same rule Chat uses
   });
   bindMenu($('apItems'), 'att', (e) => { const c = e.target.closest('.pg-entry'); return pg && c && !e.target.closest('textarea, input') ? `${pg.id}:${c.dataset.i}` : null; });   // hold (or right-click) an attachment
   $('apItems').addEventListener('keydown', (e) => {
