@@ -216,8 +216,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .topbar-right { margin-left: auto; flex: none; display: flex; align-items: center; gap: 12px; }
 .today { font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .date-short { display: none; }
-.cal-soon { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); padding: 4px 8px; font-size: 0.7812rem; font-weight: 500; cursor: not-allowed; }
-.soon { font-family: var(--font-mono); font-size: 0.5938rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--blue); color: var(--on-blue); padding: 0 4px; border-radius: 3px; }
 .panes { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); }
 .panes > * { min-width: 0; min-height: 0; }
 
@@ -450,9 +448,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .att-s { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
 .att-dl { flex: none; width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--ink-2); }   /* a plain icon, like the overflow button of a Play Music row */
 .att-pic { position: relative; flex-direction: column; align-items: stretch; gap: 0; min-height: 44px; }
-.att-cap { display: flex; align-items: center; gap: 4px; }
+.att-cap { align-self: stretch; width: 0; min-width: 100%; display: flex; align-items: center; gap: 4px; }   /* width 0 + min-width 100%: the name never makes the message wider than its photo; it is cut with an ellipsis instead */
 .att-pic .att-open { padding: 4px 0; }
-.att-img { display: block; max-width: 100%; max-height: 20rem; margin: 2px 0; border-radius: 4px; object-fit: cover; cursor: pointer; }
+.ch-msg .att-n { max-width: min(16rem, 46vw); }   /* a long file name with no photo is cut short with an ellipsis too */
+.att-img { display: block; max-width: 100%; max-height: min(20rem, 60vh); margin: 2px 0; border-radius: 4px; width: auto; height: auto; object-fit: contain; cursor: pointer; }
 .ch-bub, .att-box { position: relative; padding: 5px 10px 5px 12px; border: 1px solid color-mix(in srgb, var(--nc) 34%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--nc) 20%, var(--panel)); color: var(--ink); font-size: 0.9rem; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; box-shadow: none; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-color: color-mix(in srgb, var(--nc) 30%, var(--line)); }
 .ch-msg.g-last .ch-bub { border-bottom-right-radius: 2px; }
 .ch-msg.sel .ch-bub { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 28%, var(--panel)); }
@@ -462,11 +461,11 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-msg.g-last .ch-time { display: inline-flex; }
 .ch-msg.sel .ch-time { display: inline-flex; }
 .ch-bub::after { content: ''; display: block; clear: both; }
-.ch-selbar, .selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 5px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
-.ch-selbar[hidden], .selbar[hidden] { display: none; }
+.ch-selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 5px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
+.ch-selbar[hidden] { display: none; }
 .ch-selN { flex: 1; min-width: 0; padding-left: 6px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
 .ch-selbar .icon-btn[hidden] { display: none; }
-.ch-selbar .danger, .selbar .danger { color: var(--coral); }
+.ch-selbar .danger { color: var(--coral); }
 .files { position: relative; }
 .ch-more { align-self: center; margin: 4px 0; padding: 5px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink-2); font-size: 0.8125rem; }
 .ch-empty { margin: auto; padding: 24px 20px; max-width: 20rem; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
@@ -493,6 +492,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   .ch-jump:not([hidden]) { animation: ch-in 180ms var(--ease) both; }
 }
 #chatPage .ed-foot { order: 3; }
+#chatPage { background: var(--surface); }
 #chatPage .ch-msg.g-first:not(:first-child) { margin-top: 5px; }
 #chatPage .ch-day:not(:first-child) { margin-top: 8px; }
 
@@ -504,7 +504,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdays .item { content-visibility: visible; }
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
 #cdays .row-title.wknd { color: var(--coral); }
-.cal-none { padding: 24px 16px; color: var(--grey); font-size: 0.8125rem; text-align: center; }
 #cdayPage .title.wknd { color: var(--coral); }   /* a weekend date is coral on its own page too, like in the list */
 #cdayPage { --nc: var(--blue); background: var(--surface); }
 #cdayPage .cal-av { position: static; flex: none; width: 40px; height: 40px; }
@@ -578,7 +577,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-mood svg { width: 28px; height: 28px; }
 .row-mood { flex: none; display: grid; place-items: center; margin-right: 6px; }
 .cd-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
-.cd-empty { margin: 0; padding: 12px 4px; color: var(--grey); font-size: 0.875rem; }
 .cp-top { gap: 2px; }
 .cp-title { flex: 1; min-width: 0; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
 .cp-title:hover { background: var(--bg); }
@@ -608,23 +606,14 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-mon[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
 .cp-foot { flex: none; display: flex; gap: 8px; justify-content: flex-end; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: var(--panel); }
 
-.cal-dayinfo { margin: 0; padding: 24px 20px; color: var(--ink-2); }
 .cal-av[data-profile], #cdIcon { pointer-events: auto; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 .cal-av[data-profile]:hover, .cal-av[data-profile]:hover, #cdIcon:hover { filter: brightness(1.15); }
 .cal-av[data-profile]:focus-visible, .cal-av[data-profile]:focus-visible, #cdIcon:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cal-av { position: absolute; left: 12px; top: 8px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--nc); color: var(--on-nc); font-size: 0.8125rem; font-weight: 700; pointer-events: none; }
-.folder-arrow:disabled { opacity: 0.3; cursor: default; }
-.folder-arrow:disabled:hover { color: var(--ink-2); }
-.folder-arrow { flex: none; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; padding: 0 8px; }
-.folder-arrow:hover { color: var(--ink); }
 #csSeg .pill { white-space: nowrap; padding: 0 10px; }
 .files-head { flex: none; }
 .fs .pin { width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; }
-.fs .ftg { margin-left: 6px; color: var(--grey); }
 .flist { flex: 1; overflow-y: auto; padding-bottom: 80px; }
-.frow { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 8px 16px 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.frow:hover { background: var(--panel); }
-.frow:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .fi { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--blue); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; }
 .fn, .fs { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fn { font-weight: 700; font-size: 0.9375rem; }
@@ -682,7 +671,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .pg-body .pg-item .att-dl { width: 36px; height: 36px; border-radius: 8px; color: var(--ink-2); }
 .pg-body .pg-item .att-dl:hover { background: color-mix(in srgb, var(--nc) 14%, transparent); color: var(--ink); }
 .pg-body .pg-item.att-pic { padding: 6px 6px 4px; }
-.pg-body .pg-item .att-img { width: 100%; max-height: 17rem; margin: 0 0 6px; border-radius: 7px; object-fit: cover; }
+.pg-body .pg-item.att-pic .att-open { display: flex; flex: 1; justify-content: flex-start; text-align: left; }
 .pg-body .pg-item.att-pic .att-cap { padding: 0 2px 0 6px; }
 .pg-body .pg-item.att-pic .att-open { display: flex; align-items: baseline; gap: 10px; padding: 2px 0 4px; }
 .pg-body .pg-item.att-pic .att-s { align-self: baseline; }
@@ -696,9 +685,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .pg-empty .pg-eico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--nc) 30%, var(--line)); background: color-mix(in srgb, var(--nc) 14%, var(--panel)); color: var(--nc); }
 .pg-empty .pg-eico svg { width: 26px; height: 26px; }
 .pg-empty strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
-.fav { display: grid; place-items: center; width: 48px; height: 48px; }
-.ap-to { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.ap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .fv-top { flex: none; display: flex; align-items: center; gap: 2px; padding: 8px 8px 8px 6px; background: var(--surface); border-bottom: 2px solid var(--nc, var(--blue)); }
 .fv-top .icon-btn { width: 40px; height: 40px; }
 .fv-title { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 8px; }
@@ -902,9 +888,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .sh-box svg { width: 14px; height: 14px; }
 .sh-chk[aria-checked="true"] .sh-box { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
 .sh-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sh-one { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
-.sh-one:hover { background: var(--panel); color: var(--ink); }
-.sh-one svg { width: 18px; height: 18px; }
 .mrow .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .mnote { padding: 2px 8px 4px; font-size: 0.7812rem; color: var(--ink-2); }
 /* Colours: one row of round swatches, a tick on the chosen one. */
@@ -988,8 +971,6 @@ label.arow { cursor: text; }
 .dk-row[aria-checked="true"] .dk-radio { background: var(--tc); border-color: var(--tc); color: var(--on-tc); }
 .dk-row[aria-checked="true"] .dk-name { color: var(--tc); font-weight: 600; }
 .cf { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--line); }
-.dk-ask { border-top: 0; margin-top: 0; padding-top: 4px; }
-.dk-ask .pills { padding-top: 4px; }
 .cf-label { padding-top: 4px; color: var(--grey); font-size: 0.75rem; }
 /* The Preset form shows the editor's own toolbar: the same keys, the same look. Tapping a key switches it on (kept) or off. */
 .tools.cf-tools { order: 0; flex-wrap: nowrap; gap: 2px; margin-top: 6px; padding: 4px 6px; border: 0; border-radius: var(--r-md); }
@@ -1035,7 +1016,6 @@ label.arow { cursor: text; }
 #presetCard .dk-keys { font-weight: 500; font-size: 0.75rem; color: var(--grey); }
 #presetCard .dk-foot .reset[hidden] { display: none; }
 #presetCard .cf { margin-top: 8px; }
-#presetCard .dk-ask { margin-top: 10px; }
 
 .kmsg { min-height: 1.3em; font-size: 0.8125rem; color: var(--coral); }
 
@@ -1057,7 +1037,7 @@ label.arow { cursor: text; }
   body { padding-block: max(5px, env(safe-area-inset-top, 0px)) max(7px, env(safe-area-inset-bottom, 0px)); padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); }
   .search, .title, .folder input,   .body .ql-editor { font-size: 20px; }
   .listpane { border-right: 0; }
-  .cal-soon, .date-long { display: none; }
+  .date-long { display: none; }
   .date-short { display: inline; }
   .back { display: inline-flex; }
   .ed-inner { --edge: 26px; }
@@ -1462,7 +1442,7 @@ ${Nn(this.code(t,r))}
         try {
           const r = indexedDB.open('daybook', 1);
           r.onupgradeneeded = () => r.result.createObjectStore('kv');
-          r.onsuccess = () => { DB.db = r.result; done(true); };
+          r.onsuccess = () => { const d = DB.db = r.result; d.onversionchange = () => d.close(); done(true); };
           r.onerror = r.onblocked = () => done(false);
         } catch { done(false); }
       });
@@ -1472,10 +1452,12 @@ ${Nn(this.code(t,r))}
         try { const q = DB.db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => done(q.result); q.onerror = () => done(undefined); } catch { done(undefined); }
       });
     },
-    put(k, v) {
-      return new Promise((done) => {
+    async put(k, v) {
+      const once = () => new Promise((done) => {
         try { const t = DB.db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => done(true); t.onerror = t.onabort = () => done(false); } catch { done(false); }
       });
+      if (await once()) return true;
+      return (await DB.open()) ? once() : false;   // the connection may have closed (another tab upgraded it): open it again and try once more
     }
   };
   const useDB = await DB.open();
@@ -1554,9 +1536,12 @@ ${Nn(this.code(t,r))}
       this.writing = true;
       while (this.pending !== null) {
         const json = this.pending; this.pending = null;
+        const was = this.ok;
         if (useDB) this.ok = await DB.put(STORE_KEY, json);
         else { try { localStorage.setItem(STORE_KEY, json); this.ok = true; } catch { this.ok = false; } }
         if (this.ok && channel) channel.postMessage(json);
+        if (was && !this.ok) toast("Couldn't save. Storage may be full: your latest changes are not on this device yet.");   // said once, when it starts failing
+        if (!this.ok && this.pending === null) { clearTimeout(this.retry); this.retry = setTimeout(() => { if (!this.ok && !this.writing) this.save(true); }, 8000); }   // and tried again by itself
       }
       this.writing = false;
       this.mark('saved');
@@ -2887,15 +2872,27 @@ ${Nn(this.code(t,r))}
   const attOfId = (id) => { const k = String(id).lastIndexOf(':'), i = +String(id).slice(k + 1); return pg && pg.id === String(id).slice(0, k) && pg.items[i] ? [pg.items[i], i] : []; };
   const attOf = () => attOfId(menu.id);
   const menuRec = () => (pg && pg.id === menu.id ? pg : files.find((x) => x.id === menu.id));
-  function recSave(r) { if (r === pg) { savePg(true); paintPg(); } else { fTx('readwrite', (st) => st.put(r)).catch(() => {}); renderFiles(); } }
+  function recSave(r) { if (r === pg) { savePg(true); paintPg(); } else { fPut(r); renderFiles(); } }
   function deleteRecord(r) {
-    files = files.filter((x) => x.id !== r.id); fTx('readwrite', (st) => st.delete(r.id)).catch(() => {}); renderFiles();
-    toast('Page deleted', { label: 'Undo', run: () => { files.push(r); fTx('readwrite', (st) => st.put(r)).catch(() => {}); renderFiles(); } });
+    files = files.filter((x) => x.id !== r.id); fDel(r, () => { files.push(r); renderFiles(); }); renderFiles();
+    toast('Page deleted', { label: 'Undo', run: () => { files.push(r); fPut(r); renderFiles(); } });
   }
 
   /* ================= Wiring ================= */
   /* Files: kept on this device only, in a database of their own, so they never touch the notes or Google Drive sync. */
-  const FDB = (() => { let p; return () => (p ||= new Promise((ok, no) => { const r = indexedDB.open('daybook-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })); })();
+  /* One way to open a device database (Files and Chat both use it): opened once and kept; if opening fails, or another tab upgrades it, the next call opens it again instead of failing for good. */
+  const idbOpen = (name, upgrade) => { let p; return () => (p ||= new Promise((ok, no) => {
+    const r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => upgrade(r.result);
+    r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); p = null; }; d.onclose = () => { p = null; }; ok(d); };
+    r.onerror = () => { p = null; no(r.error); };
+    r.onblocked = () => { p = null; no(new Error('blocked')); };
+  })); };
+  const FDB = idbOpen('daybook-files', (d) => d.createObjectStore('f', { keyPath: 'id' }));
+  const fSaveFail = () => toast("Couldn't save. Storage may be full.");
+  const fPut = (rec) => fTx('readwrite', (st) => st.put(rec)).catch(fSaveFail);   // every write of a file page or file goes through here, so a failure is never silent
+  /* A delete that could not be written: the item comes back (it is still on the device), and you are told. */
+  const fDel = (rec, back) => fTx('readwrite', (st) => st.delete(rec.id)).catch(() => { back(); toast("Couldn't delete that"); });
   const fTx = async (mode, fn) => { const db = await FDB(); return new Promise((ok, no) => { const t = db.transaction('f', mode), r = fn(t.objectStore('f')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); };
   let files = [], fq = '', fvId = null, fvUrl = '';
   /* File folders: like the note folders, but kept on this device with the files (a file sits in one folder). */
@@ -2904,7 +2901,6 @@ ${Nn(this.code(t,r))}
   const fsSave = () => { try { localStorage.setItem(FF_KEY, JSON.stringify(fs)); } catch (e) {} };
   let fFolder = ALL, fRenaming = null, fColor = '', fTag = '', fColOpen = false;
   const fTags = (f) => { const t = new Set(hashtags(f.title || f.name || '')); (f.items || []).forEach((i) => hashtags(i.comment || '').forEach((x) => t.add(x))); return [...t]; };   // #tags in a page's title and context
-  const paintFColours = () => FF.paint();
   function renderFStats(inFolder) {   // the same overview strip as notes: new, edited, last 7 days, attachments, size
     paintInfoBar('fstats', inFolder.map((f) => ({ created: f.created || f.added, edited: f.edited || f.added })), [[inFolder.reduce((a, f) => a + f.items.length, 0), 'Files'], [fsize(inFolder.reduce((a, f) => a + (f.size || 0), 0)), 'Size']]);
   }
@@ -2917,7 +2913,7 @@ ${Nn(this.code(t,r))}
   const ffLabel = (id) => (id === ALL ? fs.all : fs.folders.find((x) => x.id === id)?.name);
   function renderFFolders() { paintFolderBar(FB.ffolder); }
   function deleteFFolder(id) {
-    files.forEach((f) => { if (f.folders && f.folders.includes(id)) { f.folders = f.folders.filter((x) => x !== id); if (!f.folders.length) delete f.folders; fTx('readwrite', (st) => st.put(f)).catch(() => {}); } });
+    files.forEach((f) => { if (f.folders && f.folders.includes(id)) { f.folders = f.folders.filter((x) => x !== id); if (!f.folders.length) delete f.folders; fPut(f); } });
     fs.folders = fs.folders.filter((x) => x.id !== id); fsSave();
     if (fFolder === id) fFolder = ALL;
     renderFiles(); toast('Folder deleted');
@@ -3069,7 +3065,7 @@ ${Nn(this.code(t,r))}
   const dayFolders = (r) => (r.folders || []).filter((id) => cfs.folders.some((g) => g.id === id));   // a day sits in any number of folders; ids of folders that were deleted are ignored
   const dayTags = (r) => [...new Set(r.widgets.flatMap((w) => (w.type === 'tag' ? w.tags : w.type === 'jot' ? hashtags(' ' + w.text) : [])))];   // the Tag widget's tags, and #words in a jot
   const cfLabel = (id) => (id === ALL ? cfs.all : cfs.folders.find((x) => x.id === id)?.name);
-  const CAL_WKND = { off: [], fs: [5, 6], ss: [6, 0] }, CAL_START = { sun: 0, mon: 1, sat: 6 }, CAL_NAME = { sun: 'Sunday', mon: 'Monday', sat: 'Saturday' };
+  const CAL_START = { sun: 0, mon: 1, sat: 6 }, CAL_NAME = { sun: 'Sunday', mon: 'Monday', sat: 'Saturday' };
   const calWeekend = () => { const st = CAL_START[settings.calStart]; return [(st + 5) % 7, (st + 6) % 7]; };   // the weekend is the two days before the week starts
   const dayColour = (wd) => COLORS[((wd - CAL_START[settings.calStart] + 8) % 7) % COLORS.length];   // the one formula: the colours in order, starting on the day before the week starts; the 7th day wraps round to the first
   const isoWeek = (d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
@@ -3150,7 +3146,7 @@ ${Nn(this.code(t,r))}
   const mkWidget = (k) => (k === 'jot' ? { id: uid(), type: k, text: '' } : k === 'cal' ? { id: uid(), type: k } : k === 'tag' ? { id: uid(), type: k, tags: [] } : k === 'mood' ? { id: uid(), type: k, mood: 0 } : { id: uid(), type: k, items: [] });
   function widgetHtml(w, i, all) {
     const same = all.filter((x) => x.type === w.type), name = WNAME[w.type] + (same.length > 1 ? ' ' + (same.indexOf(w) + 1) : '');
-    const meta = w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : 'Not set') : w.type === 'tag' ? `${w.tags.length}/${TAG_MAX}` : w.type === 'cal' ? `${MONTHS[+dv.key.slice(5, 7) - 1].slice(0, 3)} ${dv.key.slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
+    const meta = w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : 'Not set') : w.type === 'tag' ? `${w.tags.length}/${TAG_MAX}` : w.type === 'cal' ? `${(MONTHS[+String(dv.key || '').slice(5, 7) - 1] || '').slice(0, 3)} ${String(dv.key || '').slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
     const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
     const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
     let body = '';
@@ -3177,6 +3173,7 @@ ${Nn(this.code(t,r))}
     $('cdCount').textContent = infoLine(n ? `${n} ${n === 1 ? 'widget' : 'widgets'}` : 'no widgets yet', ...stamps(r && r.created, r && r.updated));
   }
   function paintDay() {
+    if (!dv.key) return;   // no day is open (a repaint can arrive after it closes)
     const ws = (dayGet() || { widgets: [] }).widgets; paintInfo();
     paintDayTools();
     $('cdStack').classList.toggle('reorder', dv.reorder);
@@ -3583,7 +3580,7 @@ ${Nn(this.code(t,r))}
 
   /* ---------- Chat: messages to yourself. Several chats; each one holds text, files and pictures, newest at the bottom.
      Kept on this device only, in its own IndexedDB ('daybook-chat'): one store for the chats, one for the messages (so a long chat never rewrites itself). ---------- */
-  const CDB = (() => { let p; return () => (p ||= new Promise((ok, no) => { const r = indexedDB.open('daybook-chat', 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('c', { keyPath: 'id' }); d.createObjectStore('m', { keyPath: 'id' }).createIndex('chat', 'chat'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })); })();
+  const CDB = idbOpen('daybook-chat', (d) => { d.createObjectStore('c', { keyPath: 'id' }); d.createObjectStore('m', { keyPath: 'id' }).createIndex('chat', 'chat'); });
   const cTx = (stores, mode, fn) => CDB().then((db) => new Promise((ok, no) => {
     const t = db.transaction(stores, mode); let r;
     try { r = fn(...[].concat(stores).map((n) => t.objectStore(n))); } catch (e) { no(e); return; }
@@ -3600,7 +3597,9 @@ ${Nn(this.code(t,r))}
     chats.forEach((c) => { if (c.folders && c.folders.includes(id)) { c.folders = c.folders.filter((x) => x !== id); if (!c.folders.length) delete c.folders; chSave(c); } });
     chfs.folders = chfs.folders.filter((x) => x.id !== id); chfsSave(); if (chFolder === id) chFolder = ALL; renderChats(); toast('Folder deleted');
   }
-  const chOf = (id) => chats.find((x) => x.id === id);
+  let chDraft = null;   // a chat just started: it is only in the list (and on the device) once it has a name or a message, like a new note, file or day
+  const chOf = (id) => chats.find((x) => x.id === id) || (chDraft && chDraft.id === id ? chDraft : undefined);
+  const chKeep = (c) => { if (c !== chDraft) return; chDraft = null; chats.push(c); renderChats(); };
   const chIndex = () => chMsgs.map((m) => m.text || m.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000);   // what All and the chat search look through
   const chPreview = (m) => (m ? (m.text ? m.text.replace(/\s+/g, ' ').slice(0, 80) : `File: ${m.file.name}`) : '');
   const chTags = (c) => [...new Set([...hashtags(c.title || ''), ...hashtags(c.idx || c.last || '')])];   // #tags in a chat's title and its messages
@@ -3644,12 +3643,12 @@ ${Nn(this.code(t,r))}
      opts: open (attributes of the part you tap to open), dl (attributes of the download button), name (replaces the name, for rename), pin. */
   const attItem = (f, o = {}) => {
     const dl = `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
-    if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div></div>`;   // a photo is shown as a picture
+    if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div>${o.after || ''}</div>`;   // a photo is shown as a picture
     return `<div class="att${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
   };
   // One tap rule for an attachment, used by Chat and Files: its button downloads, the picture or the name opens it. Returns true when it was an attachment.
   const attAct = (e, f) => { const dl = e.target.closest('.att-dl'), op = e.target.closest('.att-img, .att-open'); if (!dl && !op) return false; if (dl) saveBlob(f); else openAttachment(f); return true; };
-  const attUrls = [], attUrl = (f, keep) => { if (!(f.type || '').startsWith('image/') || !f.blob) return ''; const u = URL.createObjectURL(f.blob); keep.push(u); return u; };
+  const attUrl = (f, keep) => { if (!(f.type || '').startsWith('image/') || !f.blob) return ''; const u = URL.createObjectURL(f.blob); keep.push(u); return u; };
   function bubble(m, first, last) {
     let body = '';
     if (m.file) {
@@ -3681,7 +3680,7 @@ ${Nn(this.code(t,r))}
   }
   function leaveChat() {   // an empty, unnamed chat is not kept
     clearTimeout(chTitleTimer); const c = chOf(chOpen);
-    if (c) { c.title = $('chTitle').value.trim().slice(0, 80); if (!chMsgs.length && !c.title) { chats = chats.filter((x) => x !== c); cTx('c', 'readwrite', (s) => s.delete(c.id)).catch(() => {}); } else cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); }
+    if (c) { c.title = $('chTitle').value.trim().slice(0, 80); if (!chMsgs.length && !c.title) { if (c === chDraft) chDraft = null; else { chats = chats.filter((x) => x !== c); cTx('c', 'readwrite', (s) => s.delete(c.id)).catch(() => {}); } } else { chKeep(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); } }
     chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
   }
   function closeChatUi() { $('chatPage').classList.remove('show'); leaveChat(); renderChats(); }
@@ -3698,7 +3697,7 @@ ${Nn(this.code(t,r))}
     chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
     if (!fresh && !phoneMQ.matches) $('chInput').focus({ preventScroll: true });
   }
-  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chats.push(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); openChat(c.id, true); $('chTitle').focus({ preventScroll: true }); }
+  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); $('chTitle').focus({ preventScroll: true }); }
   function chAppend(m) {   // add one bubble at the end: no repaint, so photos do not reload and sending is instant
     const box = $('chMsgs'), n = chMsgs.length, prev = n > 1 ? chMsgs[n - 2] : null, last = box.lastElementChild;
     if (n < 2 || !last || !last.classList.contains('ch-msg') || chMsgs.length > chShown) { paintMsgs(true); return; }
@@ -3709,23 +3708,29 @@ ${Nn(this.code(t,r))}
   }
   async function chSend(text, file) {
     const c = chOf(chOpen); if (!c) return false;
+    chKeep(c);
     const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (file) m.file = file;
-    const was = [c.updated, c.last, c.idx];
     c.updated = m.t; c.last = chPreview(m); c.idx = ((c.idx || '') + ' ' + (m.text || m.file.name)).replace(/\s+/g, ' ').slice(-4000); chMsgs.push(m);
     chAppend(m); renderChats();   // shown at once; it is written to the device right after
     try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { ms.put(m); cs.put(c); }); }
-    catch (e) { chMsgs = chMsgs.filter((x) => x !== m); [c.updated, c.last, c.idx] = was; if (chOpen === c.id) paintMsgs(true); renderChats(); toast("Couldn't save that message. The device may be out of space."); return false; }
+    catch (e) {   // not saved: take it back out, and rebuild the chat's summary from what is left (other sends may be in flight)
+      if (chOpen === c.id) { chMsgs = chMsgs.filter((x) => x !== m); c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); c.updated = chMsgs.length ? chMsgs[chMsgs.length - 1].t : c.created; paintMsgs(true); }
+      renderChats(); toast("Couldn't save that message. The device may be out of space."); return false;
+    }
     return true;
   }
   const chFit = () => { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; $('chSend').classList.toggle('idle', !t.value.trim()); };
   async function chSendFiles(list) {
     for (const f of list) { if (!f.size && !f.name) continue; if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) break; }
   }
-  async function chDelete(id) { return chDeleteMany([id]); }
   async function chDeleteMany(ids) {   // one or many messages: one write, one message, one Undo
     const gone = chMsgs.filter((m) => ids.includes(m.id)); if (!gone.length) return;
     chMsgs = chMsgs.filter((m) => !ids.includes(m.id)); const c = chOf(chOpen); if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); }
-    try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { gone.forEach((m) => ms.delete(m.id)); if (c) cs.put(c); }); } catch (e) { toast("Couldn't delete that"); }
+    try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { gone.forEach((m) => ms.delete(m.id)); if (c) cs.put(c); }); }
+    catch (e) {   // could not be removed from the device: keep them
+      if (chOpen === gone[0].chat) { chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t); if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); } paintMsgs(false); }
+      renderChats(); toast("Couldn't delete that"); return;
+    }
     paintMsgs(false); renderChats();
     toast(gone.length === 1 ? 'Message deleted' : `${gone.length} messages deleted`, { label: 'Undo', run: async () => {
       if (chOpen !== gone[0].chat) return; chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t);
@@ -3774,12 +3779,12 @@ ${Nn(this.code(t,r))}
   bindWords('hwords', 'hword', () => chTag, (v) => { chTag = v; }, () => renderChats());
   $('chBack').addEventListener('click', () => closeScreen('ch'));
   $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('chInput').focus(); } });   // like a note: Enter moves on from the title
-  $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
+  $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); if (c.title.trim()) chKeep(c); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
   $('chAvatar').addEventListener('click', (e) => { if (chOpen) openProfile('chat', chOpen, e.currentTarget); });
   $('chInput').addEventListener('input', chFit);
-  $('chSend').addEventListener('pointerdown', (e) => e.preventDefault());   // tapping send keeps the keyboard open
+  for (const id of ['chSend', 'chAttach']) $(id).addEventListener('pointerdown', (e) => e.preventDefault());   // a tap keeps the keyboard open and leaves no ring on the button
   $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chBar').requestSubmit(); } });
-  $('chBar').addEventListener('submit', (e) => { e.preventDefault(); const t = $('chInput'), v = t.value.trim(); if (!v) return; t.value = ''; chFit(); chSend(v); t.focus({ preventScroll: true }); });
+  $('chBar').addEventListener('submit', (e) => { e.preventDefault(); const t = $('chInput'), v = t.value.trim(); if (!v) return; t.value = ''; chFit(); chSend(v).then((ok) => { if (!ok && !t.value) { t.value = v; chFit(); } }); t.focus({ preventScroll: true }); });
   $('chAttach').addEventListener('click', () => $('chFileIn').click());
   $('chMsgs').addEventListener('scroll', chJumpPaint, { passive: true });
   /* The phone keyboard now shrinks the page itself (see the viewport tag), so the message box and the send button ride on top of it with no tricks.
@@ -3845,7 +3850,7 @@ ${Nn(this.code(t,r))}
         dirty = true;
       } else if (f.folder) { f.folders = [...new Set([...(f.folders || []), f.folder])]; delete f.folder; dirty = true; }
       if (!f.created) { f.created = f.added || Date.now(); dirty = true; }
-      if (dirty) fTx('readwrite', (st) => st.put(f)).catch(() => {});
+      if (dirty) fPut(f);
       return f;
     });
   }
@@ -3984,9 +3989,7 @@ ${Nn(this.code(t,r))}
       || (mode === 'az' ? x.name.localeCompare(y.name, undefined, { numeric: true, sensitivity: 'base' }) : 0)
       || a - b;
   }
-  let pgUrls = [];   // the photos shown on this page; let go of them when it is drawn again
   function paintItems() {
-    pgUrls.forEach((u) => URL.revokeObjectURL(u)); pgUrls = [];
     if (!pg) return;
     const box = $('apItems'); box.dataset.align = pg.align === 'right' ? 'right' : 'left'; box.dataset.context = pgContext ? 'on' : 'off'; box.dataset.follow = pgFollow() ? 'on' : 'off';
     box.innerHTML = pg.items.length
@@ -4019,7 +4022,7 @@ ${Nn(this.code(t,r))}
       if (p._sig !== undefined && p._sig !== sig) p.edited = Date.now();
       p._sig = sig;
       if (pgFresh) { if (!p.title.trim() && !p.items.length) return; files.push(p); pgFresh = false; fLast = p.id; try { localStorage.setItem(FLAST_KEY, p.id); } catch { /* blocked */ } }
-      fTx('readwrite', (st) => st.put(p)).catch(() => toast("Couldn't save. Storage may be full."));
+      fPut(p);
       renderFiles();
     };
     if (now) go(); else pgTimer = setTimeout(go, 350);
@@ -4039,8 +4042,8 @@ ${Nn(this.code(t,r))}
     const gone = pg, fresh = pgFresh; if (!gone) return;
     clearTimeout(pgTimer); pg = null; $('apage').classList.remove('show'); dropLayer('pg');
     if (fresh) return;
-    files = files.filter((x) => x.id !== gone.id); fTx('readwrite', (st) => st.delete(gone.id)).catch(() => {}); renderFiles();
-    toast('Page deleted', { label: 'Undo', run: () => { files.push(gone); fTx('readwrite', (st) => st.put(gone)).catch(() => {}); renderFiles(); } });
+    files = files.filter((x) => x.id !== gone.id); fDel(gone, () => { files.push(gone); renderFiles(); }); renderFiles();
+    toast('Page deleted', { label: 'Undo', run: () => { files.push(gone); fPut(gone); renderFiles(); } });
   }
   function uniqueName(name, skip = -1) {   // two attachments never share a name: "photo.png" then "photo (2).png"
     const taken = new Set(pg.items.map((x, i) => (i === skip ? '' : x.name.toLowerCase())));
@@ -4265,8 +4268,8 @@ ${Nn(this.code(t,r))}
   $('fvSave').addEventListener('click', () => { const f = fvRec; if (!f) return; const a = document.createElement('a'); a.href = fvUrl; a.download = f.name; a.click(); });
   $('fvDel').addEventListener('click', () => {
     const f = files.find((x) => x.id === fvId); if (!f) return;
-    closeFile(); files = files.filter((x) => x !== f); fTx('readwrite', (s) => s.delete(f.id)).catch(() => {}); renderFiles();
-    toast('File deleted', { label: 'Undo', run: () => { files.push(f); fTx('readwrite', (s) => s.put(f)).catch(() => {}); renderFiles(); } });
+    closeFile(); files = files.filter((x) => x !== f); fDel(f, () => { files.push(f); renderFiles(); }); renderFiles();
+    toast('File deleted', { label: 'Undo', run: () => { files.push(f); fPut(f); renderFiles(); } });
   });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; for (const k of ['fv', 'cp', 'cd', 'pg']) if (SCREENS[k].isOpen()) { closeScreen(k); break; } });   // Escape closes the screen on top, the same on every tab
   fTx('readonly', (s) => s.getAll()).then((a) => { files = normFiles(a); renderFiles(); resumeAfterPdf(); }).catch(() => {});
@@ -4275,7 +4278,6 @@ ${Nn(this.code(t,r))}
   $('back').addEventListener('click', () => setView('list'));
   bindSearch('search', () => ui.query, (v) => { ui.query = v; }, () => renderList());
 
-  function clearSearch() { ui.query = ''; el.search.value = ''; renderList(); }
   el.list.addEventListener('click', (e) => {
     if (swallowPressTap()) return;
     const row = e.target.closest('[data-id]'); if (row) openNote(row.dataset.id);
@@ -4363,7 +4365,6 @@ ${Nn(this.code(t,r))}
     get: () => ui.color, set: (c) => { ui.color = c; }, isOpen: () => ui.colours, setOpen: (b) => { ui.colours = b; },
     have: () => new Set(state.notes.filter((n) => ui.folder === ALL || n.folders?.includes(ui.folder)).map((n) => n.color)),
     changed: () => { renderTags(); renderStats(); renderList(); } });
-  function paintColours() { NF.paint(); }
   bindWords('words', 'word', () => ui.tag, (v) => { ui.tag = v; }, () => { renderWords(); renderStats(); renderList(); });
   $('dkSeg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-dk]'); if (!b || b.disabled) return;
