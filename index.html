@@ -264,11 +264,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .word-hint { color: var(--grey); font-size: 0.75rem; white-space: nowrap; }
 .word-bar::-webkit-scrollbar { display: none; }
 .word { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 12rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 0.8125rem; white-space: nowrap; cursor: pointer; }
-.word.word-x { padding: 4px 9px; color: var(--ink-2); font-size: 0.9375rem; line-height: 1; }
 .word i { font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
 .word:active { border-color: var(--blue); }
-.word[aria-pressed="true"], .word[aria-checked="true"] { background: color-mix(in srgb, var(--blue) 16%, var(--panel)); border-color: var(--blue); color: var(--blue); }   /* the chosen tag: the same blue as a chosen tab */
-.word[aria-pressed="true"] i { color: var(--blue); }
+.word[aria-pressed="true"], .word[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }   /* the chosen tag: inverted, white in the dark theme and dark in the light one, so it always stands out */
+.word[aria-pressed="true"] i { color: var(--bg); opacity: .65; }
 .folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: transparent; border-bottom: 1px solid var(--line); }   /* the tabs share the page background, with one line below */
 .folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
 .folder-list::-webkit-scrollbar { display: none; }
@@ -294,12 +293,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .list { contain: layout style; flex: 1; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 64px; }
 /* All, the Explore way: sections of cards above the full list. Flat, like the rest. */
 .exp { display: block; padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
-.x-h { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 12px 6px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.x-h { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 8px; padding: 0 12px 5px; border-bottom: 1px solid var(--line); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .x-h em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; font-family: var(--font-mono); }
 .x-row { display: flex; gap: 8px; padding: 0 12px 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: 12px; scrollbar-width: none; }
 .x-row::-webkit-scrollbar { display: none; }
 .x-today[hidden] { display: none; }
-.tags-h { margin: 6px 12px 2px; }
+.tags-h { margin: 8px 0 6px; }
 .x-today { padding-bottom: 2px; }
 .x-today .x-h { margin-top: 2px; }
 .x-c { position: relative; flex: none; display: flex; flex-direction: column; gap: 2px; width: 140px; min-height: 92px; padding: 10px 10px 8px; border: 1px solid var(--line); border-top: 2px solid var(--nc); border-radius: 8px; background: var(--panel); color: var(--ink); text-align: left; scroll-snap-align: start; }
@@ -309,14 +308,13 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .x-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; font-size: 0.875rem; line-height: 1.25; }
 .x-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--ink-2); }
 .x-w { margin-top: auto; font-size: 0.6875rem; color: var(--ink-2); font-family: var(--font-mono); }
-.x-c.today { width: 180px; }
+.x-c.today { width: 180px; min-height: 64px; }
 .x-c.today.empty { border-style: dashed; border-top-style: dashed; }
 .x-tasks { display: flex; flex-direction: column; margin: 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
 .x-task { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 0; border-top: 1px solid var(--line); border-left: 3px solid var(--nc); background: transparent; color: var(--ink); text-align: left; }
 .x-task:first-child { border-top: 0; }
 .x-task span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.8125rem; }
 .x-task b { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
-.x-all { margin: 12px 12px 2px; }
 /* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
 .ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
 .ptr[data-settle] { transition: transform var(--pop), opacity var(--t-fast) var(--ease); }
@@ -365,9 +363,9 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
   position: absolute; right: 16px; bottom: 12px; z-index: 5; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
   border: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); box-shadow: none;
 }
-.dock { flex: none; display: flex; justify-content: center; padding: 8px 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
-.dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: none; }
-.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press); }
+.dock { flex: none; display: flex; justify-content: center; padding: 10px 14px 14px; background: var(--bg); }   /* in the layout, but drawn as a floating pill: more air around it, no band line, a soft shadow */
+.dock-in { display: flex; gap: 2px; width: 100%; max-width: 420px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 6px 18px color-mix(in srgb, #000 28%, transparent); }
+.dock-i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--grey); font: inherit; font-size: 0.6875rem; font-weight: 600; cursor: pointer; transition: background-color var(--t-base), color var(--t-base), border-color var(--t-base), transform var(--mo-press); }
 .dock-i svg { flex: none; width: 22px; height: 22px; }
 .dock-i span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 .dock-i:active { transform: scale(0.96); }
@@ -375,7 +373,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* The highlight is one pill that glides to the chosen button, like iOS; drag along the bar and it follows the finger. */
 .dock-in { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dock-i { position: relative; z-index: 1; }
-.dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 6px; background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
+.dock-pill { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 12px; background: color-mix(in srgb, var(--blue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 34%, transparent); pointer-events: none; will-change: transform; }
 .dock-pill.glide { transition: transform var(--slide), width var(--slide), height var(--slide); }
 @media (prefers-reduced-motion: reduce) { .dock-pill.glide { transition: none; } }
 .dock-in[data-drag] .dock-i { transform: none; color: var(--grey); }   /* while you slide, only the highlight moves; nothing looks chosen until you let go */
@@ -877,7 +875,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .mpin[aria-pressed="true"] { color: var(--blue); }
 .mi { padding: 8px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 0.8438rem; }
 .mi:hover { background: var(--panel); }
-.menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="cnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 8px; }
+.menu:is([data-kind="new"], [data-kind="fnew"], [data-kind="cnew"], [data-kind="hnew"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 8px; }
 .mi.preset { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 6px; }
 .mi.preset b { flex: 1; font-size: 0.875rem; font-weight: 600; }
 .pk { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
@@ -1187,7 +1185,7 @@ window.tabShell=function(c){
    +'<button class="search-clear" type="button" id="'+c.clear+'" aria-label="Clear search" hidden>'+I.clear+'</button></div>';
   if(c.colours) h+='<div class="cpill"'+(c.pill?' id="'+c.pill+'"':'')+'><div class="ctags" id="'+c.tags+'" role="group" aria-label="Colour tags"></div>'
    +'<button class="cbtn" type="button" id="'+c.cbtn+'" aria-expanded="false" aria-controls="'+c.tags+'" aria-label="Filter by colour"></button></div>';
-  h+='</div>'+(c.noTagHead?'':'<div class="x-h tags-h">Tags</div>')+'<div class="word-bar" id="'+c.words+'" role="group" aria-label="Your tags"></div>'+(c.inHead?'':'</div>')
+  h+='</div>'+(c.tagHead?'<div class="x-h tags-h">Tags</div>':'')+'<div class="word-bar" id="'+c.words+'" role="group" aria-label="Your tags"></div>'+(c.inHead?'':'</div>')
    +(c.folders?'<div class="folder-bar"><div class="folder-list" id="'+c.folders+'" role="tablist" aria-label="'+esc(c.folderLabel)+'"></div>'
    +(c.add?'<button class="folder-add" type="button" id="'+c.add+'" aria-label="New folder" title="New folder">'+I.add+'</button>':'')+'</div>':'')+(c.inHead?'</div>':'')
    +'<ul class="list" id="'+c.list+'"></ul>';
@@ -1211,7 +1209,7 @@ window.tabShell=function(c){
   </section>
 
   <section class="cal" id="cal" aria-label="Days">
-    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "noTagHead": true, "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
+    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
   </section>
 
   <section class="chat" id="chat" aria-label="Chat">
@@ -1219,7 +1217,7 @@ window.tabShell=function(c){
   </section>
 
   <section class="food" id="food" aria-label="All">
-    <script>tabShell({"head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
+    <script>tabShell({"tagHead": true, "head": "files-head", "row": "aSearchRow", "box": "aSearchBox", "input": "aSearch", "clear": "aSearchClear", "find": "Search everything", "colours": true, "pill": "acPill", "tags": "atags", "cbtn": "acBtn", "words": "awords", "folders": "afolders", "folderLabel": "All", "list": "alist", "stats": "astats"})</script>
   </section>
 
   <!-- One right-hand pane for every tab: the note, file page, day page and date picker all open here (beside the list on a wide screen, over it on a phone). -->
@@ -2625,8 +2623,9 @@ ${Nn(this.code(t,r))}
       return;
     }
     if (menu.kind === 'hnew') {   // the chat presets, from the + button
+      const cIcon = KINDS.find((k) => k[0] === 'custom');
       const d = 'M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Z';
-      m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(p.id === 'none' ? 'blue' : 'violet', d)}<b>${esc(p.name)}</b></button>`).join('');
+      m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(p.id === 'none' ? 'blue' : 'violet', p.id === 'none' ? d : cIcon[4])}<b>${esc(p.name)}</b></button>`).join('');
       return;
     }
     if (menu.kind === 'sort') {   // how the files on a page are ordered
@@ -2740,7 +2739,7 @@ ${Nn(this.code(t,r))}
     if (!opening) setTimeout(() => { if (panel._shift.includes(a)) a.onfinish?.(); }, 270);   // a safety net: it always ends
   }
   const mMenu = makeMorph(), mDlg = makeMorph();
-  const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal' };   // the three + buttons and the menu each one holds
+  const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal', hnew: 'addChat' };   // the four + buttons and the menu each one holds
   function openMenu(kind, id, x, y, from) {
     haptic(16);
     if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' || kind === 'hnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
@@ -3069,7 +3068,7 @@ ${Nn(this.code(t,r))}
   }
   function paintWords(id, attr, tags, cur, lists) {   // lists: the tags of every item, so each chip can show how many use it
     const n = new Map(); lists.forEach((l) => l.forEach((t) => n.set(t, (n.get(t) || 0) + 1)));
-    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur.split(' ').includes(t)}">#${esc(t)}<i>${n.get(t) || 0}</i></button>`).join('') + (cur ? `<button type="button" class="word word-x" data-${attr}="" aria-label="Clear tags" title="Clear tags">&times;</button>` : '') : '<span class="word-hint">#tag is shown here</span>';
+    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur.split(' ').includes(t)}">#${esc(t)}<i>${n.get(t) || 0}</i></button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
     const box = $(id); if (box._h !== html) { box.innerHTML = html; box._h = html; }
   }
   function paintFolderBar(c) {
@@ -3508,11 +3507,13 @@ ${Nn(this.code(t,r))}
   const XICON = { note: 'notes', file: 'files', day: 'calendar', chat: 'chat' };
   const xk = (x) => `<span class="x-k">${document.querySelector(`[data-dock="${XICON[x.kind]}"] svg`)?.outerHTML || ''}${esc(x.label)}</span>`;
   const xcard = (x, cls = '') => `<button class="x-c${cls}" type="button" style="--nc:var(--${x.color})" data-akind="${x.kind}" data-aid="${esc(x.id)}">${xk(x)}<span class="x-t">${esc(x.title)}</span><span class="x-s">${esc(x.snip || '')}</span><span class="x-w">${esc(rowTime({ updated: x.t }))}</span></button>`;
-  function todayHtml(items) {   // the Today card: it sits under the search box, above the tags, so it stays put while the list scrolls
+  function todayHtml(items, pool = items) {   // the Today card: it sits under the search box, above the tags, so it stays put while the list scrolls
     const todayKey = dayKey(Date.now());
     const day = items.find((x) => x.kind === 'day' && x.id === todayKey);
-    const todayCard = day ? xcard(day, ' today') : `<button class="x-c today empty" type="button" style="--nc:var(--green)" data-akind="day" data-aid="${todayKey}"><span class="x-k">${document.querySelector('[data-dock="calendar"] svg')?.outerHTML || ''}Today</span><span class="x-t">Nothing yet</span><span class="x-s">Tap to start today</span></button>`;
-    const recent = [...items].sort((a, b) => b.t - a.t).slice(0, 8);
+    const todayCard = day   // a moderate card: no label (the heading says Today), no date
+      ? `<button class="x-c today" type="button" style="--nc:var(--green)" data-akind="day" data-aid="${esc(day.id)}"><span class="x-t">${esc(day.title)}</span><span class="x-s">${esc(day.snip || '')}</span><span class="x-w">${esc(rowTime({ updated: day.t }))}</span></button>`
+      : `<button class="x-c today empty" type="button" style="--nc:var(--green)" data-akind="day" data-aid="${todayKey}"><span class="x-t">Nothing yet</span><span class="x-s">Tap to start today</span></button>`;
+    const recent = [...pool].sort((a, b) => b.t - a.t).slice(0, 8);
     return `<div class="x-h">Today</div><div class="x-row">${todayCard}</div>` + (recent.length ? `<div class="x-h">Pick up again</div><div class="x-row">${recent.map((x) => xcard(x)).join('')}</div>` : '');
   }
   function exploreHtml(items) {
@@ -3521,20 +3522,20 @@ ${Nn(this.code(t,r))}
     if (pinned.length) out.push(`<div class="x-h">Pinned</div><div class="x-row">${pinned.map((x) => xcard(x)).join('')}</div>`);
     const open = state.notes.map((n) => ({ n, i: info(n) })).filter((o) => o.i.total && o.i.done < o.i.total).sort((a, b) => (b.n.updated || 0) - (a.n.updated || 0)).slice(0, 3);
     if (open.length) out.push(`<div class="x-h">Open tasks</div><div class="x-tasks">${open.map(({ n, i }) => `<button class="x-task" type="button" style="--nc:var(--${n.color})" data-akind="note" data-aid="${esc(n.id)}"><span>${esc(n.title.trim() || untitled(n))}</span><b>${i.total - i.done} left</b></button>`).join('')}</div>`);
-    out.push('<div class="x-h x-all">Everything</div>');
-    return `<li class="exp" data-akey="__exp">${out.join('')}</li>`;
+    return out.length ? `<li class="exp" data-akey="__exp">${out.join('')}</li>` : '';   // the "Everything" heading is the folder tab above, so the list does not repeat it
   }
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     aq.tag = keepTags(aq.tag, tags);
-    const showX = !q && !aq.tag && !aq.col; $('aToday').hidden = !showX; if (showX) { const h = todayHtml(items); if ($('aToday')._h !== h) { $('aToday').innerHTML = h; $('aToday')._h = h; } }
+    /* Picking a tag or a colour leaves the cards above in place unchanged; only a search hides them. */
+    const showX = !q; $('aToday').hidden = !showX; if (showX) { const h = todayHtml(items); if ($('aToday')._h !== h) { $('aToday').innerHTML = h; $('aToday')._h = h; } }
     paintWords('awords', 'aword', tags, aq.tag, items.map((x) => x.tags));
     $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder); paintAllColours(items);
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => hasTags(x.tags, aq.tag) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
-    const xp = !q && !aq.tag && !aq.col ? [{ id: '__exp', html: exploreHtml(items) }] : [];
+    const xh = !q && !aq.tag && !aq.col ? exploreHtml(items) : '', xp = xh ? [{ id: '__exp', html: xh }] : [];
     syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) }))));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
