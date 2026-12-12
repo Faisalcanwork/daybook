@@ -260,27 +260,29 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .sw[aria-disabled="true"]:active::after { opacity: 0; }   /* the check gives way to the × */
 @media (hover: hover) { .sw[aria-disabled="true"]:hover::after { opacity: 0; } }
 .tag[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); transform: scale(1.05); }
-.word-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-height: 34px; padding: 2px 12px 8px; overflow-x: auto; scrollbar-width: none; }
+.word-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-height: 0; padding: 2px 12px 6px; overflow-x: auto; scrollbar-width: none; }
 .word-hint { color: var(--grey); font-size: 0.75rem; white-space: nowrap; }
 .word-bar::-webkit-scrollbar { display: none; }
-.word { flex: none; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; cursor: pointer; }
-.word[aria-pressed="true"], .word[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
-.folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }   /* the tabs share the page background, with a line above and below */
-.folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 6px; }
+.word { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 12rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 0.8125rem; white-space: nowrap; cursor: pointer; }
+.word i { font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
+.word:active { border-color: var(--blue); }
+.word[aria-pressed="true"], .word[aria-checked="true"] { background: color-mix(in srgb, var(--blue) 16%, var(--panel)); border-color: var(--blue); color: var(--blue); }   /* the chosen tag: the same blue as a chosen tab */
+.word[aria-pressed="true"] i { color: var(--blue); }
+.folder-bar { display: flex; align-items: stretch; min-width: 0; padding: 0 2px; background: transparent; border-bottom: 1px solid var(--line); }   /* the tabs share the page background, with one line below */
+.folder-list { flex: 0 1 auto; display: flex; align-items: stretch; gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
 .folder-list::-webkit-scrollbar { display: none; }
+.folder-bar .folder-add { width: 32px; height: 32px; align-self: center; }
 .folder {
-  position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; max-width: 180px; height: 44px; box-sizing: border-box; padding: 0 13px; cursor: pointer;
-  color: var(--ink-2); font-size: 0.875rem; font-weight: 600; transition: color var(--t-fast) var(--ease);
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 180px; height: 32px; box-sizing: border-box; padding: 0 10px; cursor: pointer;
+  color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; transition: color var(--t-fast) var(--ease);
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.folder::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--blue); transform: scaleX(0.4); opacity: 0; transition: transform var(--m-move) var(--ease), opacity var(--t-fast) var(--ease); }   /* the bar under the chosen tab grows from the middle */
 
 .folder:hover { color: var(--ink); }
 .folder[aria-selected="true"] { color: var(--blue); }
-.folder[aria-selected="true"]::after { transform: none; opacity: 1; }
 .folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.folder-count { min-width: 18px; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.folder[aria-selected="true"] .folder-count { background: color-mix(in srgb, var(--blue) 24%, transparent); color: var(--blue); }
+.folder-count { color: var(--ink-2); font-size: 0.75rem; font-weight: 400; letter-spacing: 0; opacity: 0.7; font-variant-numeric: tabular-nums; }   /* a quiet number beside the name: no box */
+.folder[aria-selected="true"] .folder-count { color: var(--blue); opacity: 0.75; }
 .folder-list .folder input { width: 60px; height: 24px; padding: 0; margin: 0; border: 0; background: transparent; outline: none; font: inherit; font-size: 16px; line-height: 24px; color: inherit; -webkit-user-select: text; user-select: text; }   /* 16px so phones do not zoom in; the tab is a fixed 44px tall, so renaming never changes it */
 
 .cont { position: absolute; right: 22px; bottom: 74px; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--nc, var(--grey)); box-shadow: none; cursor: pointer; }
@@ -309,10 +311,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .x-task:first-child { border-top: 0; }
 .x-task span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.8125rem; }
 .x-task b { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
-.x-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
-.x-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 0.8125rem; }
-.x-tag i { font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
-.x-tag:active { border-color: var(--blue); }
 .x-all { margin: 12px 12px 2px; }
 /* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
 .ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
@@ -986,6 +984,11 @@ label.arow { cursor: text; }
 .cf-lists.tools { flex: 0 0 auto; margin: 0; padding: 0; gap: 4px; background: transparent; }
 .cf-lists .tool.icon { flex: none; width: 38px; max-width: 38px; height: 38px; }
 .cf-tools .tool[data-cmd="right"] .i-right { display: none !important; } .cf-tools .tool[data-cmd="right"] .i-left { display: block !important; }
+.bb-prev { display: flex; padding: 6px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }   /* the bar as it will look */
+.bb-prev button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 0; border-radius: 4px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.625rem; font-weight: 600; cursor: pointer; transition: opacity var(--t-base), color var(--t-base); }
+.bb-prev button:first-child { color: var(--tc); }
+.bb-prev button[data-dim] { opacity: 0.4; }
+.bb-prev svg { width: 20px; height: 20px; }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: 0.8125rem; color: var(--ink-2); }
 .switch { flex: none; position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--grey); }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform var(--pop); }
@@ -1073,7 +1076,6 @@ label.arow { cursor: text; }
   :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel, .mi, .pill, .mchip, .btn) { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), scale var(--mo-press); }
   :is(.icon-btn, .folder-add, .tool, .fab, .av-btn, .cal-av[data-profile], #pdf, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel):not(:disabled):active { scale: 0.88; }
   :is(.mi, .pill, .mchip, .btn):not(:disabled):active { scale: 0.96; }
-  .folder::after { transition: opacity var(--t-base) var(--ease); }
   /* Everything that appears or disappears fades, at the same speed. */
   .toast { transform: translate(-50%, -14px) scale(0.92); transition: opacity var(--t-base) var(--ease), transform var(--pop), visibility 0s linear var(--t-base); }
   .toast.show { transform: translate(-50%, 0); }
@@ -1177,8 +1179,8 @@ window.tabShell=function(c){
   if(c.colours) h+='<div class="cpill"'+(c.pill?' id="'+c.pill+'"':'')+'><div class="ctags" id="'+c.tags+'" role="group" aria-label="Colour tags"></div>'
    +'<button class="cbtn" type="button" id="'+c.cbtn+'" aria-expanded="false" aria-controls="'+c.tags+'" aria-label="Filter by colour"></button></div>';
   h+='</div><div class="word-bar" id="'+c.words+'" role="group" aria-label="Your tags"></div>'+(c.inHead?'':'</div>')
-   +'<div class="folder-bar"><div class="folder-list" id="'+c.folders+'" role="tablist" aria-label="'+esc(c.folderLabel)+'"></div>'
-   +(c.add?'<button class="folder-add" type="button" id="'+c.add+'" aria-label="New folder" title="New folder">'+I.add+'</button>':'')+'</div>'+(c.inHead?'</div>':'')
+   +(c.folders?'<div class="folder-bar"><div class="folder-list" id="'+c.folders+'" role="tablist" aria-label="'+esc(c.folderLabel)+'"></div>'
+   +(c.add?'<button class="folder-add" type="button" id="'+c.add+'" aria-label="New folder" title="New folder">'+I.add+'</button>':'')+'</div>':'')+(c.inHead?'</div>':'')
    +'<ul class="list" id="'+c.list+'"></ul>';
   if(c.buttons){h+='<div class="anchor">';
    c.buttons.forEach(function(b){h+='<button class="'+b.cls+'" type="button" id="'+b.id+'"'+(b.label?' aria-label="'+esc(b.label)+'"':'')+(b.title?' title="'+esc(b.title)+'"':'')
@@ -1281,6 +1283,7 @@ window.tabShell=function(c){
 
     <script>settingsCard({"id": "syncDet", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync", "stateId": "syncState", "state": "Off", "desc": "Back up and sync your notes.", "body": ["<div id=\"syncForm\">\n          <label class=\"arow\"><span>Link<\/span><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Tap to paste\" aria-label=\"Link from your setup\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <label class=\"arow\"><span>Secret key<\/span><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Tap to paste\" aria-label=\"Secret key\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <div class=\"pills\"><button class=\"pill solid\" type=\"button\" id=\"syncConnect\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Disconnect<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
 
+    <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"></div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset</button></div>"]});</script>
     <script>settingsCard({"tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z\"/><\/svg>", "title": "Toolbar", "stateId": "tbState", "state": "", "desc": "Toolbar position, sort and list styles.", "body": [{"seg": {"label": "Position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}]})</script>
 
     <script>settingsCard({"id": "fbCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z\"/><\/svg>", "title": "Feedback", "stateId": "fbState", "state": "", "desc": "Choose what a touch gives you.", "body": [{"sw": {"hidden": false, "lid": "vbLabel", "label": "Vibration", "id": "vbSwitch", "on": "false"}}, {"sw": {"hidden": false, "lid": "snLabel", "label": "Sound", "id": "snSwitch", "on": "false"}}]})</script>
@@ -1348,7 +1351,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Constants ================= */
-  const APP_VERSION = '5.1';                           // shown in Settings > About; change it here only
+  const APP_VERSION = '5.2';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
   const COLORS = ['coral', 'amber', 'blue', 'green', 'violet', 'grey'];   // Ember, Honey, Ocean, Fern, Dusk, Stone
@@ -1618,7 +1621,7 @@ ${Nn(this.code(t,r))}
   }
   /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
   const baseSettings = () => BASE();
-  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none' });   // what every setting starts as: the first choice of each row
+  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
   function load() {
     const s = { notes: [], folders: [], gone: {}, days: {}, allName: 'All', settings: baseSettings() };
     let raw = null;
@@ -1633,6 +1636,7 @@ ${Nn(this.code(t,r))}
     if (Array.isArray(raw.notes)) s.notes = raw.notes.map((n) => cleanNote(n, folderIds)).filter(Boolean);
     if (isObj(raw.settings)) {
       s.settings.typewriter = raw.settings.typewriter !== false;
+      { const o = raw.settings.dockOrder, d = s.settings.dockOrder; if (Array.isArray(o) && o.length === d.length && d.every((k) => o.includes(k))) s.settings.dockOrder = o.slice(); }   // the bottom bar's order: only a full list of the five tabs is kept
       const cleanCustom = (c, id) => {          // your own preset: a name and the toolbar keys it keeps
         if (!isObj(c) || !str(c.name).trim()) return null;
         const keys = Array.isArray(c.tools) ? c.tools.filter((t) => TOOL_CHOICES.some(([k]) => k === t)) : [];
@@ -1972,7 +1976,7 @@ ${Nn(this.code(t,r))}
   /* Keys for the whole app. They sit in Settings with the text ones and can be changed the same way. */
   const APP = {
     newnote:   { label: 'New',        def: { code: 'KeyN', mod: 'alt' },   run: () => $({ files: 'addFile', calendar: 'addCal', chat: 'addChat' }[$('app').dataset.tab] || 'newNote').click() },
-    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (activeNote()) shareNote(); } },
+    sharepdf:  { label: 'Share',      def: { code: 'KeyE', mod: 'alt' },   run: () => { if (pg) $('apShare').click(); else if (chatOpen()) $('chShare').click(); else if (activeNote()) shareNote(); } },
     delete:    { label: 'Delete',     def: { code: 'Delete', mod: 'alt' }, run: () => { if (pg) deletePage(); else { const n = activeNote(); if (n) deleteNote(n.id); } } },
     caltoday:  { label: 'Today',      def: { code: 'KeyT', mod: 'alt' },   run: () => { if ($('app').dataset.tab === 'calendar') $('calToday').click(); } }
   };
@@ -1981,7 +1985,7 @@ ${Nn(this.code(t,r))}
   const FILE_SAME = { right: 'apAlign', typewriter: 'apFollow', sharepdf: 'apShare' };
   const pressPg = (id) => () => { if (pg && keyShown(id)) $(id).click(); };
   const FILE = {
-    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: pressPg('apAttach') },
+    fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: () => { if (chatOpen()) $('chAttach').click(); else pressPg('apAttach')(); } },   // one Attach key: a file page's, or a chat's
     fcontext: { label: 'Context',        def: { code: 'KeyC', mod: 'alt' }, btn: 'apContext', run: pressPg('apContext') },
     fsort:    { label: 'Sort',           def: { code: 'KeyD', mod: 'alt' }, btn: 'apSort',    run: pressPg('apSort') }
   };
@@ -1996,6 +2000,8 @@ ${Nn(this.code(t,r))}
     dtag:     { label: 'Tag',      def: { code: 'KeyH', mod: 'alt' }, v: 'tag',   run: pressDay('tag') },
     dglance:  { label: 'Glance',   def: { code: 'KeyQ', mod: 'alt' }, v: 'cal',   run: pressDay('cal') }
   };
+  /* Chats use the common keys: Share (hold the button to download) and Attach press the chat page's own buttons while a chat is open. */
+  const chatOpen = () => $('chatPage').classList.contains('show');
   const APP_IDS = Object.keys(APP), FILE_IDS = Object.keys(FILE), DAY_IDS = Object.keys(DAY), ALL_IDS = [...SHORTCUT_IDS, ...APP_IDS, ...FILE_IDS, ...DAY_IDS], cmdOf = (id) => COMMANDS[id] || APP[id] || FILE[id] || DAY[id];
 
   function renderEditorTools() { const n = activeNote(); if (n?.kind === 'dlist' || isCustomKind(n?.kind)) { const a = toolsFor(n); if (a) enforceKind(Quill.sources.API, a); } syncTools(); }
@@ -2068,7 +2074,7 @@ ${Nn(this.code(t,r))}
   function renderWords() {
     const all = usedTags();
     if (ui.tag && !all.includes(ui.tag)) ui.tag = '';
-    paintWords('words', 'word', all, ui.tag);
+    paintWords('words', 'word', all, ui.tag, state.notes.map(tagsOf));
   }
   /* A tab's name box is exactly as wide as its text, so renaming never makes the tab longer. */
   function renderFolders() { paintFolderBar(FB.folder); }
@@ -2448,7 +2454,7 @@ ${Nn(this.code(t,r))}
       const b = el.tools.querySelector(`[data-cmd="${id}"]`);
       if (b) { if (id === 'kind') b.dataset.hint ??= b.title; b.title = (id === 'kind' ? b.dataset.hint : COMMANDS[id].label) + (!settings.shortcutsPaused ? ` (${shortcutText(shortcutFor(id))})` : ''); }   // the List key keeps its tap and hold hint
     });
-    [...FILE_IDS.map((id) => [FILE[id].btn, id]), ...Object.entries(FILE_SAME).map(([id, btn]) => [btn, id])].forEach(([btn, id]) => {   // the file page toolbar keeps its own hint and adds the key
+    [...FILE_IDS.map((id) => [FILE[id].btn, id]), ...Object.entries(FILE_SAME).map(([id, btn]) => [btn, id]), ['chAttach', 'fattach'], ['chShare', 'sharepdf']].forEach(([btn, id]) => {   // the file page toolbar keeps its own hint and adds the key
       const b = $(btn); if (!b) return;
       b.dataset.hint ??= b.title; b.title = b.dataset.hint + (!settings.shortcutsPaused ? ` (${shortcutText(shortcutFor(id))})` : '');
     });
@@ -2459,11 +2465,11 @@ ${Nn(this.code(t,r))}
   const say = (t) => { $('kmsg').textContent = t || ''; };
   const keyText = (id) => shortcutText(shortcutFor(id)).replace(/ \+ /g, '+');
   function paintKeys() { $('krows').querySelectorAll('[data-rec]').forEach((i) => { i.value = recording === i.dataset.rec ? '' : keyText(i.dataset.rec); }); }
-  /* The shortcut list is in four groups: Common keys work in Notes, Files and Days, the others only in their own tab. */
+  /* The shortcut list is in four groups: Common keys work in Notes, Files, Days and Chats (Attach in Files and Chats), the others only in their own tab. */
   const SC_GROUPS = [
-    ['Common', ['newnote', 'sharepdf', 'right', 'typewriter', 'delete']],
+    ['Common', ['newnote', 'sharepdf', 'fattach', 'right', 'typewriter', 'delete']],
     ['Notes', ['plain', 'heading', 'bold', 'kind', 'pagebreak']],
-    ['Files', ['fattach', 'fcontext', 'fsort']],
+    ['Files', ['fcontext', 'fsort']],
     ['Days', ['caltoday', 'dthought', 'dlist', 'dagenda', 'dmood', 'dtag', 'dglance']]
   ];
   function renderDialog() {
@@ -2908,7 +2914,7 @@ ${Nn(this.code(t,r))}
     FF.paint(new Set(inFolder.filter((f) => f.kind === 'page').map((f) => f.color)));
     const all = [...new Set(files.flatMap(fTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (fTag && !all.includes(fTag)) fTag = '';
-    paintWords('fwords', 'fword', all, fTag);
+    paintWords('fwords', 'fword', all, fTag, files.map(fTags));
   }
   const ffLabel = (id) => (id === ALL ? fs.all : fs.folders.find((x) => x.id === id)?.name);
   function renderFFolders() { paintFolderBar(FB.ffolder); }
@@ -2955,7 +2961,7 @@ ${Nn(this.code(t,r))}
   /* One folder bar for Notes, Files and Days. The tabs, new, rename, tap, double tap, keys and the hold menu all come from here;
      each tab only says where its folders live and what to redraw. */
   const noop = () => {};
-  const FIXED_BAR = { cur: () => ALL, setCur: noop, ren: () => null, setRen: noop, all: () => 'All', setAll: noop, list: () => [], save: noop, ids: () => [], make: () => ({}), redraw: noop, pick: noop, shown: noop, settled: noop, remove: noop };
+  const FIXED_BAR = { cur: () => ALL, setCur: noop, ren: () => null, setRen: noop, all: () => 'Everything', setAll: noop, list: () => [], save: noop, ids: () => [], make: () => ({}), redraw: noop, pick: noop, shown: noop, settled: noop, remove: noop };
   const FB = {
     folder: { cur: () => ui.folder, setCur: (v) => { ui.folder = v; }, ren: () => ui.renaming, setRen: (v) => { ui.renaming = v; }, all: () => state.allName, setAll: (n) => { state.allName = n; }, list: () => state.folders, save: () => store.save(),
       total: () => state.notes.length, ids: () => state.notes.map((n) => n.folders || []), make: () => ({ id: uid(), name: 'New folder', updated: Date.now() }),
@@ -3006,7 +3012,7 @@ ${Nn(this.code(t,r))}
     notes: { noun: 'notes', first: ['New note', 'Write your first note. It saves on this device, even offline.', 'Write a note'], folder: ['Write a note and it will be saved in here.', 'New note'] },
     files: { noun: 'pages', first: ['New file', 'Attach your first files. They stay on this device only.', 'Attach files'], folder: ['Add a page and it will be saved in here.', 'New page'] },
     days:  { noun: 'days', first: ['New day', 'Plan your first day. It saves on this device.', 'Plan a day'], folder: ['Plan a day and it will be saved in here.', 'New day'] },
-    chat:  { noun: 'chats', first: ['New chat', 'Message yourself. Text, files and pictures stay on this device.', 'Start a chat'], folder: null },
+    chat:  { noun: 'chats', first: ['New chat', 'Message yourself. Text, files and photos stay on device.', 'Start a chat'], folder: null },
     all:   { noun: 'items', first: ['A clean page', 'Notes, files, days and chats all show up here once you add some.', ''], folder: null },
   };
   function paintEmpty(ul, name, w) {   // w: { query, color, tag, any }; any = this tab has items that are just not shown now
@@ -3033,8 +3039,9 @@ ${Nn(this.code(t,r))}
   function bindWords(id, attr, get, set, redraw) {
     $(id).addEventListener('click', (e) => { const b = e.target.closest(`[data-${attr}]`); if (!b) return; set(get() === b.dataset[attr] ? '' : b.dataset[attr]); redraw(); });
   }
-  function paintWords(id, attr, tags, cur) {
-    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur === t}">#${esc(t)}</button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
+  function paintWords(id, attr, tags, cur, lists) {   // lists: the tags of every item, so each chip can show how many use it
+    const n = new Map(); lists.forEach((l) => l.forEach((t) => n.set(t, (n.get(t) || 0) + 1)));
+    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur === t}">#${esc(t)}<i>${n.get(t) || 0}</i></button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
     const box = $(id); if (box._h !== html) { box.innerHTML = html; box._h = html; }
   }
   function paintFolderBar(c) {
@@ -3043,7 +3050,7 @@ ${Nn(this.code(t,r))}
     const html = items.map((g) => {
       const inner = c.ren() === g.id
         ? `<input id="${c.attr}Input" type="text" maxlength="24" value="${esc(g.name)}" aria-label="Folder name"><span class="folder-count">${g.count}</span>`
-        : `<span class="folder-name">${esc(g.name)}</span><span class="folder-count">${g.count}</span>`;
+        : `<span class="folder-name">${esc(g.name)}</span>${g.count ? `<span class="folder-count">${g.count}</span>` : ''}`;
       return `<div class="folder" role="tab" tabindex="0" data-${c.attr}="${g.id}" aria-selected="${c.cur() === g.id}">${inner}</div>`;
     }).join('');
     const box = $(c.attr + 's'); if (box._h !== html) { box.innerHTML = html; box._h = html; }
@@ -3093,7 +3100,7 @@ ${Nn(this.code(t,r))}
     renderCFolders(all);
     const tags = [...new Set(all.flatMap((k) => dayTags(state.days[k])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (cTag && !tags.includes(cTag)) cTag = '';
-    paintWords('cwords', 'cword', tags, cTag);
+    paintWords('cwords', 'cword', tags, cTag, all.map((k) => dayTags(state.days[k])));
     const inFolder = all.filter((k) => cFolder === ALL || dayFolders(state.days[k]).includes(cFolder));
     {   // the overview strip: New, Edited and 7 days like Notes and Files, then the open tasks and the events
       let tasks = 0, events = 0;
@@ -3484,9 +3491,6 @@ ${Nn(this.code(t,r))}
     if (pinned.length) out.push(`<div class="x-h">Pinned</div><div class="x-row">${pinned.map((x) => xcard(x)).join('')}</div>`);
     const open = state.notes.map((n) => ({ n, i: info(n) })).filter((o) => o.i.total && o.i.done < o.i.total).sort((a, b) => (b.n.updated || 0) - (a.n.updated || 0)).slice(0, 3);
     if (open.length) out.push(`<div class="x-h">Open tasks</div><div class="x-tasks">${open.map(({ n, i }) => `<button class="x-task" type="button" style="--nc:var(--${n.color})" data-akind="note" data-aid="${esc(n.id)}"><span>${esc(n.title.trim() || untitled(n))}</span><b>${i.total - i.done} left</b></button>`).join('')}</div>`);
-    const counts = new Map(); for (const x of items) for (const t of x.tags) counts.set(t, (counts.get(t) || 0) + 1);
-    const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 14);
-    if (tags.length) out.push(`<div class="x-h">Tags</div><div class="x-tags">${tags.map(([t, n]) => `<button class="x-tag" type="button" data-xtag="${esc(t)}">#${esc(t)}<i>${n}</i></button>`).join('')}</div>`);
     out.push('<div class="x-h x-all">Everything</div>');
     return `<li class="exp" data-akey="__exp">${out.join('')}</li>`;
   }
@@ -3494,7 +3498,7 @@ ${Nn(this.code(t,r))}
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (aq.tag && !tags.includes(aq.tag)) aq.tag = '';
-    paintWords('awords', 'aword', tags, aq.tag);
+    paintWords('awords', 'aword', tags, aq.tag, items.map((x) => x.tags));
     $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder); paintAllColours(items);
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
     const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
@@ -3513,7 +3517,6 @@ ${Nn(this.code(t,r))}
     else { const { y, m, d } = parseKey(id); cal.year = y; cal.month = m; app.dataset.stage = 'day'; openDay(d); }
     renderAll();
   });
-  $('alist').addEventListener('click', (e) => { const t = e.target.closest('[data-xtag]'); if (t) { aq.tag = t.dataset.xtag; renderAll(); } });   // a tag in the Explore part filters the list
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
 
@@ -3617,7 +3620,7 @@ ${Nn(this.code(t,r))}
     HF?.paint(new Set(inF.map(chCol)));
     const allTags = [...new Set(chats.flatMap(chTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (chTag && !allTags.includes(chTag)) chTag = '';
-    paintWords('hwords', 'hword', allTags, chTag);
+    paintWords('hwords', 'hword', allTags, chTag, chats.map(chTags));
     const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && (!chTag || chTags(c).includes(chTag)) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
       .sort((a, b) => (!!b.pinned - !!a.pinned) || b.updated - a.updated);   // pinned first, then the latest message
     chRefreshAll();
@@ -4273,6 +4276,30 @@ ${Nn(this.code(t,r))}
   });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; for (const k of ['fv', 'cp', 'cd', 'pg']) if (SCREENS[k].isOpen()) { closeScreen(k); break; } });   // Escape closes the screen on top, the same on every tab
   fTx('readonly', (s) => s.getAll()).then((a) => { files = normFiles(a); renderFiles(); resumeAfterPdf(); }).catch(() => {});
+  /* The bottom bar's order is set by tapping its tabs in the order you want: they line up from the left as you tap, and the last one is saved as soon as the order is complete. The first tab is where the app opens. */
+  const DOCK_NAME = { notes: 'Notes', files: 'Files', calendar: 'Days', chat: 'Chat', food: 'All' };
+  const dockIcon = (id) => dockIn.querySelector(`[data-dock="${id}"] svg`)?.outerHTML || '';
+  const applyDock = () => { for (const id of settings.dockOrder) { const b = dockIn.querySelector(`[data-dock="${id}"]`); if (b) dockIn.appendChild(b); } movePill(true); };
+  const bbPlain = () => settings.dockOrder.join() === BASE().dockOrder.join();
+  let bbPick = [];
+  const paintDock = () => {
+    const rest = settings.dockOrder.filter((id) => !bbPick.includes(id));
+    $('dockPrev').innerHTML = [...bbPick, ...rest].map((id) => `<button type="button" data-tab="${id}"${bbPick.length && !bbPick.includes(id) ? ' data-dim' : ''}>${dockIcon(id)}${DOCK_NAME[id]}</button>`).join('');
+    $('dockState').textContent = DOCK_NAME[(bbPick[0] || settings.dockOrder[0])];
+    bbPress.reset(); $('dockReset').hidden = bbPlain();
+  };
+  $('dockPrev').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]'); if (!b) return; const id = b.dataset.tab;
+    if (bbPick.includes(id)) bbPick = [];                                               // tap a chosen one: start again
+    else {
+      bbPick.push(id);
+      if (bbPick.length >= settings.dockOrder.length - 1) { settings.dockOrder = [...bbPick, ...settings.dockOrder.filter((x) => !bbPick.includes(x))]; bbPick = []; store.save(); applyDock(); }   // the last one is the only one left
+    }
+    paintDock();
+  });
+  const bbPress = tap3($('dockReset'), 'Reset', () => { bbPick = []; settings.dockOrder = BASE().dockOrder; store.save(); applyDock(); paintDock(); });
+  $('dockReset').addEventListener('click', () => bbPress());   // Reset: three taps, red
+  applyDock(); paintDock();
   $('dock').addEventListener('click', (e) => { if (dockDrag.swallow) return; const b = e.target.closest('[data-dock]'); if (!b) return; const d = b.dataset.dock; setTab(d); });
   bindPlus('newNote', 'new', () => newNote(settings.defaultKind));
   $('back').addEventListener('click', () => setView('list'));
@@ -4529,9 +4556,10 @@ ${Nn(this.code(t,r))}
     if (id) { e.preventDefault(); APP[id].run(); return; }
     const did = dayOpen() && DAY_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
     if (did) { e.preventDefault(); DAY[did].run(); return; }
-    if (!pg) return;                                                                          // the rest work only while a file page is open
-    const fid = FILE_IDS.find((i) => sameKeys(shortcutFor(i), { code: e.code, mod }));
+    if (!pg && !chatOpen()) return;                                                           // the rest work only while a file page is open (Attach also in a chat)
+    const fid = FILE_IDS.find((i) => (pg || i === 'fattach') && sameKeys(shortcutFor(i), { code: e.code, mod }));
     if (fid) { e.preventDefault(); FILE[fid].run(); return; }
+    if (!pg) return;
     const sid = SHORTCUT_IDS.find((i) => FILE_SAME[i] && sameKeys(shortcutFor(i), { code: e.code, mod }));   // Align and Follow: the note's keys
     if (sid && keyShown(FILE_SAME[sid])) { e.preventDefault(); $(FILE_SAME[sid]).click(); }
   });
@@ -4860,6 +4888,8 @@ ${Nn(this.code(t,r))}
   }
   if (channel) channel.onmessage = (e) => { if (typeof e.data === 'string') otherWindowSaved(e.data); };
   else window.addEventListener('storage', (e) => { if (e.key === STORE_KEY && e.newValue) otherWindowSaved(e.newValue); });   // only when notes are in localStorage
+  /* Last, once everything above exists: the first tab of the bottom bar is where the app opens. (A reload inside a page still returns to that page.) */
+  if (settings.dockOrder[0] !== 'notes') setTab(settings.dockOrder[0]);
 })();
 </script>
 
