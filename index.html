@@ -264,6 +264,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .word-hint { color: var(--grey); font-size: 0.75rem; white-space: nowrap; }
 .word-bar::-webkit-scrollbar { display: none; }
 .word { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 12rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 0.8125rem; white-space: nowrap; cursor: pointer; }
+.word.word-x { padding: 4px 9px; color: var(--ink-2); font-size: 0.9375rem; line-height: 1; }
 .word i { font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
 .word:active { border-color: var(--blue); }
 .word[aria-pressed="true"], .word[aria-checked="true"] { background: color-mix(in srgb, var(--blue) 16%, var(--panel)); border-color: var(--blue); color: var(--blue); }   /* the chosen tag: the same blue as a chosen tab */
@@ -297,6 +298,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .x-h em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; font-family: var(--font-mono); }
 .x-row { display: flex; gap: 8px; padding: 0 12px 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: 12px; scrollbar-width: none; }
 .x-row::-webkit-scrollbar { display: none; }
+.x-today[hidden] { display: none; }
+.tags-h { margin: 6px 12px 2px; }
+.x-today { padding-bottom: 2px; }
+.x-today .x-h { margin-top: 2px; }
 .x-c { position: relative; flex: none; display: flex; flex-direction: column; gap: 2px; width: 140px; min-height: 92px; padding: 10px 10px 8px; border: 1px solid var(--line); border-top: 2px solid var(--nc); border-radius: 8px; background: var(--panel); color: var(--ink); text-align: left; scroll-snap-align: start; }
 .x-c:active { background: color-mix(in srgb, var(--nc) 12%, var(--panel)); }
 .x-k { display: flex; align-items: center; gap: 4px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nc); }
@@ -473,6 +478,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-jump { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); box-shadow: none; cursor: pointer; }
 .ch-jump[hidden] { display: none; }
 .ch-bar { order: 2; flex: none; padding: 6px 10px 8px; border-top: 1px solid var(--line); background: var(--bg); }
+.ch-quick { flex: none; display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }   /* the preset's extra keys sit inside the text box, so the bar stays attach / message / send */
+.ch-quick[hidden] { display: none; }
+.ch-quick button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.ch-quick button:hover { color: var(--ink); background: var(--panel); }
 .ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
 .ch-box { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 6px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); box-shadow: none; }
 .ch-box:focus-within { border-color: var(--nc); box-shadow: none; }
@@ -1140,7 +1149,7 @@ window.presetHTML=function(c){
    +'<div class="dk-list" id="'+c.seg+'" role="radiogroup" aria-label="'+q(c.segLabel)+'"></div>'
    +'<div class="cf" id="'+c.form+'" hidden><label class="arow"><span>Name</span><input id="'+c.name+'" class="aval" type="text" maxlength="16" placeholder="'+q(c.ph)+'" aria-label="'+q(c.nameLabel)+'" autocomplete="off" spellcheck="false"></label>'
    +'<div class="cf-label">'+c.keysLabel+'</div><div class="tools cf-tools" id="'+c.tools+'" role="group" aria-label="'+q(c.toolsLabel)+'"></div>'
-   +c.extra+BAR.replace('@ID@',c.bar).replace(/@A@/g,c.attr)+'</div>'
+   +c.extra+(c.noBar?'':BAR.replace('@ID@',c.bar).replace(/@A@/g,c.attr))+'</div>'
    +'<div class="dk-foot"><button class="reset" type="button" id="'+c.add+'">'+c.addText+'</button><button class="reset" type="button" id="'+c.reset+'" hidden>'+c.resetText+'</button></div></div>';
   return h;
 };
@@ -1178,7 +1187,7 @@ window.tabShell=function(c){
    +'<button class="search-clear" type="button" id="'+c.clear+'" aria-label="Clear search" hidden>'+I.clear+'</button></div>';
   if(c.colours) h+='<div class="cpill"'+(c.pill?' id="'+c.pill+'"':'')+'><div class="ctags" id="'+c.tags+'" role="group" aria-label="Colour tags"></div>'
    +'<button class="cbtn" type="button" id="'+c.cbtn+'" aria-expanded="false" aria-controls="'+c.tags+'" aria-label="Filter by colour"></button></div>';
-  h+='</div><div class="word-bar" id="'+c.words+'" role="group" aria-label="Your tags"></div>'+(c.inHead?'':'</div>')
+  h+='</div>'+(c.noTagHead?'':'<div class="x-h tags-h">Tags</div>')+'<div class="word-bar" id="'+c.words+'" role="group" aria-label="Your tags"></div>'+(c.inHead?'':'</div>')
    +(c.folders?'<div class="folder-bar"><div class="folder-list" id="'+c.folders+'" role="tablist" aria-label="'+esc(c.folderLabel)+'"></div>'
    +(c.add?'<button class="folder-add" type="button" id="'+c.add+'" aria-label="New folder" title="New folder">'+I.add+'</button>':'')+'</div>':'')+(c.inHead?'</div>':'')
    +'<ul class="list" id="'+c.list+'"></ul>';
@@ -1202,7 +1211,7 @@ window.tabShell=function(c){
   </section>
 
   <section class="cal" id="cal" aria-label="Days">
-    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
+    <script>tabShell({"head": "files-head cal-head", "row": "cSearchRow", "box": "cSearchBox", "input": "cSearch", "clear": "cSearchClear", "find": "Search days", "noTagHead": true, "colours": true, "pill": "ccPill", "tags": "ctags", "cbtn": "ccBtn", "words": "cwords", "folders": "cfolders", "folderLabel": "Day folders", "add": "cfolderAdd", "list": "cdays", "stats": "calStats", "buttons": [{"cls": "fab", "id": "addCal", "label": "Add a day", "title": "Add a day", "icon": "plus"}, {"cls": "cont", "id": "calRecent", "label": "Last opened day", "title": "Last opened day", "style": "--nc:var(--blue)", "icon": "recent"}, {"cls": "cont", "id": "calToday", "label": "Open today", "title": "Open today", "style": "--nc:var(--blue);bottom:122px", "icon": "today"}]})</script>
   </section>
 
   <section class="chat" id="chat" aria-label="Chat">
@@ -1248,7 +1257,7 @@ window.tabShell=function(c){
       <div class="ch-wrap"><div class="ch-msgs" id="chMsgs" aria-live="polite"></div><button class="ch-jump" type="button" id="chJump" aria-label="Jump to the latest message" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></button></div>
       <form class="ch-bar" id="chBar" autocomplete="off"><div class="ch-row">
         <button class="ch-attach" type="button" id="chAttach" aria-label="Attach files" title="Attach files"></button>
-        <div class="ch-box"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea>
+        <div class="ch-box"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><span class="ch-quick" id="chQuick" hidden></span>
         </div>
         <button class="ch-send" type="submit" id="chSend" aria-label="Send" title="Send"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button></div>
         <input type="file" id="chFileIn" multiple hidden>
@@ -1281,20 +1290,20 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <script>settingsCard({"id": "syncDet", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync", "stateId": "syncState", "state": "Off", "desc": "Back up and sync your notes.", "body": ["<div id=\"syncForm\">\n          <label class=\"arow\"><span>Link<\/span><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Tap to paste\" aria-label=\"Link from your setup\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <label class=\"arow\"><span>Secret key<\/span><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Tap to paste\" aria-label=\"Secret key\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <div class=\"pills\"><button class=\"pill solid\" type=\"button\" id=\"syncConnect\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Disconnect<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync", "stateId": "syncState", "state": "Off", "desc": "Back up and sync your notes.", "body": ["<div id=\"syncForm\">\n          <label class=\"arow\"><span>Link<\/span><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Tap to paste\" aria-label=\"Link from your setup\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <label class=\"arow\"><span>Secret key<\/span><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Tap to paste\" aria-label=\"Secret key\" autocomplete=\"off\" spellcheck=\"false\"><\/label>\n          <div class=\"pills\"><button class=\"pill solid\" type=\"button\" id=\"syncConnect\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Disconnect<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
 
-    <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"></div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset</button></div>"]});</script>
-    <script>settingsCard({"tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z\"/><\/svg>", "title": "Toolbar", "stateId": "tbState", "state": "", "desc": "Toolbar position, sort and list styles.", "body": [{"seg": {"label": "Position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}]})</script>
+    <script>settingsCard({"id": "dockCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"></div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset</button></div>"]});</script>
+    <script>settingsCard({"tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-513h600v-147H180v147Zm600 60H180v393h600v-393Zm-600-60v60-60Zm0 0v-147 147Zm0 60v393-393Z\"/><\/svg>", "title": "Toolbar", "stateId": "tbState", "state": "", "desc": "Toolbar position, sort and list styles.", "body": [{"seg": {"label": "Position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}]})</script>
 
-    <script>settingsCard({"id": "fbCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z\"/><\/svg>", "title": "Feedback", "stateId": "fbState", "state": "", "desc": "Choose what a touch gives you.", "body": [{"sw": {"hidden": false, "lid": "vbLabel", "label": "Vibration", "id": "vbSwitch", "on": "false"}}, {"sw": {"hidden": false, "lid": "snLabel", "label": "Sound", "id": "snSwitch", "on": "false"}}]})</script>
+    <script>settingsCard({"id": "fbCard", "tc": "green", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M445-80q-29 0-56-12t-45-35L143-383q-7-9-7-20t8-19l4-4q14-15 34.5-18.5T221-438l99 53v-365q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v415q0 17-14.5 25.5t-29.5.5l-100-53 156 198q10 12 23.76 18 13.76 6 29.24 6h205q38 0 64-26t26-64v-170q0-25.5-17.25-42.75T680-460H490q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h190q50 0 85 35t35 85v170q0 63-43.5 106.5T650-80H445Zm43-250Zm-16.7-320q-13.3 0-21.8-8.63-8.5-8.62-8.5-21.37 0-1.5 4-15 7-12 11-26t4-29.48Q460-796 427.88-828q-32.12-32-78-32T272-827.92q-32 32.09-32 77.92 0 15 4 29t11 26q2 3 3 6.5t1 8.5q0 12.75-8.58 21.37-8.58 8.63-21.84 8.63-8.58 0-15.58-4t-11.17-11.84Q191-685 185.5-706.25q-5.5-21.25-5.5-44.2 0-70.55 49.5-120.05T350-920q71 0 120.5 49.5T520-750.31q0 22.99-5.7 44.28-5.71 21.29-16.3 40.03-4 8-11.04 12-7.05 4-15.66 4Z\"/><\/svg>", "title": "Feedback", "stateId": "fbState", "state": "", "desc": "Choose what a touch gives you.", "body": [{"sw": {"hidden": false, "lid": "vbLabel", "label": "Vibration", "id": "vbSwitch", "on": "false"}}, {"sw": {"hidden": false, "lid": "snLabel", "label": "Sound", "id": "snSwitch", "on": "false"}}]})</script>
 
-    <script>settingsCard({"id": "calCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z\"/><\/svg>", "title": "Days", "stateId": "calState", "state": "", "desc": "Choose how the day list looks.", "body": [{"seg": {"label": "Week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Week numbers", "id": "cnSwitch", "on": "false"}}]})</script>
+    <script>settingsCard({"id": "calCard", "tc": "violet", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z\"/><\/svg>", "title": "Days", "stateId": "calState", "state": "", "desc": "Choose how the day list looks.", "body": [{"seg": {"label": "Week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Week numbers", "id": "cnSwitch", "on": "false"}}]})</script>
 
-    <script>settingsCard({"tc": "green", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z\"/><\/svg>", "title": "Shortcuts", "state": "Tap keys to edit", "desc": "Ctrl for usual keys, Alt for the rest.", "body": [{"sw": {"hidden": false, "lid": "scLabel", "label": "Pause shortcuts", "id": "scSwitch", "on": "false"}}, "<div id=\"krows\"><\/div>\n        <div class=\"kmsg\" id=\"kmsg\" role=\"status\"><\/div>\n        <div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"kReset\">Reset<\/button><\/div>"]})</script>
+    <script>settingsCard({"tc": "grey", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z\"/><\/svg>", "title": "Shortcuts", "state": "Tap keys to edit", "desc": "Ctrl for usual keys, Alt for the rest.", "body": [{"sw": {"hidden": false, "lid": "scLabel", "label": "Pause shortcuts", "id": "scSwitch", "on": "false"}}, "<div id=\"krows\"><\/div>\n        <div class=\"kmsg\" id=\"kmsg\" role=\"status\"><\/div>\n        <div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"kReset\">Reset<\/button><\/div>"]})</script>
 
-    <script>settingsCard({"id": "presetCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z\"/><\/svg>", "title": "Preset", "stateStyle": "font-size:12px;letter-spacing:-.1px", "state": "Notes <span id=\"dkState\"><\/span> · Files <span id=\"fpState\"><\/span> · Days <span id=\"dsState\"><\/span>", "desc": "Choose the rule a new note, file or day starts with.", "body": ["<div class=\"set-row ps-row\"><div class=\"pills\" id=\"psSeg\" role=\"radiogroup\" aria-label=\"Which presets to show\"><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"notes\" aria-checked=\"true\">Notes<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"files\" aria-checked=\"false\">Files<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"cal\" aria-checked=\"false\">Calendar<\/button><\/div><\/div>", {"preset": {"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles<\/span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"><\/div><\/div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"}}, {"preset": {"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort<\/span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button><\/div><\/div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"}}]})</script>
+    <script>settingsCard({"id": "presetCard", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z\"/><\/svg>", "title": "Preset", "stateStyle": "font-size:12px;letter-spacing:-.1px", "state": "Notes <span id=\"dkState\"><\/span> · Files <span id=\"fpState\"><\/span> · Days <span id=\"dsState\"><\/span> · Chat <span id=\"chsState\"><\/span>", "desc": "Choose the rule a new note, file, day or chat starts with.", "body": ["<div class=\"set-row ps-row\"><div class=\"pills\" id=\"psSeg\" role=\"radiogroup\" aria-label=\"Which presets to show\"><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"notes\" aria-checked=\"true\">Notes<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"files\" aria-checked=\"false\">Files<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"cal\" aria-checked=\"false\">Calendar<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"chat\" aria-checked=\"false\">Chat<\/button><\/div><\/div>", {"preset": {"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles<\/span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"><\/div><\/div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"}}, {"preset": {"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psChat", "hidden": true, "seg": "chpSeg", "segLabel": "Preset for new chats", "form": "chpForm", "name": "chpName", "ph": "e.g. Shopping", "nameLabel": "Name of your chat preset", "keysLabel": "Buttons it shows", "tools": "chpTools", "toolsLabel": "Message bar buttons this preset keeps", "extra": "<label class=\"arow\"><span>Starts with<\/span><input id=\"chpStart\" class=\"aval\" type=\"text\" maxlength=\"60\" placeholder=\"optional, e.g. #shopping\" aria-label=\"What a new chat starts with\" autocomplete=\"off\" spellcheck=\"false\"><\/label>", "noBar": true, "bar": "chpBar", "attr": "chb", "add": "chpAdd", "addText": "Add preset", "reset": "chpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort<\/span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button><\/div><\/div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"}}]})</script>
 
-    <script>settingsCard({"tc": "violet", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z\"/><\/svg>", "title": "About", "stateId": "aboutVer", "state": "", "bodyId": "aboutBody", "desc": "The version, storage and credits.", "body": [{"info": {"label": "Version", "id": "aboutVerRow", "value": ""}}, {"info": {"label": "Made by", "id": null, "value": "faicalcanwork"}}, {"info": {"label": "Stored on this device", "id": "aboutSize", "value": ""}}, {"info": {"label": "Editor", "id": null, "value": "Quill 2.0.3 (BSD-3)"}}, {"info": {"label": "Icons", "id": null, "value": "Material Symbols (Apache 2.0)"}}, "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"resetSet\">Reset settings<\/button><\/div>"]})</script>
+    <script>settingsCard({"tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z\"/><\/svg>", "title": "About", "stateId": "aboutVer", "state": "", "bodyId": "aboutBody", "desc": "The version, storage and credits.", "body": [{"info": {"label": "Version", "id": "aboutVerRow", "value": ""}}, {"info": {"label": "Made by", "id": null, "value": "faicalcanwork"}}, {"info": {"label": "Stored on this device", "id": "aboutSize", "value": ""}}, {"info": {"label": "Editor", "id": null, "value": "Quill 2.0.3 (BSD-3)"}}, {"info": {"label": "Icons", "id": null, "value": "Material Symbols (Apache 2.0)"}}, "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"resetSet\">Reset settings<\/button><\/div>"]})</script>
   </div>
 </div>
 
@@ -1351,7 +1360,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Constants ================= */
-  const APP_VERSION = '5.8';                           // shown in Settings > About; change it here only
+  const APP_VERSION = '6.0';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
   const COLORS = ['coral', 'amber', 'blue', 'green', 'violet', 'grey'];   // Ember, Honey, Ocean, Fern, Dusk, Stone
@@ -1577,6 +1586,7 @@ ${Nn(this.code(t,r))}
     return note;
   }
   /* Each day: a jot, a checklist and timed events, under its date. The newest edit of a day wins when syncing. */
+  const CH_KEYS = [['attach', 'Attach'], ['text', 'Text'], ['tag', 'Tag']], CH_ALL = CH_KEYS.map(([k]) => k), CH_IDS = ['hp0', 'hp1', 'hp2'];   // chat presets: the message bar buttons
   const DP_KEYS = [['jot', 'Thought'], ['check', 'Daylist'], ['event', 'Agenda'], ['cal', 'Glance'], ['tag', 'Tag'], ['mood', 'Mood']], DP_ALL = DP_KEYS.map(([k]) => k), DP_IDS = ['dp0', 'dp1', 'dp2'];
   const DP_BUILTIN = {   // how a day page starts: the toolbar keys it keeps, the one widget it opens with, an optional toolbar position
     none:    { id: 'none',    name: 'None',    keys: 'All keys', tools: DP_ALL, start: null, bar: 'auto' },
@@ -1621,7 +1631,7 @@ ${Nn(this.code(t,r))}
   }
   /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
   const baseSettings = () => BASE();
-  const BASE = () => ({ vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
+  const BASE = () => ({ chpresets: [], chatDefault: 'none', vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
   function load() {
     const s = { notes: [], folders: [], gone: {}, days: {}, allName: 'All', settings: baseSettings() };
     let raw = null;
@@ -1659,6 +1669,12 @@ ${Nn(this.code(t,r))}
       if (['off', 'fs', 'ss'].includes(raw.settings.calWknd)) s.settings.calWknd = raw.settings.calWknd;
       s.settings.calWeeks = raw.settings.calWeeks === true;
       s.settings.calYear = raw.settings.calYear === true;
+      if (Array.isArray(raw.settings.chpresets)) raw.settings.chpresets.forEach((c) => {   // your own chat presets: a name, the message bar buttons kept, the line a new chat starts with
+        const id = isObj(c) && CH_IDS.includes(c.id) && !s.settings.chpresets.some((x) => x.id === c.id) ? c.id : null;
+        const tools = isObj(c) && Array.isArray(c.tools) ? CH_ALL.filter((k) => c.tools.includes(k) || (k === 'text' && c.v !== 2)) : [];   // v 2 presets say whether they keep the text box; older ones always did
+        if (id && tools.length && str(c.name).trim()) s.settings.chpresets.push({ id, name: str(c.name).trim().slice(0, 16), v: 2, tools, start: str(c.start).slice(0, 60) });
+      });
+      if (typeof raw.settings.chatDefault === 'string' && (raw.settings.chatDefault === 'none' || s.settings.chpresets.some((x) => x.id === raw.settings.chatDefault))) s.settings.chatDefault = raw.settings.chatDefault;
       if (Array.isArray(raw.settings.dpresets)) raw.settings.dpresets.forEach((c) => {   // your own calendar presets: a name, the toolbar keys kept, the widget a day starts with
         const id = isObj(c) && DP_IDS.includes(c.id) && !s.settings.dpresets.some((x) => x.id === c.id) ? c.id : null;
         const tools = isObj(c) && Array.isArray(c.tools) ? DP_ALL.filter((k) => c.tools.includes(k)) : [];
@@ -1725,7 +1741,7 @@ ${Nn(this.code(t,r))}
     const q = ui.query.trim().toLowerCase();
     return state.notes
       .filter((n) => !(n.id === ui.activeId && isBlank(n)))   // a new note, page or day only gets a row once something is written in it
-      .filter((n) => (ui.folder === ALL || n.folders?.includes(ui.folder)) && (!ui.color || n.color === ui.color) && (!ui.tag || tagsOf(n).includes(ui.tag)) && (!q || `${n.title}\n${info(n).text}\n${COLOR_NAME[n.color]}`.toLowerCase().includes(q)))
+      .filter((n) => (ui.folder === ALL || n.folders?.includes(ui.folder)) && (!ui.color || n.color === ui.color) && hasTags(tagsOf(n), ui.tag) && (!q || `${n.title}\n${info(n).text}\n${COLOR_NAME[n.color]}`.toLowerCase().includes(q)))
       .sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : b.updated - a.updated));   // pinned first, then the most recently edited
   }
 
@@ -2073,7 +2089,7 @@ ${Nn(this.code(t,r))}
   const usedTags = () => [...new Set(state.notes.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   function renderWords() {
     const all = usedTags();
-    if (ui.tag && !all.includes(ui.tag)) ui.tag = '';
+    ui.tag = keepTags(ui.tag, all);
     paintWords('words', 'word', all, ui.tag, state.notes.map(tagsOf));
   }
   /* A tab's name box is exactly as wide as its text, so renaming never makes the tab longer. */
@@ -2487,8 +2503,8 @@ ${Nn(this.code(t,r))}
   /* Settings always opens the same way: at the top, every card closed, Notes shown in Preset, no preset form or question left open. Your settings themselves stay as they are. */
   function resetDialogView() {
     $('psSeg').querySelector('[data-ps="notes"]').click();
-    ['cfForm', 'fpForm', 'dpForm'].forEach((id) => { $(id).hidden = true; });
-    dkPress.reset(); fpPress.reset(); dpPress.reset(); foot(); fpFoot(); dpFoot();
+    ['cfForm', 'fpForm', 'dpForm', 'chpForm'].forEach((id) => { $(id).hidden = true; });
+    dkPress.reset(); fpPress.reset(); dpPress.reset(); chpPress.reset(); foot(); fpFoot(); dpFoot(); chpFoot();
   }
   /* Settings and the note menu fade out for a moment instead of vanishing. */
   let dlgTimer = 0, menuTimer = 0;
@@ -2564,8 +2580,8 @@ ${Nn(this.code(t,r))}
   $('psSeg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ps]'); if (!b) return;
     $('psSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal';
-    dkPress.reset(); fpPress.reset(); dpPress.reset(); foot(); fpFoot(); dpFoot();
+    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal'; $('psChat').hidden = b.dataset.ps !== 'chat';
+    dkPress.reset(); fpPress.reset(); dpPress.reset(); chpPress.reset(); foot(); fpFoot(); dpFoot(); chpFoot();
   });
   const kindIcon = (c, path) => `<span class="pk" style="background:var(--${c});color:var(--on-${c})"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></span>`;
   function renderMenu() {
@@ -2606,6 +2622,11 @@ ${Nn(this.code(t,r))}
       const IC = { none: ['blue', 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm330-330v270h270v-270H510Zm0-60h270v-270H510v270Zm-60 0v-270H180v270h270Zm0 60H180v270h270v-270Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], docs: ['amber', 'M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'] };
       const all = [...Object.values(FP_BUILTIN), ...settings.fpresets], cIcon = KINDS.find((k) => k[0] === 'custom');
       m.innerHTML = all.map((p) => { const [c, d] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="fmake" data-v="${p.id}" role="menuitem">${kindIcon(c, d)}<b>${esc(p.name)}</b></button>`; }).join('');
+      return;
+    }
+    if (menu.kind === 'hnew') {   // the chat presets, from the + button
+      const d = 'M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Z';
+      m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(p.id === 'none' ? 'blue' : 'violet', d)}<b>${esc(p.name)}</b></button>`).join('');
       return;
     }
     if (menu.kind === 'sort') {   // how the files on a page are ordered
@@ -2722,7 +2743,7 @@ ${Nn(this.code(t,r))}
   const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal' };   // the three + buttons and the menu each one holds
   function openMenu(kind, id, x, y, from) {
     haptic(16);
-    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
+    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' || kind === 'hnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
     const m = el.menu; clearTimeout(menuTimer); morphReset(mMenu, m); delete m.dataset.closing; m.hidden = false; pushLayer('menu');
@@ -2757,6 +2778,7 @@ ${Nn(this.code(t,r))}
     },
     cmake:           (n, v) => { closeMenu(); cal.next = v; openPicker(); },   // pick a preset, then the day it starts on
     fmake:           (n, v) => { closeMenu(); openPage(undefined, v); },
+    hmake:           (n, v) => { closeMenu(); newChat(v); },
     sortby:          (n, v) => { if (!pg) return; pg.sort = v; closeMenu(); savePg(true); paintPg(); },
     make:            (n, v) => { closeMenu(); newNote(v); },
     rename:          () => { const id = menu.id, k = menu.kind; closeMenu(); FB[k].start(id); },
@@ -2913,7 +2935,7 @@ ${Nn(this.code(t,r))}
   function renderFFilters(inFolder) {
     FF.paint(new Set(inFolder.filter((f) => f.kind === 'page').map((f) => f.color)));
     const all = [...new Set(files.flatMap(fTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    if (fTag && !all.includes(fTag)) fTag = '';
+    fTag = keepTags(fTag, all);
     paintWords('fwords', 'fword', all, fTag, files.map(fTags));
   }
   const ffLabel = (id) => (id === ALL ? fs.all : fs.folders.find((x) => x.id === id)?.name);
@@ -2931,7 +2953,7 @@ ${Nn(this.code(t,r))}
     renderFFolders(); renderFCont();
     const q = fq.trim().toLowerCase(), inFolder = files.filter((f) => fFolder === ALL || (f.folders || []).includes(fFolder));
     renderFFilters(inFolder);
-    const list = inFolder.filter((f) => (!fColor || (f.kind === 'page' && f.color === fColor)) && (!fTag || fTags(f).includes(fTag)) && (!q || f.name.toLowerCase().includes(q) || (f.items || []).some((i) => i.name.toLowerCase().includes(q) || (i.comment || '').toLowerCase().includes(q))))
+    const list = inFolder.filter((f) => (!fColor || (f.kind === 'page' && f.color === fColor)) && hasTags(fTags(f), fTag) && (!q || f.name.toLowerCase().includes(q) || (f.items || []).some((i) => i.name.toLowerCase().includes(q) || (i.comment || '').toLowerCase().includes(q))))
       .sort((a, b) => (!!b.pinned - !!a.pinned) || ((b.edited || b.added) - (a.edited || a.added)));   // pinned first, then the most recently edited
     const fl = $('flist'); $('fSearchClear').hidden = !fq;
     if (!list.length) {
@@ -3019,7 +3041,7 @@ ${Nn(this.code(t,r))}
     const t = EMPTY[name];
     const [title, text, action, label] = w.query ? ['Nothing found', 'Try a different word.', 'clear', 'Clear search']
       : w.color ? [`No ${COLOR_NAME[w.color]} ${t.noun}`, 'Nothing has this colour tag here yet.', 'tag', 'Show all']
-      : w.tag ? [`No "${w.tag}" ${t.noun}`, 'Nothing has this tag here yet.', 'tag', 'Show all']
+      : w.tag ? [`No "${w.tag.split(' ').join(' + ')}" ${t.noun}`, 'Nothing has all of these tags here yet.', 'tag', 'Show all']
       : w.any && t.folder ? ['This folder is empty', t.folder[0], 'new', t.folder[1]]
       : [t.first[0], t.first[1], t.first[2] ? 'new' : '', t.first[2]];
     ul.innerHTML = `<li class="empty-list"><strong>${title}</strong>${text}${action ? `<br><button class="btn solid" type="button" data-empty="${action}">${label}</button>` : ''}</li>`;
@@ -3036,12 +3058,18 @@ ${Nn(this.code(t,r))}
   }
   /* The #tag chips under the search box, same on every tab. */
   /* Tapping one of your #tags under the search bar: it filters, and tapping it again clears. The same in every tab. */
+  /* Tags are picked several at a time: the pick is the tag names joined by a space ('travel work'), empty when none, and an item must have every one. */
+  const hasTags = (list, sel) => !sel || sel.split(' ').every((t) => list.includes(t));
+  const keepTags = (sel, all) => sel ? sel.split(' ').filter((t) => all.includes(t)).join(' ') : '';
   function bindWords(id, attr, get, set, redraw) {
-    $(id).addEventListener('click', (e) => { const b = e.target.closest(`[data-${attr}]`); if (!b) return; set(get() === b.dataset[attr] ? '' : b.dataset[attr]); redraw(); });
+    $(id).addEventListener('click', (e) => {
+      const b = e.target.closest(`[data-${attr}]`); if (!b) return; const t = b.dataset[attr], cur = get() ? get().split(' ') : [];
+      set(!t ? '' : (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]).join(' ')); redraw();
+    });
   }
   function paintWords(id, attr, tags, cur, lists) {   // lists: the tags of every item, so each chip can show how many use it
     const n = new Map(); lists.forEach((l) => l.forEach((t) => n.set(t, (n.get(t) || 0) + 1)));
-    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur === t}">#${esc(t)}<i>${n.get(t) || 0}</i></button>`).join('') : '<span class="word-hint">#tag is shown here</span>';
+    const html = tags.length ? tags.map((t) => `<button type="button" class="word" data-${attr}="${esc(t)}" aria-pressed="${cur.split(' ').includes(t)}">#${esc(t)}<i>${n.get(t) || 0}</i></button>`).join('') + (cur ? `<button type="button" class="word word-x" data-${attr}="" aria-label="Clear tags" title="Clear tags">&times;</button>` : '') : '<span class="word-hint">#tag is shown here</span>';
     const box = $(id); if (box._h !== html) { box.innerHTML = html; box._h = html; }
   }
   function paintFolderBar(c) {
@@ -3099,7 +3127,7 @@ ${Nn(this.code(t,r))}
     const now = new Date(), we = calWeekend(), q = cal.q.trim().toLowerCase(), all = dayKeys();
     renderCFolders(all);
     const tags = [...new Set(all.flatMap((k) => dayTags(state.days[k])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    if (cTag && !tags.includes(cTag)) cTag = '';
+    cTag = keepTags(cTag, tags);
     paintWords('cwords', 'cword', tags, cTag, all.map((k) => dayTags(state.days[k])));
     const inFolder = all.filter((k) => cFolder === ALL || dayFolders(state.days[k]).includes(cFolder));
     {   // the overview strip: New, Edited and 7 days like Notes and Files, then the open tasks and the events
@@ -3107,7 +3135,7 @@ ${Nn(this.code(t,r))}
       for (const k of inFolder) state.days[k].widgets.forEach((w) => { if (w.type === 'check') tasks += w.items.filter((t) => !t.done).length; else if (w.type === 'event') events += w.items.length; });
       paintInfoBar('calStats', inFolder.map((k) => ({ created: state.days[k].created, edited: state.days[k].updated })), [[tasks, 'Tasks', tasks > 0], [events, 'Agenda']]);
     }
-    const keys = all.filter((k) => (cFolder === ALL || dayFolders(state.days[k]).includes(cFolder)) && (!cTag || dayTags(state.days[k]).includes(cTag)));
+    const keys = all.filter((k) => (cFolder === ALL || dayFolders(state.days[k]).includes(cFolder)) && hasTags(dayTags(state.days[k]), cTag));
     keys.sort((a, b) => !!state.days[b].pinned - !!state.days[a].pinned);   // pinned days first, then newest
     const entries = [];
     for (const k of keys) {
@@ -3480,13 +3508,15 @@ ${Nn(this.code(t,r))}
   const XICON = { note: 'notes', file: 'files', day: 'calendar', chat: 'chat' };
   const xk = (x) => `<span class="x-k">${document.querySelector(`[data-dock="${XICON[x.kind]}"] svg`)?.outerHTML || ''}${esc(x.label)}</span>`;
   const xcard = (x, cls = '') => `<button class="x-c${cls}" type="button" style="--nc:var(--${x.color})" data-akind="${x.kind}" data-aid="${esc(x.id)}">${xk(x)}<span class="x-t">${esc(x.title)}</span><span class="x-s">${esc(x.snip || '')}</span><span class="x-w">${esc(rowTime({ updated: x.t }))}</span></button>`;
-  function exploreHtml(items) {
-    const out = [], todayKey = dayKey(Date.now());
+  function todayHtml(items) {   // the Today card: it sits under the search box, above the tags, so it stays put while the list scrolls
+    const todayKey = dayKey(Date.now());
     const day = items.find((x) => x.kind === 'day' && x.id === todayKey);
     const todayCard = day ? xcard(day, ' today') : `<button class="x-c today empty" type="button" style="--nc:var(--green)" data-akind="day" data-aid="${todayKey}"><span class="x-k">${document.querySelector('[data-dock="calendar"] svg')?.outerHTML || ''}Today</span><span class="x-t">Nothing yet</span><span class="x-s">Tap to start today</span></button>`;
-    out.push(`<div class="x-h">Today</div><div class="x-row">${todayCard}</div>`);
     const recent = [...items].sort((a, b) => b.t - a.t).slice(0, 8);
-    if (recent.length) out.push(`<div class="x-h">Pick up again</div><div class="x-row">${recent.map((x) => xcard(x)).join('')}</div>`);
+    return `<div class="x-h">Today</div><div class="x-row">${todayCard}</div>` + (recent.length ? `<div class="x-h">Pick up again</div><div class="x-row">${recent.map((x) => xcard(x)).join('')}</div>` : '');
+  }
+  function exploreHtml(items) {
+    const out = [];
     const pinned = items.filter((x) => x.pinned).slice(0, 8);
     if (pinned.length) out.push(`<div class="x-h">Pinned</div><div class="x-row">${pinned.map((x) => xcard(x)).join('')}</div>`);
     const open = state.notes.map((n) => ({ n, i: info(n) })).filter((o) => o.i.total && o.i.done < o.i.total).sort((a, b) => (b.n.updated || 0) - (a.n.updated || 0)).slice(0, 3);
@@ -3497,18 +3527,20 @@ ${Nn(this.code(t,r))}
   function renderAll() {
     const items = allItems(), q = aq.q.trim().toLowerCase();
     const tags = [...new Set(items.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    if (aq.tag && !tags.includes(aq.tag)) aq.tag = '';
+    aq.tag = keepTags(aq.tag, tags);
+    const showX = !q && !aq.tag && !aq.col; $('aToday').hidden = !showX; if (showX) { const h = todayHtml(items); if ($('aToday')._h !== h) { $('aToday').innerHTML = h; $('aToday')._h = h; } }
     paintWords('awords', 'aword', tags, aq.tag, items.map((x) => x.tags));
     $('aSearchClear').hidden = !aq.q; paintFolderBar(FB.afolder); paintAllColours(items);
     paintInfoBar('astats', items.map((x) => ({ created: x.c, edited: x.t })), [[items.filter((x) => x.kind === 'note').length, 'Notes'], [items.filter((x) => x.kind === 'file').length, 'Files']]);
-    const list = items.filter((x) => (!aq.tag || x.tags.includes(aq.tag)) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
+    const list = items.filter((x) => hasTags(x.tags, aq.tag) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
     const xp = !q && !aq.tag && !aq.col ? [{ id: '__exp', html: exploreHtml(items) }] : [];
     syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) }))));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
      return to the list. data-stage tells a wide screen which page the stage shows. */
-  $('alist').addEventListener('click', (e) => {
+  const aToday = document.createElement('div'); aToday.id = 'aToday'; aToday.className = 'x-today'; aToday.hidden = true; $('awords').previousElementSibling.before(aToday);
+  const onAllClick = (e) => {
     const b = e.target.closest('[data-akind]'); if (!b) return;
     const kind = b.dataset.akind, id = b.dataset.aid, app = $('app');
     if (kind === 'note') { app.dataset.stage = 'note'; openNote(id); }
@@ -3516,7 +3548,8 @@ ${Nn(this.code(t,r))}
     else if (kind === 'chat') { app.dataset.stage = 'chat'; openChat(id); }
     else { const { y, m, d } = parseKey(id); cal.year = y; cal.month = m; app.dataset.stage = 'day'; openDay(d); }
     renderAll();
-  });
+  };
+  $('alist').addEventListener('click', onAllClick); $('aToday').addEventListener('click', onAllClick);
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
 
@@ -3619,9 +3652,9 @@ ${Nn(this.code(t,r))}
     const inF = chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder));
     HF?.paint(new Set(inF.map(chCol)));
     const allTags = [...new Set(chats.flatMap(chTags))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    if (chTag && !allTags.includes(chTag)) chTag = '';
+    chTag = keepTags(chTag, allTags);
     paintWords('hwords', 'hword', allTags, chTag, chats.map(chTags));
-    const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && (!chTag || chTags(c).includes(chTag)) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
+    const list = chats.filter((c) => (chFolder === ALL || (c.folders || []).includes(chFolder)) && (!chColor || chCol(c) === chColor) && hasTags(chTags(c), chTag) && (!q || (c.title || '').toLowerCase().includes(q) || (c.idx || c.last || '').toLowerCase().includes(q)))
       .sort((a, b) => (!!b.pinned - !!a.pinned) || b.updated - a.updated);   // pinned first, then the latest message
     chRefreshAll();
     paintInfoBar('hstats', chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder)).map((c) => ({ created: c.created, edited: c.updated })), [[chats.length, 'Chats'], [chats.filter((c) => c.pinned).length, 'Pinned', chats.some((c) => c.pinned)]]);
@@ -3669,7 +3702,7 @@ ${Nn(this.code(t,r))}
     paintChatInfo();
     const box = $('chMsgs'); chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = [];
     const list = chMsgs;
-    if (!chMsgs.length) { box.innerHTML = '<div class="ch-empty"><span class="ch-eico"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg></span><strong>Write to yourself</strong>Messages, files and pictures stay on this device.</div>'; chJumpPaint(); return; }
+    if (!chMsgs.length) { box.innerHTML = '<div class="ch-empty"><span class="ch-eico"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg></span><strong>Write to yourself</strong>Message yourself. Text, files and photos stay on device.</div>'; chJumpPaint(); return; }
     if (!list.length) { box.innerHTML = '<div class="ch-empty"><strong>No matches</strong>Try another word.</div>'; chJumpPaint(); return; }
     const from = Math.max(0, list.length - chShown); let h = from > 0 ? '<button class="ch-more" type="button" data-ch="more">Show earlier messages</button>' : '', day = '';
     for (let i = from; i < list.length; i++) {
@@ -3692,6 +3725,7 @@ ${Nn(this.code(t,r))}
     hLast = id; try { localStorage.setItem(HLAST_KEY, id); } catch { /* blocked */ }
     if (chOpen && chOpen !== id) leaveChat();
     chOpen = id; chShown = 100; chMsgs = []; $('app').dataset.stage = 'chat';
+    try { paintChatBar(); } catch { /* the preset code below is not set up yet: it paints the bar itself when it is */ }
     $('chTitle').value = c.title || ''; paintChatHead(); $('chInput').value = ''; chFit(); $('chMsgs').innerHTML = '';
     if (!$('chatPage').classList.contains('show')) openScreen('ch');
     renderChats();
@@ -3700,7 +3734,7 @@ ${Nn(this.code(t,r))}
     chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
     if (!fresh && !phoneMQ.matches) $('chInput').focus({ preventScroll: true });
   }
-  function newChat() { const now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '' }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); $('chTitle').focus({ preventScroll: true }); }
+  function newChat(pid) { const pre = typeof pid === 'string' ? pid : settings.chatDefault, now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '', preset: pre }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); if (chpOf(pre).start) { $('chInput').value = chpOf(pre).start; chFit(); } $('chTitle').focus({ preventScroll: true }); }
   function chAppend(m) {   // add one bubble at the end: no repaint, so photos do not reload and sending is instant
     const box = $('chMsgs'), n = chMsgs.length, prev = n > 1 ? chMsgs[n - 2] : null, last = box.lastElementChild;
     if (n < 2 || !last || !last.classList.contains('ch-msg') || chMsgs.length > chShown) { paintMsgs(true); return; }
@@ -3772,7 +3806,7 @@ ${Nn(this.code(t,r))}
   }
   const chDownload = (f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML;
-  $('addChat').addEventListener('click', newChat);
+  bindPlus('addChat', 'hnew', () => newChat());   // tap: the default preset; hold (or right-click): choose one
   $('chlist').addEventListener('click', (e) => { const b = e.target.closest('[data-chid]'); if (b) openChat(b.dataset.chid); });
   bindFolderBar(FB.chfolder);
   bindSearch('hSearch', () => chq, (v) => { chq = v; }, () => renderChats());
@@ -4350,7 +4384,7 @@ ${Nn(this.code(t,r))}
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
-    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder' || menu.kind === 'chat' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
+    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder' || menu.kind === 'chat' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'hnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
   });
   el.menu.addEventListener('click', (e) => { if (e.target.closest('[data-act]') && el.app.dataset.tab === 'food') setTimeout(renderAll, 80); });   // a menu opened from All keeps that list up to date
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
@@ -4518,6 +4552,58 @@ ${Nn(this.code(t,r))}
   });
   $('dpBar').addEventListener('click', (e) => { const b = e.target.closest('[data-dpb]'); if (b) { dpDraft.bar = b.dataset.dpb; paintDpForm(); } });
   $('dpName').addEventListener('input', dpFoot);
+
+  /* ---- Chat presets in Settings: pick the default, add your own (a name, the message bar buttons, the line a new chat starts with) ---- */
+  const CH_BUILTIN = { none: { id: 'none', name: 'None', keys: 'Attach, Text', tools: ['attach', 'text'], start: '' } };
+  const chpOf = (id) => CH_BUILTIN[id] || settings.chpresets.find((x) => x.id === id) || CH_BUILTIN.none;
+  const CH_ICON = { attach: () => $('chAttach').innerHTML, text: '<b style="font-size:1rem;line-height:1;font-weight:600">Aa</b>', tag: '<b style="font-size:1.25rem;line-height:1;font-weight:600">#</b>' };
+  const chpIcon = (k) => { const v = CH_ICON[k]; return typeof v === 'function' ? v() : v; };
+  let chpDraft = null;
+  const chpSummary = (p) => p.keys || CH_KEYS.filter(([k]) => p.tools.includes(k)).map(([, n]) => n).join(', ') + (p.start ? ' · ' + p.start : '');
+  function paintChatBar() {                                                // the chat's message bar follows the default preset
+    const oc = chOpen ? chOf(chOpen) : null, p = chpOf((oc && oc.preset) || settings.chatDefault), q = $('chQuick');   // a chat keeps the preset it was made with
+    $('chAttach').style.display = p.tools.includes('attach') ? '' : 'none';
+    document.querySelector('#chBar .ch-box').style.display = $('chSend').style.display = p.tools.includes('text') ? '' : 'none';   // no Text key: the bar is just Attach, and a file sends as soon as it is picked
+    q.replaceChildren(...CH_KEYS.filter(([k]) => k === 'tag' && p.tools.includes(k)).map(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.q = k; b.title = b.ariaLabel = k === 'tag' ? 'Insert #' : 'Insert ' + n.toLowerCase(); b.innerHTML = chpIcon(k).replace(/width="24" height="24"/, 'width="20" height="20"').replace('1.25rem', '1.0625rem'); b.addEventListener('pointerdown', (e) => e.preventDefault()); return b; }));
+    q.hidden = !q.children.length;
+  }
+  $('chQuick').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-q]'); if (!b) return; const t = $('chInput');
+    const txt = '#';
+    const a = t.selectionStart ?? t.value.length, z = t.selectionEnd ?? a; t.setRangeText(txt, a, z, 'end'); t.dispatchEvent(new Event('input')); t.focus({ preventScroll: true });
+  });
+  function chpFoot() {
+    const f = !$('chpForm').hidden, n = settings.chpresets.length;
+    $('chpAdd').textContent = f ? 'Cancel' : 'Add preset'; $('chpAdd').hidden = !f && n >= 3;
+    $('chpReset').textContent = f ? 'Save' : 'Reset'; $('chpReset').hidden = !f && !n;
+    $('chpReset').classList.toggle('solid', f); $('chpReset').disabled = f && (!(chpDraft.tools.includes('attach') || chpDraft.tools.includes('text')) || !$('chpName').value.trim());
+  }
+  function buildCHPreset() {
+    const row = (p) => `<button class="dk-row" type="button" role="radio" data-chk="${p.id}" aria-checked="${settings.chatDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(chpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
+    $('chpSeg').innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map(row).join('');
+    $('chsState').textContent = chpOf(settings.chatDefault).name;
+    chpFoot(); paintChatBar();
+  }
+  function paintChpForm() {
+    $('chpTools').replaceChildren(...CH_KEYS.map(([k, n]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'tool icon'; c.dataset.tool = k; const on = chpDraft.tools.includes(k); c.title = c.ariaLabel = n + (on ? ' (shown)' : ' (left out)'); c.setAttribute('aria-pressed', String(on)); c.innerHTML = chpIcon(k); return c; }));
+    chpFoot();
+  }
+  $('chpSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-chk]'); if (!b) return; settings.chatDefault = b.dataset.chk; store.save(); buildCHPreset(); });
+  $('chpAdd').addEventListener('click', () => {
+    if ($('chpForm').hidden) { if (settings.chpresets.length >= 3) return; chpDraft = { tools: ['attach', 'text'] }; $('chpName').value = ''; $('chpStart').value = ''; $('chpForm').hidden = false; paintChpForm(); $('chpName').focus(); }
+    else { $('chpForm').hidden = true; chpFoot(); }
+  });
+  const chpPress = tap3($('chpReset'), 'Reset', () => { settings.chpresets = []; settings.chatDefault = 'none'; store.save(); buildCHPreset(); });
+  $('chpReset').addEventListener('click', () => {
+    if ($('chpForm').hidden) { chpPress(); return; }
+    const name = $('chpName').value.trim().slice(0, 16); if (!name) { $('chpName').focus(); return; }
+    const id = CH_IDS.find((i) => !settings.chpresets.some((x) => x.id === i)); if (!id) return;
+    settings.chpresets.push({ id, name, v: 2, tools: CH_ALL.filter((k) => chpDraft.tools.includes(k)), start: $('chpStart').value.replace(/^\s+/, '').slice(0, 60) });
+    store.save(); $('chpForm').hidden = true; buildCHPreset();
+  });
+  $('chpTools').addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; const k = b.dataset.tool; chpDraft.tools = chpDraft.tools.includes(k) ? chpDraft.tools.filter((t) => t !== k) : [...chpDraft.tools, k]; paintChpForm(); });
+  $('chpName').addEventListener('input', chpFoot);
+  buildCHPreset();
   $('dpName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('dpReset').disabled) { e.preventDefault(); $('dpReset').click(); } });
   buildDPreset();
   /* Reset settings: every choice goes back to its first option. Your notes, files, cloud sync and your own presets are not touched. Three taps in a row, so it is never by accident. */
@@ -4530,7 +4616,7 @@ ${Nn(this.code(t,r))}
     return press;
   }
   $('resetSet').addEventListener('click', tap3($('resetSet'), 'Reset settings', async () => {
-    Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets, dpresets: settings.dpresets });
+    Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets, dpresets: settings.dpresets, chpresets: settings.chpresets });
     store.save();
     for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));   // let the write finish before the page restarts
     location.reload();   // the whole app redraws from the defaults
