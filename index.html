@@ -172,9 +172,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { height: 100dvh; font-size: clamp(16px, calc(21px - 0.6vw), 19px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-/* Elastic overscroll: the scroller stretches past its end and springs back (iPhones already do this natively). */
-.rb-back { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
-html, body { overscroll-behavior: none; }   /* the app itself never rubber-bands or reloads on a pull; only the list does its own refresh */
+html, body { overscroll-behavior: none; }   /* the browser's own pull to refresh is off; the app asks first instead */
 body {
   height: 100dvh;
   margin: 0;
@@ -292,7 +290,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .anchor { position: relative; flex: none; height: 0; z-index: 5; }   /* the + and Recent buttons live in here: at the right edge of the list, above its stats */
 .cont:hover { filter: brightness(1.15); }
 .cont:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.list { contain: layout style; flex: 1; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 64px; }
+.list { contain: layout style; flex: 1; overflow-y: auto; padding-bottom: 64px; }
 /* All, the Explore way: sections of cards above the full list. Flat, like the rest. */
 .exp { display: block; padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
 .x-h { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 8px; padding: 0 12px 5px; border-bottom: 1px solid var(--line); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
@@ -317,15 +315,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .x-task:first-child { border-top: 0; }
 .x-task span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.8125rem; }
 .x-task b { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
-/* Pull down to refresh: a small round button drops over the top of the list while you pull; the rows stay where they are. */
-.ptr { position: fixed; z-index: 30; left: 0; top: 0; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink-2); opacity: 0; pointer-events: none; transform: translate3d(var(--x, 0px), var(--y, -48px), 0) scale(var(--s, 0.6)); will-change: transform, opacity; }
-.ptr[data-settle] { transition: transform var(--pop), opacity var(--t-fast) var(--ease); }
-.ptr svg { width: 22px; height: 22px; transform: rotate(calc(var(--p, 0) * 270deg)); }
-.ptr[data-ready] { color: var(--blue); }
-.ptr[data-busy] { color: var(--blue); }
-.ptr[data-busy] svg { animation: ptr-spin 0.8s linear infinite; }
-@keyframes ptr-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ptr[data-settle] { transition: none; } .ptr[data-busy] svg { animation: none; } }
 .item { position: relative; content-visibility: auto; contain-intrinsic-size: auto 64px; }
 .item::after { content: ""; position: absolute; left: 72px; right: 0; bottom: 0; height: 1px; background: var(--line); }
 .row {
@@ -3587,83 +3576,6 @@ ${Nn(this.code(t,r))}
   bindSearch('aSearch', () => aq.q, (v) => { aq.q = v; }, () => renderAll());
   bindWords('awords', 'aword', () => aq.tag, (v) => { aq.tag = v; }, () => renderAll());
 
-  /* ===== Elastic overscroll (not on iPhone/iPad, which bounce by themselves) ===== */
-  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let box = null, y0 = 0, last = 0, pulling = false, dir = 0;
-    /* The nearest scrolling area, even when its content is short and does not scroll at all. */
-    const scroller = (n) => { for (; n && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.clientHeight > 0) return n; } return null; };
-    /* Only the content moves, so it slides behind the bars above and below instead of over them. */
-    const shift = (v, spring) => { if (!box) return; for (const c of box.children) { c.classList.toggle('rb-back', !!spring); c.style.transform = v ? `translateY(${v}px)` : ''; } };
-    const ease = (d) => Math.sign(d) * Math.min(120, Math.abs(d) * 0.4);   /* it gets harder to pull the further you go */
-    document.addEventListener('touchstart', (e) => {
-      if (box) shift(0);
-      box = e.touches.length === 1 ? scroller(e.target) : null; pulling = false; last = e.touches[0].clientY;
-    }, { passive: true });
-    document.addEventListener('touchmove', (e) => {
-      if (!box) return;
-      const y = e.touches[0].clientY, dy = y - last; last = y;
-      const top = box.scrollTop <= 0, end = box.scrollTop + box.clientHeight >= box.scrollHeight - 1;
-      if (!pulling) {
-        if (dy > 0 && top) dir = 1; else if (dy < 0 && end) dir = -1; else return;
-        pulling = true; y0 = y - dy;
-      }
-      const d = y - y0;
-      if (Math.sign(d) !== dir) { shift(0); pulling = false; return; }   /* pulled back past where it began */
-      shift(ease(d), false);
-    }, { passive: true });
-    const release = () => { if (box && pulling) shift(0, true); pulling = false; };
-    document.addEventListener('touchend', release, { passive: true });
-    document.addEventListener('touchcancel', release, { passive: true });
-  }
-
-  /* ===== Pull down to refresh: Notes, Files, Days and All. With Sync on it syncs; otherwise it reloads the list. ===== */
-  const REFRESH_SVG = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>';
-  let refreshing = false;
-  async function refreshNow() {
-    const t = $('app').dataset.tab;
-    const paint = () => { if (t === 'chat') renderChats(); else if (t === 'files') renderFiles(); else if (t === 'calendar') renderCal(); else if (t === 'food') renderAll(); else renderList(); };
-    const t0 = Date.now();
-    if (sync.cfg) { try { await runSync(); } catch (e) { /* the sync status shows the error */ } }
-    paint();
-    const wait = 800 - (Date.now() - t0);
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));   // at least one full turn of the spinner
-  }
-  ['list', 'flist', 'cdays', 'alist'].forEach((id) => {
-    const ul = $(id), bar = document.createElement('div');
-    bar.className = 'ptr'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = REFRESH_SVG; document.body.append(bar);
-    const MAX = 72, GO = 56;
-    let y0 = 0, x0 = 0, pull = 0, on = false, cx = 0, from = 0, rest = 0;
-    const set = (h, busy) => {      // h = how far down the button has come, 0 to MAX
-      const p = Math.min(1, h / GO);
-      bar.style.setProperty('--x', `${cx - 20}px`); bar.style.setProperty('--y', `${from + (rest - from) * (h / GO)}px`);   // it comes down from the top of the app and rests just under the header
-      bar.style.setProperty('--p', p); bar.style.setProperty('--s', busy ? 1 : 0.6 + 0.4 * p); bar.style.opacity = busy ? 1 : p;
-      if (h >= GO) bar.setAttribute('data-ready', ''); else bar.removeAttribute('data-ready');
-    };
-    ul.addEventListener('touchstart', (e) => {
-      if (refreshing || e.touches.length !== 1 || ul.scrollTop > 0) { on = false; return; }
-      const r = ul.getBoundingClientRect(), a = $('app').getBoundingClientRect(), hd = document.querySelector('.topbar').getBoundingClientRect(); cx = r.left + r.width / 2; from = a.top - 44; rest = hd.bottom + 8;
-      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; pull = 0; on = true; bar.removeAttribute('data-settle');
-    }, { passive: true });
-    ul.addEventListener('touchmove', (e) => {
-      if (!on) return;
-      const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
-      if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) { if (pull) { pull = 0; set(0); } if (dy <= 0) on = false; return; }
-      if (ul.scrollTop > 0) { on = false; set(0); return; }
-      if (e.cancelable) e.preventDefault();
-      pull = Math.min(MAX, dy * 0.5); set(pull);
-    }, { passive: false });
-    const end = async () => {
-      if (!on) return; on = false;
-      if (pull < GO) { if (pull) { bar.setAttribute('data-settle', ''); set(0); } pull = 0; return; }
-      refreshing = true; bar.setAttribute('data-settle', ''); bar.setAttribute('data-busy', ''); set(Math.max(pull, GO), true);   // it keeps spinning where you let go, so it never jumps up
-      try {
-        await refreshNow();
-        const an = bar.querySelector('svg').getAnimations()[0];   // let the turn in progress finish before it slides away
-        if (an && an.currentTime !== null) { const f = Number(an.currentTime) % 800; if (f > 30) await new Promise((r) => setTimeout(r, 800 - f)); }
-      } finally { bar.removeAttribute('data-busy'); set(0); pull = 0; setTimeout(() => { refreshing = false; bar.removeAttribute('data-settle'); }, 320); }
-    };
-    ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
-  });
   function setTab(t) {
     $('app').dataset.stage = { notes: 'note', files: 'file', calendar: 'day', chat: 'chat' }[t] || '';
     setCompact(false);
@@ -4682,7 +4594,7 @@ ${Nn(this.code(t,r))}
     Object.assign(settings, baseSettings(), { customs: settings.customs, fpresets: settings.fpresets, dpresets: settings.dpresets, chpresets: settings.chpresets });
     store.save();
     for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));   // let the write finish before the page restarts
-    location.reload();   // the whole app redraws from the defaults
+    reloadApp();   // the whole app redraws from the defaults
   }));
   $('vbSwitch').addEventListener('click', () => { settings.vibe = !settings.vibe; store.save(); paintFeel(); if (feelVibe()) haptic(16); });   // a test buzz when turned on
   $('snSwitch').addEventListener('click', () => { settings.sound = !settings.sound; store.save(); paintFeel(); if (settings.sound) tick(true); });   // turning it on plays it, so you can hear it works
@@ -4720,6 +4632,65 @@ ${Nn(this.code(t,r))}
   /* Save what is pending when the page is hidden, and refresh the date after the page was in the background. */
   window.addEventListener('pagehide', () => store.flush());
   document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); else { renderToday(); renderStats(); runSync(); } });
+
+  /* Reloading asks first: pulling the page down at the top, F5 and Ctrl/Cmd+R show a small question. The app's own restarts skip it. */
+  const reloadApp = () => location.reload();
+  let asking = false;
+  function askReload() {
+    if (asking) return; asking = true;
+    const w = document.createElement('div');
+    w.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.5)';
+    w.innerHTML = '<div role="alertdialog" aria-label="Refresh the app" style="width:min(20rem,100%);padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.4)"><b style="font-size:1rem">Refresh the app?</b><p style="margin:6px 0 16px;color:var(--ink-2);font-size:.875rem">Your notes are saved. The page will reload.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-no style="min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit">Cancel</button><button type="button" data-yes style="min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--blue);color:var(--on-blue,#000);font:inherit;font-weight:700">Refresh</button></div></div>';
+    const close = () => { w.remove(); asking = false; };
+    w.addEventListener('click', (e) => { if (e.target === w || e.target.closest('[data-no]')) close(); else if (e.target.closest('[data-yes]')) { store.flush(); reloadApp(); } });
+    document.body.append(w); w.querySelector('[data-yes]').focus();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'r')) { e.preventDefault(); askReload(); }
+    else if (e.key === 'Escape' && asking) { e.preventDefault(); document.querySelector('[role=alertdialog] [data-no]')?.click(); }
+  });
+  /* Pull down from the very top of a page: the whole app screen follows your finger down; let go past the line and the question comes. */
+  { let sy = -1, sx = 0, box = null, pull = 0;
+    const REFRESH_SVG = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>';
+    const app = $('app'), GO = 70;
+    const ico = document.createElement('div');
+    ico.setAttribute('aria-hidden', 'true'); ico.innerHTML = REFRESH_SVG;
+    ico.style.cssText = 'position:fixed;z-index:1;left:50%;top:0;width:40px;height:40px;margin-left:-20px;display:grid;place-items:center;border-radius:50%;color:var(--ink-2);pointer-events:none;opacity:0';
+    ico.firstChild.style.cssText = 'width:24px;height:24px';
+    document.body.prepend(ico);
+    const scroller = (n) => { for (; n && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; } return null; };
+    const put = (v, spring) => {
+      const p = Math.min(1, v / GO);   /* the icon slides down with the screen, turns as you pull, and goes blue at the line */
+      ico.style.transition = spring ? 'transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.3s' : 'none';
+      ico.style.transform = `translateY(${Math.max(0, v / 2 - 20)}px) rotate(${p * 270}deg)`; ico.style.opacity = v ? Math.min(1, p * 1.4) : 0; ico.style.color = p >= 1 ? 'var(--blue)' : '';
+      app.style.transition = spring ? 'transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1)' : 'none'; app.style.transform = v ? `translateY(${v}px)` : ''; };
+    document.addEventListener('touchstart', (e) => { pull = 0; if (e.touches.length !== 1 || asking) { sy = -1; return; } sy = e.touches[0].clientY; sx = e.touches[0].clientX; box = scroller(e.target); }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (sy < 0) return;
+      const dy = e.touches[0].clientY - sy;
+      if (dy <= 0 || Math.abs(e.touches[0].clientX - sx) > dy || (box && box.scrollTop > 0) || document.activeElement?.closest?.('.ql-editor')) { if (pull) { pull = 0; put(0, true); } if (dy <= 0) sy = -1; return; }
+      pull = Math.min(110, dy * 0.45); put(pull);
+    }, { passive: true });
+    const end = () => { if (sy < 0 && !pull) return; const go = pull >= GO; sy = -1; if (pull) put(0, true); pull = 0; if (go) askReload(); };
+    document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', end, { passive: true });
+  }
+  /* Scrolling down past the end: the content stretches up behind the bar below and springs back smoothly. */
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let box = null, y0 = 0, last = 0, on = false;
+    const scroller = (n) => { for (; n && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.clientHeight > 0) return n; } return null; };
+    const shift = (v, spring) => { if (!box) return; for (const c of box.children) { c.style.transition = spring ? 'transform 0.6s cubic-bezier(0.2, 1.25, 0.35, 1)' : 'none'; c.style.transform = v ? `translateY(${v}px)` : ''; } };
+    document.addEventListener('touchstart', (e) => { if (box && on) shift(0); on = false; box = e.touches.length === 1 ? scroller(e.target) : null; last = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!box) return;
+      const y = e.touches[0].clientY, dy = y - last; last = y;
+      if (!on) { if (dy < 0 && box.scrollTop + box.clientHeight >= box.scrollHeight - 1) { on = true; y0 = y - dy; } else return; }
+      const d = y - y0;
+      if (d >= 0) { shift(0); on = false; return; }   /* pulled back down past where it began */
+      shift(-Math.min(110, -d * 0.4));
+    }, { passive: true });
+    const end = () => { if (on) shift(0, true); on = false; };
+    document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', end, { passive: true });
+  }
 
   /* ================= Cloud sync ================= */
   const saveSyncCfg = () => { try { if (sync.cfg) localStorage.setItem(SYNC_KEY, JSON.stringify(sync.cfg)); else localStorage.removeItem(SYNC_KEY); } catch { /* ignore */ } };
@@ -4800,7 +4771,7 @@ ${Nn(this.code(t,r))}
     Object.assign(settings, st.v, { syncAt: st.at });
     store.save(true);
     for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));
-    location.reload();
+    reloadApp();
   }
   async function runSync() {
     if (!sync.cfg) return;
@@ -5079,7 +5050,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     // updateViaCache none: always check GitHub for a new sw.js. When a new worker takes over, reload once so the new version shows at once.
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
     let had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); had = true; });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) reloadApp(); had = true; });
   });
 }
 /* Ask the browser not to clear the notes when it is short of space. */
