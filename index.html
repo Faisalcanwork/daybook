@@ -468,33 +468,78 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-empty strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
 .ch-jump { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); box-shadow: none; cursor: pointer; }
 .ch-jump[hidden] { display: none; }
-.ch-bar { order: 2; flex: none; padding: 6px 10px 8px; border-top: 1px solid var(--line); background: var(--bg); }
-.ch-quick { flex: none; display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }   /* the preset's extra keys sit inside the text box, so the bar stays attach / message / send */
-.ch-quick[hidden] { display: none; }
-.ch-emoji { order: 4; flex: none; box-sizing: border-box; width: calc(100% - 20px); max-width: 46rem; margin: 0 auto 8px; height: 280px; display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); overflow-y: auto; align-content: start; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.ch-emoji[hidden] { display: none; }
-.ch-emoji button { display: grid; place-items: center; height: 40px; padding: 0; border: 0; border-radius: 6px; background: transparent; font-size: 1.375rem; line-height: 1; cursor: pointer; }
-.ch-emoji button:hover { background: var(--panel); }
-.ch-quick button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
-.ch-quick button:hover { color: var(--ink); background: var(--panel); }
-.ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
-.ch-box { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 6px; padding: 2px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); box-shadow: none; }
-.ch-box:focus-within { border-color: var(--nc); box-shadow: none; }
-.ch-attach { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 2px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); cursor: pointer; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
-.ch-attach:hover { color: var(--ink); border-color: var(--nc); }
-.ch-attach svg { width: 22px; height: 22px; }
-.ch-box textarea { flex: 1; min-width: 0; max-height: 140px; resize: none; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; line-height: 1.4; outline: none; caret-color: var(--nc); }
-.ch-send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 2px; padding: 0; border: 0; border-radius: 8px; background: var(--nc); color: var(--on-nc); cursor: pointer; transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
-.ch-send { box-shadow: none; }
-.ch-send.idle { opacity: 0.28; transform: scale(0.88); }
-.ch-send:not(.idle):active { transform: scale(0.9); }
 @media (prefers-reduced-motion: no-preference) {
   .ch-msg.in { animation: ch-in 240ms var(--ease) both; }
   @keyframes ch-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
   .ch-jump:not([hidden]) { animation: ch-in 180ms var(--ease) both; }
 }
-#chatPage .ed-foot { order: 3; }
+#chatPage .ed-foot { order: 5; }
+/* The text box: above the toolbar. It grows with the text. */
+.ch-box { order: 3; flex: none; padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--line); }
+/* One row: the shuffle key, the box (with Align and Attach inside it at the right), Send. */
+.ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
+.ch-row > .tool { flex: none; margin-bottom: 1px; }
+.ch-row .ch-bw { flex: 1; min-width: 0; margin: 0; }
+.ch-box[data-off] { display: none; }
+/* The box: the text field with the Attach key inside it, at the right. */
+.ch-bw { box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 46rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); }
+.ch-bw:focus-within { border-color: var(--nc); }
+.ch-bw textarea { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 140px; resize: none; padding: 9px 4px 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.35; outline: none; }
+.ch-bw #chAlign, .ch-bw #chAttach { flex: none; margin: 1px 0 1px 0; }
+.ch-bw #chAttach { margin-right: 1px; }
+.ch-box[data-notext] .ch-bw { justify-content: flex-end; border-color: transparent; background: transparent; }
+.ch-box[data-notext] #chIn { display: none; }   /* a preset with no Text or Emoji: just the Attach key, no field */
+.ch-box[data-notext] textarea { display: none; }
+/* The chat toolbar: Attach on the left, Send on the right, built like the toolbar of Files, Days and Notes (the same .tools row and .tool keys). */
+#chAlign .i-left, #chAlign[aria-pressed="true"] .i-right { display: none; }   /* your messages sit on the right (the key is off); pressed, they sit on the left */
+#chAlign[aria-pressed="true"] .i-left { display: block; }
+#chBox .ch-send { background: var(--nc); border-color: var(--nc); color: var(--on-nc); }
+#chBox .ch-send:disabled { background: transparent; border-color: transparent; color: var(--ink-2); }
+/* The tailor box: it sits under the toolbar, where the keyboard is, and shows what the selected key needs. Hidden while no key is selected. */
+/* Every panel of the tailor box has the same height, and so does the phone's keyboard: the height is the keyboard's own, measured the first time it opens and remembered (--ch-h). Until then, a guess. */
+.ch-tailor { order: 6; flex: none; box-sizing: border-box; display: flex; flex-direction: column; height: 0; overflow: hidden; padding: 0 12px; border-top: 1px solid transparent; background: var(--bg); contain: layout paint; }   /* its own changes do not make the browser re-measure the rest of the page */
+.ch-tailor.open { height: min(var(--ch-p, 300px), 55%); border-top-color: var(--line); }   /* never animated: its height is set from the keyboard's (see chPanelSync) */
+.ch-tailor.open > .ch-tin { margin-block: 10px 12px; }   /* the space round the pane is margin, so a short box never pushes itself taller */
+.ch-tailor[hidden] { display: none; }
+.ch-tin { box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.ch-tin[data-pane="emoji"] { overflow: hidden; }
+.ch-tin[data-pane="text"] { justify-content: center; }
+.ch-tin[hidden] { display: none; }
+.ch-hint { margin: 0; padding: 14px 6px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
+/* Emoji picker: tabs on the left, Cursor left / Cursor right / Back on the right, then the grid. */
+.ch-ehead { display: flex; align-items: center; gap: 6px; }
+.ch-etabs { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.ch-etabs::-webkit-scrollbar { display: none; }
+.ch-etab { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; font-size: 1.125rem; line-height: 1; cursor: pointer; opacity: 0.6; }
+.ch-etab[aria-selected="true"] { opacity: 1; background: var(--surface); border-color: var(--line); }
+.ch-ekeys { flex: none; display: flex; gap: 2px; }
+.ch-ekeys .tool.icon { width: 34px; height: 34px; }
+.ch-ekeys svg { width: 22px; height: 22px; }
+.ch-egrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 2px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+.ch-egrid button { display: grid; place-items: center; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.ch-egrid button:hover, .ch-egrid button:active { background: var(--surface); }
+.ch-egrid .ch-enone { grid-column: 1 / -1; padding: 18px 6px; text-align: center; color: var(--grey); font-size: 0.8125rem; }
+.ch-drop { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 10px; border: 1.5px dashed var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-2); font-size: 0.8125rem; text-align: center; transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.ch-drop.over { border-color: var(--nc); background: color-mix(in srgb, var(--nc) 12%, var(--surface)); color: var(--ink); }
+.ch-add { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; }
+.ch-add:hover { border-color: var(--nc); }
+.ch-add svg { width: 24px; height: 24px; }
+/* Files waiting to be sent sit with the message, above the toolbar (not in the tailor box), so they stay in view whichever key is selected. */
+.ch-staged { order: 3; flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px max(12px, calc((100% - 46rem) / 2)) 0; border-top: 1px solid var(--line); background: var(--bg); scrollbar-width: thin; }
+.ch-staged:empty { display: none; }
+.ch-staged ~ .ch-box { padding-top: 6px; }
+.ch-staged:not(:empty) ~ .ch-box { border-top: 0; }
+.ch-chip { flex: none; max-width: 14rem; display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
+.ch-chip .th { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; overflow: hidden; background: var(--surface); color: var(--ink-2); }
+.ch-chip .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ch-chip .th svg { width: 22px; height: 22px; }
+.ch-chip .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
+.ch-chip .sz { flex: none; font-family: var(--font-mono); font-size: 0.625rem; color: var(--grey); }
+.ch-chip .rm { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.ch-chip .rm:hover { background: var(--surface); color: var(--ink); }
+.ch-chip .rm svg { width: 18px; height: 18px; }
 #chatPage { background: var(--surface); }
+#chatPage.frz::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--bg); pointer-events: none; }   /* while the page is frozen shorter than the screen, the panel's colour fills below it (not the list screen) */
 #chatPage .ch-msg.g-first:not(:first-child) { margin-top: 5px; }
 #chatPage .ch-day:not(:first-child) { margin-top: 8px; }
 
@@ -1266,15 +1311,27 @@ window.tabShell=function(c){
         <button class="icon-btn" type="button" id="chSelCopy" aria-label="Copy" title="Copy"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg></button><button class="icon-btn" type="button" id="chSelSave" aria-label="Save file" title="Save file"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button><button class="icon-btn danger" type="button" id="chSelDel" aria-label="Delete" title="Delete"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></button>
       </div>
       <div class="ch-wrap"><div class="ch-msgs" id="chMsgs" aria-live="polite"></div><button class="ch-jump" type="button" id="chJump" aria-label="Jump to the latest message" hidden><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></button></div>
-      <form class="ch-bar" id="chBar" autocomplete="off"><div class="ch-row">
-        <button class="ch-attach" type="button" id="chAttach" aria-label="Attach files" title="Attach files"></button>
-        <div class="ch-box"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><span class="ch-quick" id="chQuick" hidden></span>
-        </div>
-        <button class="ch-send" type="submit" id="chSend" aria-label="Send" title="Send"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button></div>
-        <input type="file" id="chFileIn" multiple hidden>
-      </form>
+      <div class="ch-staged" id="chStaged" aria-label="Files ready to send"></div>
+      <div class="ch-box" id="chBox" role="toolbar" aria-label="Message"><div class="ch-row">
+        <button class="tool icon" type="button" id="chIn" aria-pressed="false" aria-label="Keyboard: none selected. Tap for Text" title="Keyboard: none selected. Tap for Text"></button>
+        <div class="ch-bw"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
+        <button class="tool icon ch-send" type="button" id="chSend" aria-label="Send" title="Send" disabled><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button>
+      </div></div>
+      <div class="ch-tailor" id="chTailor" role="region" aria-label="Tools" hidden><div class="ch-tin" data-pane="attach" hidden>
+        <div class="ch-drop" id="chDrop"><span>Paste or drop files here</span><button class="ch-add" type="button" id="chAdd" aria-label="Add files" title="Add files"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></svg></button></div>
+      </div>
+      <div class="ch-tin" data-pane="text" hidden><p class="ch-hint">Type with your keyboard.<br>Enter sends. Shift + Enter starts a new line.</p></div>
+      <div class="ch-tin" data-pane="emoji" hidden>
+        <div class="ch-ehead"><div class="ch-etabs" id="chETabs" role="tablist" aria-label="Emoji groups"></div>
+          <div class="ch-ekeys">
+            <button class="tool icon" type="button" id="chELeft" aria-label="Cursor left" title="Cursor left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button class="tool icon" type="button" id="chERight" aria-label="Cursor right" title="Cursor right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            <button class="tool icon" type="button" id="chEBack" aria-label="Back (delete)" title="Back: delete the character before the cursor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7z"/><path d="m12.5 9.5 5 5m0-5-5 5"/></svg></button>
+          </div></div>
+        <div class="ch-egrid" id="chEGrid" role="listbox" aria-label="Emoji"></div>
+      </div></div>
+      <input type="file" id="chFileIn" multiple hidden>
       <div class="ed-foot"><span id="chCount"></span></div>
-      <div class="ch-emoji" id="chEmoji" hidden aria-label="Emoji"></div>
     </div>
     <div class="fview" id="cPicker" role="dialog" aria-label="Pick a day"><div class="ed-top cp-top"><button class="back" type="button" id="cpBack" aria-label="Close" style="display:block"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button><button class="cp-title" type="button" id="cpTitle" aria-expanded="false" aria-label="Choose month and year"></button><button class="icon-btn cp-nav" type="button" id="cpPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button class="icon-btn cp-nav" type="button" id="cpNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div><div class="cp-body" id="cpBody"></div><div class="cp-foot"><button class="btn" type="button" id="cpToday">This month</button><button class="btn" type="button" id="cpClose">Close</button></div></div>
   </div>
@@ -1371,7 +1428,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Constants ================= */
-  const APP_VERSION = '6.2';                           // shown in Settings > About; change it here only
+  const APP_VERSION = '6.0';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
   const COLORS = ['coral', 'amber', 'blue', 'green', 'violet', 'grey'];   // Ember, Honey, Ocean, Fern, Dusk, Stone
@@ -1597,7 +1654,7 @@ ${Nn(this.code(t,r))}
     return note;
   }
   /* Each day: a jot, a checklist and timed events, under its date. The newest edit of a day wins when syncing. */
-  const CH_KEYS = [['attach', 'Attach'], ['text', 'Text'], ['emoji', 'Emoji'], ['align', 'Align']], CH_ALL = CH_KEYS.map(([k]) => k), CH_IDS = ['hp0', 'hp1', 'hp2'];   // chat presets: the message bar buttons
+  const CH_KEYS = [['text', 'Text'], ['emoji', 'Emoji'], ['align', 'Align'], ['attach', 'Attach']], CH_ALL = CH_KEYS.map(([k]) => k), CH_IDS = ['hp0', 'hp1', 'hp2'];   // chat presets: the message bar buttons
   const DP_KEYS = [['jot', 'Thought'], ['check', 'Daylist'], ['event', 'Agenda'], ['cal', 'Glance'], ['tag', 'Tag'], ['mood', 'Mood']], DP_ALL = DP_KEYS.map(([k]) => k), DP_IDS = ['dp0', 'dp1', 'dp2'];
   const DP_BUILTIN = {   // how a day page starts: the toolbar keys it keeps, the one widget it opens with, an optional toolbar position
     none:    { id: 'none',    name: 'None',    keys: 'All keys', tools: DP_ALL, start: null, bar: 'auto' },
@@ -2316,6 +2373,7 @@ ${Nn(this.code(t,r))}
   function closeLayerUi(kind) {
     if (kind === 'dlg') hideDlg();
     else if (kind === 'menu') hideMenu();
+    else if (kind === 'chtool') chToolSet('', true);
     else { SCREENS[kind]?.ui(); }
   }
   /* Every screen that opens over (or beside) a list (note, file page, file viewer, day page, date picker) opens and closes the same way:
@@ -2777,7 +2835,7 @@ ${Nn(this.code(t,r))}
     const fab = FAB[kind];
     const trigger = fab ? $(fab) : kind === 'sort' ? $('apSort') : kind === 'lkind' ? document.querySelector('#tools [data-cmd="kind"]') : kind === 'share' ? $(dayShareOn ? 'cdShare' : 'apShare') : from;
     if (fab) { morphReset(mMenu, m); fabGrow(m, $(fab), true); } else morphOpen(mMenu, m, trigger, false, px, py);   // only a + button turns into its menu; an avatar stays in view, so picking a colour shows at once
-    m.querySelector('button')?.focus({ preventScroll: true });
+    m.querySelector('button')?.focus({ preventScroll: true });   // typing in a chat: the menu opens without taking the cursor, so the keyboard or emoji panel stays
   }
   function hideMenu() {
     const closingFab = FAB[menu.kind];
@@ -3699,22 +3757,21 @@ ${Nn(this.code(t,r))}
   function leaveChat() {   // an empty, unnamed chat is not kept
     clearTimeout(chTitleTimer); const c = chOf(chOpen);
     if (c) { c.title = $('chTitle').value.trim().slice(0, 80); if (!chMsgs.length && !c.title) { if (c === chDraft) chDraft = null; else { chats = chats.filter((x) => x !== c); cTx('c', 'readwrite', (s) => s.delete(c.id)).catch(() => {}); } } else { chKeep(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); } }
-    chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
+    chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chStageClear(); chAlignSet('me'); $('chInput').value = ''; if (chTool) chToolSet('', true); chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
   }
   function closeChatUi() { $('chatPage').classList.remove('show'); leaveChat(); renderChats(); }
   async function openChat(id, fresh) {
     const c = chOf(id); if (!c) return;
     hLast = id; try { localStorage.setItem(HLAST_KEY, id); } catch { /* blocked */ }
     if (chOpen && chOpen !== id) leaveChat();
-    chOpen = id; chShown = 100; chMsgs = []; chSide = 'me'; $('app').dataset.stage = 'chat';
+    chOpen = id; chShown = 100; chMsgs = []; chSide = 'me'; chStageClear(); chAlignSet('me'); $('chInput').value = ''; chFit(); chKbBase = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0); $('app').dataset.stage = 'chat'; if (window.requestIdleCallback) requestIdleCallback(chEmojiWarm, { timeout: 1500 }); else setTimeout(chEmojiWarm, 600);
     try { paintChatBar(); } catch { /* the preset code below is not set up yet: it paints the bar itself when it is */ }
-    $('chTitle').value = c.title || ''; paintChatHead(); $('chInput').value = ''; chFit(); $('chMsgs').innerHTML = '';
+    $('chTitle').value = c.title || ''; paintChatHead(); $('chMsgs').innerHTML = '';
     if (!$('chatPage').classList.contains('show')) openScreen('ch');
     renderChats();
     let got = []; try { got = await cTx('m', 'readonly', (s) => s.index('chat').getAll(IDBKeyRange.only(id))); } catch (e) { toast("Couldn't open this chat"); }
     if (chOpen !== id) return;
     chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
-    if (!fresh && !phoneMQ.matches) $('chInput').focus({ preventScroll: true });
   }
   function newChat(pid) { const pre = typeof pid === 'string' ? pid : settings.chatDefault, now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '', preset: pre }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); if (chpOf(pre).start) { $('chInput').value = chpOf(pre).start; chFit(); } $('chTitle').focus({ preventScroll: true }); }
   function chAppend(m) {   // add one bubble at the end: no repaint, so photos do not reload and sending is instant
@@ -3738,10 +3795,226 @@ ${Nn(this.code(t,r))}
     }
     return true;
   }
-  const chFit = () => { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; $('chSend').classList.toggle('idle', !t.value.trim()); };
-  async function chSendFiles(list) {
-    for (const f of list) { if (!f.size && !f.name) continue; if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) break; }
+  /* ---- The chat toolbar: Attach (left) opens the tailor box, Send (right) sends what is in it. The box keeps its last state: Send does not close it. ---- */
+  let chStaged = [];   // files waiting in the tailor box: { f: File, url: object URL for a photo }
+  function chStageClear() { chStaged.forEach((x) => x.url && URL.revokeObjectURL(x.url)); chStaged = []; if ($('chStaged')) chStagePaint(); }
+  function chStagePaint() {
+    $('chStaged').innerHTML = chStaged.map((x, i) => `<div class="ch-chip"><span class="th">${x.url ? `<img src="${x.url}" alt="">` : $('apAttach').innerHTML}</span><span class="nm">${esc(x.f.name || 'file')}</span><span class="sz">${fsize(x.f.size || 0)}</span><button class="rm" type="button" data-rm="${i}" aria-label="Remove ${esc(x.f.name || 'file')}" title="Remove"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m256-236-20-20 224-224-224-224 20-20 224 224 224-224 20 20-224 224 224 224-20 20-224-224-224 224Z"/></svg></button></div>`).join('');
+    chSendPaint();
   }
+  const chSendPaint = () => { $('chSend').disabled = !($('chInput').value.trim() || chStaged.length); };
+  function chStageAdd(list) {
+    list = [...list].filter((f) => f && (f.size || f.name)); if (!list.length) return;
+    for (const f of list) chStaged.push({ f, url: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' });
+    chToolSet('attach'); chStagePaint();
+  }
+  /* Align: which side the next message goes on. Off = mine, on the right. On = the other person's, on the left. It stays until you change it. */
+  function chAlignSet(side) { chSide = side; const on = side === 'them'; $('chAlign').setAttribute('aria-pressed', String(on)); $('chAlign').title = on ? 'Align: messages sit on the left (the other person)' : 'Align: your messages sit on the right'; }
+  $('chAlign').addEventListener('click', () => { if ($('chAlign').hasAttribute('data-off')) return; chAlignSet(chSide === 'them' ? 'me' : 'them'); });
+  /* One key is selected at a time and the tailor box shows its panel. No key selected: no box. */
+  let chTool = '', chLastIn = 'emoji';
+  const chCoarse = () => matchMedia('(pointer: coarse)').matches;
+  /* The tailor box slides open and shut, and the messages stay pinned to the bottom while it moves. */
+  let chStickRaf = 0;
+  const chAtBottom = () => { const m = $('chMsgs'); return m.scrollHeight - m.scrollTop - m.clientHeight < 60; };
+  function chStick(ms, pin) {   // pin: were the messages at the bottom before the box moved (asked before it moves)
+    const m = $('chMsgs'), end = performance.now() + ms;
+    cancelAnimationFrame(chStickRaf);
+    const tick = () => { if (pin) m.scrollTop = m.scrollHeight; if (performance.now() < end) chStickRaf = requestAnimationFrame(tick); };
+    tick();
+  }
+  /* One panel for every key (Attach, Emoji, and the Text hint on a computer). It is never animated. Its height is always "the keyboard's height minus however much of the keyboard is still showing", so the keyboard and the panel always add up to the same space: the toolbar and the messages do not move while one hands over to the other, however the phone animates its keyboard.
+     Only when there is no keyboard to hand over from does the panel appear, and then its contents are wiped in once. */
+  let chPanelT = 0, chFrz = null;
+  /* Freeze: when the keyboard and the panel swap, the chat page keeps the height it had until the phone has finished moving its keyboard, then it settles once. */
+  function chFreezeStart() {
+    const pg = $('chatPage'); if (chFrz) { clearTimeout(chFrz.hard); clearTimeout(chFrz.settle); }
+    else { pg.style.height = pg.offsetHeight + 'px'; pg.classList.add('frz'); }
+    chFrz = { hard: setTimeout(chFreezeEnd, 700), settle: 0, moved: false, bar: $('chBox').getBoundingClientRect().bottom, panel: $('chTailor').hidden ? 0 : $('chTailor').offsetHeight };   // no resize at all: let go after 0.7 s
+  }
+  function chFreezeMoved() { if (!chFrz) return; chFrz.moved = true; clearTimeout(chFrz.settle); chFrz.settle = setTimeout(chFreezeEnd, 150); }   // each resize: let go 0.15 s after the last one
+  function chFreezeEnd() {
+    if (!chFrz) return; clearTimeout(chFrz.hard); clearTimeout(chFrz.settle);
+    const f = chFrz; chFrz = null;
+    const pin = chAtBottom(); $('chatPage').style.height = ''; $('chatPage').classList.remove('frz'); chPanelSync();
+    /* Settle exactly: the toolbar goes back to where it was at the tap, so there is not even a pixel of shift. A panel takes the difference; if the keyboard took the space, its real height is learnt from it. */
+    const t = $('chTailor'), d = Math.round($('chBox').getBoundingClientRect().bottom - f.bar);
+    if (d && !t.hidden) { $('chatPage').style.setProperty('--ch-p', Math.max(1, t.offsetHeight + d) + 'px'); }
+    else if (d && t.hidden && f.panel) { const kb = f.panel + d; if (kb >= 180 && kb <= 520) { $('chatPage').style.setProperty('--ch-h', kb + 'px'); try { localStorage.setItem('chKbH', String(kb)); } catch { /* blocked */ } } }
+    chStick(80, pin);
+  }
+  function chPanelSync(fromTool) {
+    if (chFrz) return;
+    const t = $('chTailor'), vv = window.visualViewport, coarse = chCoarse();
+    chKbBase = Math.max(chKbBase, window.innerHeight, vv ? vv.height : 0);
+    const occ = coarse && vv ? Math.max(0, Math.round(chKbBase - vv.height)) : 0;   // how much of the keyboard is showing now
+    const kbH = parseInt($('chatPage').style.getPropertyValue('--ch-h')) || 300;
+    const shown = !t.hidden && t.classList.contains('open');
+    const hand = chTool === 'text' && coarse && shown;                              // the phone's keyboard is taking the space over from the panel
+    const want = chTool === 'attach' || chTool === 'emoji' || (chTool === 'text' && !coarse);
+    const h = want || hand ? Math.max(0, kbH - occ) : 0;
+    const pin = chAtBottom(); clearTimeout(chPanelT);
+    if (h > 1) {
+      $('chatPage').style.setProperty('--ch-p', h + 'px');
+      if (!shown) {
+        t.hidden = false; t.classList.add('open');
+        if (motionOK()) {
+          if (fromTool && occ < 4) t.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], { duration: 280, easing: 'linear' });   // no keyboard: the contents are wiped in
+        }
+      }
+      if (hand && occ < 4) chPanelT = setTimeout(() => { t.classList.remove('open'); t.hidden = true; }, 1500);   // the keyboard never came: close the panel
+    } else if (shown || !t.hidden) { t.classList.remove('open'); t.hidden = true; $('chatPage').style.removeProperty('--ch-p'); }
+    chStick(80, pin);
+  }
+  function chToolSet(name, fromBack) {
+    const was = chTool, t = $('chInput'); chTool = name;
+    if (name && !was) pushLayer('chtool');   // a panel counts as a layer: the phone's Back closes it first
+    else if (!name && was && !fromBack) dropLayer('chtool');
+    if (name === 'emoji' || name === 'text') chLastIn = name;
+    { const kbNow = was === 'text' && chCoarse(), kbNext = name === 'text' && chCoarse(), panelNow = !$('chTailor').hidden; if ((kbNow && name && !kbNext) || (kbNext && panelNow)) chFreezeStart(); }   // keyboard to a panel, or a panel to the keyboard
+    if (!(name === 'text' && chCoarse())) $('chTailor').querySelectorAll('[data-pane]').forEach((x) => { x.hidden = x.dataset.pane !== name; });   // on a phone, Text keeps the old pane while the keyboard takes its place
+    chPanelSync(true);
+    $('chAttach').setAttribute('aria-pressed', String(name === 'attach'));
+    chInPaint();
+    $('chTailor').setAttribute('aria-label', name === 'emoji' ? 'Emoji' : name === 'attach' ? 'Attach files' : name === 'text' ? 'Text' : 'Tools');
+    t.placeholder = name === 'emoji' ? 'Pick emoji' : 'Message';
+    t.inputMode = name === 'text' ? 'text' : 'none';   // the phone's keyboard opens only for the Text key, never because the box was tapped
+    if (name === 'emoji') chEmojiPaint();
+    if (!t.disabled && (name === 'emoji' || name === 'text')) { if (was !== name && (was === 'text' || name === 'text')) t.blur(); t.focus({ preventScroll: true }); }   // changing keyboard: close and reopen it
+    else if (was === 'text' && document.activeElement === t) t.blur();   // leaving Text closes the phone's keyboard
+  }
+  $('chAttach').addEventListener('click', () => { if ($('chAttach').hasAttribute('data-off')) return; chToolSet(chTool === 'attach' ? '' : 'attach'); });
+  /* One key for typing: each tap gives the next of  none, Text, Emoji  (a preset can leave one out). */
+  const chAllow = { text: true, emoji: true };
+  const CH_IN_ICON = {
+    '': '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',   // close: what the key does from Emoji
+    text: '<svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-200q-33 0-56.5-23.5T80-280v-400q0-33 23.5-56.5T160-760h640q33 0 56.5 23.5T880-680v400q0 33-23.5 56.5T800-200H160Zm0-80h640v-400H160v400Zm160-40h320v-80H320v80ZM200-440h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80ZM200-560h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80ZM160-280v-400 400Z"/></svg>',   // Text is the phone's keyboard, so the key shows a keyboard
+    emoji: '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M620-520q25 0 42.5-17.5T680-580q0-25-17.5-42.5T620-640q-25 0-42.5 17.5T560-580q0 25 17.5 42.5T620-520Zm-280 0q25 0 42.5-17.5T400-580q0-25-17.5-42.5T340-640q-25 0-42.5 17.5T280-580q0 25 17.5 42.5T340-520Zm140 260q68 0 123.5-38.5T684-400H276q25 63 80.5 101.5T480-260Zm0 180q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-60q142 0 241-99t99-241q0-142-99-241t-241-99q-142 0-241 99t-99 241q0 142 99 241t241 99Z"/></svg>' };
+  /* One key for typing: each tap gives the next of  none, Text, Emoji  (a preset can leave one out). Back and scrolling the messages up also bring you to none. */
+  const chInSeq = () => ['', ...['text', 'emoji'].filter((k) => chAllow[k])];
+  const chInNext = () => { const q = chInSeq(); return q[(Math.max(0, q.indexOf(chTool)) + 1) % q.length]; };
+  const CH_IN_NAME = { '': 'none', text: 'Text', emoji: 'Emoji' };
+  function chInPaint() {
+    const cur = chTool === 'text' || chTool === 'emoji' ? chTool : '', b = $('chIn');
+    b.innerHTML = CH_IN_ICON[chInNext()]; b.setAttribute('aria-pressed', String(!!cur));   // the icon is what a tap does next; the highlight says a panel is open
+    const lab = 'Keyboard: ' + CH_IN_NAME[cur] + '. Tap to ' + (chInNext() ? 'open ' + CH_IN_NAME[chInNext()] : 'close') + '.'; b.title = lab; b.setAttribute('aria-label', lab);
+  }
+  $('chIn').addEventListener('click', () => { if ($('chIn').hasAttribute('data-off')) return; chToolSet(chInNext()); });
+  $('chInput').addEventListener('click', () => { if (!chTool && !$('chIn').hasAttribute('data-off') && !$('chInput').disabled) chToolSet('text'); });   // a tap on the box with nothing active switches to the keyboard
+  /* The keyboard's height: when the phone's keyboard is open the page's visible height shrinks by it. That height is kept and every tailor panel uses it. */
+  let chKbBase = window.innerHeight;
+  const chSetH = (h) => $('chatPage').style.setProperty('--ch-h', h + 'px');
+  try { const k = +localStorage.getItem('chKbH'); if (k >= 180 && k <= 520) chSetH(k); } catch { /* blocked */ }
+  function chKbMeasure() {
+    const vv = window.visualViewport; if (!vv || !chCoarse() || !$('chatPage').classList.contains('show')) return;
+    const open = document.activeElement === $('chInput') && $('chInput').inputMode !== 'none';
+    if (!open) return;
+    const kb = Math.round(chKbBase - vv.height);
+    if (kb >= 180 && kb <= 520 && Math.abs(kb - (parseInt($('chatPage').style.getPropertyValue('--ch-h')) || 0)) > 4) { chSetH(kb); try { localStorage.setItem('chKbH', String(kb)); } catch { /* blocked */ } }
+  }
+  window.visualViewport?.addEventListener('resize', () => { chKbMeasure(); if (chFrz) chFreezeMoved(); else chPanelSync(); });
+  screen.orientation?.addEventListener('change', () => setTimeout(() => { chKbBase = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0); chPanelSync(); }, 350));
+  $('chInput').addEventListener('focus', () => setTimeout(chKbMeasure, 400));
+  /* ---- Emoji: tap one to put it at the cursor. Back deletes before the cursor; the arrows move it. ---- */
+  const CH_EMO = [
+    ['😀', 'Faces', '😀😃😄😁😆😅😂🤣🥲😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🫣🤭🫢🤫🤥😶😐😑😬🫠🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀👽🤖'],
+    ['👍', 'People', '👍👎👊✊🤛🤜👏🙌🫶👐🤲🤝🙏✌️🤞🫰🤟🤘👌🤌🤏👈👉👆👇☝️✋🤚🖐️🖖👋🤙💪🦾✍️🤳💅🫵🫱🫲👀👁️👅👄🧠🫀🫁🦷🦴👶🧒👦👧🧑👨👩🧓👴👵🙋🙆🙅🤦🤷🙇💁🧏👮💂🥷👷🤴👸🦸🦹🧙🧚🧛🧜🧝🧞🧟💆💇🚶🏃💃🕺👯🧘'],
+    ['❤️', 'Hearts', '❤️🧡💛💚💙💜🖤🤍🤎💔❤️‍🔥❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉️☯️♈♉♊♋♌♍♎♏♐♑♒♓⭐🌟✨💫⚡🔥💥💢💦💨🕳️💬💭💤🎵🎶✔️✅❌❎❓❗‼️⁉️💯🔔🔕➕➖➗✖️♾️💲™️©️®️🔴🟠🟡🟢🔵🟣⚫⚪🟤🔺🔻🔶🔷'],
+    ['🐶', 'Nature', '🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🪲🐛🦋🐌🐞🐜🪰🐢🐍🦎🐙🦑🦐🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦒🐪🐫🦘🐑🐐🦌🐕🐈🐓🦃🦚🦜🦢🕊️🐇🦔🌵🎄🌲🌳🌴🌱🌿☘️🍀🎍🍃🍂🍁🍄🌾💐🌷🌹🥀🌺🌸🌼🌻🌞🌝🌛🌙🌎🌈☀️⛅☁️🌧️⛈️❄️☃️💧🌊'],
+    ['🍔', 'Food', '🍏🍎🍐🍊🍋🍌🍉🍇🍓🫐🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🫑🌽🥕🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🌮🌯🥗🍝🍜🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥠🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯🥛🍼☕🫖🍵🧃🥤🧋🍶🍺🍻🥂🍷🥃🍸🍹🍾🧊'],
+    ['⚽', 'Play', '⚽🏀🏈⚾🥎🎾🏐🏉🎱🏓🏸🏒🏑🥍🏏⛳🏹🎣🥊🥋🎽🛹🛼⛸️🥌🎿🏂🏋️🤸⛹️🤺🏇🧗🚴🏆🥇🥈🥉🏅🎖️🎗️🎫🎟️🎪🎭🎨🎬🎤🎧🎼🎹🥁🎷🎺🎸🪕🎻🎲♟️🎯🎳🎮🎰🧩'],
+    ['🚗', 'Places', '🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🛻🚚🚛🚜🏍️🛵🚲🛴🚨🚔🚍🚘🚖🚡🚠🚟🚃🚋🚞🚝🚄🚅🚈🚂🚆🚇🚊🚉✈️🛫🛬🛩️💺🚁🚀🛸🛶⛵🚤🛥️🛳️⛴️🚢⚓⛽🚧🚦🚥🗺️🗿🗽🗼🏰🏯🏟️🎡🎢🎠⛲⛱️🏖️🏝️🏜️🌋⛰️🏔️🗻🏕️⛺🏠🏡🏘️🏢🏬🏣🏤🏥🏦🏨🏪🏫🏩💒🏛️⛪🕌🛕🕍'],
+    ['💡', 'Things', '⌚📱💻⌨️🖥️🖨️🖱️💽💾💿📀📷📸📹🎥📞☎️📟📠📺📻🎙️🎚️🎛️⏱️⏲️⏰🕰️⌛⏳📡🔋🔌💡🔦🕯️🧯💸💵💴💶💷💰💳💎⚖️🧰🔧🔨⚒️🛠️⛏️🔩⚙️🧲🔫💣🧨🔪🗡️🛡️🔮📿🧿💈🔭🔬🕳️💊💉🩸🧬🦠🧫🧪🌡️🧹🧺🧻🚽🚿🛁🧼🧽🔑🗝️🚪🛋️🛏️🧸🖼️🛍️🎁🎈🎉🎊✉️📩📦📫📮📝📁📂📅📆📌📍📎📏✂️🗑️🔒🔓']
+  ];
+  let chETab = 0, chEList = null, chERecent = [];
+  const chSeg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  const chGraphemes = (str) => chSeg ? [...chSeg.segment(str)].map((x) => x.segment) : Array.from(str);
+  try { chERecent = JSON.parse(localStorage.getItem('chEmojiRecent') || '[]').filter((x) => typeof x === 'string').slice(0, 24); } catch { chERecent = []; }
+  let chEKey = '';
+  const chEmojiWarm = () => { try { chEmojiPaint(); } catch { /* the first open builds it instead */ } };   // built quietly while the chat is idle, so the first open does no work
+  function chEmojiPaint() {
+    if (!chEList) chEList = CH_EMO.map(([icon, name, str]) => ({ icon, name, list: chGraphemes(str) }));
+    const tabs = [{ icon: '🕘', name: 'Recent', list: chERecent }, ...chEList];
+    if (chETab >= tabs.length || (chETab === 0 && !chERecent.length && !chEOpened)) chETab = chERecent.length ? 0 : 1;   // the first time: Recent if there is any, else Faces
+    chEOpened = true;
+    $('chETabs').innerHTML = tabs.map((t, i) => `<button class="ch-etab" type="button" role="tab" aria-selected="${i === chETab}" aria-label="${t.name}" title="${t.name}" data-et="${i}">${t.icon}</button>`).join('');
+    const t = tabs[chETab];
+    const key = chETab + '|' + chERecent.length + '|' + (chERecent[0] || '');
+    if (key === chEKey && $('chEGrid').firstElementChild) { $('chEGrid').scrollTop = 0; return; }   // already built (kept ready while the chat is open): nothing to do
+    chEKey = key;
+    $('chEGrid').innerHTML = t.list.length ? t.list.map((e) => `<button type="button" role="option" data-e="${e}" aria-label="${e}">${e}</button>`).join('') : '<div class="ch-enone">Emoji you use show up here.</div>';
+    $('chEGrid').scrollTop = 0;
+  }
+  let chEOpened = false;
+  const chEPress = (e) => e.preventDefault();   // a tap keeps the cursor in the text box
+  ['chELeft', 'chERight', 'chEBack', 'chETabs', 'chEGrid'].forEach((id) => $(id).addEventListener('pointerdown', chEPress));
+  $('chETabs').addEventListener('click', (e) => { const b = e.target.closest('[data-et]'); if (!b) return; chETab = +b.dataset.et; chEmojiPaint(); });
+  function chInsert(txt) {
+    const t = $('chInput'); if (t.disabled) return; if (t.selectionStart == null) t.focus({ preventScroll: true });
+    const a = t.selectionStart, b = t.selectionEnd;
+    if (t.value.length - (b - a) + txt.length > t.maxLength) return;
+    t.setRangeText(txt, a, b, 'end'); chFit(); t.focus({ preventScroll: true });
+  }
+  $('chEGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-e]'); if (!b) return; const em = b.dataset.e; chInsert(em);
+    chERecent = [em, ...chERecent.filter((x) => x !== em)].slice(0, 24); try { localStorage.setItem('chEmojiRecent', JSON.stringify(chERecent)); } catch { /* blocked */ }
+  });
+  function chCursor(dir) {   // one character left or right (an emoji counts as one)
+    const t = $('chInput'); if (t.disabled) return; t.focus({ preventScroll: true });
+    const a = t.selectionStart, b = t.selectionEnd; if (a !== b) { const p = dir < 0 ? a : b; t.setSelectionRange(p, p); return; }
+    const parts = chGraphemes(t.value); let pos = 0, i = 0;
+    if (dir < 0) { for (; i < parts.length && pos + parts[i].length < a; i++) pos += parts[i].length; if (a > 0) t.setSelectionRange(pos, pos); }
+    else { for (; i < parts.length && pos < a; i++) pos += parts[i].length; if (a < t.value.length) { const n = pos === a ? pos + (parts[i] || '').length : pos; t.setSelectionRange(n, n); } }
+  }
+  $('chELeft').addEventListener('click', () => chCursor(-1));
+  $('chERight').addEventListener('click', () => chCursor(1));
+  $('chEBack').addEventListener('click', () => {
+    const t = $('chInput'); if (t.disabled) return; t.focus({ preventScroll: true });
+    const a = t.selectionStart, b = t.selectionEnd; if (a !== b) { t.setRangeText('', a, b, 'end'); chFit(); return; }
+    if (!a) return; const before = chGraphemes(t.value.slice(0, a)), n = before[before.length - 1].length;
+    t.setRangeText('', a - n, a, 'end'); chFit();
+  });
+  /* ---- The text box ---- */
+  function chFit() { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; chSendPaint(); }
+  $('chInput').addEventListener('input', chFit);
+  /* What the box takes depends on the selected key. Text: only text (emoji are taken out of what is typed or pasted). Emoji: only emoji. No key: both, by typing on a computer keyboard, pasting or any other way (the phone's keyboard still opens only for Text). Backspace and Delete always work. */
+  const CH_EMO_RE = /\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}\u200D\uFE0F\u20E3]/gu;
+  const chFilterIn = (str) => chTool === 'text' ? str.replace(CH_EMO_RE, '') : chTool === 'emoji' ? (str.match(CH_EMO_RE) || []).join('') : str;
+  $('chInput').addEventListener('beforeinput', (e) => {
+    if (/^delete/.test(e.inputType) || !chTool || e.inputType === 'insertCompositionText') return;   // no key selected: everything goes in
+    const raw = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+    const keep = e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph' ? (chTool === 'text' ? '\n' : '') : chFilterIn(raw);
+    if (keep === raw) return;   // all of it fits
+    e.preventDefault(); if (!keep) return;
+    const t = $('chInput'); if (t.value.length - (t.selectionEnd - t.selectionStart) + keep.length > t.maxLength) return;
+    t.setRangeText(keep, t.selectionStart, t.selectionEnd, 'end'); chFit();   // only the part that fits goes in
+  });
+  $('chInput').addEventListener('compositionend', (e) => {   // a phone keyboard that composes: take the wrong kind back out
+    const d = e.data, t = $('chInput'); if (!d || !chTool) return; const k = chFilterIn(d); if (k === d) return;
+    const end = t.selectionStart, st = end - d.length; if (st >= 0 && t.value.slice(st, end) === d) { t.setRangeText(k, st, end, 'end'); chFit(); }
+  });
+  $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chSend').click(); } });
+  $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('chInput').disabled) { e.preventDefault(); $('chInput').focus(); } });   // like a note: Enter moves on from the title
+  $('chAdd').addEventListener('click', () => $('chFileIn').click());
+  $('chFileIn').addEventListener('change', (e) => { const l = [...e.target.files]; e.target.value = ''; chStageAdd(l); });
+  $('chStaged').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const x = chStaged.splice(+b.dataset.rm, 1)[0]; if (x && x.url) URL.revokeObjectURL(x.url); chStagePaint(); });
+  $('chSend').addEventListener('click', async () => {
+    const t = $('chInput'), v = t.value.trim(); if (!v && !chStaged.length) return;
+    if (v) { t.value = ''; chFit(); if (!(await chSend(v))) { if (!t.value) { t.value = v; chFit(); } return; } }   // the text goes first; if it is not saved it comes back into the box
+    if (!chStaged.length) return;
+    const go = chStaged; chStaged = []; chStagePaint();   // the box is left open as it was
+    for (let i = 0; i < go.length; i++) {
+      const f = go[i].f; if (go[i].url) URL.revokeObjectURL(go[i].url);
+      if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) { chStaged = go.slice(i + 1).concat(chStaged); chStagePaint(); break; }   // not saved: the rest stay in the box
+    }
+  });
+  $('chatPage').addEventListener('paste', (e) => { if ($('chAttach').hasAttribute('data-off')) return; const l = [...(e.clipboardData?.files || [])]; if (l.length) { e.preventDefault(); chStageAdd(l); } });
+  const chDropBox = $('chDrop');
+  ['dragenter', 'dragover'].forEach((ev) => $('chatPage').addEventListener(ev, (e) => { if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files') || $('chAttach').hasAttribute('data-off')) return; e.preventDefault(); if (!$('chTailor').hidden) chDropBox.classList.add('over'); }));
+  $('chatPage').addEventListener('dragleave', (e) => { if (!e.relatedTarget || !$('chatPage').contains(e.relatedTarget)) chDropBox.classList.remove('over'); });
+  $('chatPage').addEventListener('drop', (e) => { chDropBox.classList.remove('over'); const l = [...(e.dataTransfer?.files || [])]; if (!l.length) return; e.preventDefault(); if (!$('chAttach').hasAttribute('data-off')) chStageAdd(l); });
+  ['chSend', 'chAttach', 'chIn', 'chAlign'].forEach((id) => $(id).addEventListener('pointerdown', (e) => e.preventDefault()));   // a tap keeps the cursor (and the keyboard) where it was
+
   async function chDeleteMany(ids) {   // one or many messages: one write, one message, one Undo
     const gone = chMsgs.filter((m) => ids.includes(m.id)); if (!gone.length) return;
     chMsgs = chMsgs.filter((m) => !ids.includes(m.id)); const c = chOf(chOpen); if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); }
@@ -3775,7 +4048,13 @@ ${Nn(this.code(t,r))}
   $('chSelSave').addEventListener('click', () => { const m = chMsgs.find((x) => chSel.has(x.id) && x.file); if (m) chDownload(m.file); chSelClear(); });
   $('chSelDel').addEventListener('click', () => { const ids = [...chSel]; chSel.clear(); chSelPaint(); chDeleteMany(ids); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chSel.size && $('chatPage').classList.contains('show')) { e.stopPropagation(); chSelClear(); } }, true);
-  $('chBack').addEventListener('click', (e) => { if (chSel.size) { e.stopImmediatePropagation(); chSelClear(); } }, true);
+  $('chBack').addEventListener('click', (e) => { if (chSel.size) { e.stopImmediatePropagation(); chSelClear(); } else if (chTool) { e.stopImmediatePropagation(); chToolSet(''); } }, true);   // Back closes an open panel first, then leaves the chat
+  /* No panel is the resting state. Back (the page's, the phone's, or Escape) or scrolling the messages up takes you there. */
+  $('chMsgs').addEventListener('wheel', (e) => { if (chTool && e.deltaY < 0) chToolSet(''); }, { passive: true });
+  { let y0 = null;
+    $('chMsgs').addEventListener('touchstart', (e) => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    $('chMsgs').addEventListener('touchmove', (e) => { if (y0 != null && chTool && e.touches[0].clientY - y0 > 28) { y0 = null; chToolSet(''); } }, { passive: true }); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chTool && !chSel.size && $('chatPage').classList.contains('show')) { e.stopPropagation(); chToolSet(''); } }, true);
   async function chDeleteById(id) {
     const c = chOf(id); if (!c) return; chats = chats.filter((x) => x !== c);
     try { await cTx(['c', 'm'], 'readwrite', (cs, ms) => { cs.delete(id); const r = ms.index('chat').openKeyCursor(IDBKeyRange.only(id)); r.onsuccess = () => { const cur = r.result; if (cur) { ms.delete(cur.primaryKey); cur.continue(); } }; return r; }); } catch (e) { toast("Couldn't delete that chat"); }
@@ -3787,7 +4066,7 @@ ${Nn(this.code(t,r))}
     chDeleteById(id);
   }
   const chDownload = (f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-  $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML;
+  $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML; $('chAlign').innerHTML = document.querySelector('#tools [data-cmd="right"]').innerHTML;
   bindPlus('addChat', 'hnew', () => newChat());   // tap: the default preset; hold (or right-click): choose one
   $('chlist').addEventListener('click', (e) => { const b = e.target.closest('[data-chid]'); if (b) openChat(b.dataset.chid); });
   bindFolderBar(FB.chfolder);
@@ -3797,14 +4076,8 @@ ${Nn(this.code(t,r))}
   bindEmpty($('chlist'), { new: () => newChat(), query: () => { chq = ''; $('hSearch').value = ''; }, filters: () => { chColor = ''; chTag = ''; }, redraw: () => renderChats() });
   bindWords('hwords', 'hword', () => chTag, (v) => { chTag = v; }, () => renderChats());
   $('chBack').addEventListener('click', () => closeScreen('ch'));
-  $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('chInput').focus(); } });   // like a note: Enter moves on from the title
   $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); if (c.title.trim()) chKeep(c); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
   $('chAvatar').addEventListener('click', (e) => { if (chOpen) openProfile('chat', chOpen, e.currentTarget); });
-  $('chInput').addEventListener('input', chFit);
-  for (const id of ['chSend', 'chAttach']) $(id).addEventListener('pointerdown', (e) => e.preventDefault());   // a tap keeps the keyboard open and leaves no ring on the button
-  $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chBar').requestSubmit(); } });
-  $('chBar').addEventListener('submit', (e) => { e.preventDefault(); const t = $('chInput'), v = t.value.trim(); if (!v) return; t.value = ''; chFit(); chSend(v).then((ok) => { if (!ok && !t.value) { t.value = v; chFit(); } }); t.focus({ preventScroll: true }); });
-  $('chAttach').addEventListener('click', () => $('chFileIn').click());
   $('chMsgs').addEventListener('scroll', chJumpPaint, { passive: true });
   /* The phone keyboard now shrinks the page itself (see the viewport tag), so the message box and the send button ride on top of it with no tricks.
      All that is left is to keep the newest message in view while the page changes height. */
@@ -3828,9 +4101,6 @@ ${Nn(this.code(t,r))}
     await sendOut({ files: [file], title: name, save, lost });
   }
   pressPair($('chShare'), () => shareChat(), () => shareChat(true));
-  $('chFileIn').addEventListener('change', (e) => { const l = [...e.target.files]; e.target.value = ''; chSendFiles(l); });
-  $('chatPage').addEventListener('paste', (e) => { const l = [...(e.clipboardData?.files || [])]; if (l.length) { e.preventDefault(); chSendFiles(l); } });
-  ['dragover', 'drop'].forEach((ev) => $('chatPage').addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop') chSendFiles([...(e.dataTransfer?.files || [])]); }));
   const chToggle = (id) => { if (chSel.has(id)) chSel.delete(id); else chSel.add(id); chSelPaint(); };
   bindPick($('chMsgs'), (e) => e.target.closest('.ch-msg')?.dataset.mid, chToggle);
   $('chMsgs').addEventListener('click', (e) => {
@@ -4542,47 +4812,27 @@ ${Nn(this.code(t,r))}
     dialog: { id: 'dialog', name: 'Dialogue', tools: ['text', 'align'], start: '' }
   };
   const chpOf = (id) => CH_BUILTIN[id] || settings.chpresets.find((x) => x.id === id) || CH_BUILTIN.none;
-  const CH_ICON = { emoji: '<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M620-520q25 0 42.5-17.5T680-580q0-25-17.5-42.5T620-640q-25 0-42.5 17.5T560-580q0 25 17.5 42.5T620-520Zm-280 0q25 0 42.5-17.5T400-580q0-25-17.5-42.5T340-640q-25 0-42.5 17.5T280-580q0 25 17.5 42.5T340-520Zm140 260q68 0 123.5-38.5T684-400H276q25 63 80.5 101.5T480-260Zm0 180q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z"/></svg>', attach: () => $('chAttach').innerHTML, text: '<b style="font-size:1rem;line-height:1;font-weight:600">Aa</b>',  align: '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M120-120v-80h720v80H120Zm0-160v-80h480v80H120Zm0-160v-80h720v80H120Zm0-160v-80h480v80H120Zm0-160v-80h720v80H120Z"/></svg>' };
-  const ALIGN_R = '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M120-760v-80h720v80H120Zm240 160v-80h480v80H360ZM120-440v-80h720v80H120Zm240 160v-80h480v80H360ZM120-120v-80h720v80H120Z"/></svg>';
+  const CH_ICON = { text: () => CH_IN_ICON.text, emoji: () => CH_IN_ICON.emoji, align: () => document.querySelector('#tools [data-cmd="right"] .i-left').outerHTML, attach: () => $('apAttach').innerHTML };   // the same icons as the message bar
   const chpIcon = (k) => { const v = CH_ICON[k]; return typeof v === 'function' ? v() : v; };
   let chpDraft = null;
   const chpSummary = (p) => p.keys || CH_KEYS.filter(([k]) => p.tools.includes(k)).map(([, n]) => n).join(', ') + (p.start ? ' · ' + p.start : '');
   /* The Align key switches who is speaking: your messages sit on the right, the other person's on the left. */
   let chSide = 'me';
-  function paintSide() {
-    const b = $('chQuick').querySelector('[data-q="align"]'), them = chSide === 'them';
-    if (b) { b.innerHTML = them ? CH_ICON.align : ALIGN_R; b.setAttribute('aria-pressed', String(them)); b.style.color = them ? 'var(--blue)' : ''; b.title = b.ariaLabel = them ? 'Writing as the other person' : 'Write as the other person'; }
-    $('chInput').placeholder = them ? 'Message as them' : 'Message';
-  }
   function paintChatBar() {                                                // the chat's message bar follows the default preset
-    const oc = chOpen ? chOf(chOpen) : null, p = chpOf((oc && oc.preset) || settings.chatDefault), q = $('chQuick');   // a chat keeps the preset it was made with
-    setOff($('chAttach'), !p.tools.includes('attach'));
-    { const on = p.tools.includes('text'); setOff(document.querySelector('#chBar .ch-box'), !on); setOff($('chSend'), !on); $('chInput').disabled = !on; }   // no Text key: the bar is just Attach, and a file sends as soon as it is picked
-    if (!p.tools.includes('align')) chSide = 'me';
-    q.replaceChildren(...CH_KEYS.filter(([k]) => k === 'emoji' || k === 'align').map(([k, n]) => { const b = document.createElement('button'); setOff(b, !p.tools.includes(k)); b.type = 'button'; b.dataset.q = k; b.title = b.ariaLabel = 'Write as the other person'; if (k === 'emoji') b.title = b.ariaLabel = 'Emoji'; b.innerHTML = chpIcon(k).replace(/width="24" height="24"/, 'width="20" height="20"').replace('1.25rem', '1.0625rem'); b.addEventListener('pointerdown', (e) => e.preventDefault()); return b; }));
-    q.hidden = !q.children.length; $('chEmoji').hidden = true; paintSide();
+    const oc = chOpen ? chOf(chOpen) : null, p = chpOf((oc && oc.preset) || settings.chatDefault);   // a chat keeps the preset it was made with
+    setOff($('chAttach'), !p.tools.includes('attach')); if (!p.tools.includes('attach') && chTool === 'attach') chToolSet('');
+    { const tx = p.tools.includes('text'), em = p.tools.includes('emoji'), at = p.tools.includes('attach');
+      chAllow.text = tx; chAllow.emoji = em;
+      setOff($('chIn'), !tx && !em); $('chInput').disabled = !tx && !em; $('chBox').toggleAttribute('data-notext', !tx && !em); setOff($('chBox'), !tx && !em && !at);
+      if ((!tx && chTool === 'text') || (!em && chTool === 'emoji')) chToolSet(''); else chInPaint(); chSendPaint(); }   // no Text and no Emoji: no field and no key, only Attach inside the box
+    setOff($('chAlign'), !p.tools.includes('align')); if (!p.tools.includes('align')) chAlignSet('me');   // no Attach key: no box either
   }
-  $('chQuick').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-q]'); if (!b) return;
-    if (b.dataset.q === 'emoji') { const pn = $('chEmoji'), on = pn.hidden; pn.style.height = Math.min(360, Math.max(200, kbH)) + 'px'; pn.hidden = !on; b.setAttribute('aria-pressed', String(on)); if (on) $('chInput').blur(); else $('chInput').focus({ preventScroll: true }); return; }   /* opening it puts the keyboard away; closing it (or tapping the box) brings the keyboard back */
-    chSide = chSide === 'me' ? 'them' : 'me'; paintSide(); $('chInput').focus({ preventScroll: true });
-  });
-  /* The emoji panel uses the phone's own emoji (nothing extra stored). A tap goes into the message at the cursor; the panel stays open for more. */
-  const EMOJIS = '😀😃😄😁😆😅😂🤣🙂😉😊😇🥰😍😘😋😜🤪😎🤩🥳😏😢😭😤😡🤔🙄😴🤗🤭😬😱🙏👍👎👏🙌💪👋🤝✌️👌❤️🧡💛💚💙💜🖤💔🔥✨🎉🎂🎁🌹☀️🌙⭐🌈☕🍕🍔🍎🚗✈️🏠📌📎✅❌⚠️💡📷🎵'.match(/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu);
-  $('chEmoji').replaceChildren(...EMOJIS.map((x) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.setAttribute('aria-label', x); b.addEventListener('pointerdown', (e) => e.preventDefault()); return b; }));
-  /* The panel takes the keyboard's own place and height: the tallest the window has been, minus its height while the box is being typed in. */
-  let fullH = innerHeight, kbH = 280;
-  addEventListener('resize', () => { if (document.activeElement === $('chInput')) { if (fullH - innerHeight > 120) kbH = fullH - innerHeight; } else fullH = Math.max(fullH, innerHeight); });
-  $('chEmoji').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return; const t = $('chInput'), a = t.selectionStart ?? t.value.length, z = t.selectionEnd ?? a;
-    t.setRangeText(b.textContent, a, z, 'end'); t.dispatchEvent(new Event('input'));
-  });
-  $('chInput').addEventListener('focus', () => { $('chEmoji').hidden = true; const k = $('chQuick').querySelector('[data-q="emoji"]'); if (k) k.setAttribute('aria-pressed', 'false'); });
+  ['chAvatar', 'chShare', 'chSaved'].forEach((id) => { const b = $(id); if (b) b.addEventListener('pointerdown', (e) => e.preventDefault()); });   // profile, share and save do not take the cursor away, so the keyboard or the emoji panel stays as it is
   function chpFoot() {
     const f = !$('chpForm').hidden, n = settings.chpresets.length;
     $('chpAdd').textContent = f ? 'Cancel' : 'Add preset'; $('chpAdd').hidden = !f && n >= 3;
     $('chpReset').textContent = f ? 'Save' : 'Reset'; $('chpReset').hidden = !f && !n;
-    $('chpReset').classList.toggle('solid', f); $('chpReset').disabled = f && (!(chpDraft.tools.includes('attach') || chpDraft.tools.includes('text')) || !$('chpName').value.trim());
+    $('chpReset').classList.toggle('solid', f); $('chpReset').disabled = f && (!(chpDraft.tools.includes('attach') || chpDraft.tools.includes('text') || chpDraft.tools.includes('emoji')) || !$('chpName').value.trim());
   }
   function buildCHPreset() {
     const row = (p) => `<button class="dk-row" type="button" role="radio" data-chk="${p.id}" aria-checked="${settings.chatDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(chpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
