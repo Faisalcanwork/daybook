@@ -1021,26 +1021,70 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #syncDet .syn-err { color: var(--coral); margin: 0; }
 @media (prefers-reduced-motion: reduce) { #syncDet .syn-go, #syncDet .syn-f { transition: none; } }
 #syWin { z-index: 60; }
-#syWin .syw-panel { width: min(22rem, 100%); gap: 6px; }
-#syWin .syw-dots { display: flex; gap: 6px; margin: 2px 0 4px; }
-#syWin .syw-dots i { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 12%, transparent); transition: background-color 0.2s; }
-#syWin .syw-dots i.on { background: var(--coral); }
-#syWin .syw-p { margin: 0; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
-#syWin .syw-s { display: none; }
-#syWin .syw-s.on { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 8px; }
-#syWin h3 { margin: 0; font-size: 1.125rem; }
-#syWin p { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); }
+#syWin .syw-panel { width: min(26rem, 100%); max-height: min(94vh, 42rem); padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 0; }
+#syWin .syw-top { display: flex; align-items: center; justify-content: space-between; min-height: 40px; margin: 0 -8px; }
+#syWin .syw-ib { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+#syWin .syw-ib:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+#syWin .syw-ib[hidden] { display: grid !important; visibility: hidden; }
+#syWin .syw-p { flex: 1; text-align: center; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+#syWin .syw-bar { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; margin-bottom: 8px; }
+#syWin .syw-bar i { display: block; height: 100%; width: 20%; border-radius: 2px; background: var(--coral); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+#syWin .syw-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 4px 2px 4px; display: grid; }
+#syWin .syw-s { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; visibility: hidden; }
+#syWin .syw-s.on { visibility: visible; }
+#syWin .syw-hero { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; color: var(--coral); background: color-mix(in srgb, var(--coral) 14%, transparent); margin-top: 8px; }
+#syWin .syw-hero.ok { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
+#syWin h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+#syWin .syw-s p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
 #syWin b { color: var(--ink); font-weight: 600; }
-#syWin .syw-note { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 7%, var(--panel)); font-size: 0.8125rem; }
-#syWin .syw-ul, #syWin .syw-ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
-#syWin .syw-ol { padding-left: 22px; }
-#syWin .syw-ol li::marker { color: var(--coral); font-weight: 700; }
-#syWin .syw-show { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--ink-2); }
-#syWin .syw-in { width: 100%; height: 44px; }
-#syWin .pill { width: 100%; min-height: 44px; justify-content: center; }
-#syWin .syw-nav { margin-top: 4px; }
-#syWin .syw-nav .pill { flex: 1; }
-#syWin .syw-err { color: var(--coral); margin: 0; }
+#syWin .syw-feat { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#syWin .syw-feat li { display: flex; gap: 14px; align-items: center; }
+#syWin .syw-feat li > span { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+#syWin .syw-feat b { display: block; font-size: 0.9375rem; }
+#syWin .syw-feat small { color: var(--ink-2); font-size: 0.8125rem; }
+#syWin .syw-field { position: relative; }
+#syWin .syw-in { width: 100%; height: 52px; padding: 0 48px 0 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); color: var(--ink); font: inherit; font-size: 1rem; outline: 0; transition: border-color 0.15s, box-shadow 0.15s; }
+#syWin .syw-in:focus { border-color: var(--coral); box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 22%, transparent); }
+#syWin .syw-eye { position: absolute; right: 4px; top: 6px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+#syWin .syw-meter { display: flex; gap: 6px; margin-top: -6px; }
+#syWin .syw-meter i { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); transition: background-color 0.2s; }
+#syWin .syw-meter[data-n="1"] i:nth-child(-n+1) { background: var(--coral); }
+#syWin .syw-meter[data-n="2"] i:nth-child(-n+2) { background: #E8A83A; }
+#syWin .syw-meter[data-n="3"] i { background: var(--green); }
+#syWin .syw-hint { margin-top: -8px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
+#syWin .syw-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+#syWin .syw-steps li::marker { color: var(--coral); font-weight: 700; }
+#syWin .syw-set { margin: 0; border-radius: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#syWin .syw-set > div { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+#syWin .syw-set > div + div { border-top: 1px solid var(--line); }
+#syWin .syw-set dt { color: var(--ink-2); font-size: 0.9375rem; }
+#syWin .syw-set dd { margin: 0; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); }
+#syWin .syw-s .syw-note { padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: 0.9375rem; }
+#syWin .syw-err { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.5; color: var(--coral); background: color-mix(in srgb, var(--coral) 12%, transparent); }
+#syWin .syw-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+#syWin .syw-btn { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--blue, #5B8CFF); color: #0B1020; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
+#syWin .syw-btn:active { transform: scale(0.98); }
+#syWin .syw-btn:disabled { opacity: 0.6; }
+#syWin .syw-s .syw-btn { background: color-mix(in srgb, var(--blue, #5B8CFF) 18%, transparent); color: var(--blue, #5B8CFF); }
+#syWin .syw-link { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.8125rem; text-decoration: underline; cursor: pointer; padding: 6px; }
+#syWin .syw-link[hidden] { display: block !important; visibility: hidden; }
+@media (max-height: 760px) {
+  #syWin .syw-panel { padding: 12px 18px 16px; }
+  #syWin .syw-s { gap: 10px; }
+  #syWin .syw-hero { width: 40px; height: 40px; border-radius: 13px; margin-top: 0; }
+  #syWin h3 { font-size: 1.3125rem; }
+  #syWin .syw-s p { font-size: 0.9375rem; line-height: 1.5; }
+  #syWin .syw-set > div { padding: 10px 14px; }
+  #syWin .syw-in, #syWin .syw-btn { height: 48px; min-height: 48px; }
+  #syWin .syw-foot { margin-top: 8px; }
+  #syWin .syw-top { min-height: 36px; }
+  #syWin .syw-bar { margin-bottom: 4px; }
+  #syWin .syw-body { padding: 0 2px; }
+  #syWin .syw-panel { padding: 8px 18px 14px; }
+}
+#syWin .syw-body { -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); padding-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { #syWin .syw-bar i, #syWin .syw-btn, #syWin .syw-in { transition: none; } }
+#syWin .syw-code { width: 100%; font: 0.6875rem ui-monospace, monospace; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px; }
 .card-body .gen-h { margin: 6px 0 0; padding: 0 0 5px; }
 .card-body .gen-h:first-child { margin-top: 0; }
 .card-desc { margin: 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
@@ -1405,16 +1449,29 @@ window.tabShell=function(c){
 
 <div class="dlg" id="syWin" hidden>
   <div class="dlg-panel syw-panel" role="dialog" aria-modal="true" aria-labelledby="sywT">
-    <div class="dlg-head"><h2 id="sywT">Sign up</h2><button class="icon-btn dlg-x" type="button" id="sywX" aria-label="Close" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button></div>
-    <div class="syw-dots" id="sywDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="syw-p" id="sywP">Step 1 of 5</p>
-    <section class="syw-s on"><h3>Your notes, your Drive</h3><p>Sync keeps your notes, days and settings the same on all your devices. They are saved in one file in <b>your own Google Drive</b>. No one else keeps a copy.</p><ul class="syw-ul"><li>You need a free Google account.</li><li>It takes about 5 minutes, one time only.</li><li>A computer is easier than a phone.</li></ul></section>
-    <section class="syw-s"><h3>Choose a password</h3><p>This password protects your sync. You type it on each device you add, so pick one you will remember.</p><input id="sywPw" class="aval syw-in" type="password" placeholder="At least 8 characters" aria-label="Password" autocomplete="new-password" spellcheck="false"><label class="syw-show"><input type="checkbox" id="sywShow"> Show password</label></section>
-    <section class="syw-s"><h3>Get the code</h3><p>The code is a tiny program that stores your file. Your password is already inside it.</p><button class="pill solid" type="button" id="sywCopy">Copy code and open Google</button><p class="syw-note">In Google: press <b>New project</b>, select everything in the editor and delete it, paste the code, then press the <b>save</b> icon.</p></section>
-    <section class="syw-s"><h3>Publish it</h3><p>Still in Google, set these in order:</p><ol class="syw-ol"><li>Press <b>Deploy</b>, then <b>New deployment</b>.</li><li>Press the gear and pick <b>Web app</b>.</li><li>Execute as <b>Me</b>.</li><li>Who has access: <b>Anyone</b>. Your password still protects it.</li><li>Press <b>Deploy</b>, then <b>Authorize access</b> and choose your account.</li></ol><p class="syw-note">If Google says it is not verified, press <b>Advanced</b>, then <b>Go to project</b>, then <b>Allow</b>. It is your own code.</p></section>
-    <section class="syw-s"><h3>Paste your link</h3><p>Google shows a <b>Web app URL</b>. Copy it and paste it here. It ends in <b>/exec</b>.</p><input id="sywUrl" class="aval syw-in" type="url" placeholder="Link" aria-label="Link" autocomplete="off" spellcheck="false"><p class="syw-note">On your other devices, open Sync, type this link and your password, and press Connect.</p></section>
-    <p class="card-desc syw-err" id="sywErr" hidden></p>
-    <div class="pills syw-nav"><button class="pill" type="button" id="sywBack" hidden>Back</button><button class="pill solid" type="button" id="sywNext">Start</button></div>
+    <div class="syw-top"><button class="syw-ib" type="button" id="sywBack" aria-label="Back" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="syw-p" id="sywP">1 of 5</span><button class="syw-link" type="button" id="sywReset" hidden>Start over</button><button class="syw-ib" type="button" id="sywX" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="syw-bar" aria-hidden="true"><i id="sywBarFill"></i></div>
+    <div class="syw-body">
+    <section class="syw-s on"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 4.7 4.7 0 0 1 17 18H7Z"/></svg></div><h3 id="sywT">Your notes, on every device</h3><p>Sign up once and your notes follow you everywhere. They are saved in your own Google Drive, so only you can see them.</p>
+      <ul class="syw-feat"><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Private</b><small>Stored in your Drive, not on our servers.</small></div></li><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><div><b>Free</b><small>All you need is a Google account.</small></div></li><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>About 5 minutes</b><small>You only do this one time.</small></div></li></ul></section>
+    <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg></div><h3>Create a password</h3><p>You will type this on each new device. Pick something you will remember, and keep it to yourself.</p>
+      <div class="syw-field"><input id="sywPw" class="syw-in" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password" spellcheck="false"><button class="syw-eye" type="button" id="sywShow" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="syw-meter" id="sywMeter" aria-hidden="true"><i></i><i></i><i></i></div><small class="syw-hint" id="sywHint">Use 8 or more characters.</small></section>
+    <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3>Copy your sync code</h3><p>This small piece of code is what saves your notes to Drive. Your password is already inside it.</p>
+      <button class="syw-btn" type="button" id="sywCopy">Copy code and open Google</button>
+      <textarea id="sywCode" class="syw-code" readonly rows="4" hidden aria-label="The code"></textarea>
+      <ol class="syw-steps"><li>In Google, click <b>New project</b>.</li><li>Delete everything in the box.</li><li>Paste your code.</li><li>Click the <b>save</b> icon.</li></ol></section>
+    <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="16" cy="12" r="3"/></svg></div><h3>Turn it on</h3><p>In Google click <b>Deploy</b>, <b>New deployment</b>, then <b>Web app</b>. Answer like this:</p>
+      <dl class="syw-set"><div><dt>Execute as</dt><dd>Me</dd></div><div><dt>Who has access</dt><dd>Anyone</dd></div></dl>
+      <p>Then click <b>Deploy</b> and <b>Authorize access</b>.</p>
+      <p class="syw-note">Google may say the app is not verified. That is normal, it is your own code. Click <b>Advanced</b>, <b>Go to project</b>, <b>Allow</b>.</p></section>
+    <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Paste your link</h3><p>Google now shows a <b>Web app URL</b>. Copy it and paste it here. It ends in /exec.</p>
+      <div class="syw-field"><input id="sywUrl" class="syw-in" type="url" placeholder="Link" aria-label="Link" autocomplete="off" spellcheck="false"></div>
+      <small class="syw-hint">Tip: open the link in your browser. If it says "Daybook sync is running", you did it right.</small></section>
+    <section class="syw-s"><div class="syw-hero ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You are all set</h3><p>Your notes now sync on their own. To add another device, open <b>Settings</b>, then <b>Sync</b>, type this link and your password, and tap <b>Connect</b>.</p></section>
+    </div>
+    <p class="syw-err" id="sywErr" hidden role="alert"></p>
+    <div class="syw-foot"><button class="syw-btn" type="button" id="sywNext">Get started</button></div>
   </div>
 </div>
 <div class="dlg" id="dlg" hidden>
@@ -5220,16 +5277,40 @@ ${Nn(this.code(t,r))}
     $('syncStatusVal').textContent = !on ? '' : sync.status === 'error' ? `Problem: ${sync.err}` : word;
     $('syncLastVal').textContent = !on ? '' : sync.cfg.last ? ago(sync.cfg.last) : 'Not yet';
   }
+  /* Find the web app link inside whatever was pasted, and say plainly what is wrong with it. */
+  const LINK_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/)?macros\/s\/[^/\s]+\/exec$/;
+  function cleanLink(v) {
+    const m = String(v || '').match(/https:\/\/script\.google\.com\/[^\s"'<>]+/); const u = m ? m[0].replace(/[).,;]+$/, '').split('?')[0].split('#')[0] : '';
+    if (!u) return { err: 'Paste the Web app link. It starts with https://script.google.com' };
+    if (/\/dev$/.test(u)) return { err: 'That is the test link (ends in /dev). In Google press Deploy, New deployment, and copy the Web app URL that ends in /exec.' };
+    if (/\/home\/|\/d\/[^/]+\/edit/.test(u)) return { err: 'That is the editor page. Press Deploy, New deployment, Web app, and copy the Web app URL.' };
+    if (!LINK_RE.test(u)) return { err: 'That link does not look right. It must end in /exec.' };
+    return { url: u };
+  }
+  /* One careful test call before anything is saved. */
+  async function probeSync(url, key) {
+    if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    let r;
+    try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key, op: 'get' }), signal: ctl.signal }); }
+    catch (e) { return e.name === 'AbortError' ? 'Google took too long to answer. Try again in a minute.' : 'Google would not let this app in. In Google set Who has access to Anyone, then press Deploy, Manage deployments, edit, New version.'; }
+    finally { clearTimeout(timer); }
+    if (r.status === 404) return 'Google cannot find that link. Copy the Web app URL again.';
+    let j; try { j = await r.json(); } catch { return 'That link is not your sync code. Check you pasted the Web app URL, and that the code is pasted in Google and saved.'; }
+    if (j && j.error === 'auth') return 'Wrong password. The code in Google has a different password. Copy the code again, replace it in Google, then Deploy, Manage deployments, edit, New version.';
+    if (!j || !j.ok || typeof j.rev !== 'number') return 'The code in Google answered with a problem' + (j && j.error ? ': ' + j.error : '') + '.';
+    return '';
+  }
   /* Log in: test the link and password. Returns '' when it works, otherwise the reason. */
-  async function connectSync(url, key) {
-    url = (url || '').trim(); key = (key || '').trim();
-    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return 'The link must start with https://script.google.com and end in /exec.';
-    if (!key) return 'Type your password.';
-    sync.cfg = { url, key, last: 0 }; saveSyncCfg();
+  async function connectSync(urlIn, keyIn) {
+    const c = cleanLink(urlIn); if (c.err) return c.err;
+    const key = String(keyIn || '').trim(); if (!key) return 'Type your password.';
+    const bad = await probeSync(c.url, key); if (bad) return bad;
+    sync.cfg = { url: c.url, key, last: 0 }; saveSyncCfg();
     sync.connecting = true;
     try { await runSync(); } finally { sync.connecting = false; }
     if (sync.status === 'error' || sync.status === 'offline') {
-      const msg = sync.status === 'offline' ? (navigator.onLine ? 'Cannot reach it. Is access set to Anyone?' : 'You are offline.') : (/key is wrong/.test(sync.err) ? 'Wrong password.' : 'Failed: ' + sync.err);
+      const msg = sync.status === 'offline' ? 'Connection lost. Try again.' : 'Failed: ' + sync.err;
       sync.cfg = null; saveSyncCfg(); setSync('idle'); return msg;
     }
     toast('Sync connected'); return '';
@@ -5237,11 +5318,13 @@ ${Nn(this.code(t,r))}
   function disconnectSync() { clearTimeout(sync.timer); sync.cfg = null; saveSyncCfg(); sync.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
   const SYNC_SCRIPT = `const KEY = 'CHANGE-ME';
 const FILE = 'daybook-sync.json';
+function doGet() { return out({ ok: true, app: 'Daybook sync is running' }); }
 function doPost(e) {
   let q; try { q = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad request' }); }
   if (q.key !== KEY) return out({ ok: false, error: 'auth' });
-  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(20000);
     const f = file(), cur = JSON.parse(f.getBlob().getDataAsString() || '{"rev":0,"data":null}');
     if (q.op === 'get') return out({ ok: true, rev: cur.rev, data: cur.data });
     if (q.op === 'put') {
@@ -5250,7 +5333,8 @@ function doPost(e) {
       return out({ ok: true, rev: n.rev });
     }
     return out({ ok: false, error: 'bad op' });
-  } finally { lock.releaseLock(); }
+  } catch (err) { return out({ ok: false, error: String(err) }); }
+  finally { try { lock.releaseLock(); } catch (x) {} }
 }
 function file() { const it = DriveApp.getFilesByName(FILE); return it.hasNext() ? it.next() : DriveApp.createFile(FILE, '{"rev":0,"data":null}'); }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -5261,36 +5345,57 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
     catch { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} x.remove(); return ok; }
   };
   const linkOk = (v) => /^https:\/\/script\.google\.com\/.+\/exec$/.test(v);
-  /* Sign up: five short steps. The password goes into the copied code, then the link finishes it. */
-  let swPw = '', swAt = 0;
+  /* Sign up: five steps and a finish screen. Every step is checked before moving on, and progress is kept so a closed window or reload loses nothing. */
+  let swPw = '', swAt = 0, swCopied = false;
+  const DRAFT = 'daybook:signup', SW_LAST = 5;
+  const swSave = () => { try { if (swAt < SW_LAST && (swPw || swAt)) localStorage.setItem(DRAFT, JSON.stringify({ step: swAt, pw: swPw })); else localStorage.removeItem(DRAFT); } catch (e) {} };
   const swErr = (id, t) => { $(id).textContent = t || ''; $(id).hidden = !t; };
+  const swScore = (p) => { let n = 0; if (p.length >= 8) n++; if (p.length >= 12 || (/[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p))) n++; if (p.length >= 12 && /[^A-Za-z0-9]/.test(p) || p.length >= 16) n++; return p.length < 8 ? 0 : Math.max(1, n); };
+  const swMeter = () => { const p = $('sywPw').value, n = swScore(p); $('sywMeter').dataset.n = n; $('sywHint').textContent = !p ? 'Use 8 or more characters.' : n === 0 ? 'Keep going, 8 or more characters.' : n === 1 ? 'OK. Longer is stronger.' : n === 2 ? 'Good password.' : 'Strong password.'; };
   const swShow = (n) => {
-    const st = document.querySelectorAll('.syw-s'); swAt = Math.max(0, Math.min(st.length - 1, n));
+    const st = document.querySelectorAll('.syw-s'); swAt = Math.max(0, Math.min(SW_LAST, n));
     st.forEach((x, i) => x.classList.toggle('on', i === swAt));
-    document.querySelectorAll('#sywDots i').forEach((d, i) => d.classList.toggle('on', i <= swAt));
-    $('sywP').textContent = `Step ${swAt + 1} of ${st.length}`; $('sywBack').hidden = swAt === 0; swErr('sywErr', '');
-    const last = swAt === st.length - 1; $('sywNext').textContent = swAt === 0 ? 'Start' : last ? 'Finish' : 'Next';
+    $('sywBarFill').style.width = Math.min(100, (swAt + 1) / 5 * 100) + '%';
+    $('sywP').textContent = swAt === SW_LAST ? 'Done' : `${swAt + 1} of 5`; $('sywBack').hidden = swAt === 0 || swAt === SW_LAST; $('sywReset').hidden = swAt === 0 || swAt === SW_LAST; swErr('sywErr', '');
+    $('sywNext').textContent = swAt === 0 ? 'Get started' : swAt === 4 ? 'Finish setup' : swAt === SW_LAST ? 'Done' : 'Continue'; swSave();
+    $('syWin').querySelector('.syw-body').scrollTop = 0;
   };
-  const swOpen = () => { swShow(0); $('syWin').hidden = false; };
-  const swClose = () => { $('syWin').hidden = true; $('sywPw').value = ''; $('sywUrl').value = ''; $('sywShow').checked = false; $('sywPw').type = 'password'; swPw = ''; };
+  const swOpen = () => {
+    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+    swPw = d && typeof d.pw === 'string' ? d.pw : ''; swCopied = false; $('sywPw').value = swPw; swMeter();
+    swShow(d && swPw && d.step >= 2 ? Math.min(d.step, 4) : 0); $('syWin').hidden = false;
+  };
+  const swClose = (keep = true) => { $('syWin').hidden = true; $('sywUrl').value = ''; $('sywPw').type = 'password'; $('sywCode').hidden = true; if (!keep) { swPw = ''; swAt = 0; $('sywPw').value = ''; try { localStorage.removeItem(DRAFT); } catch (e) {} } };
   $('syncSignup').addEventListener('click', swOpen);
-  $('sywX').addEventListener('click', swClose);
-  $('syWin').addEventListener('click', (e) => { if (e.target === $('syWin')) swClose(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('syWin').hidden) { e.stopPropagation(); swClose(); } }, true);
-  $('sywShow').addEventListener('change', () => { $('sywPw').type = $('sywShow').checked ? 'text' : 'password'; });
+  $('sywX').addEventListener('click', () => swClose(swAt !== SW_LAST));
+  $('syWin').addEventListener('click', (e) => { if (e.target === $('syWin')) swClose(swAt !== SW_LAST); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('syWin').hidden) { e.stopPropagation(); swClose(swAt !== SW_LAST); } }, true);
+  $('sywShow').addEventListener('click', () => { const t = $('sywPw').type === 'password'; $('sywPw').type = t ? 'text' : 'password'; $('sywShow').setAttribute('aria-label', t ? 'Hide password' : 'Show password'); });
+  $('sywPw').addEventListener('input', swMeter);
   $('sywBack').addEventListener('click', () => swShow(swAt - 1));
+  $('sywReset').addEventListener('click', () => { swClose(false); swOpen(); });
   $('sywCopy').addEventListener('click', async () => {
+    if (!swPw) return swErr('sywErr', 'Choose a password first. Tap Back.');
     const b = $('sywCopy'), code = SYNC_SCRIPT.replace("'CHANGE-ME'", () => "'" + swPw.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'");
-    const ok = await copyText(code);
+    const ok = await copyText(code); swCopied = ok;
+    $('sywCode').value = code; $('sywCode').hidden = ok; if (!ok) { $('sywCode').select(); swErr('sywErr', 'Copy did not work. Select the code below and copy it yourself.'); } else swErr('sywErr', '');
     b.textContent = ok ? 'Copied' : 'Copy failed'; if (ok) window.open('https://script.google.com/home/projects/create', '_blank', 'noopener');
     setTimeout(() => { b.textContent = 'Copy code and open Google'; }, 2500);
   });
+  $('sywUrl').addEventListener('input', () => { const v = $('sywUrl').value; if (!v.trim()) return swErr('sywErr', ''); const c = cleanLink(v); swErr('sywErr', c.err || ''); });
   $('sywNext').addEventListener('click', async () => {
-    if (swAt === 1) { const p = $('sywPw').value; if (p.length < 8) return swErr('sywErr', 'Use at least 8 characters.'); swPw = p; }
-    if (swAt < document.querySelectorAll('.syw-s').length - 1) return swShow(swAt + 1);
-    const b = $('sywNext'); b.disabled = true; b.textContent = 'Connecting…'; swErr('sywErr', '');
-    const err = await connectSync($('sywUrl').value, swPw); b.disabled = false; b.textContent = 'Finish';
-    if (err) swErr('sywErr', err); else swClose();
+    if (swAt === SW_LAST) return swClose(false);
+    if (swAt === 1) {
+      const p = $('sywPw').value;
+      if (p.length < 8) return swErr('sywErr', 'Use at least 8 characters.');
+      if (p !== p.trim()) return swErr('sywErr', 'No spaces at the start or end.');
+      if (p !== swPw) swCopied = false; swPw = p;
+    }
+    if (swAt === 2 && !swCopied) return swErr('sywErr', 'Tap Copy code and open Google first, and paste it in Google.');
+    if (swAt < 4) return swShow(swAt + 1);
+    const b = $('sywNext'); b.disabled = true; b.textContent = 'Checking…'; swErr('sywErr', '');
+    const err = await connectSync($('sywUrl').value, swPw); b.disabled = false; b.textContent = 'Finish setup';
+    if (err) swErr('sywErr', err); else { $('sywUrl').value = ''; swShow(SW_LAST); }
   });
   $('syncConnect').addEventListener('click', async () => {
     const b = $('syncConnect'), t = b.innerHTML; b.disabled = true; b.textContent = 'Connecting…'; swErr('syncErr', '');
