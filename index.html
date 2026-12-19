@@ -1494,8 +1494,8 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Your chat history<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><button class=\"pill\" type=\"button\" id=\"syncSignup\">New? Sign up<\/button><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
-    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Your chat history<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats and messages. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><button class=\"pill\" type=\"button\" id=\"syncSignup\">New? Sign up<\/button><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats and messages. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
     <script>settingsCard({"id": "generalCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z\"/><\/svg>", "title": "General", "stateId": "genState", "state": "", "body": ["<span class=\"sync-state\" id=\"tbState\" hidden><\/span>", "", {"seg": {"label": "Toolbar position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort files by", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet style", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number style", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}, "<span class=\"sync-state\" id=\"calState\" hidden><\/span>", {"seg": {"label": "Days: week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Days: week numbers", "id": "cnSwitch", "on": "false"}}, "<span class=\"sync-state\" id=\"tagState\" hidden><\/span>", "", {"seg": {"label": "Match tags", "id": "tmSeg", "aria": "How several picked tags match", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"and\">Every tag<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"or\">Any tag<\/button>"}}]})</script>
     <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"><\/div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset<\/button><\/div>"]})</script>
 
@@ -3800,10 +3800,11 @@ ${Nn(this.code(t,r))}
   /* ---------- Chat: messages to yourself. Several chats; each one holds text, files and pictures, newest at the bottom.
      Kept on this device only, in its own IndexedDB ('daybook-chat'): one store for the chats, one for the messages (so a long chat never rewrites itself). ---------- */
   const CDB = idbOpen('daybook-chat', (d) => { d.createObjectStore('c', { keyPath: 'id' }); d.createObjectStore('m', { keyPath: 'id' }).createIndex('chat', 'chat'); });
+  let chNudge = () => {};   // set by sync: a change to the chats asks for a sync
   const cTx = (stores, mode, fn) => CDB().then((db) => new Promise((ok, no) => {
     const t = db.transaction(stores, mode); let r;
     try { r = fn(...[].concat(stores).map((n) => t.objectStore(n))); } catch (e) { no(e); return; }
-    t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+    t.oncomplete = () => { ok(r && r.result); if (mode === 'readwrite') chNudge(); }; t.onerror = t.onabort = () => no(t.error);
   }));
   let chats = [], chq = '', chOpen = null, chMsgs = [], chShown = 100, chUrls = [], chTitleTimer = 0, chFolder = ALL, chRenaming = null, chColor = '', chTag = '', chColOpen = false, HF = null;
   const CHF_KEY = 'daybook-chat-folders';
@@ -3811,7 +3812,7 @@ ${Nn(this.code(t,r))}
   const chfsSave = () => { try { localStorage.setItem(CHF_KEY, JSON.stringify(chfs)); } catch (e) {} };
   const chfLabel = (id) => (id === ALL ? chfs.all : chfs.folders.find((x) => x.id === id)?.name);
   const chCol = (c) => c.color || DEFAULT_COLOR;
-  const chSave = (c) => cTx('c', 'readwrite', (s) => s.put(c)).catch(() => toast("Couldn't save that"));
+  const chSave = (c) => (c.meta = Date.now(), cTx('c', 'readwrite', (s) => s.put(c))).catch(() => toast("Couldn't save that"));
   function deleteChFolder(id) {
     chats.forEach((c) => { if (c.folders && c.folders.includes(id)) { c.folders = c.folders.filter((x) => x !== id); if (!c.folders.length) delete c.folders; chSave(c); } });
     chfs.folders = chfs.folders.filter((x) => x.id !== id); chfsSave(); if (chFolder === id) chFolder = ALL; renderChats(); toast('Folder deleted');
@@ -3861,12 +3862,12 @@ ${Nn(this.code(t,r))}
   /* The one attachment row, in Chat and on a Files page: a badge, the name and size on one line, and a download button.
      opts: open (attributes of the part you tap to open), dl (attributes of the download button), name (replaces the name, for rename), pin. */
   const attItem = (f, o = {}) => {
-    const dl = `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
+    const dl = f.ph ? '' : `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
     if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div>${o.after || ''}</div>`;   // a photo is shown as a picture
-    return `<div class="att${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
+    return `<div class="att${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${f.ph ? fsize(f.size) + ' · open it on the device that sent it' : fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
   };
   // One tap rule for an attachment, used by Chat and Files: its button downloads, the picture or the name opens it. Returns true when it was an attachment.
-  const attAct = (e, f) => { const dl = e.target.closest('.att-dl'), op = e.target.closest('.att-img, .att-open'); if (!dl && !op) return false; if (dl) saveBlob(f); else openAttachment(f); return true; };
+  const attAct = (e, f) => { const dl = e.target.closest('.att-dl'), op = e.target.closest('.att-img, .att-open'); if (!dl && !op) return false; if (f.ph) { toast('Open this on the device that sent it'); return true; } if (dl) saveBlob(f); else openAttachment(f); return true; };
   const attUrl = (f, keep) => { if (!(f.type || '').startsWith('image/') || !f.blob) return ''; const u = URL.createObjectURL(f.blob); keep.push(u); return u; };
   function bubble(m, first, last) {
     let body = '';
@@ -4166,9 +4167,10 @@ ${Nn(this.code(t,r))}
       if (chOpen === gone[0].chat) { chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t); if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); } paintMsgs(false); }
       renderChats(); toast("Couldn't delete that"); return;
     }
+    gone.forEach((m) => { state.gone[m.id] = Date.now(); }); store.saveSoon();
     paintMsgs(false); renderChats();
     toast(gone.length === 1 ? 'Message deleted' : `${gone.length} messages deleted`, { label: 'Undo', run: async () => {
-      if (chOpen !== gone[0].chat) return; chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t);
+      if (chOpen !== gone[0].chat) return; gone.forEach((m) => { delete state.gone[m.id]; m.u = Date.now(); }); store.saveSoon(); chMsgs.push(...gone); chMsgs.sort((a, b) => a.t - b.t);
       if (c) { c.last = chPreview(chMsgs[chMsgs.length - 1]); c.idx = chIndex(); }
       try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { gone.forEach((m) => ms.put(m)); if (c) cs.put(c); }); } catch (e) {}
       paintMsgs(false); renderChats(); } });
@@ -4201,6 +4203,7 @@ ${Nn(this.code(t,r))}
   async function chDeleteById(id) {
     const c = chOf(id); if (!c) return; chats = chats.filter((x) => x !== c);
     try { await cTx(['c', 'm'], 'readwrite', (cs, ms) => { cs.delete(id); const r = ms.index('chat').openKeyCursor(IDBKeyRange.only(id)); r.onsuccess = () => { const cur = r.result; if (cur) { ms.delete(cur.primaryKey); cur.continue(); } }; return r; }); } catch (e) { toast("Couldn't delete that chat"); }
+    state.gone[id] = Date.now(); store.saveSoon();
     renderChats(); toast('Chat deleted');
   }
   function chDeleteChat() {
@@ -4219,7 +4222,7 @@ ${Nn(this.code(t,r))}
   bindEmpty($('chlist'), { new: () => newChat(), query: () => { chq = ''; $('hSearch').value = ''; }, filters: () => { chColor = ''; chTag = ''; }, redraw: () => renderChats() });
   bindWords('hwords', 'hword', () => chTag, (v) => { chTag = v; }, () => renderChats());
   $('chBack').addEventListener('click', () => closeScreen('ch'));
-  $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); if (c.title.trim()) chKeep(c); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
+  $('chTitle').addEventListener('input', () => { const c = chOf(chOpen); if (!c) return; c.title = $('chTitle').value.slice(0, 80); c.meta = Date.now(); if (c.title.trim()) chKeep(c); paintChatHead(); clearTimeout(chTitleTimer); chTitleTimer = setTimeout(() => { cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); renderChats(); }, 400); });
   $('chAvatar').addEventListener('click', (e) => { if (chOpen) openProfile('chat', chOpen, e.currentTarget); });
   $('chMsgs').addEventListener('scroll', chJumpPaint, { passive: true });
   /* The phone keyboard now shrinks the page itself (see the viewport tag), so the message box and the send button ride on top of it with no tricks.
@@ -5139,8 +5142,8 @@ ${Nn(this.code(t,r))}
   /* ================= Cloud sync ================= */
   const saveSyncCfg = (S) => { try { if (S.cfg) localStorage.setItem(S.key, JSON.stringify(S.cfg)); else localStorage.removeItem(S.key); } catch { /* ignore */ } };
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  /* Settings that follow you. Things tied to one phone (toolbar place, bottom bar order, buzz, sound) stay local. */
-  const SET_KEYS = ['tagMode', 'chpresets', 'chatDefault', 'defaultKind', 'customs', 'fileSort', 'calStart', 'calWknd', 'calWeeks', 'calYear', 'calSlide', 'dpresets', 'dayDefault', 'fpresets', 'fileDefault', 'bullet', 'number', 'shortcuts'];
+  /* Settings that follow you: all of them except Buzz and the toolbar place, which belong to one phone. */
+  const SET_KEYS = ['tagMode', 'chpresets', 'chatDefault', 'defaultKind', 'customs', 'fileSort', 'calStart', 'calWknd', 'calWeeks', 'calYear', 'calSlide', 'dpresets', 'dayDefault', 'fpresets', 'fileDefault', 'bullet', 'number', 'shortcuts', 'shortcutsPaused', 'sound', 'typewriter', 'dockOrder'];
   const setSubset = (o) => { const r = {}; for (const k of SET_KEYS) if (o[k] !== undefined) r[k] = o[k]; return r; };
   let setSigs = {}; for (const k of SET_KEYS) setSigs[k] = JSON.stringify(settings[k]);
   /* Stamp the time when a synced setting changed, so the newest change wins. */
@@ -5149,7 +5152,38 @@ ${Nn(this.code(t,r))}
     for (const k of SET_KEYS) { const g = JSON.stringify(settings[k]); if (g !== setSigs[k]) { setSigs[k] = g; settings.syncAts[k] = now; changed = true; } }
     if (changed) { settings.syncAt = now; store.save(true); }
   };
-  const localData = () => ({ notes: state.notes, folders: state.folders, gone: state.gone, days: state.days, dayFolders: cfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), settings: { at: settings.syncAt || 0, ats: { ...settings.syncAts }, v: setSubset(settings) } });
+  const localData = (ch = { chats: [], msgs: [] }) => ({ chats: ch.chats, msgs: ch.msgs, notes: state.notes, folders: state.folders, gone: state.gone, days: state.days, dayFolders: cfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), settings: { at: settings.syncAt || 0, ats: { ...settings.syncAts }, v: setSubset(settings) } });
+  /* Chats travel in the same file. A file or photo sent in a chat does not: only its name, type and size, so other devices show a placeholder. */
+  const chWire = (c) => { const w = { id: c.id, title: c.title || '', created: c.created || 0, updated: c.updated || 0 }; if (c.color) w.color = c.color; if (c.pinned) w.pinned = true; if (c.folders && c.folders.length) w.folders = c.folders; if (c.preset) w.preset = c.preset; if (c.meta) w.meta = c.meta; return w; };
+  const msgWire = (m) => { const w = { id: m.id, chat: m.chat, t: m.t }; if (m.u) w.u = m.u; if (m.side === 'them') w.side = 'them'; if (m.text) w.text = m.text; if (m.file) w.file = { name: m.file.name, type: m.file.type || '', size: m.file.size || 0 }; return w; };
+  const chatWire = () => Promise.all([cTx('c', 'readonly', (s) => s.getAll()), cTx('m', 'readonly', (s) => s.getAll())]).then(([c, m]) => ({ chats: (c || []).map(chWire), msgs: (m || []).map(msgWire) })).catch(() => ({ chats: [], msgs: [] }));
+  const chatSig = (d) => JSON.stringify([
+    [...(d.chats || [])].sort(byId).map((c) => [c.id, c.title, c.color, c.pinned, c.folders || [], c.preset, c.created, c.updated, c.meta || 0]),
+    [...(d.msgs || [])].sort(byId).map((x) => [x.id, x.chat, x.t, x.u || 0, x.side, x.text, x.file && [x.file.name, x.file.type, x.file.size]])
+  ]);
+  const num0 = (v) => (isNum(v) ? v : 0), slug = (v) => (/^[a-z0-9-]{1,20}$/.test(str(v)) ? v : '');
+  const cleanChat = (c) => (isObj(c) && safeId(c.id) ? chWire({ id: c.id, title: str(c.title).slice(0, 80), created: num0(c.created), updated: num0(c.updated), color: slug(c.color), pinned: c.pinned === true, folders: Array.isArray(c.folders) ? c.folders.filter(safeId).slice(0, 50) : [], preset: slug(c.preset), meta: num0(c.meta) }) : null);
+  const cleanMsg = (m) => {
+    if (!isObj(m) || !safeId(m.id) || !safeId(m.chat) || !isNum(m.t)) return null;
+    const f = isObj(m.file) && str(m.file.name) ? { name: str(m.file.name).slice(0, 200), type: str(m.file.type).slice(0, 100), size: num0(m.file.size) } : null, text = str(m.text).slice(0, 50000);
+    return text || f ? msgWire({ id: m.id, chat: m.chat, t: m.t, u: num0(m.u), side: m.side, text, file: f }) : null;
+  };
+  /* Write what the merge decided into the chat database, then redraw. Messages already here are left alone, so a real file is never replaced by its placeholder. */
+  async function applyChats(m, b) {
+    const have = new Set(b.msgs.map((x) => x.id)), keep = new Set(m.msgs.map((x) => x.id)), ids = new Set(m.chats.map((c) => c.id));
+    const add = m.msgs.filter((x) => !have.has(x.id)).map((x) => (x.file ? { ...x, file: { ...x.file, ph: 1 } } : { ...x }));
+    const del = b.msgs.filter((x) => !keep.has(x.id)).map((x) => x.id), dead = b.chats.filter((c) => !ids.has(c.id)).map((c) => c.id);
+    const by = new Map(); for (const x of m.msgs) { if (!by.has(x.chat)) by.set(x.chat, []); by.get(x.chat).push(x); }
+    const recs = m.chats.map((c) => {
+      const l = (by.get(c.id) || []).sort((p, q) => p.t - q.t), z = l[l.length - 1];
+      return { ...chats.find((x) => x.id === c.id), ...c, last: chPreview(z), idx: l.map((x) => x.text || x.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000), updated: Math.max(c.updated, z ? z.t : 0) };
+    });
+    await cTx(['c', 'm'], 'readwrite', (cs, ms) => { recs.forEach((x) => cs.put(x)); dead.forEach((id) => cs.delete(id)); add.forEach((x) => ms.put(x)); del.forEach((id) => ms.delete(id)); });
+    chats = (await cTx('c', 'readonly', (s) => s.getAll())) || [];
+    if (chOpen && !chats.some((x) => x.id === chOpen) && !(chDraft && chDraft.id === chOpen)) { chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; $('chatPage').classList.remove('show'); dropLayer('ch'); }
+    else if (chOpen && chOf(chOpen)) { const id = chOpen, got = await cTx('m', 'readonly', (s) => s.index('chat').getAll(IDBKeyRange.only(id))).catch(() => null); if (got && chOpen === id) { chMsgs = got.sort((p, q) => p.t - q.t); paintMsgs(false); paintChatHead(); } }
+    renderChats();
+  }
   /* A comparable form that ignores key order, so equal data always matches. */
   const sig = (d) => JSON.stringify([
     [...d.notes].sort(byId).map((n) => [n.id, n.title, n.content, n.color, n.pinned, n.created, n.updated, n.meta, n.folders || [], n.kind || 'notes']),
@@ -5157,12 +5191,15 @@ ${Nn(this.code(t,r))}
     Object.entries(d.gone).sort(),
     Object.entries(d.days || {}).sort().map(([k, v]) => [k, v.updated, JSON.stringify(v.widgets), v.folders || []]),
     [...(d.dayFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0]),
+    chatSig(d),
     [d.settings ? d.settings.at : 0, d.settings ? JSON.stringify(d.settings.v) : '', d.settings ? JSON.stringify(Object.entries(d.settings.ats || {}).sort()) : '']
   ]);
   function cleanRemote(d) {
-    const out = { notes: [], folders: [], gone: {}, days: {}, dayFolders: [], settings: null };
+    const out = { notes: [], folders: [], gone: {}, days: {}, dayFolders: [], chats: [], msgs: [], settings: null };
     if (!isObj(d)) return out;
     out.days = cleanDays(d.days);
+    if (Array.isArray(d.chats)) out.chats = d.chats.map(cleanChat).filter(Boolean);
+    if (Array.isArray(d.msgs)) out.msgs = d.msgs.map(cleanMsg).filter(Boolean);
     if (Array.isArray(d.dayFolders)) out.dayFolders = d.dayFolders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: str(f.name).slice(0, 80), updated: isNum(f.updated) ? f.updated : 0 }));
     if (isObj(d.settings) && isNum(d.settings.at) && isObj(d.settings.v)) out.settings = { at: d.settings.at, ats: cleanAts(d.settings.ats), v: setSubset(parseSettings(d.settings.v)) };
     if (Array.isArray(d.folders)) out.folders = d.folders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: f.name, updated: isNum(f.updated) ? f.updated : 0 }));
@@ -5187,7 +5224,7 @@ ${Nn(this.code(t,r))}
       }
       return text;
     };
-    const keep = (m) => { for (const [id, x] of [...m]) { if (gone[id] !== undefined && gone[id] >= Math.max(x.updated || 0, x.meta || 0)) m.delete(id); else delete gone[id]; } return [...m.values()]; };
+    const keep = (m, ts = (x) => Math.max(x.updated || 0, x.meta || 0)) => { for (const [id, x] of [...m]) { if (gone[id] !== undefined && gone[id] >= ts(x)) m.delete(id); else delete gone[id]; } return [...m.values()]; };
     const folders = keep(pick([...a.folders, ...b.folders]));
     const dayFolders = keep(pick([...(a.dayFolders || []), ...(b.dayFolders || [])]));   // the Days folders: newest edit wins, a deletion wins unless the folder was edited after it
     const ids = new Set(folders.map((f) => f.id));
@@ -5197,6 +5234,11 @@ ${Nn(this.code(t,r))}
       if (!c.folders.length) delete c.folders;
       return c;
     }).sort((x, y) => y.created - x.created);
+    /* Chats: the copy whose title, colour, pin or folders changed last wins. Messages are never edited, so they are the union, minus the deleted ones; a message of a deleted chat goes with it. */
+    const cm = new Map(); for (const c of [...(a.chats || []), ...(b.chats || [])]) { const o = cm.get(c.id); if (!o) cm.set(c.id, c); else cm.set(c.id, { ...((c.meta || 0) > (o.meta || 0) ? c : o), updated: Math.max(c.updated, o.updated) }); }
+    const chats = keep(cm, (x) => Math.max(x.updated, x.meta || 0)), cids = new Set(chats.map((c) => c.id));
+    const mm = new Map(); for (const x of [...(a.msgs || []), ...(b.msgs || [])]) { const o = mm.get(x.id); if (!o || (x.u || 0) > (o.u || 0)) mm.set(x.id, x); }
+    const msgs = keep(mm, (x) => Math.max(x.t, x.u || 0)).filter((x) => cids.has(x.chat));
     const cutoff = Date.now() - 90 * 864e5;
     for (const [k, v] of Object.entries(gone)) if (v < cutoff) delete gone[k];
     const days = { ...(a.days || {}) };
@@ -5207,12 +5249,12 @@ ${Nn(this.code(t,r))}
     if (a.settings && b.settings) {
       const v = {}, ats = {};
       for (const k of SET_KEYS) {
-        const ta = a.settings.ats?.[k] ?? a.settings.at, tb = b.settings.ats?.[k] ?? b.settings.at, src = tb > ta ? b.settings : a.settings;
+        const when = (x) => (x.ats && Object.keys(x.ats).length ? x.ats[k] || 0 : x.at), ta = when(a.settings), tb = when(b.settings), src = tb > ta ? b.settings : a.settings;
         if (src.v[k] !== undefined) v[k] = src.v[k]; ats[k] = Math.max(ta, tb);
       }
       st = { at: Math.max(a.settings.at, b.settings.at), ats, v };
     }
-    return { notes, folders, gone, days, dayFolders, settings: st };
+    return { notes, folders, gone, days, dayFolders, chats, msgs, settings: st };
   }
   const noteFace = (n) => n && JSON.stringify([n.title, n.content]);
   function applyMerged(m) {
@@ -5232,8 +5274,15 @@ ${Nn(this.code(t,r))}
     const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
     sc.onload = () => res(); sc.onerror = () => { gsiP = null; rej(new TypeError('offline')); }; document.head.appendChild(sc);
   })));
+  const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/, '');
   async function gAuth() {
     if (!GOOGLE_CLIENT_ID) throw authErr('Google sign-in is not set up in this copy of the app yet');
+    if (chCoarse()) {   // on a phone Google's pop-up window can get stuck, so go to Google in this same window and come back. Only ever after a tap.
+      if (!syncG.tap) throw authErr('Tap Sync now to sign in again');
+      const st = uid(); try { localStorage.setItem('daybook:gstate', st); } catch { /* ignore */ }
+      location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, include_granted_scopes: 'true' });
+      return new Promise(() => {});
+    }
     await loadGsi();
     return new Promise((res, rej) => {
       const c = google.accounts.oauth2.initTokenClient({
@@ -5303,7 +5352,7 @@ ${Nn(this.code(t,r))}
         touchSettings();
         /* A kind that is switched off is left as it is on both sides. */
         const gate = (d) => { if (!kinds.days) { d.days = remote.days; d.dayFolders = remote.dayFolders; } if (!kinds.settings) d.settings = remote.settings; return d; };
-        const before = gate(localData());
+        const before = gate(localData(await chatWire()));
         const merged = gate(mergeData(before, remote));
         const open = activeNote();
         const incoming = open && merged.notes.find((n) => n.id === open.id);
@@ -5314,11 +5363,12 @@ ${Nn(this.code(t,r))}
         if (newSet && (document.activeElement === el.title || quill.hasFocus())) { retry = 4000; break; }
         if (sig(merged) !== sig(before)) {
           applyMerged(merged);
+          if (chatSig(merged) !== chatSig(before)) await applyChats(merged, before);
           if (wasOpen && !findNote(wasOpen)) { ui.activeId = null; renderEditor(); renderList(); setView('list'); }
           else if (openChanges) renderEditor();
         }
         if (sig(merged) === sig(remote)) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
-        const p = await callSync(S, { op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, settings: merged.settings } });
+        const p = await callSync(S, { op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, chats: merged.chats, msgs: merged.msgs, settings: merged.settings } });
         if (p.ok) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
         if (p.error !== 'conflict') throw new Error(p.error || 'sync refused');
       }
@@ -5334,6 +5384,7 @@ ${Nn(this.code(t,r))}
   }
   function scheduleSync(S, ms = 2500) { if (!S.cfg) return; clearTimeout(S.timer); S.timer = setTimeout(() => runSync(S), ms); }
   store.after = () => { touchSettings(); SY.forEach((x) => scheduleSync(x)); };
+  chNudge = () => SY.forEach((x) => scheduleSync(x));
 
   /* Sync section of the settings dialog */
   const SYNC_TEXT = { syncing: 'Syncing…', synced: 'Synced', offline: 'Offline', idle: 'Connected', error: 'Problem' };
@@ -5483,12 +5534,12 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
   /* Sign in. Google only opens its sign-in window from a tap, so after a quiet failure the next tap anywhere signs in again. */
   let armed = false;
   function armSignIn() {
-    if (armed || !syncG.cfg) return; armed = true;
+    if (armed || !syncG.cfg || chCoarse()) return; armed = true;
     document.addEventListener('pointerdown', async () => { armed = false; if (!syncG.cfg) return; try { await gAuth(); await runSync(syncG); } catch { /* shown by the next sync */ } }, { once: true, capture: true });
   }
   async function connectGoogle() {
     if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
-    try { await gAuth(); } catch (e) { return e instanceof TypeError ? 'Could not reach Google. Check your connection and try again.' : e.message; }
+    try { await gToken(); } catch (e) { return e instanceof TypeError ? 'Could not reach Google. Check your connection and try again.' : e.message; }
     syncG.cfg = { google: true, last: 0 }; saveSyncCfg(syncG);
     syncG.connecting = true;
     try { await runSync(syncG); } finally { syncG.connecting = false; }
@@ -5501,14 +5552,14 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
   const showErr = (id, t) => { $(id).textContent = t || ''; $(id).hidden = !t; };
   $('gsyncGoogle').addEventListener('click', async () => {
     const b = $('gsyncGoogle'), t = b.innerHTML; b.disabled = true; showErr('gsyncErr', '');
-    const err = await connectGoogle(); b.disabled = false; b.innerHTML = t;
+    syncG.tap = true; const err = await connectGoogle(); syncG.tap = false; b.disabled = false; b.innerHTML = t;
     if (err) showErr('gsyncErr', err);
   });
   SY.forEach((S) => {
-    $(S.p + 'Now').addEventListener('click', async () => { await runSync(S); if (S.status === 'synced') toast('Synced'); else if (S.status === 'offline') toast('You are offline'); });
+    $(S.p + 'Now').addEventListener('click', async () => { S.tap = true; await runSync(S); S.tap = false; if (S.status === 'synced') toast('Synced'); else if (S.status === 'offline') toast('You are offline'); });
     $(S.p + 'Off').addEventListener('click', () => disconnectSync(S));
   });
-  $('saved').addEventListener('click', () => SY.forEach((S) => { if (S.cfg) runSync(S); }));
+  $('saved').addEventListener('click', () => SY.forEach(async (S) => { if (S.cfg) { S.tap = true; await runSync(S); S.tap = false; } }));
   /* PDF with real text, so it can be searched and selected. It uses the PDF standard fonts, which only hold Latin letters; anything else becomes "?" and the user is told. Page colours are the app's own. */
   const HW = [`278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 761 556 761 222 556 333 1000 556 556 333 1000 667 333 1000 761 611 761 761 222 222 333 333 350 556 1000 333 1000 500 333 944 761 500 667 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500`, `278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 761 556 761 278 556 500 1000 556 556 333 1000 667 333 1000 761 611 761 761 278 278 500 500 350 556 1000 333 1000 556 333 944 761 500 667 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556`].map((s) => s.split(' ').map(Number));
   const WIN = { '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '…': 133, '€': 128, '™': 153 };
@@ -5674,6 +5725,18 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
   if (motionOK()) [...el.list.children].slice(0, 12).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.move, delay: i * 40, easing: MOTION.ease, fill: 'backwards' }));
   renderEditor();
   renderSync();
+  /* Back from Google's sign-in page on a phone: the ticket is in the address. Take it, clean the address, and connect. */
+  { const h = new URLSearchParams(location.hash.slice(1));
+    if (h.has('access_token') || h.has('error')) {
+      let st = ''; try { st = localStorage.getItem('daybook:gstate'); localStorage.removeItem('daybook:gstate'); } catch { /* ignore */ }
+      history.replaceState(null, '', location.pathname + location.search);
+      if (st && h.get('state') === st) {
+        if (h.get('access_token')) {
+          gTok.tok = h.get('access_token'); gTok.exp = Date.now() + (Number(h.get('expires_in')) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ }
+          if (!syncG.cfg) connectGoogle().then((err) => { if (err) toast(err); });
+        } else toast('Sign-in was cancelled');
+      }
+    } }
   setTimeout(() => SY.forEach(runSync), 400);
 
   /* Two windows of Daybook (a tab and the installed app, or two tabs) share one saved copy. When the other one saves, its notes are merged into
