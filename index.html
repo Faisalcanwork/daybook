@@ -510,6 +510,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* Every panel of the tailor box has the same height, and so does the phone's keyboard: the height is the keyboard's own, measured the first time it opens and remembered (--ch-h). Until then, a guess. */
 .ch-tailor { order: 6; flex: none; box-sizing: border-box; display: flex; flex-direction: column; height: 0; overflow: hidden; padding: 0 12px; border-top: 1px solid transparent; background: var(--bg); contain: layout paint; }   /* its own changes do not make the browser re-measure the rest of the page */
 .ch-tailor.open { height: min(var(--ch-p, 300px), 55%); border-top-color: var(--line); }   /* never animated: its height is set from the keyboard's (see chPanelSync) */
+@media (min-width: 900px) and (pointer: fine) { .ch-tailor.open { height: min(var(--ch-p, 300px), 55%, 210px); } }   /* a wide desktop does not need a phone keyboard's height */
 .ch-tailor.open > .ch-tin { margin-block: 10px 12px; }   /* the space round the pane is margin, so a short box never pushes itself taller */
 .ch-tailor[hidden] { display: none; }
 .ch-tin { box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
