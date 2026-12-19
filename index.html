@@ -437,16 +437,26 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .att-open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .att-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
 .att-s { color: var(--ink-2); font-size: 0.75rem; white-space: nowrap; }
+.att-ph { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); color: var(--ink-2); font-size: 0.6875rem; white-space: nowrap; }
+.att-ph svg { width: 15px; height: 15px; }
 .att-dl { flex: none; width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--ink-2); }   /* a plain icon, like the overflow button of a Play Music row */
 .att-pic { position: relative; flex-direction: column; align-items: stretch; gap: 0; min-height: 44px; }
 .att-cap { align-self: stretch; width: 0; min-width: 100%; display: flex; align-items: center; gap: 4px; }   /* width 0 + min-width 100%: the name never makes the message wider than its photo; it is cut with an ellipsis instead */
 .att-pic .att-open { padding: 4px 0; }
-.ch-msg .att-n { max-width: min(16rem, 46vw); }   /* a long file name with no photo is cut short with an ellipsis too */
+.ch-msg .att-n { max-width: min(16rem, 46vw); }
+/* A file in a chat is a compact row, the same for a real file and one that is on another device. */
+.ch-bub .att:not(.att-pic) .att-open { gap: 8px; padding: 0; }
+.ch-bub .att:not(.att-pic) .fi { width: 32px; height: 32px; border-radius: 7px; font-size: 0.5625rem; }
+.ch-bub .att:not(.att-pic) .att-n { font-size: 0.875rem; }
+.ch-bub .att:not(.att-pic) .att-s { font-size: 0.6875rem; }
+.ch-bub .att:not(.att-pic) .att-dl { width: 30px; height: 30px; }
+.ch-time .att-ph { padding: 0; margin: 0 4px 0 0; gap: 3px; background: none; color: inherit; font-size: inherit; }
+.ch-time .att-ph svg { width: 14px; height: 14px; color: inherit; opacity: 0.9; }   /* a long file name with no photo is cut short with an ellipsis too */
 .att-img { display: block; max-width: 100%; max-height: min(20rem, 60vh); margin: 2px 0; border-radius: 4px; width: auto; height: auto; object-fit: contain; cursor: pointer; }
 .ch-bub, .att-box { position: relative; padding: 5px 10px 5px 12px; border: 1px solid color-mix(in srgb, var(--nc) 34%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--nc) 20%, var(--panel)); color: var(--ink); font-size: 0.9rem; line-height: 1.38; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; box-shadow: none; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; border-color: color-mix(in srgb, var(--nc) 30%, var(--line)); }
 .ch-msg.g-last .ch-bub { border-bottom-right-radius: 2px; }
 .ch-msg.them { align-self: flex-start; align-items: flex-start; }   /* the other person speaks from the left */
-.ch-msg.them .ch-bub { border-color: var(--line); background: var(--panel); }
+.ch-msg.them .ch-bub { border-color: color-mix(in srgb, var(--nc) 20%, var(--line)); background: color-mix(in srgb, var(--nc) 8%, var(--panel)); }   /* the same colour as your side, in a lighter tint */
 .ch-msg.them.g-last .ch-bub { border-bottom-right-radius: 8px; border-bottom-left-radius: 2px; }
 .ch-msg.sel .ch-bub { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 28%, var(--panel)); }
 .ch-bub .lnk { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
@@ -454,6 +464,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-time svg { width: 14px; height: 14px; color: var(--green); opacity: 0.85; }
 .ch-msg.g-last .ch-time { display: inline-flex; }
 .ch-msg.sel .ch-time { display: inline-flex; }
+.ch-msg:has(.att-gone) .ch-time { display: inline-flex; }   /* a file on another device always says so, next to the time */
 .ch-bub::after { content: ''; display: block; clear: both; }
 .ch-selbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 5px 10px; border-bottom: 2px solid var(--nc, var(--blue)); background: var(--panel); }
 .ch-selbar[hidden] { display: none; }
@@ -1233,7 +1244,7 @@ label.arow { cursor: text; }
 .gate-foot b { color: var(--ink); font-weight: 700; }
 .gate.out { opacity: 0; transition: opacity var(--m-exit) var(--ease); }
 @media (prefers-reduced-motion: reduce) { .gate.out { transition: none; } }
-.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 60; width: max-content; max-width: min(92vw, 26rem); padding: 9px 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: none; color: var(--ink); font-size: 0.8438rem; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
 .toast.show { opacity: 1; visibility: visible; }
 .toast.act { pointer-events: auto; }
 .toast-act { margin-left: 14px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
@@ -3861,10 +3872,11 @@ ${Nn(this.code(t,r))}
   const DL_SVG = '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>';
   /* The one attachment row, in Chat and on a Files page: a badge, the name and size on one line, and a download button.
      opts: open (attributes of the part you tap to open), dl (attributes of the download button), name (replaces the name, for rename), pin. */
+  const PH_BADGE = '<span class="att-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="18" y="8" width="4" height="10" rx="1"/></svg>Other device</span>';   // shown instead of the download button when the file is on another device
   const attItem = (f, o = {}) => {
     const dl = f.ph ? '' : `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
     if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div>${o.after || ''}</div>`;   // a photo is shown as a picture
-    return `<div class="att${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${f.ph ? fsize(f.size) + ' · open it on the device that sent it' : fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
+    return `<div class="att${f.ph ? ' att-gone' : ''}${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
   };
   // One tap rule for an attachment, used by Chat and Files: its button downloads, the picture or the name opens it. Returns true when it was an attachment.
   const attAct = (e, f) => { const dl = e.target.closest('.att-dl'), op = e.target.closest('.att-img, .att-open'); if (!dl && !op) return false; if (f.ph) { toast('Open this on the device that sent it'); return true; } if (dl) saveBlob(f); else openAttachment(f); return true; };
@@ -3875,7 +3887,7 @@ ${Nn(this.code(t,r))}
       body += attItem(m.file, { url: attUrl(m.file, chUrls), open: 'data-ch="open"', dl: 'data-ch="dl"' });
     }
     if (m.text) body += linkify(m.text);
-    return `<div class="ch-msg${m.side === 'them' ? ' them' : ''}${first ? ' g-first' : ''}${last ? ' g-last' : ''}${m.id === chFresh ? ' in' : ''}${chSel.has(m.id) ? ' sel' : ''}" data-mid="${m.id}"><div class="ch-bub" data-ch="pick">${body}<span class="ch-time">${fmtTime.format(m.t)}<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span></div></div>`;
+    return `<div class="ch-msg${m.side === 'them' ? ' them' : ''}${first ? ' g-first' : ''}${last ? ' g-last' : ''}${m.id === chFresh ? ' in' : ''}${chSel.has(m.id) ? ' sel' : ''}" data-mid="${m.id}"><div class="ch-bub" data-ch="pick">${body}<span class="ch-time">${m.file && m.file.ph ? PH_BADGE : ''}${fmtTime.format(m.t)}<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span></div></div>`;
   }
   const chJumpPaint = () => { const b = $('chMsgs'); $('chJump').hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 240; };
   function paintChatInfo() {   // the same line as on every page: what is in it, then when it was made and last changed
