@@ -982,6 +982,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .card-body .set-row:has(+ .card-desc) { margin-bottom: -6px; }
 .pills .pill:disabled { opacity: 0.45; cursor: default; }
 #syncKinds { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+#gsyncKinds { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
 .sk-h { margin: 14px 0 4px; color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .sk-row { display: flex; align-items: center; gap: 12px; padding: 9px 2px; }
 .sk-row ~ .sk-row { border-top: 1px solid var(--line); }
@@ -995,96 +996,111 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .sk-row.on .sk-s { border-color: transparent; background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
 /* Sync card: same flat rows and dividers as the other cards. */
 #syncKinds .sk-t small, #syncKinds .sk-h, #syncKinds [data-soon] { display: none; }
+#gsyncKinds .sk-t small, #gsyncKinds .sk-h, #gsyncKinds [data-soon] { display: none; }
 #syncKinds[hidden] { display: none; }
+#gsyncKinds[hidden] { display: none; }
 #syncForm { display: flex; flex-direction: column; }
+#gsyncForm { display: flex; flex-direction: column; }
 #syncForm .sync-help { order: 9; }
+#gsyncForm .sync-help { order: 9; }
 #syncKinds .sk-row[data-soon] { opacity: 0.5; }
+#gsyncKinds .sk-row[data-soon] { opacity: 0.5; }
 #syncDet .sync-state { padding: 2px 9px; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--grey) 18%, transparent); }
+#gsyncDet .sync-state { padding: 2px 9px; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--grey) 18%, transparent); }
 #syncDet .sync-state.ok { background: color-mix(in srgb, var(--green) 18%, transparent); }
+#gsyncDet .sync-state.ok { background: color-mix(in srgb, var(--green) 18%, transparent); }
 #syncDet .sync-state.bad { background: color-mix(in srgb, var(--coral) 18%, transparent); }
+#gsyncDet .sync-state.bad { background: color-mix(in srgb, var(--coral) 18%, transparent); }
 #syncDet .sync-help { border-top: 1px solid var(--line); }
+#gsyncDet .sync-help { border-top: 1px solid var(--line); }
 #syncDet .sync-help > summary { display: flex; align-items: center; min-height: 44px; padding: 0; font-weight: 600; cursor: pointer; list-style: none; color: var(--tc); }
+#gsyncDet .sync-help > summary { display: flex; align-items: center; min-height: 44px; padding: 0; font-weight: 600; cursor: pointer; list-style: none; color: var(--tc); }
 #syncDet .sync-help > summary::-webkit-details-marker { display: none; }
+#gsyncDet .sync-help > summary::-webkit-details-marker { display: none; }
 #syncDet .sync-help > summary::after { content: "+"; margin-left: auto; font-size: 1.25rem; font-weight: 400; }
+#gsyncDet .sync-help > summary::after { content: "+"; margin-left: auto; font-size: 1.25rem; font-weight: 400; }
 #syncDet .sync-help[open] > summary::after { content: "\2212"; }
+#gsyncDet .sync-help[open] > summary::after { content: "\2212"; }
 #syncForm { gap: 8px; }
+#gsyncForm { gap: 8px; }
 #syncDet .syn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+#gsyncDet .syn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
 #syncDet .syn-top b { font-size: 1rem; }
+#gsyncDet .syn-top b { font-size: 1rem; }
 #syncDet .syn-top .pill { min-height: 30px; padding: 0 12px; font-size: 0.8125rem; color: var(--coral); }
+#gsyncDet .syn-top .pill { min-height: 30px; padding: 0 12px; font-size: 0.8125rem; color: var(--coral); }
 #syncForm .arow { display: block; padding: 4px 0; border: 0; }
+#gsyncForm .arow { display: block; padding: 4px 0; border: 0; }
 #syncForm .arow + .arow { border: 0; }
+#gsyncForm .arow + .arow { border: 0; }
 #syncForm .aval { width: 100%; }
+#gsyncForm .aval { width: 100%; }
 #syncUrl.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E"); }
 #syncSecret.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E"); }
 #syncDet .syn-go { width: 100%; min-height: 46px; border-radius: 14px; justify-content: center; font-size: 0.9375rem; transition: transform 0.1s; }
+#gsyncDet .syn-go { width: 100%; min-height: 46px; border-radius: 14px; justify-content: center; font-size: 0.9375rem; transition: transform 0.1s; }
 #syncDet .syn-go:active { transform: scale(0.97); }
+#gsyncDet .syn-go:active { transform: scale(0.97); }
 #syncDet .syn-err { color: var(--coral); margin: 0; }
+#gsyncDet .syn-err { color: var(--coral); margin: 0; }
 @media (prefers-reduced-motion: reduce) { #syncDet .syn-go, #syncDet .syn-f { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #gsyncDet .syn-go, #gsyncDet .syn-f { transition: none; } }
+/* Sign up: the same look as the settings cards (the same chip, rows, inputs and buttons). */
 #syWin { z-index: 60; }
-#syWin .syw-panel { width: min(26rem, 100%); max-height: min(94vh, 42rem); padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 0; }
-#syWin .syw-top { display: flex; align-items: center; justify-content: space-between; min-height: 40px; margin: 0 -8px; }
-#syWin .syw-ib { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
-#syWin .syw-ib:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-#syWin .syw-ib[hidden] { display: grid !important; visibility: hidden; }
-#syWin .syw-p { flex: 1; text-align: center; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
-#syWin .syw-bar { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; margin-bottom: 8px; }
-#syWin .syw-bar i { display: block; height: 100%; width: 20%; border-radius: 2px; background: var(--coral); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-#syWin .syw-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 4px 2px 4px; display: grid; }
-#syWin .syw-s { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 12px; visibility: hidden; }
+#syWin .syw-panel { max-height: min(94vh, 40rem); }
+#syWin .syw-top { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+#syWin .syw-ib { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer; }
+#syWin .syw-ib:hover { background: var(--panel); color: var(--ink); }
+#syWin .syw-ib[hidden], #syWin .syw-link[hidden] { display: none; }
+#syWin .syw-ib svg { width: 20px; height: 20px; }
+#syWin #sywX { margin-left: auto; }
+#syWin .syw-p { padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--grey); background: color-mix(in srgb, var(--grey) 18%, transparent); }
+#syWin .syw-link { min-height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--coral); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+#syWin .syw-bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#syWin .syw-bar i { display: block; height: 100%; width: 20%; border-radius: 2px; background: var(--coral); transition: width var(--t-fast) var(--ease); }
+#syWin .syw-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: grid; font-size: 0.8125rem; }
+#syWin .syw-s { grid-area: 1 / 1; display: grid; grid-template-columns: 32px 1fr; align-content: start; gap: 8px 12px; visibility: hidden; }
 #syWin .syw-s.on { visibility: visible; }
-#syWin .syw-hero { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; color: var(--coral); background: color-mix(in srgb, var(--coral) 14%, transparent); margin-top: 8px; }
-#syWin .syw-hero.ok { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
-#syWin h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
-#syWin .syw-s p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
-#syWin b { color: var(--ink); font-weight: 600; }
-#syWin .syw-feat { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-#syWin .syw-feat li { display: flex; gap: 14px; align-items: center; }
-#syWin .syw-feat li > span { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, transparent); }
-#syWin .syw-feat b { display: block; font-size: 0.9375rem; }
-#syWin .syw-feat small { color: var(--ink-2); font-size: 0.8125rem; }
+#syWin .syw-s > * { grid-column: 1 / -1; min-width: 0; }
+#syWin .syw-s > .syw-hero { grid-column: 1; grid-row: 1; }
+#syWin .syw-s > h3 { grid-column: 2; grid-row: 1; }
+#syWin .syw-hero { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--coral); color: var(--on-coral); }
+#syWin .syw-hero.ok { background: var(--green); color: var(--on-green); }
+#syWin .syw-hero svg { width: 20px; height: 20px; }
+#syWin .syw-s h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+#syWin .syw-s p { margin: 0; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; }
+#syWin .syw-s b { color: var(--ink); font-weight: 600; }
+#syWin .syw-feat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+#syWin .syw-feat li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+#syWin .syw-feat li > span { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--ink-2); }
+#syWin .syw-feat b { display: block; }
+#syWin .syw-feat small { color: var(--ink-2); font-size: 0.75rem; }
 #syWin .syw-field { position: relative; }
-#syWin .syw-in { width: 100%; height: 52px; padding: 0 48px 0 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); color: var(--ink); font: inherit; font-size: 1rem; outline: 0; transition: border-color 0.15s, box-shadow 0.15s; }
-#syWin .syw-in:focus { border-color: var(--coral); box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 22%, transparent); }
-#syWin .syw-eye { position: absolute; right: 4px; top: 6px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
-#syWin .syw-meter { display: flex; gap: 6px; margin-top: -6px; }
-#syWin .syw-meter i { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); transition: background-color 0.2s; }
+#syWin .syw-in { width: 100%; }
+#sywPw.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E"); padding-right: 40px; }
+#sywUrl.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E"); }
+#syWin .syw-eye { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+#syWin .syw-eye svg { width: 18px; height: 18px; }
+#syWin .syw-meter { display: flex; gap: 6px; }
+#syWin .syw-meter i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); transition: background-color var(--t-fast) var(--ease); }
 #syWin .syw-meter[data-n="1"] i:nth-child(-n+1) { background: var(--coral); }
-#syWin .syw-meter[data-n="2"] i:nth-child(-n+2) { background: #E8A83A; }
+#syWin .syw-meter[data-n="2"] i:nth-child(-n+2) { background: var(--amber); }
 #syWin .syw-meter[data-n="3"] i { background: var(--green); }
-#syWin .syw-hint { margin-top: -8px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
-#syWin .syw-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
-#syWin .syw-steps li::marker { color: var(--coral); font-weight: 700; }
-#syWin .syw-set { margin: 0; border-radius: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-#syWin .syw-set > div { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
-#syWin .syw-set > div + div { border-top: 1px solid var(--line); }
-#syWin .syw-set dt { color: var(--ink-2); font-size: 0.9375rem; }
-#syWin .syw-set dd { margin: 0; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); }
-#syWin .syw-s .syw-note { padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: 0.9375rem; }
-#syWin .syw-err { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.5; color: var(--coral); background: color-mix(in srgb, var(--coral) 12%, transparent); }
-#syWin .syw-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
-#syWin .syw-btn { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--blue, #5B8CFF); color: #0B1020; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
-#syWin .syw-btn:active { transform: scale(0.98); }
-#syWin .syw-btn:disabled { opacity: 0.6; }
-#syWin .syw-s .syw-btn { background: color-mix(in srgb, var(--blue, #5B8CFF) 18%, transparent); color: var(--blue, #5B8CFF); }
-#syWin .syw-link { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.8125rem; text-decoration: underline; cursor: pointer; padding: 6px; }
-#syWin .syw-link[hidden] { display: block !important; visibility: hidden; }
-@media (max-height: 760px) {
-  #syWin .syw-panel { padding: 12px 18px 16px; }
-  #syWin .syw-s { gap: 10px; }
-  #syWin .syw-hero { width: 40px; height: 40px; border-radius: 13px; margin-top: 0; }
-  #syWin h3 { font-size: 1.3125rem; }
-  #syWin .syw-s p { font-size: 0.9375rem; line-height: 1.5; }
-  #syWin .syw-set > div { padding: 10px 14px; }
-  #syWin .syw-in, #syWin .syw-btn { height: 48px; min-height: 48px; }
-  #syWin .syw-foot { margin-top: 8px; }
-  #syWin .syw-top { min-height: 36px; }
-  #syWin .syw-bar { margin-bottom: 4px; }
-  #syWin .syw-body { padding: 0 2px; }
-  #syWin .syw-panel { padding: 8px 18px 14px; }
-}
-#syWin .syw-body { -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); padding-bottom: 14px; }
-@media (prefers-reduced-motion: reduce) { #syWin .syw-bar i, #syWin .syw-btn, #syWin .syw-in { transition: none; } }
-#syWin .syw-code { width: 100%; font: 0.6875rem ui-monospace, monospace; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px; }
+#syWin .syw-s .syw-hint { color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
+#syWin .syw-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; color: var(--ink-2); }
+#syWin .syw-steps li::marker { color: var(--coral); font-weight: 600; }
+#syWin .syw-set { margin: 0; }
+#syWin .syw-set > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+#syWin .syw-set dt { color: var(--ink-2); }
+#syWin .syw-set dd { margin: 0; font-weight: 600; color: var(--ink); }
+#syWin .syw-s p.syw-note { padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.75rem; }
+#syWin .syw-err { margin: 0; color: var(--coral); font-size: 0.75rem; line-height: 1.4; }
+#syWin .syw-foot { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+#syWin .syw-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; border: 0; border-radius: 14px; background: var(--blue); color: var(--on-blue); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: transform 0.1s; }
+#syWin .syw-btn:active { transform: scale(0.97); }
+#syWin .syw-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+#syWin .syw-code { width: 100%; box-sizing: border-box; font: 0.6875rem ui-monospace, monospace; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px; }
+@media (prefers-reduced-motion: reduce) { #syWin .syw-bar i, #syWin .syw-btn, #syWin .syw-meter i { transition: none; } }
 .card-body .gen-h { margin: 6px 0 0; padding: 0 0 5px; }
 .card-body .gen-h:first-child { margin-top: 0; }
 .card-desc { margin: 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
@@ -1455,7 +1471,7 @@ window.tabShell=function(c){
     <section class="syw-s on"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 4.7 4.7 0 0 1 17 18H7Z"/></svg></div><h3 id="sywT">Your notes, on every device</h3><p>Sign up once and your notes follow you everywhere. They are saved in your own Google Drive, so only you can see them.</p>
       <ul class="syw-feat"><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Private</b><small>Stored in your Drive, not on our servers.</small></div></li><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><div><b>Free</b><small>All you need is a Google account.</small></div></li><li><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>About 5 minutes</b><small>You only do this one time.</small></div></li></ul></section>
     <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg></div><h3>Create a password</h3><p>You will type this on each new device. Pick something you will remember, and keep it to yourself.</p>
-      <div class="syw-field"><input id="sywPw" class="syw-in" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password" spellcheck="false"><button class="syw-eye" type="button" id="sywShow" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="syw-field"><input id="sywPw" class="syw-in aval" type="password" placeholder="Password" aria-label="Password" autocomplete="new-password" spellcheck="false"><button class="syw-eye" type="button" id="sywShow" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <div class="syw-meter" id="sywMeter" aria-hidden="true"><i></i><i></i><i></i></div><small class="syw-hint" id="sywHint">Use 8 or more characters.</small></section>
     <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3>Copy your sync code</h3><p>This small piece of code is what saves your notes to Drive. Your password is already inside it.</p>
       <button class="syw-btn" type="button" id="sywCopy">Copy code and open Google</button>
@@ -1466,7 +1482,7 @@ window.tabShell=function(c){
       <p>Then click <b>Deploy</b> and <b>Authorize access</b>.</p>
       <p class="syw-note">Google may say the app is not verified. That is normal, it is your own code. Click <b>Advanced</b>, <b>Go to project</b>, <b>Allow</b>.</p></section>
     <section class="syw-s"><div class="syw-hero"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Paste your link</h3><p>Google now shows a <b>Web app URL</b>. Copy it and paste it here. It ends in /exec.</p>
-      <div class="syw-field"><input id="sywUrl" class="syw-in" type="url" placeholder="Link" aria-label="Link" autocomplete="off" spellcheck="false"></div>
+      <div class="syw-field"><input id="sywUrl" class="syw-in aval" type="url" placeholder="Link" aria-label="Link" autocomplete="off" spellcheck="false"></div>
       <small class="syw-hint">Tip: open the link in your browser. If it says "Daybook sync is running", you did it right.</small></section>
     <section class="syw-s"><div class="syw-hero ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You are all set</h3><p>Your notes now sync on their own. To add another device, open <b>Settings</b>, then <b>Sync</b>, type this link and your password, and tap <b>Connect</b>.</p></section>
     </div>
@@ -1478,7 +1494,8 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Your chat history<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><button class=\"pill\" type=\"button\" id=\"syncSignup\">New? Sign up<\/button><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Your chat history<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><button class=\"pill\" type=\"button\" id=\"syncSignup\">New? Sign up<\/button><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Your chat history<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
     <script>settingsCard({"id": "generalCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z\"/><\/svg>", "title": "General", "stateId": "genState", "state": "", "body": ["<span class=\"sync-state\" id=\"tbState\" hidden><\/span>", "", {"seg": {"label": "Toolbar position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort files by", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet style", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number style", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}, "<span class=\"sync-state\" id=\"calState\" hidden><\/span>", {"seg": {"label": "Days: week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Days: week numbers", "id": "cnSwitch", "on": "false"}}, "<span class=\"sync-state\" id=\"tagState\" hidden><\/span>", "", {"seg": {"label": "Match tags", "id": "tmSeg", "aria": "How several picked tags match", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"and\">Every tag<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"or\">Any tag<\/button>"}}]})</script>
     <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"><\/div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset<\/button><\/div>"]})</script>
 
@@ -1893,12 +1910,16 @@ ${Nn(this.code(t,r))}
   const settings = state.settings;
 
   /* Cloud sync: Daybook talks to a small Google Apps Script that keeps one file in your own Drive. */
+  const GOOGLE_CLIENT_ID = '204223395914-gvn6b2lnc5ca3dobj9evbaee0iduhqpm.apps.googleusercontent.com';   // paste the Google client ID here to turn on Sign in with Google
   const SYNC_KEY = 'daybook:sync';
-  const sync = { cfg: null, status: 'idle', err: '', busy: false, again: false, timer: 0 };
+  /* Two separate syncs, each on its own: syncL talks to your own link (Apps Script), syncG to Google Drive. */
+  const mkSync = (p, google, key) => ({ p, google, key, cfg: null, status: 'idle', err: '', busy: false, again: false, timer: 0 });
+  const syncL = mkSync('sync', false, SYNC_KEY), syncG = mkSync('gsync', true, 'daybook:sync-g'), SY = [syncL, syncG];
   try {
     const c = JSON.parse(localStorage.getItem(SYNC_KEY));
-    if (isObj(c) && /^https:\/\//.test(str(c.url)) && str(c.key)) sync.cfg = { url: c.url, key: c.key, last: isNum(c.last) ? c.last : 0 };
+    if (isObj(c) && /^https:\/\//.test(str(c.url)) && str(c.key)) syncL.cfg = { url: c.url, key: c.key, last: isNum(c.last) ? c.last : 0 };
   } catch { /* no sync set up */ }
+  try { const c = JSON.parse(localStorage.getItem(syncG.key)); if (isObj(c)) syncG.cfg = { google: true, last: isNum(c.last) ? c.last : 0 }; } catch { /* none */ }
 
   /* What is on screen right now. Not saved. */
   const ui = { activeId: null, folder: ALL, query: '', renaming: null, color: '', tag: '', colours: false };
@@ -2410,15 +2431,15 @@ ${Nn(this.code(t,r))}
     let kind = 'saved';
     if (!store.ok) kind = 'failed';
     else if (store.status === 'saving') kind = 'saving';
-    else if (sync.cfg) kind = sync.status === 'syncing' ? 'syncing' : sync.status === 'offline' ? 'offline' : sync.status === 'error' ? 'syncerr' : 'synced';
+    else if (SY.some((x) => x.cfg)) { const on = SY.filter((x) => x.cfg), has = (st) => on.some((x) => x.status === st); kind = has('syncing') ? 'syncing' : has('offline') ? 'offline' : has('error') ? 'syncerr' : 'synced'; }
     const msg = {
       failed: 'Not saved: browser storage is blocked or full',
       saving: 'Saving…',
       saved: 'Saved in this browser',
       syncing: 'Syncing…',
-      synced: 'Saved and synced with Google Drive',
+      synced: 'Saved and synced',
       offline: 'Offline. Saved here, will sync when you are back online',
-      syncerr: `Sync problem: ${sync.err || 'could not reach Google Drive'}. Tap to try again`
+      syncerr: `Sync problem: ${(SY.find((x) => x.status === 'error') || {}).err || 'could not reach the server'}. Tap to try again`
     }[kind];
     saved.innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON[kind]}</svg>`;
     saved.title = msg; saved.setAttribute('aria-label', msg);
@@ -5034,7 +5055,7 @@ ${Nn(this.code(t,r))}
 
   /* Save what is pending when the page is hidden, and refresh the date after the page was in the background. */
   window.addEventListener('pagehide', () => store.flush());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); else { renderToday(); renderStats(); runSync(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); else { renderToday(); renderStats(); SY.forEach(runSync); } });
 
   /* Reloading asks first: pulling the page down at the top, F5 and Ctrl/Cmd+R show a small question. The app's own restarts skip it. */
   const reloadApp = () => location.reload();
@@ -5116,7 +5137,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Cloud sync ================= */
-  const saveSyncCfg = () => { try { if (sync.cfg) localStorage.setItem(SYNC_KEY, JSON.stringify(sync.cfg)); else localStorage.removeItem(SYNC_KEY); } catch { /* ignore */ } };
+  const saveSyncCfg = (S) => { try { if (S.cfg) localStorage.setItem(S.key, JSON.stringify(S.cfg)); else localStorage.removeItem(S.key); } catch { /* ignore */ } };
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   /* Settings that follow you. Things tied to one phone (toolbar place, bottom bar order, buzz, sound) stay local. */
   const SET_KEYS = ['tagMode', 'chpresets', 'chatDefault', 'defaultKind', 'customs', 'fileSort', 'calStart', 'calWknd', 'calWeeks', 'calYear', 'calSlide', 'dpresets', 'dayDefault', 'fpresets', 'fileDefault', 'bullet', 'number', 'shortcuts'];
@@ -5200,12 +5221,66 @@ ${Nn(this.code(t,r))}
     if (ui.folder !== ALL && !findFolder(ui.folder)) ui.folder = ALL;
     refreshAll();
   }
-  async function callSync(body) {
-    const r = await fetch(sync.cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sync.cfg.key, ...body }) });
+  /* Google Drive, in the app's own hidden folder: nothing else in your Drive can see it or be touched by it.
+     Signing in uses Google's one-tap sign-in. The ticket it gives lasts an hour, so it is kept for the session and renewed when it runs out. */
+  const G_SCOPE = 'https://www.googleapis.com/auth/drive.appdata', G_FILE = 'daybook-sync.json', G_API = 'https://www.googleapis.com';
+  const gTok = { tok: '', exp: 0 };
+  try { const t = JSON.parse(sessionStorage.getItem('daybook:gtok')); if (isObj(t) && isNum(t.exp) && t.exp > Date.now()) { gTok.tok = str(t.tok); gTok.exp = t.exp; } } catch { /* none */ }
+  const authErr = (m) => Object.assign(new Error(m), { code: 'auth' });
+  let gsiP = null;
+  const loadGsi = () => (window.google && google.accounts && google.accounts.oauth2 ? Promise.resolve() : (gsiP = gsiP || new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => res(); sc.onerror = () => { gsiP = null; rej(new TypeError('offline')); }; document.head.appendChild(sc);
+  })));
+  async function gAuth() {
+    if (!GOOGLE_CLIENT_ID) throw authErr('Google sign-in is not set up in this copy of the app yet');
+    await loadGsi();
+    return new Promise((res, rej) => {
+      const c = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID, scope: G_SCOPE,
+        callback: (r) => { if (r.error) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + r.error)); gTok.tok = r.access_token; gTok.exp = Date.now() + (Number(r.expires_in) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } res(gTok.tok); },
+        error_callback: (e) => rej(authErr(e && e.type === 'popup_closed' ? 'Sign-in was cancelled' : 'Tap Sync now to sign in again')),
+      });
+      c.requestAccessToken({ prompt: '' });
+    });
+  }
+  const gToken = async () => (gTok.tok && Date.now() < gTok.exp ? gTok.tok : gAuth());
+  async function gFetch(url, opt = {}, again = true) {
+    const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + await gToken() } });
+    if (r.status === 401) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } if (again) return gFetch(url, opt, false); throw authErr('Sign in with Google again'); }
+    if (!r.ok) throw new Error('Google Drive answered ' + r.status);
+    return r;
+  }
+  async function gFind() {
+    const q = encodeURIComponent(`name='${G_FILE}' and trashed=false`);
+    const r = await gFetch(`${G_API}/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=createdTime&pageSize=1&fields=files(id,version)`);
+    return (await r.json()).files[0] || null;
+  }
+  /* "get" reads the file and its version. "put" writes only if nobody else has written since: otherwise "conflict", and the caller merges and tries again. */
+  async function callDrive(body) {
+    const f = await gFind();
+    if (body.op === 'get') {
+      if (!f) return { ok: true, rev: '0', data: null };
+      let data = null; try { data = await (await gFetch(`${G_API}/drive/v3/files/${f.id}?alt=media`)).json(); } catch (e) { if (e.code === 'auth') throw e; }
+      return { ok: true, rev: f.version, data };
+    }
+    if (String(body.rev) !== (f ? f.version : '0')) return { ok: false, error: 'conflict' };
+    const json = JSON.stringify(body.data); let r;
+    if (f) r = await gFetch(`${G_API}/upload/drive/v3/files/${f.id}?uploadType=media&fields=version`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: json });
+    else {
+      const bd = 'daybook-boundary', meta = JSON.stringify({ name: G_FILE, parents: ['appDataFolder'], mimeType: 'application/json' });
+      r = await gFetch(`${G_API}/upload/drive/v3/files?uploadType=multipart&fields=version`, { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body: `--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${json}\r\n--${bd}--` });
+    }
+    return { ok: true, rev: (await r.json()).version };
+  }
+  async function callScript(S, body) {
+    const r = await fetch(S.cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: S.cfg.key, ...body }) });
     let j; try { j = await r.json(); } catch { throw new Error('the web app did not answer. Check the URL'); }
+    if (!j.ok) j.error = j.error === 'auth' ? 'the secret key is wrong' : (j.error || 'the web app refused');
     return j;
   }
-  function setSync(status, err = '') { const was = sync.status; sync.status = status; sync.err = err; paintSaved(); renderSync(); if (status === 'error' && was !== 'error' && !sync.connecting) toast('Could not sync. Your notes are safe on this device.'); }
+  const callSync = (S, body) => (S.google ? callDrive(body) : callScript(S, body));
+  function setSync(S, status, err = '') { const was = S.status; S.status = status; S.err = err; paintSaved(); renderSync(); if (status === 'error' && was !== 'error' && !S.connecting) toast('Could not sync. Your notes are safe on this device.'); }
   /* Newer settings came from another device: keep them and redraw the app. */
   async function takeSettings(st) {
     Object.assign(settings, st.v, { syncAt: st.at, syncAts: { ...settings.syncAts, ...st.ats } });
@@ -5213,16 +5288,16 @@ ${Nn(this.code(t,r))}
     for (let i = 0; i < 60 && (store.writing || store.pending !== null); i++) await new Promise((r) => setTimeout(r, 30));
     reloadApp();
   }
-  async function runSync() {
-    if (!sync.cfg) return;
-    if (sync.busy) { sync.again = true; return; }
-    if (!navigator.onLine) { setSync('offline'); return; }
-    sync.busy = true; setSync('syncing');
+  async function runSync(S) {
+    if (!S.cfg) return;
+    if (S.busy) { S.again = true; return; }
+    if (!navigator.onLine) { setSync(S, 'offline'); return; }
+    S.busy = true; setSync(S, 'syncing');
     let retry = 0;
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
-        const g = await callSync({ op: 'get' });
-        if (!g.ok) throw new Error(g.error === 'auth' ? 'the secret key is wrong' : (g.error || 'the web app refused'));
+        const g = await callSync(S, { op: 'get' });
+        if (!g.ok) throw new Error(g.error || 'sync refused');
         const remote = cleanRemote(g.data);
         const kinds = settings.syncKinds;
         touchSettings();
@@ -5242,40 +5317,43 @@ ${Nn(this.code(t,r))}
           if (wasOpen && !findNote(wasOpen)) { ui.activeId = null; renderEditor(); renderList(); setView('list'); }
           else if (openChanges) renderEditor();
         }
-        if (sig(merged) === sig(remote)) { sync.cfg.last = Date.now(); saveSyncCfg(); setSync('synced'); if (newSet) await takeSettings(merged.settings); return; }
-        const p = await callSync({ op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, settings: merged.settings } });
-        if (p.ok) { sync.cfg.last = Date.now(); saveSyncCfg(); setSync('synced'); if (newSet) await takeSettings(merged.settings); return; }
-        if (p.error !== 'conflict') throw new Error(p.error === 'auth' ? 'the secret key is wrong' : (p.error || 'the web app refused'));
+        if (sig(merged) === sig(remote)) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
+        const p = await callSync(S, { op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, settings: merged.settings } });
+        if (p.ok) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
+        if (p.error !== 'conflict') throw new Error(p.error || 'sync refused');
       }
       if (!retry) throw new Error('another device kept changing the notes');
     } catch (e) {
-      if (!navigator.onLine || e instanceof TypeError) setSync('offline'); else setSync('error', e.message);
+      if (!navigator.onLine || e instanceof TypeError) setSync(S, 'offline'); else { setSync(S, 'error', e.message); if (e.code === 'auth' && S.google) armSignIn(); }
       return;
     } finally {
-      sync.busy = false;
-      if (sync.again) { sync.again = false; retry = retry || 1500; }
-      if (retry) scheduleSync(retry);
+      S.busy = false;
+      if (S.again) { S.again = false; retry = retry || 1500; }
+      if (retry) scheduleSync(S, retry);
     }
   }
-  function scheduleSync(ms = 2500) { if (!sync.cfg) return; clearTimeout(sync.timer); sync.timer = setTimeout(runSync, ms); }
-  store.after = () => { touchSettings(); scheduleSync(); };
+  function scheduleSync(S, ms = 2500) { if (!S.cfg) return; clearTimeout(S.timer); S.timer = setTimeout(() => runSync(S), ms); }
+  store.after = () => { touchSettings(); SY.forEach((x) => scheduleSync(x)); };
 
   /* Sync section of the settings dialog */
   const SYNC_TEXT = { syncing: 'Syncing…', synced: 'Synced', offline: 'Offline', idle: 'Connected', error: 'Problem' };
   /* The sync list only shows what is syncing: lit when linked, dim when not; Files and Chats say Soon. */
-  function paintKinds() {
-    const linked = !!sync.cfg;
-    document.querySelectorAll('#syncKinds .sk-row:not([data-soon])').forEach((r) => { r.classList.toggle('on', linked); r.querySelector('.sk-s').textContent = !linked ? 'Off' : sync.status === 'synced' ? 'Synced' : sync.status === 'syncing' ? 'Syncing' : 'Waiting'; });
+  function paintKinds(S) {
+    const linked = !!S.cfg;
+    document.querySelectorAll('#' + S.p + 'Kinds .sk-row:not([data-soon])').forEach((r) => { r.classList.toggle('on', linked); r.querySelector('.sk-s').textContent = !linked ? 'Off' : S.status === 'synced' ? 'Synced' : S.status === 'syncing' ? 'Syncing' : 'Waiting'; });
   }
-  paintKinds();
+  SY.forEach(paintKinds);
+  if (GOOGLE_CLIENT_ID) loadGsi().catch(() => {});   // ready before the first tap
   function renderSync() {
-    paintKinds();
-    const on = !!sync.cfg, word = on ? SYNC_TEXT[sync.status] || 'Connected' : 'Off';
-    $('syncForm').hidden = on; $('syncOn').hidden = !on; $('syncKinds').hidden = !on; $('syncStatusVal').closest('.arow').hidden = true;
-    $('syncState').className = 'sync-state' + (on && sync.status === 'synced' ? ' ok' : on && sync.status === 'error' ? ' bad' : '');
-    $('syncState').textContent = on && sync.status === 'synced' && sync.cfg.last ? 'Synced ' + ago(sync.cfg.last) : word;
-    $('syncStatusVal').textContent = !on ? '' : sync.status === 'error' ? `Problem: ${sync.err}` : word;
-    $('syncLastVal').textContent = !on ? '' : sync.cfg.last ? ago(sync.cfg.last) : 'Not yet';
+    SY.forEach((S) => {
+      paintKinds(S);
+      const q = (n) => $(S.p + n), on = !!S.cfg, word = on ? SYNC_TEXT[S.status] || 'Connected' : 'Off';
+      q('Form').hidden = on; q('On').hidden = !on; q('Kinds').hidden = !on; q('StatusVal').closest('.arow').hidden = true;
+      q('State').className = 'sync-state' + (on && S.status === 'synced' ? ' ok' : on && S.status === 'error' ? ' bad' : '');
+      q('State').textContent = on && S.status === 'synced' && S.cfg.last ? 'Synced ' + ago(S.cfg.last) : word;
+      q('StatusVal').textContent = !on ? '' : S.status === 'error' ? `Problem: ${S.err}` : word;
+      q('LastVal').textContent = !on ? '' : S.cfg.last ? ago(S.cfg.last) : 'Not yet';
+    });
   }
   /* Find the web app link inside whatever was pasted, and say plainly what is wrong with it. */
   const LINK_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/)?macros\/s\/[^/\s]+\/exec$/;
@@ -5306,16 +5384,16 @@ ${Nn(this.code(t,r))}
     const c = cleanLink(urlIn); if (c.err) return c.err;
     const key = String(keyIn || '').trim(); if (!key) return 'Type your password.';
     const bad = await probeSync(c.url, key); if (bad) return bad;
-    sync.cfg = { url: c.url, key, last: 0 }; saveSyncCfg();
-    sync.connecting = true;
-    try { await runSync(); } finally { sync.connecting = false; }
-    if (sync.status === 'error' || sync.status === 'offline') {
-      const msg = sync.status === 'offline' ? 'Connection lost. Try again.' : 'Failed: ' + sync.err;
-      sync.cfg = null; saveSyncCfg(); setSync('idle'); return msg;
+    syncL.cfg = { url: c.url, key, last: 0 }; saveSyncCfg(syncL);
+    syncL.connecting = true;
+    try { await runSync(syncL); } finally { syncL.connecting = false; }
+    if (syncL.status === 'error' || syncL.status === 'offline') {
+      const msg = syncL.status === 'offline' ? 'Connection lost. Try again.' : 'Failed: ' + syncL.err;
+      syncL.cfg = null; saveSyncCfg(syncL); setSync(syncL, 'idle'); return msg;
     }
     toast('Sync connected'); return '';
   }
-  function disconnectSync() { clearTimeout(sync.timer); sync.cfg = null; saveSyncCfg(); sync.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
+  function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
   const SYNC_SCRIPT = `const KEY = 'CHANGE-ME';
 const FILE = 'daybook-sync.json';
 function doGet() { return out({ ok: true, app: 'Daybook sync is running' }); }
@@ -5402,9 +5480,35 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
     const err = await connectSync($('syncUrl').value, $('syncSecret').value); b.disabled = false; b.innerHTML = t;
     if (err) swErr('syncErr', err); else $('syncSecret').value = '';
   });
-  $('syncNow').addEventListener('click', async () => { await runSync(); if (sync.status === 'synced') toast('Synced'); else if (sync.status === 'offline') toast('You are offline'); });
-  $('syncOff').addEventListener('click', disconnectSync);
-  $('saved').addEventListener('click', () => { if (sync.cfg) runSync(); });
+  /* Sign in. Google only opens its sign-in window from a tap, so after a quiet failure the next tap anywhere signs in again. */
+  let armed = false;
+  function armSignIn() {
+    if (armed || !syncG.cfg) return; armed = true;
+    document.addEventListener('pointerdown', async () => { armed = false; if (!syncG.cfg) return; try { await gAuth(); await runSync(syncG); } catch { /* shown by the next sync */ } }, { once: true, capture: true });
+  }
+  async function connectGoogle() {
+    if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
+    try { await gAuth(); } catch (e) { return e instanceof TypeError ? 'Could not reach Google. Check your connection and try again.' : e.message; }
+    syncG.cfg = { google: true, last: 0 }; saveSyncCfg(syncG);
+    syncG.connecting = true;
+    try { await runSync(syncG); } finally { syncG.connecting = false; }
+    if (syncG.status === 'error' || syncG.status === 'offline') {
+      const msg = syncG.status === 'offline' ? 'Connection lost. Try again.' : 'Failed: ' + syncG.err;
+      syncG.cfg = null; saveSyncCfg(syncG); setSync(syncG, 'idle'); return msg;
+    }
+    toast('Sync connected'); return '';
+  }
+  const showErr = (id, t) => { $(id).textContent = t || ''; $(id).hidden = !t; };
+  $('gsyncGoogle').addEventListener('click', async () => {
+    const b = $('gsyncGoogle'), t = b.innerHTML; b.disabled = true; showErr('gsyncErr', '');
+    const err = await connectGoogle(); b.disabled = false; b.innerHTML = t;
+    if (err) showErr('gsyncErr', err);
+  });
+  SY.forEach((S) => {
+    $(S.p + 'Now').addEventListener('click', async () => { await runSync(S); if (S.status === 'synced') toast('Synced'); else if (S.status === 'offline') toast('You are offline'); });
+    $(S.p + 'Off').addEventListener('click', () => disconnectSync(S));
+  });
+  $('saved').addEventListener('click', () => SY.forEach((S) => { if (S.cfg) runSync(S); }));
   /* PDF with real text, so it can be searched and selected. It uses the PDF standard fonts, which only hold Latin letters; anything else becomes "?" and the user is told. Page colours are the app's own. */
   const HW = [`278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 761 556 761 222 556 333 1000 556 556 333 1000 667 333 1000 761 611 761 761 222 222 333 333 350 556 1000 333 1000 500 333 944 761 500 667 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500`, `278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 761 556 761 278 556 500 1000 556 556 333 1000 667 333 1000 761 611 761 761 278 278 500 500 350 556 1000 333 1000 556 333 944 761 500 667 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556`].map((s) => s.split(' ').map(Number));
   const WIN = { '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '…': 133, '€': 128, '™': 153 };
@@ -5557,9 +5661,9 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
     await sendOut({ files: [made.file], title: n.title.trim() || 'Note', save, lost: made.lost });
   }
   pressPair($('pdf'), () => shareNote(), () => shareNote(true));   // the note goes out as a PDF: tap shares, hold downloads
-  window.addEventListener('online', () => runSync());
-  window.addEventListener('offline', () => { if (sync.cfg) setSync('offline'); });
-  setInterval(() => { if (sync.cfg && !document.hidden) runSync(); }, 60000);
+  window.addEventListener('online', () => SY.forEach(runSync));
+  window.addEventListener('offline', () => SY.forEach((S) => { if (S.cfg) setSync(S, 'offline'); }));
+  setInterval(() => { if (!document.hidden) SY.forEach(runSync); }, 60000);
 
   /* ================= Start ================= */
   renderToday();
@@ -5570,7 +5674,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
   if (motionOK()) [...el.list.children].slice(0, 12).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.move, delay: i * 40, easing: MOTION.ease, fill: 'backwards' }));
   renderEditor();
   renderSync();
-  if (sync.cfg) setTimeout(runSync, 400);
+  setTimeout(() => SY.forEach(runSync), 400);
 
   /* Two windows of Daybook (a tab and the installed app, or two tabs) share one saved copy. When the other one saves, its notes are merged into
      this one with the same rule sync uses (newest edit wins, deletions stay deleted), so neither window can wipe out the other's notes. */
