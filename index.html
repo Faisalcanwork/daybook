@@ -575,7 +575,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-panel { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); transition: border-color var(--t-fast) var(--ease); }
 .cd-panel:focus-within { border-color: var(--nc); }
 #cdStack.reorder .cd-panel { border-style: dashed; border-color: var(--nc); }
-.cd-panel + .cd-panel { margin-top: 8px; }
+.cd-panel + .cd-panel { margin-top: 12px; }
+.cd-panel:first-of-type { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+.cd-panel:last-of-type { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+.cd-panel + .cd-panel::before { content: ""; position: absolute; left: 22px; top: -13px; width: 2px; height: 12px; border-radius: 1px; background: var(--nc); opacity: 0.55; }   /* a short link joins each widget to the one above */
 .cd-head { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 2px; border-bottom: 1px solid var(--line); }
 .cd-chip { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--nc); color: var(--on-nc); }
 .cd-chip svg { width: 16px; height: 16px; }
@@ -591,11 +594,16 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdStack.reorder .cd-panel { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform var(--t-fast) var(--ease); }
 #cdStack.reorder .cd-body { pointer-events: none; }
 #cdStack.reorder .cd-panel * { user-select: none; }
-#cdStack.reorder .cd-panel.drag { z-index: 3; cursor: grabbing; transition: none; border-style: solid; box-shadow: none; }
+#cdStack.reorder .cd-panel.drag { z-index: 3; cursor: grabbing; transition: none; border-style: solid; border-color: var(--blue); background: color-mix(in srgb, var(--blue) 26%, var(--panel)); box-shadow: 0 0 0 1px var(--blue); }   /* the widget being moved is selected in blue, like a chat message */
 .cd-body { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; font-size: 0.875rem; }
 .cd-hint { margin: 28px 16px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
 .cd-jot { width: 100%; box-sizing: border-box; min-height: 2.6em; resize: none; overflow: hidden; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; line-height: 1.45; }
 .cd-jot:focus, .cd-new:focus, .cd-newtime:focus { outline: 0; border-color: var(--nc); }
+.cd-tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cd-tg { padding: 5px 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--nc) 18%, transparent); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.cd-hash { color: var(--nc); font-weight: 700; margin-right: -4px; }
+.cd-tin { flex: 1; min-width: 6em; height: 30px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; }
+.cd-tin:focus { outline: 0; }
 .cd-add { display: flex; align-items: center; gap: 6px; }
 .cd-new, .cd-newtime { box-sizing: border-box; height: 36px; min-width: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
 .cd-new { flex: 1; }
@@ -3413,14 +3421,14 @@ ${Nn(this.code(t,r))}
   const mkWidget = (k) => (k === 'jot' ? { id: uid(), type: k, text: '' } : k === 'cal' ? { id: uid(), type: k } : k === 'tag' ? { id: uid(), type: k, tags: [] } : k === 'mood' ? { id: uid(), type: k, mood: 0 } : { id: uid(), type: k, items: [] });
   function widgetHtml(w, i, all) {
     const same = all.filter((x) => x.type === w.type), name = WNAME[w.type] + (same.length > 1 ? ' ' + (same.indexOf(w) + 1) : '');
-    const meta = w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : 'Not set') : w.type === 'tag' ? `${w.tags.length}/${TAG_MAX}` : w.type === 'cal' ? `${(MONTHS[+String(dv.key || '').slice(5, 7) - 1] || '').slice(0, 3)} ${String(dv.key || '').slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
+    const meta = w.type === 'mood' ? (w.mood ? MOODS[w.mood - 1][0] : 'Not set') : w.type === 'tag' ? (w.tags.length >= TAG_MAX ? 'Full' : '') : w.type === 'cal' ? `${(MONTHS[+String(dv.key || '').slice(5, 7) - 1] || '').slice(0, 3)} ${String(dv.key || '').slice(0, 4)}` : w.type === 'jot' ? `${w.text.length}/${JOT_MAX}` : !w.items.length ? 'Empty' : w.type === 'check' ? `${w.items.filter((t) => t.done).length} of ${w.items.length} done` : `${w.items.length} event${w.items.length > 1 ? 's' : ''}`;
     const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
     const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
     let body = '';
     if (w.type === 'jot') body = `<textarea class="cd-jot" rows="1" maxlength="${JOT_MAX}" placeholder="What's on your mind?" aria-label="Thought">${esc(w.text)}</textarea>`;
     else if (w.type === 'cal') body = calStrip();
     else if (w.type === 'mood') body = `<div class="cd-moods" role="radiogroup" aria-label="Mood">${MOODS.map(([n, c, ic], i) => `<button type="button" class="cd-mood" style="--c:var(--${c})" data-mood="${i + 1}" role="radio" aria-checked="${w.mood === i + 1}" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div>`;
-    else if (w.type === 'tag') body = (w.tags.length < TAG_MAX ? plus('<input class="cd-new" type="text" maxlength="24" placeholder="Add a tag" aria-label="New tag" enterkeyhint="done" autocapitalize="none">') : '') + (w.tags.length ? `<div class="cd-chips">${w.tags.map((t) => `<button type="button" class="word" data-tgx="${esc(t)}" aria-label="Remove #${esc(t)}">#${esc(t)} ${I_X}</button>`).join('')}</div>` : '');
+    else if (w.type === 'tag') body = `<div class="cd-tagrow">${w.tags.map((t) => `<button type="button" class="cd-tg" data-tgx="${esc(t)}" aria-label="Remove #${esc(t)}">#${esc(t)}</button>`).join('')}${w.tags.length < TAG_MAX ? '<span class="cd-hash">#</span><input class="cd-tin" type="text" maxlength="24" aria-label="New tag" enterkeyhint="done" autocapitalize="none" autocomplete="off">' : ''}</div>`;
     else if (w.type === 'check') body = (w.items.length < ITEM_MAX ? plus('<input class="cd-new" type="text" maxlength="200" placeholder="Add an item" aria-label="New item" enterkeyhint="done">') : '') + `<ul class="cd-list">${w.items.map((t) => `<li class="cd-row${t.done ? ' done' : ''}" data-id="${t.id}"><button type="button" class="cd-box" role="checkbox" aria-checked="${t.done}" aria-label="Done">${t.done ? I_ON : I_OFF}</button><input class="cd-text" type="text" maxlength="200" value="${esc(t.text)}" aria-label="Item">${x}</li>`).join('')}</ul>`;
     else body = (w.items.length < ITEM_MAX ? plus('<input class="cd-newtime" type="time" aria-label="Time"><input class="cd-new" type="text" maxlength="120" placeholder="Event title" aria-label="Event title" enterkeyhint="done">') : '') + `<ul class="cd-list">${[...w.items].sort(byTime).map((e) => `<li class="cd-row" data-id="${e.id}"><input class="cd-time" type="time" value="${e.time}" aria-label="Time"><input class="cd-text" type="text" maxlength="120" value="${esc(e.title)}" aria-label="Event title">${x}</li>`).join('')}</ul>`;
     return `<section class="cd-panel" data-wid="${w.id}">${head}<div class="cd-body">${body}</div></section>`;
@@ -3555,7 +3563,19 @@ ${Nn(this.code(t,r))}
   $('cdStack').addEventListener('contextmenu', (e) => { if (dv.reorder) e.preventDefault(); });   // a long press must not open the browser's menu
   $('cdStack').addEventListener('dragstart', (e) => { if (dv.reorder) e.preventDefault(); });
   $('cdStack').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('cd-new')) { e.preventDefault(); e.target.closest('.cd-panel').querySelector('[data-act="add"]').click(); } });
+  const tagCommit = (e, all) => {
+    const { w } = hit(e), inp = e.target; if (!w || w.type !== 'tag') return;
+    const parts = inp.value.split(/[\s,#]+/), rest = all ? '' : parts.pop(), words = parts.filter(Boolean); if (!words.length) { inp.value = rest.replace(/[\s,#]/g, ''); return; }
+    words.map(normTag).filter(Boolean).forEach((x) => { if (!w.tags.includes(x) && w.tags.length < TAG_MAX) w.tags.push(x); });
+    dayEdit(); paintDay(); renderCal(); focusIn(w.id, '.cd-tin'); const n = panelEl(w.id)?.querySelector('.cd-tin'); if (n) n.value = rest;
+  };
+  $('cdStack').addEventListener('keydown', (e) => {
+    if (!e.target.classList.contains('cd-tin')) return;
+    if (e.key === 'Enter') { e.preventDefault(); tagCommit(e, true); }
+    else if (e.key === 'Backspace' && !e.target.value) { const { w } = hit(e); if (w && w.tags.length) { w.tags.pop(); dayEdit(); paintDay(); renderCal(); focusIn(w.id, '.cd-tin'); } }
+  });
   $('cdStack').addEventListener('input', (e) => {
+    if (e.target.classList.contains('cd-tin')) { tagCommit(e, false); return; }
     const { w, it } = hit(e); if (!w) return;
     if (w.type === 'jot' && e.target.classList.contains('cd-jot')) { w.text = e.target.value; fit(e.target); e.target.closest('.cd-panel').querySelector('.cd-meta').textContent = `${w.text.length}/${JOT_MAX}`; dayEdit(); }
     else if (it && e.target.classList.contains('cd-text')) { if (w.type === 'check') it.text = e.target.value; else it.title = e.target.value; dayEdit(); }
@@ -5111,7 +5131,7 @@ ${Nn(this.code(t,r))}
       ico.style.transform = `translate3d(0, ${v / 2 - 20}px, 0) scale(${s}) rotate(${rot}deg)`;
       ico.style.opacity = Math.min(1, v / 16); ico.style.color = `color-mix(in srgb, var(--blue) ${Math.round(p * 100)}%, var(--ink-2))`;
     };
-    document.addEventListener('touchstart', (e) => { pull = 0; gest = ''; if (e.touches.length !== 1 || asking) { sy = -1; return; } sy = e.touches[0].clientY; sx = e.touches[0].clientX; box = scroller(e.target); }, { passive: true });
+    document.addEventListener('touchstart', (e) => { pull = 0; gest = ''; if (e.touches.length !== 1 || asking || document.querySelector('#cdStack.reorder')) { sy = -1; return; } sy = e.touches[0].clientY; sx = e.touches[0].clientX; box = scroller(e.target); }, { passive: true });
     document.addEventListener('touchmove', (e) => {
       if (sy < 0 || gest === 'bounce') return;
       if (box && box.scrollTop > 0) { sy = e.touches[0].clientY; sx = e.touches[0].clientX; return; }   /* still scrolling the list: the pull starts counting only from the moment it is at the top */
@@ -5130,10 +5150,11 @@ ${Nn(this.code(t,r))}
       if (!box) return;
       box.style.transition = spring ? 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
       box.style.transform = d ? `translate3d(0, ${-d}px, 0)` : '';
-      box.style.clipPath = d ? `inset(${d}px 0 0 0)` : '';
+      box.style.clipPath = d || spring ? `inset(${d}px 0 0 0)` : '';   /* on release it animates back to 0 (an 'none' would snap and show the list in front of the bar) */
+      if (!d && spring) { const b = box; setTimeout(() => { if (!b.style.transform) b.style.clipPath = ''; }, 520); }
     };
     const clear = () => { cancelAnimationFrame(raf); raf = 0; if (box) { box.style.willChange = ''; paint(0); } };
-    document.addEventListener('touchstart', (e) => { if (on) clear(); on = false; box = e.touches.length === 1 ? scroller(e.target) : null; last = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchstart', (e) => { if (on) clear(); on = false; box = e.touches.length === 1 && !document.querySelector('#cdStack.reorder') ? scroller(e.target) : null; last = e.touches[0].clientY; }, { passive: true });
     document.addEventListener('touchmove', (e) => {
       if (!box) return;
       const y = e.touches[0].clientY, dy = y - last; last = y;
