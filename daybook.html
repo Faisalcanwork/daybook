@@ -152,6 +152,7 @@
   --green: #3FD98A;  --on-green: #07200F;
   --violet: #9C8CFF;   --on-violet: #17113A;
   --grey: #8E98AB;   --on-grey: #10151F;
+  --pink: #E283B3;   --on-pink: #2A0A1A;
 
     --r-sm: 6px;
   --r-md: 8px;
@@ -425,7 +426,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .chat { position: relative; flex: 1; min-height: 0; display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--surface); }
 .app[data-tab="chat"] .chat { display: flex; }
 .ch-wrap { order: 2; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
-.ch-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 8px max(12px, calc((100% - 46rem) / 2)) 8px; overscroll-behavior: contain; scroll-behavior: auto; }
+.ch-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; --px: max(12px, calc((100% - 48rem) / 2)); padding: 8px var(--px); overscroll-behavior: contain; scroll-behavior: auto; }
 .ch-msgs > :first-child { margin-top: auto; }
 .ch-day { position: sticky; top: 4px; z-index: 2; align-self: center; margin: 12px 0 8px; padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 4px; background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-2); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.04em; box-shadow: none; text-transform: uppercase; margin-bottom: 4px; }
 .ch-msg { align-self: flex-end; max-width: min(86%, 32rem); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
@@ -484,12 +485,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* The text box: above the toolbar. It grows with the text. */
 .ch-box { order: 3; flex: none; padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--line); }
 /* One row: the shuffle key, the box (with Align and Attach inside it at the right), Send. */
-.ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 46rem; margin: 0 auto; }
+.ch-row { display: flex; align-items: flex-end; gap: 6px; max-width: 48rem; margin: 0 auto; }
 .ch-row > .tool { flex: none; margin-bottom: 1px; }
 .ch-row .ch-bw { flex: 1; min-width: 0; margin: 0; }
 .ch-box[data-off] { display: none; }
 /* The box: the text field with the Attach key inside it, at the right. */
-.ch-bw { box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 46rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); }
+.ch-bw { box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 48rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); }
 .ch-bw:focus-within { border-color: var(--nc); }
 .ch-bw textarea { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 140px; resize: none; padding: 9px 4px 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.35; outline: none; }
 .ch-bw #chAlign, .ch-bw #chAttach { flex: none; margin: 1px 0 1px 0; }
@@ -509,7 +510,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 @media (min-width: 900px) and (pointer: fine) { .ch-tailor.open { height: min(var(--ch-p, 300px), 55%, 210px); } }   /* a wide desktop does not need a phone keyboard's height */
 .ch-tailor.open > .ch-tin { margin-block: 10px 12px; }   /* the space round the pane is margin, so a short box never pushes itself taller */
 .ch-tailor[hidden] { display: none; }
-.ch-tin { box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.ch-tin { box-sizing: border-box; width: 100%; max-width: 48rem; margin: 0 auto; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
 .ch-tin[data-pane="emoji"] { overflow: hidden; }
 .ch-tin[data-pane="text"] { justify-content: center; }
 .ch-tin[hidden] { display: none; }
@@ -533,7 +534,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-add:hover { border-color: var(--nc); }
 .ch-add svg { width: 24px; height: 24px; }
 /* Files waiting to be sent sit with the message, above the toolbar (not in the tailor box), so they stay in view whichever key is selected. */
-.ch-staged { order: 3; flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px max(12px, calc((100% - 46rem) / 2)) 0; border-top: 1px solid var(--line); background: var(--bg); scrollbar-width: thin; }
+.ch-staged { order: 3; flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px max(12px, calc((100% - 48rem) / 2)) 0; border-top: 1px solid var(--line); background: var(--bg); scrollbar-width: thin; }
 .ch-staged:empty { display: none; }
 .ch-staged ~ .ch-box { padding-top: 6px; }
 .ch-staged:not(:empty) ~ .ch-box { border-top: 0; }
@@ -558,8 +559,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdays { position: relative; }
 #cdays .item { content-visibility: visible; }
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
-#cdays .row-title.wknd { color: var(--coral); }
-#cdayPage .title.wknd { color: var(--coral); }   /* a weekend date is coral on its own page too, like in the list */
 #cdayPage { --nc: var(--blue); background: var(--surface); }
 #cdayPage .cal-av { position: static; flex: none; width: 40px; height: 40px; }
 #cdayPage[data-tb="bottom"] .tools { order: 3; border-bottom: 0; border-top: 1px solid var(--line); }
@@ -567,13 +566,13 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdayPage .tool[data-cdv="order"] { margin-left: auto; }   /* Reorder sits at the right end, like Follow */
 #cdayPage .tool:disabled { opacity: .35; }
 /* day widgets: one small connected box, widgets joined by thin dividers */
-#cdStack { gap: 0; padding: 10px 12px; }
+#cdStack { --px: max(12px, calc((100% - 48rem) / 2)); gap: 0; padding: 10px var(--px); }
+@media (min-width: 900px) { :is(#cdStack, #apItems, .ch-msgs) { background: linear-gradient(to right, var(--panel) calc(var(--px) - 10px), transparent 0, transparent calc(100% - var(--px) + 10px), var(--panel) 0); } }   /* on a wide screen Days, Files and Chat keep a centred column with side gutters, like a note's text */
 .cd-group { flex: none; display: flex; flex-direction: column; }
 .cd-panel { position: relative; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); transition: border-color var(--t-fast) var(--ease); }
 .cd-panel:focus-within { border-color: var(--nc); }
 #cdStack.reorder .cd-panel { border-style: dashed; border-color: var(--nc); }
 .cd-panel + .cd-panel { margin-top: 12px; }
-.cd-panel[data-t="cal"] .cd-meta { border-radius: 999px; padding: 3px 10px; font-weight: 500; color: var(--nc); background: color-mix(in srgb, var(--nc) 16%, transparent); }
 .cd-meta:empty { display: none; }   /* the Tag widget has no count to show */
 /* Each kind of widget has its own colour from the app palette: its chip, link, focus line, buttons and tags follow it. The day's own colour stays on the date badge. */
 .cd-panel[data-t="jot"] { --nc: var(--blue); --on-nc: var(--on-blue); }
@@ -603,16 +602,15 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-body { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; font-size: 0.875rem; }
 .cd-hint { margin: 28px 16px; text-align: center; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
 .cd-jot { width: 100%; box-sizing: border-box; min-height: 2.6em; resize: none; overflow: hidden; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; line-height: 1.45; }
-.cd-jot:focus, .cd-new:focus, .cd-newtime:focus { outline: 0; border-color: var(--nc); }
+.cd-jot:focus, .cd-new:focus { outline: 0; border-color: var(--nc); }
 .cd-tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cd-tg { padding: 5px 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--nc) 18%, transparent); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .cd-hash { color: var(--nc); font-weight: 700; margin-right: -4px; }
 .cd-tin { flex: 1; min-width: 6em; height: 30px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; }
 .cd-tin:focus { outline: 0; }
 .cd-add { display: flex; align-items: center; gap: 6px; }
-.cd-new, .cd-newtime { box-sizing: border-box; height: 36px; min-width: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
+.cd-new { box-sizing: border-box; height: 36px; min-width: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.875rem; }
 .cd-new { flex: 1; }
-.cd-newtime { flex: none; width: 6.2em; font-weight: 600; }
 .cd-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: var(--nc); color: var(--on-nc); cursor: pointer; }
 .cd-go svg { width: 18px; height: 18px; }
 .cd-list { list-style: none; margin: 0; padding: 0; }
@@ -621,15 +619,31 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-list { display: flex; flex-direction: column; gap: 2px; }
 .cd-box, .cd-x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .cd-box svg { width: 20px; height: 20px; }
+.cd-pr { flex: none; width: 22px; height: 22px; margin: 0 3px; padding: 0; border: 1.5px solid var(--grey); border-radius: 50%; background: transparent; color: var(--bg); font: inherit; font-size: 0.8125rem; font-weight: 800; line-height: 1; cursor: pointer; opacity: 0.45; }
+.cd-pr[data-p="1"] { color: var(--grey); }
+.cd-pr[data-p="0"] { background: var(--grey); opacity: 0.8; }
+.cd-pr[data-p="3"] { border-color: var(--nc); background: var(--nc); color: var(--on-nc); opacity: 1; }
+.cd-pr[data-p="2"] { border-color: var(--coral); background: var(--coral); color: var(--on-coral); opacity: 1; }
+.cd-row:has(.cd-pr[data-p="0"]) .cd-text { color: var(--ink-2); }
 .cd-x svg { width: 18px; height: 18px; }
 .cd-box[aria-checked="true"] { color: var(--nc); }
 .cd-x:hover { color: var(--ink); background: var(--bg); }
-.cd-text, .cd-time { min-width: 0; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; }
+.cd-text { min-width: 0; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; }
 .cd-text { flex: 1; }
-.cd-text:focus, .cd-time:focus { outline: 0; background: var(--bg); }
+.cd-text:focus { outline: 0; background: var(--bg); }
 .cd-row.done .cd-text { color: var(--grey); text-decoration: line-through; }
-.cd-time[value=""] { opacity: 0.4; }
-.cd-time { flex: none; width: 6.4em; padding: 0 4px; font-size: 0.75rem; font-weight: 700; color: var(--nc); }
+.cd-time, .cd-newtime { flex: none; display: grid; place-items: center; width: 4.1rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.cd-time { height: 32px; }
+.cd-newtime { height: 36px; border: 1px solid var(--line); background: var(--bg); }
+.cd-time.set, .cd-newtime.set { color: var(--nc); }
+.menu[data-kind="time"] { width: 14rem; }
+.wheel { position: relative; display: grid; grid-template-columns: 1fr auto 1fr 1fr; align-items: center; height: 200px; margin-bottom: 4px; }
+.wbar { position: absolute; left: 0; right: 0; top: 80px; height: 40px; border-radius: 10px; background: var(--panel); pointer-events: none; }
+.wcol { position: relative; height: 200px; padding: 80px 0; box-sizing: border-box; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.wcol::-webkit-scrollbar { display: none; }
+.wi { height: 40px; display: grid; place-items: center; scroll-snap-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+.wcol:last-child .wi { font-size: 1rem; font-weight: 600; }
+.wsep { position: relative; padding: 0 2px 3px; font-size: 1.25rem; font-weight: 600; color: var(--ink-2); }
 .cd-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 6px 2px 4px; }
 .cd-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 14px; color: var(--ink-2); }
 .cd-cell.past { opacity: .55; }
@@ -641,7 +655,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-cell[aria-current="true"] { background: var(--nc); box-shadow: none; opacity: 1; margin-top: -3px; padding: 9px 0 6px; }
 .cd-cell[aria-current="true"] span, .cd-cell[aria-current="true"] b { color: var(--on-nc); }
 .cd-cell[aria-current="true"] i { background: var(--on-nc); }
-.cd-time::-webkit-calendar-picker-indicator, .cd-newtime::-webkit-calendar-picker-indicator { display: none; }
 .cd-chips .word { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); max-width: none; padding: 5px 10px; }
 .cd-moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .cd-mood { display: grid; place-items: center; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--c); opacity: 0.45; cursor: pointer; transition: opacity var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
@@ -651,6 +664,29 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cd-body:empty { display: none; }
 .row-mood { flex: none; display: grid; place-items: center; margin-right: 6px; }
 .cd-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+/* time picker: wheels choose, "Set time" confirms, "Clear" removes the time */
+.menu[data-kind="time"] { width: 16rem; padding: 12px; gap: 8px; border-radius: 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
+.menu[data-kind="time"] .wheel { margin-bottom: 0; }
+.menu[data-kind="time"] .mrow { padding: 0; gap: 8px; }
+.menu[data-kind="time"] .mrow .btn { flex: 1; min-height: 42px; border-radius: 12px; font-size: 0.875rem; }
+/* Day widgets: the second row of every widget is one height, Glance included (same weekday-over-number cells, just tighter) */
+#cdStack { --row: 38px; }
+#cdStack .cd-jot { min-height: var(--row); padding: 8px 12px; line-height: 20px; }
+#cdStack .cd-new, #cdStack .cd-newtime { height: var(--row); }
+#cdStack .cd-go { width: var(--row); height: var(--row); }
+#cdStack .cd-mood { height: var(--row); }
+#cdStack .cd-tagrow { box-sizing: border-box; min-height: var(--row); padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+#cdStack .cd-tin { height: 30px; }
+#cdStack .cd-strip { padding: 0; }
+#cdStack .cd-cell { position: relative; box-sizing: border-box; height: var(--row); padding: 4px 0 0; gap: 1px; justify-content: flex-start; border-radius: 10px; }
+#cdStack .cd-cell span { font-size: 0.5625rem; line-height: 1; }
+#cdStack .cd-cell b { font-size: 0.9375rem; line-height: 1; }
+#cdStack .cd-cell i { position: absolute; bottom: 2px; left: calc(50% - 2px); width: 4px; height: 4px; }   /* the 'has something' dot sits under the number and takes no height */
+#cdStack .cd-cell[aria-current="true"] { margin-top: 0; padding: 4px 0 0; }
+#cdStack .cd-tagrow:focus-within { border-color: var(--nc); }
+/* the day's icon: the date number in the circle (it used to be the weekday) */
+.cal-av.dt b { font-size: 1.125rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+#cdayPage .cal-av.dt b { font-size: 1rem; }
 .cp-top { gap: 2px; }
 .cp-title { flex: 1; min-width: 0; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
 .cp-title:hover { background: var(--bg); }
@@ -662,12 +698,10 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .cp-wk { padding-bottom: 6px; }
 .cp-wk span { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .cp-wk span::after { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--nc); }
-.cp-wk span.wknd { color: var(--coral); }
 .cp-grid { flex: 1; grid-auto-rows: minmax(44px, 1fr); max-height: 420px; }
 .cp-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
 .cp-day:hover { background: var(--bg); }
 .cp-day.out { color: var(--grey); font-weight: 400; }
-.cp-day.wknd { color: var(--coral); }
 .cp-day.today { box-shadow: inset 0 0 0 2px var(--nc); }
 .cp-day i { width: 5px; height: 5px; border-radius: 50%; background: var(--nc); }
 .cp-day i.off { visibility: hidden; }
@@ -722,7 +756,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .pg-body[data-context="on"] .pg-item { border-color: color-mix(in srgb, var(--nc) 55%, var(--line)); }
 .pg-body[data-context="on"] .att-open { cursor: text; }
 #apage[data-tb="bottom"] .tools { order: 3; border-bottom: 0; border-top: 1px solid var(--line); }
-.pg-body[data-follow="on"] > :first-child { margin-top: auto; }
+.pg-body > :first-child { margin-top: auto; }   /* a page sits at the bottom, and the newest item is scrolled into view when it is added */
 .fi[data-k="pdf"], .fi[data-k="video"] { color: var(--coral); }
 .fi[data-k="doc"] { color: var(--blue); }
 .fi[data-k="image"] { color: var(--amber); }
@@ -734,7 +768,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #apSaved, #cdSaved, #chSaved { color: var(--green); pointer-events: none; }
 /* File page, the premium look. Every file is one even card: a tinted type tile (or the picture), the name above its size, a quiet download button,
    and the context hanging under the card like a caption. Scoped to this page, so the chat keeps its own bubbles. */
-.pg-body { gap: 12px; padding: 16px 14px 20px; }
+.pg-body { --px: max(14px, calc((100% - 48rem) / 2)); gap: 12px; padding: 16px var(--px) 20px; }
 .pg-body .pg-entry { width: min(100%, 25rem); }
 .pg-body .pg-item.att-box { width: 100%; padding: 8px 8px 8px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: none; font-size: 0.9375rem; }
 .pg-body .pg-item.att-box:active { transform: scale(0.99); }
@@ -814,7 +848,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .tool.icon svg { width: 24px; height: 24px; }
 .tool[aria-pressed="true"] { background: var(--nc); border-color: var(--nc); color: var(--on-nc); }
 .tool[data-cmd="pagebreak"] { margin-left: auto; }
-#apFollow { margin-left: auto; }   /* Follow sits at the right end, as in notes */
 .menu:is([data-kind="sort"], [data-kind="lkind"]) { width: auto; min-width: 11rem; padding: 6px; border-radius: 8px; }
 .mck { flex: none; width: 18px; height: 18px; color: var(--blue); }
 .mck svg { width: 18px; height: 18px; }
@@ -964,7 +997,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .mrow .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .mnote { padding: 2px 8px 4px; font-size: 0.7812rem; color: var(--ink-2); }
 /* Colours: one row of round swatches, a tick on the chosen one. */
-.mcolors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-items: center; gap: 0; padding: 2px 2px 4px; }
+.mcolors { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; gap: 0; padding: 2px 2px 4px; }
 .sw { position: relative; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; }
 .sw:hover { filter: brightness(1.15); }
 .sw[aria-checked="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
@@ -1126,7 +1159,6 @@ label.arow { cursor: text; }
 .cf-tools .tool[data-start="true"]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--on-tc); box-shadow: 0 0 0 1.5px var(--tc); }   /* the key the day starts with */
 .cf-lists .tool[aria-pressed="true"] { background: transparent; border-color: transparent; color: var(--ink); opacity: 1; }
 .cf-lists .tool[aria-pressed="false"] { color: var(--grey); opacity: 0.45; }
-#fpTools .tool[data-tool="follow"] { margin-left: auto; }   /* like the page toolbar: Follow sits at the right end */
 .cf-lists.tools { flex: 0 0 auto; margin: 0; padding: 0; gap: 4px; background: transparent; }
 .cf-lists .tool.icon { flex: none; width: 38px; max-width: 38px; height: 38px; }
 .cf-tools .tool[data-cmd="right"] .i-right { display: none !important; } .cf-tools .tool[data-cmd="right"] .i-left { display: block !important; }
@@ -1383,7 +1415,7 @@ window.tabShell=function(c){
       </div>
       <div class="ed-foot" id="edFoot"><span id="count"></span></div>
     </main>
-    <div class="fview" id="apage" role="dialog" aria-label="File page"><script>pageHead({"back": {"id": "apBack", "label": "Back to files", "style": "display:block"}, "av": {"id": "apAvatar", "label": "Page options", "title": "Page options"}, "title": {"id": "apTitle", "ph": "Untitled page", "label": "Page title", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "apSaved", "tab": true}, "share": {"id": "apShare", "title": "Share the attachments"}})</script><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="typewriter" id="apFollow" aria-pressed="false" aria-label="Follow" title="Follow: keep the newest attachment at the bottom"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
+    <div class="fview" id="apage" role="dialog" aria-label="File page"><script>pageHead({"back": {"id": "apBack", "label": "Back to files", "style": "display:block"}, "av": {"id": "apAvatar", "label": "Page options", "title": "Page options"}, "title": {"id": "apTitle", "ph": "Untitled page", "label": "Page title", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "apSaved", "tab": true}, "share": {"id": "apShare", "title": "Share the attachments"}})</script><div class="tools" id="apTools" role="toolbar" aria-label="Page tools"><button class="tool icon" type="button" id="apAttach" aria-label="Attach" title="Attach"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"/></svg></button><button class="tool icon" type="button" id="apContext" aria-pressed="false" aria-label="Context" title="Context: text or a link for a file (or swipe the file to the right)"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-280h-91q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h90v-90q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v90h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-90v90q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-90Zm-280 0H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5H280q-58.33 0-99.17 40.76-40.83 40.77-40.83 99Q140-422 180.83-381q40.84 41 99.17 41h140q12 0 21 9t9 21.5q0 12.5-9 21t-21 8.5Zm-65-170q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h250q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H355Zm525-30h-60q0-58-40.81-99t-99.11-41H539q-12 0-20.5-8.63-8.5-8.62-8.5-21.37 0-12 8.63-21 8.62-9 21.37-9h140q83 0 141.5 58.5T880-480Z"/></svg></button><button class="tool icon" type="button" id="apSort" aria-label="Sort" title="Sort: tap for the next order, hold for the list" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h180q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></svg></button><button class="tool icon" type="button" data-cmd="right" id="apAlign" aria-pressed="false" aria-label="Align" title="Align the attachments: left or right"><svg class="i-left" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm0-165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg><svg class="i-right" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M150-780q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm240 165q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h420q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H390ZM150-120q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h660q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z"/></svg></button></div><div class="ed-scroll"><div class="pg-body" id="apItems" data-align="left" contenteditable="true" inputmode="none" spellcheck="false" tabindex="-1"></div></div><div class="ed-foot"><span id="apCount"></span></div></div>
     <div class="fview" id="cdayPage" role="dialog" aria-label="Day"><script>pageHead({"back": {"id": "cdBack", "label": "Back to the days"}, "av": {"id": "cdIcon", "cls": "cal-av", "label": "Day options", "title": "Options"}, "title": {"id": "cdTitle", "label": "Date", "x": " readonly"}, "saved": {"id": "cdSaved", "tab": true}, "share": {"id": "cdShare", "title": "Share this day"}})</script><div class="tools" id="cdTools" role="toolbar" aria-label="Day"><button class="tool icon" type="button" data-cdv="jot" aria-label="Add a thought" title="Add a thought"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg></button><button class="tool icon" type="button" data-cdv="check" aria-label="Add a daylist" title="Add a daylist"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg></button><button class="tool icon" type="button" data-cdv="cal" aria-label="Add a glance" title="Add a glance"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg></button><button class="tool icon" type="button" data-cdv="tag" aria-label="Add a tag" title="Add a tag"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg></button><button class="tool icon" type="button" data-cdv="mood" aria-label="Add a mood" title="Add a mood"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg></button><button class="tool icon" type="button" data-cdv="order" aria-pressed="false" aria-label="Reorder widgets" title="Reorder widgets"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M331.5-458.5Q323-467 323-480v-286L223-666q-9 9-21 9t-21-9q-9-9-9-21t9-21l151-151q5-5 10-7t11-2q6 0 11 2t10 7l151 151q9 9 9 21t-9 21q-9 9-21 9t-21-9L383-766v286q0 13-8.5 21.5T353-450q-13 0-21.5-8.5ZM596-94q-5-2-10-7L435-252q-9-9-9-21t9-21q9-9 21-9t21 9l100 100v-286q0-13 8.5-21.5T607-510q13 0 21.5 8.5T637-480v286l100-100q9-9 21-9t21 9q9 9 9 21t-9 21L628-101q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button></div><div class="ed-scroll" id="cdStack"></div><div class="ed-foot"><span id="cdCount"></span></div></div>
     <div class="fview" id="chatPage" role="dialog" aria-label="Chat"><script>pageHead({"back": {"id": "chBack", "label": "Back to chats", "style": "display:block"}, "av": {"id": "chAvatar", "label": "Chat options", "title": "Chat options"}, "title": {"id": "chTitle", "ph": "Untitled chat", "label": "Chat name", "x": " autocomplete=\"off\" maxlength=\"80\""}, "saved": {"id": "chSaved", "tab": true}, "share": {"id": "chShare", "title": "Share this chat"}})</script>
       <div class="ch-selbar" id="chSelBar" role="toolbar" aria-label="Selected messages" hidden>
@@ -1439,9 +1471,9 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
-    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\" data-soon=\"1\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Photos and attachments<\/small><\/span><span class=\"sk-s\">Soon<\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><img class=\"g-mark\" alt=\"\" width=\"20\" height=\"20\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAABgFBMVEWgnRPipB2sYx+l0QHKax3hPzv/UF8SExQwhvz9R0b4ywgODA8MuWj+0Q0Ru1sFpq8TmdH9Vjf3ST1vxAskQXHQyQH4uQuPxgP9Zi4FrJSuyAEVIjAlvUf9dyZXwhkHsohHwSf8lxf9phFaIyI0vTgsGhgdk+IOw2X+iR0lke8UJRoLo8qLLSz8gyITRSkmXKk7wjNUSBGxNzLJOzcTHCMRiEqDbQ60lgoTNigPmlMPq1gte+YRaToKmbQyLBIwWRckVJgqwkVDOxRSVw1TnRBrSxl0Zhi1O0LLqA0ZLEgYMksdOmMOSkoQVjcNWEwPdEgWea8KhZcNia0Fs6QaxlY7MxIjTIlIHh5KIB5HvyRjJSRiNB15MyJhUxaniw6qowXIWiTN0QD2xiEbQWcXVn4dUYQNZlIfbrEZczYJcXcRcJEJhXQflj0KnXQGmI8LoHIiPmsvTRMoZyEmb8I2eRsscdQphy4hi9wpljREHyBbewpjfwtmmwidMjCaQSWfXxbQZjAmAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAANaSURBVHjavdf3X5tAFABworYYHmQa1OJKIomZmmmMWvese9RRq9Xuvff613sX1hEODL/0/ZDkQz5f3nG8dxwMSwlg5Xi2WAqFvF5vqFTMxmV0iBIM5dhRtogZGcXs95bwaalZKrESvxbHS17bsHATBrkYDIVs8U3vimyPz4JBhO01irgNlv8Eg9frLBXLD3p6WsCkZgzb36NpR3xqxXJHf2s4bh223JHrb0nTJuxvdGRE1wgrPHSj+Txx662CpVgU6RypS7ii8Zji2ZKNbWC4HUXYpIvHprL7TbVK5jYxFiNztx03d9lRiWIxhoIoKjqq6DNa+xVD9MbwcKLGsb5H7V1WprUkFDjO0LmcjaUvBjAucDqPepZatywDh2IDN3jM0+bCIlxVbUN7ZNYNZsd1zIlXbgaN8CFnYI5hXQVTEDhB41fLzYnBIRCuYow4PoFnvhl3OYTEMuOCFpxgHXWnQ7wDZpXE4AbfBUY0MLfsCs8CwwmGvu8Kj7KMQODCf8Uccc2uhy0KjSrBt1mousWrGCo1Jpy7ne1zo7SFVTdFkkL3uUpgzlKeTpm7ADeGoS1VIpmivDZJ4DvA3BZ1HREunFsQ1gg7KZGLQSQSuVxwXgxmCfyZWIYiOG45rwZlctSjgPC8qFMUPx1Sw+NO0yUrS29Es93d3TO2Gta/pohLVtbtBT0tsuHwexsN5Z1EIJUy6kt53FyQNjxAzw3si0wgEEgkVLwO6oPuUqUNOzD0gbLTBGkXW6xx8tRH/RHLtJN2aOxbDaAp7ca036/oANaph6A/3BnNhpEdHp7re5ZnQT0B+pa2Xu77/YZOpJ4S24oF3TZwX9+Bb2Iqn8b/pfOblbeDg71+k5bA2NDAj/awZseQ9fl8yST6qNf5Rgz29ipaxY/AtA/7ZVgF+3w8EWa9Y95KQXoRWyMxsuQJ0LgVjHRmr9y0A8RaswrGnCexoqcz0xI07z2BXRw4OTEGrSa3pM7s1cC66wX2kzLTKuZ5MreeelcC6mYdZobHyMSmWVP18zLYvSakv8zNEZgnMbL7bzbA/gUF2Pwr3wFBzRO+JYHj2w3iFVQgvHbVmk3yr5+k4dr3KoDaFPZJnleHjX5ObOcprUZbtFBHpPNTlYk6zl2fqGxv1tJAa/J/gRHRXnZs440AAAAASUVORK5CYII=\">Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
-    <script>settingsCard({"id": "generalCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z\"/><\/svg>", "title": "General", "stateId": "genState", "state": "", "body": ["<span class=\"sync-state\" id=\"tbState\" hidden><\/span>", "", {"seg": {"label": "Toolbar position", "id": "tbSeg", "aria": "Toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort files by", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet style", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number style", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}, "<span class=\"sync-state\" id=\"calState\" hidden><\/span>", {"seg": {"label": "Days: week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Days: week numbers", "id": "cnSwitch", "on": "false"}}, "<span class=\"sync-state\" id=\"tagState\" hidden><\/span>", "", {"seg": {"label": "Match tags", "id": "tmSeg", "aria": "How several picked tags match", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"and\">Every tag<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"or\">Any tag<\/button>"}}]})</script>
+    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Pages and folders. The files stay on the device that added them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Pages and folders. The files stay on the device that added them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><img class=\"g-mark\" alt=\"\" width=\"20\" height=\"20\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAABgFBMVEWgnRPipB2sYx+l0QHKax3hPzv/UF8SExQwhvz9R0b4ywgODA8MuWj+0Q0Ru1sFpq8TmdH9Vjf3ST1vxAskQXHQyQH4uQuPxgP9Zi4FrJSuyAEVIjAlvUf9dyZXwhkHsohHwSf8lxf9phFaIyI0vTgsGhgdk+IOw2X+iR0lke8UJRoLo8qLLSz8gyITRSkmXKk7wjNUSBGxNzLJOzcTHCMRiEqDbQ60lgoTNigPmlMPq1gte+YRaToKmbQyLBIwWRckVJgqwkVDOxRSVw1TnRBrSxl0Zhi1O0LLqA0ZLEgYMksdOmMOSkoQVjcNWEwPdEgWea8KhZcNia0Fs6QaxlY7MxIjTIlIHh5KIB5HvyRjJSRiNB15MyJhUxaniw6qowXIWiTN0QD2xiEbQWcXVn4dUYQNZlIfbrEZczYJcXcRcJEJhXQflj0KnXQGmI8LoHIiPmsvTRMoZyEmb8I2eRsscdQphy4hi9wpljREHyBbewpjfwtmmwidMjCaQSWfXxbQZjAmAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAANaSURBVHjavdf3X5tAFABworYYHmQa1OJKIomZmmmMWvese9RRq9Xuvff613sX1hEODL/0/ZDkQz5f3nG8dxwMSwlg5Xi2WAqFvF5vqFTMxmV0iBIM5dhRtogZGcXs95bwaalZKrESvxbHS17bsHATBrkYDIVs8U3vimyPz4JBhO01irgNlv8Eg9frLBXLD3p6WsCkZgzb36NpR3xqxXJHf2s4bh223JHrb0nTJuxvdGRE1wgrPHSj+Txx662CpVgU6RypS7ii8Zji2ZKNbWC4HUXYpIvHprL7TbVK5jYxFiNztx03d9lRiWIxhoIoKjqq6DNa+xVD9MbwcKLGsb5H7V1WprUkFDjO0LmcjaUvBjAucDqPepZatywDh2IDN3jM0+bCIlxVbUN7ZNYNZsd1zIlXbgaN8CFnYI5hXQVTEDhB41fLzYnBIRCuYow4PoFnvhl3OYTEMuOCFpxgHXWnQ7wDZpXE4AbfBUY0MLfsCs8CwwmGvu8Kj7KMQODCf8Uccc2uhy0KjSrBt1mousWrGCo1Jpy7ne1zo7SFVTdFkkL3uUpgzlKeTpm7ADeGoS1VIpmivDZJ4DvA3BZ1HREunFsQ1gg7KZGLQSQSuVxwXgxmCfyZWIYiOG45rwZlctSjgPC8qFMUPx1Sw+NO0yUrS29Es93d3TO2Gta/pohLVtbtBT0tsuHwexsN5Z1EIJUy6kt53FyQNjxAzw3si0wgEEgkVLwO6oPuUqUNOzD0gbLTBGkXW6xx8tRH/RHLtJN2aOxbDaAp7ca036/oANaph6A/3BnNhpEdHp7re5ZnQT0B+pa2Xu77/YZOpJ4S24oF3TZwX9+Bb2Iqn8b/pfOblbeDg71+k5bA2NDAj/awZseQ9fl8yST6qNf5Rgz29ipaxY/AtA/7ZVgF+3w8EWa9Y95KQXoRWyMxsuQJ0LgVjHRmr9y0A8RaswrGnCexoqcz0xI07z2BXRw4OTEGrSa3pM7s1cC66wX2kzLTKuZ5MreeelcC6mYdZobHyMSmWVP18zLYvSakv8zNEZgnMbL7bzbA/gUF2Pwr3wFBzRO+JYHj2w3iFVQgvHbVmk3yr5+k4dr3KoDaFPZJnleHjX5ObOcprUZbtFBHpPNTlYk6zl2fqGxv1tJAa/J/gRHRXnZs440AAAAASUVORK5CYII=\">Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "generalCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z\"/><\/svg>", "title": "General", "stateId": "genState", "state": "", "body": ["<span class=\"sync-state\" id=\"tbState\" hidden><\/span>", "", {"seg": {"label": "Notes: toolbar position", "id": "tbSeg", "aria": "Notes toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Files: toolbar position", "id": "tbSegF", "aria": "Files toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button>"}}, {"seg": {"label": "Days: toolbar position", "id": "tbSegD", "aria": "Days toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort files by", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet style", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number style", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}, "<span class=\"sync-state\" id=\"calState\" hidden><\/span>", {"seg": {"label": "Days: week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Days: week numbers", "id": "cnSwitch", "on": "false"}}, "<span class=\"sync-state\" id=\"tagState\" hidden><\/span>", "", {"seg": {"label": "Match tags", "id": "tmSeg", "aria": "How several picked tags match", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"and\">Every tag<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"or\">Any tag<\/button>"}}]})</script>
     <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"><\/div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset<\/button><\/div>"]})</script>
 
 
@@ -1512,9 +1544,9 @@ ${Nn(this.code(t,r))}
   const APP_VERSION = '6.0';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
-  const COLORS = ['coral', 'amber', 'blue', 'green', 'violet', 'grey'];   // Ember, Honey, Ocean, Fern, Dusk, Stone
-  const DEFAULT_COLOR = COLORS[COLORS.length - 1];   // new notes and pages start with the palette's last colour
-  const COLOR_NAME = { blue: 'Ocean', coral: 'Ember', amber: 'Honey', green: 'Fern', violet: 'Dusk', grey: 'Stone' };   // a colour is also a tag: each has a name   // in this order in the colour picker
+  const COLORS = ['coral', 'amber', 'green', 'blue', 'violet', 'pink', 'grey'];   // Ember, Honey, Fern, Ocean, Dusk, Bloom, Stone: neighbours look alike, like a rainbow, grey last
+  const DEFAULT_COLOR = 'grey';   // new notes and pages start with Stone
+  const COLOR_NAME = { blue: 'Ocean', coral: 'Ember', amber: 'Honey', green: 'Fern', violet: 'Dusk', grey: 'Stone', pink: 'Rose' };   // a colour is also a tag: each has a name   // in this order in the colour picker
   const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
   const ALL = 'all';                                   // id of the built-in folder that shows every note
   const TRASH_SVG = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M261-120q-24.8 0-42.4-17.6Q201-155.2 201-180v-570h-11q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h158q0-13 8.6-21.5 8.6-8.5 21.4-8.5h204q12.8 0 21.4 8.6Q612-822.8 612-810h158q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5h-11v570q0 24.8-17.6 42.4Q723.8-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.6q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm166 0q8.5-8.6 8.5-21.4v-339q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v339q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6ZM261-750v570-570Z"/></svg>`;
@@ -1656,11 +1688,11 @@ ${Nn(this.code(t,r))}
      folders: { id, name }     (the built-in "All" folder is not stored; only its name)
      settings: typewriter, shortcutsPaused, shortcuts { commandId: { code, alt?, shift? } } */
   /* File presets: the keys a page toolbar keeps and how a new page starts (Sort, Align, Context). Three are ready-made, and up to three are your own. */
-  const FP_KEYS = [['attach', 'Attach', 'apAttach'], ['context', 'Context', 'apContext'], ['sort', 'Sort', 'apSort'], ['align', 'Align', 'apAlign'], ['follow', 'Follow', 'apFollow']];
+  const FP_KEYS = [['attach', 'Attach', 'apAttach'], ['context', 'Context', 'apContext'], ['sort', 'Sort', 'apSort'], ['align', 'Align', 'apAlign']];
   const FP_IDS = ['fp0', 'fp1', 'fp2'], FP_ALL = FP_KEYS.map(([k]) => k);
   const FP_BUILTIN = {
     none:   { id: 'none',   name: 'None',      keys: 'All keys', tools: FP_ALL, sort: null,   align: 'left', bar: 'auto' },
-    photos: { id: 'photos', name: 'Photos',    tools: ['attach', 'sort', 'align', 'follow'], sort: 'date', align: 'left', bar: 'auto' },
+    photos: { id: 'photos', name: 'Photos',    tools: ['attach', 'sort', 'align'], sort: 'date', align: 'left', bar: 'auto' },
     docs:   { id: 'docs',   name: 'Documents', tools: ['attach', 'context', 'sort'], sort: 'az', align: 'left', bar: 'auto' }
   };
   const LIST_ALL = ['bullet', 'check', 'number'];   // the list styles the List key can hold
@@ -1750,7 +1782,6 @@ ${Nn(this.code(t,r))}
     if (!isObj(raw)) return out;
     const id = (x) => (safeId(x) ? x : uid());
     const widget = (w) => {
-      if (isObj(w) && w.type === 'event') w = { ...w, type: 'check' };   // the old Agenda: its events became timed Daylist items
       if (!isObj(w) || !DAY_TYPES.includes(w.type)) return null;
       const base = { id: id(w.id), type: w.type };
       if (w.type === 'jot') return { ...base, text: str(w.text).slice(0, JOT_MAX) };
@@ -1758,16 +1789,12 @@ ${Nn(this.code(t,r))}
       if (w.type === 'mood') return { ...base, mood: Number.isInteger(w.mood) && w.mood >= 0 && w.mood <= 5 ? w.mood : 0 };
       if (w.type === 'tag') return { ...base, tags: [...new Set((Array.isArray(w.tags) ? w.tags : []).map(normTag).filter(Boolean))].slice(0, TAG_MAX) };
       const items = (Array.isArray(w.items) ? w.items : []).filter(isObj);
-      return { ...base, items: items.map((t) => ({ id: id(t.id), text: str(t.text || t.title).slice(0, 200), done: t.done === true, time: /^\d{2}:\d{2}$/.test(str(t.time)) ? t.time : '' })) };
+      return { ...base, items: items.map((t) => ({ id: id(t.id), text: str(t.text).slice(0, 200), done: t.done === true, p: [0, 2, 3].includes(t.p) ? t.p : 1, time: /^\d{2}:\d{2}$/.test(str(t.time)) ? t.time : '' })) };
     };
     for (const [k, v] of Object.entries(raw)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isObj(v)) continue;
-      const widgets = [];
-      for (const w of (Array.isArray(v.widgets) ? v.widgets : []).map(widget)) {
-        if (!w) continue;
-        const same = widgets.find((x) => x.type === w.type);
-        if (!same) widgets.push(w); else if (w.items) same.items = [...same.items, ...w.items].slice(0, ITEM_MAX);   // one of each kind: a second Daylist (or an old Agenda) joins the first
-      }
+      const count = {};
+      const widgets = (Array.isArray(v.widgets) ? v.widgets : []).map(widget).filter((w) => w && (count[w.type] = (count[w.type] || 0) + 1) <= MAXOF[w.type]);
       out[k] = { widgets, updated: isNum(v.updated) ? v.updated : 0 };
       if (isNum(v.created) && v.created > 0) out[k].created = v.created;
       if (typeof v.preset === 'string' && safeId(v.preset)) out[k].preset = v.preset;
@@ -1784,7 +1811,7 @@ ${Nn(this.code(t,r))}
   }
   /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
   const baseSettings = () => BASE();
-  const BASE = () => ({ syncAt: 0, syncAts: {}, syncKinds: { notes: true, files: false, days: true, chats: false, settings: true }, tagMode: 'and', chpresets: [], chatDefault: 'none', vibe: false, sound: false, typewriter: true, toolbar: 'top', defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
+  const BASE = () => ({ syncAt: 0, syncAts: {}, syncKinds: { notes: true, files: false, days: true, chats: false, settings: true }, tagMode: 'and', chpresets: [], chatDefault: 'none', vibe: false, sound: false, typewriter: true, toolbar: { notes: 'top', files: 'top', days: 'top' }, defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
   function parseSettings(rs) {
     const raw = { settings: rs }, s = { settings: baseSettings() };
     if (isObj(raw.settings)) {
@@ -1800,7 +1827,9 @@ ${Nn(this.code(t,r))}
       list.forEach((c) => { const id = isObj(c) && CUSTOM_IDS.includes(c.id) ? c.id : null; const k = id && cleanCustom(c, id); if (k && !s.settings.customs.some((x) => x.id === id)) s.settings.customs.push(k); });
       if (raw.settings.defaultKind === 'list') raw.settings.defaultKind = 'dlist';
       if (['notes', 'dlist', 'chat', ...CUSTOM_IDS].includes(raw.settings.defaultKind)) s.settings.defaultKind = raw.settings.defaultKind;
-      if (['top', 'bottom', 'typewriter'].includes(raw.settings.toolbar)) s.settings.toolbar = raw.settings.toolbar;
+      { const t = raw.settings.toolbar, ok = (v) => ['top', 'bottom', 'typewriter'].includes(v);   // one place for each; an old single value fills all three
+        if (ok(t)) s.settings.toolbar = { notes: t, files: t, days: t }; else if (t && typeof t === 'object') for (const k of ['notes', 'files', 'days']) if (ok(t[k])) s.settings.toolbar[k] = t[k] === 'typewriter' && k !== 'notes' ? 'bottom' : t[k];   // only Notes has Follow
+        s.settings.toolbar.files = s.settings.toolbar.files === 'typewriter' ? 'bottom' : s.settings.toolbar.files; s.settings.toolbar.days = s.settings.toolbar.days === 'typewriter' ? 'bottom' : s.settings.toolbar.days; }
       if (['point', 'dash', 'square'].includes(raw.settings.bullet)) s.settings.bullet = raw.settings.bullet;
       if (['decimal', 'alpha', 'roman'].includes(raw.settings.number)) s.settings.number = raw.settings.number;
       s.settings.vibe = raw.settings.vibe === true;
@@ -2163,8 +2192,8 @@ ${Nn(this.code(t,r))}
     caltoday:  { label: 'Today',      def: { code: 'KeyT', mod: 'alt' },   run: () => { if ($('app').dataset.tab === 'calendar') $('calToday').click(); } }
   };
   /* A key for a file page only works while a page is open, and presses the button of the same name on its toolbar.
-     Align, Follow and Share are not repeated here: a file page uses the same keys as a note (FILE_SAME). */
-  const FILE_SAME = { right: 'apAlign', typewriter: 'apFollow', sharepdf: 'apShare' };
+     Align and Share are not repeated here: a file page uses the same keys as a note (FILE_SAME). */
+  const FILE_SAME = { right: 'apAlign', sharepdf: 'apShare' };
   const pressPg = (id) => () => { if (pg && keyShown(id)) $(id).click(); };
   const FILE = {
     fattach:  { label: 'Attach',         def: { code: 'KeyA', mod: 'alt' }, btn: 'apAttach',  run: () => { if (chatOpen()) $('chAttach').click(); else pressPg('apAttach')(); } },   // one Attach key: a file page's, or a chat's
@@ -2200,7 +2229,6 @@ ${Nn(this.code(t,r))}
      at the bottom. It only follows when the cursor is at the end, so editing older text works like a normal editor. */
   const atEnd = () => { const r = quill.getSelection(); return !r || r.index + r.length >= quill.getLength() - 1; };
   const toEnd = () => { root.scrollTop = root.scrollHeight; };
-  const TB_NAME = { top: 'Top', bottom: 'Bottom', typewriter: 'Follow' };
   const DK_NAME = { notes: 'None', dlist: 'List', chat: 'Chat' };
   const DK_ALLOW = { notes: 'All keys', dlist: 'List, Heading, Break', chat: 'Text, Align, Break' };   // what each kind allows
   function applyDefaultKind() {
@@ -2216,10 +2244,10 @@ ${Nn(this.code(t,r))}
   }
   function applyToolbar() {
     const bar = startOf(activeNote()?.kind).bar;   // a preset can pin its own toolbar position
-    const mode = bar === 'top' || bar === 'bottom' ? bar : bar === 'follow' ? 'typewriter' : settings.toolbar;   // Follow: at the bottom only while Follow is on
+    const mode = bar === 'top' || bar === 'bottom' ? bar : bar === 'follow' ? 'typewriter' : settings.toolbar.notes;   // Follow: at the bottom only while Follow is on
     el.editor.dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
-    $('tbState').textContent = TB_NAME[settings.toolbar]; applyDefaultKind(); applyBullet(); paintFeel(); paintDayTb();
-    $('tbSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tb === settings.toolbar)));
+    applyDefaultKind(); applyBullet(); paintFeel(); paintDayTb();
+    for (const [id, k] of [['tbSeg', 'notes'], ['tbSegF', 'files'], ['tbSegD', 'days']]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tb === settings.toolbar[k])));
     $('fsSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.fs === settings.fileSort)));
   }
   function applyTypewriter(jumpToEnd) {
@@ -2775,6 +2803,11 @@ ${Nn(this.code(t,r))}
         (menu.id === ALL ? '' : `<button class="mdel" type="button" data-act="ask" aria-label="Delete folder" title="Delete folder">${TRASH_SVG}</button>`) + '</div>';
       return;
     }
+    if (menu.kind === 'time') {
+      const t = menu.t, wheel = (list, cur, label = (x) => x) => `<div class="wcol" data-i="${Math.max(0, list.indexOf(cur))}">${list.map((x) => `<div class="wi">${label(x)}</div>`).join('')}</div>`;
+      m.innerHTML = `<div class="wheel"><i class="wbar"></i>${wheel(TH, t.h ?? 9)}<b class="wsep">:</b>${wheel(TM, t.m, (x) => String(x).padStart(2, '0'))}${wheel(['AM', 'PM'], t.ap)}</div><div class="mrow">${button('btn', 'tclear', 'Clear')}${button('btn solid', 'tset', 'Set time')}</div>`;   // the wheels only choose; Set time confirms
+      return;
+    }
     if (menu.kind === 'lkind') {   // the line style of the note being written
       const cur = lineKind(), opts = LIST_ALL.filter((x) => listStyles(activeNote()).includes(x));
       m.innerHTML = opts.map((k) => `<button class="mi preset" type="button" data-act="lkind" data-v="${k}" role="menuitemradio" aria-checked="${cur === k}">${kindIcon(KIND_COL[k], document.querySelector(`#tools .k-${k === 'check' ? 'check' : k} path`).getAttribute('d'))}<b>${KIND_NAME[k]}</b><span class="mck">${cur === k ? TICK : ''}</span></button>`).join('');
@@ -2804,7 +2837,7 @@ ${Nn(this.code(t,r))}
       return;
     }
     if (menu.kind === 'share') {   // every file of the page: tick the ones to send, or send one with its own button
-      const src = dayShareOn ? dayShareItems() : pg ? pg.items : [];
+      const src = dayShareOn ? dayShareItems() : pg ? pg.items.filter((x) => !x.ph) : [];
       if (!src.length) return closeMenu();
       const left = [...shareSel].filter((i) => src[i]).length, all = left === src.length;
       const rows = (dayShareOn ? src.map((it, i) => `<div class="sh-row"><button class="sh-chk" type="button" role="checkbox" data-act="shk" data-v="${i}" aria-checked="${shareSel.has(i)}"><span class="cd-chip" style="--nc:var(--${dayColour(new Date(cal.year, cal.month, cal.day).getDay())});--on-nc:var(--on-${dayColour(new Date(cal.year, cal.month, cal.day).getDay())})">${WICON[it.type]}</span><span class="sh-name">${esc(it.name)}</span><span class="sh-box">${TICK}</span></button></div>`) : src.map((it, i) => `<div class="sh-row"><button class="sh-chk" type="button" role="checkbox" data-act="shk" data-v="${i}" aria-checked="${shareSel.has(i)}"><span class="fi mfi" data-k="${fkind(it)}">${esc(fext(it))}</span><span class="sh-name">${esc(it.name)}</span><span class="sh-box">${TICK}</span></button></div>`)).join('');
@@ -2914,12 +2947,13 @@ ${Nn(this.code(t,r))}
   const FAB = { new: 'newNote', fnew: 'addFile', cnew: 'addCal', hnew: 'addChat' };   // the four + buttons and the menu each one holds
   function openMenu(kind, id, x, y, from) {
     haptic(16);
-    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' || kind === 'hnew' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
+    if (kind === 'note' ? !findNote(id) : kind === 'att' ? !attOfId(id)[0] : kind === 'share' ? !(dayShareOn ? dayShareItems().length : pg && pg.items.length) : kind === 'sort' ? !pg : kind === 'fnew' || kind === 'cnew' || kind === 'hnew' || kind === 'time' ? false : kind === 'lkind' ? !activeNote() :  kind === 'page' ? !(files.some((f) => f.id === id) || (pg && pg.id === id)) : kind === 'chat' ? !chOf(id) : kind === 'chfolder' ? chfLabel(id) === undefined : kind === 'ffolder' ? ffLabel(id) === undefined : kind === 'cfolder' ? cfLabel(id) === undefined : kind === 'cday' ? !state.days[id] : kind === 'file' ? !files.some((f) => f.id === id) : kind !== 'new' && folderLabel(id) === undefined) return;
     Object.assign(menu, { kind, id, confirm: false });
     renderMenu();
     const m = el.menu; clearTimeout(menuTimer); morphReset(mMenu, m); delete m.dataset.closing; m.hidden = false; pushLayer('menu');
     const vw = document.documentElement.clientWidth, vh = window.innerHeight, px = x, py = y;   // px, py: where it was pressed
     if (kind === 'lkind') { const b = document.querySelector('#tools [data-cmd="kind"]').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }
+    if (kind === 'time') { const b = from.getBoundingClientRect(); x = b.left + b.width / 2 < vw / 2 ? b.left : b.right - m.offsetWidth; y = b.bottom + 4; if (y + m.offsetHeight > vh - 8) y = Math.max(8, b.top - m.offsetHeight - 4); }   // under the time box, on the side that keeps it in view; above it if there is no room below
     if (kind === 'sort') { const b = $('apSort').getBoundingClientRect(); x = b.left; y = b.top > vh / 2 ? b.top - m.offsetHeight - 8 : b.bottom + 8; }   // opens on the side of the button that has room
     if (kind === 'share') { const b = $(dayShareOn ? 'cdShare' : 'apShare').getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom + 6; }   // right edge under the Share button
     if (FAB[kind]) { const f = $(FAB[kind]); f.classList.add('open'); const b = f.getBoundingClientRect(); x = b.right - m.offsetWidth; y = b.bottom - m.offsetHeight; }   // Notes, Files and Days: the + menu grows out of its button, same corner
@@ -2940,12 +2974,36 @@ ${Nn(this.code(t,r))}
     if (closingFab) fabGrow(el.menu, $(closingFab), false, finish); else morphClose(mMenu, el.menu, finish);
   }
   function closeMenu() { hideMenu(); dropLayer('menu'); }
+  const TH = Array.from({ length: 12 }, (_, i) => i + 1), TM = Array.from({ length: 12 }, (_, i) => i * 5);
+  let timeCb = null;   // the light time picker: three snapping wheels (hour, minute, AM or PM); it saves as the wheels settle
+  function openTime(btn, value, cb) {
+    timeCb = cb; const [h, m] = value ? value.split(':').map(Number) : [null, 0], b = btn.getBoundingClientRect();
+    let hh = h, mm = m;
+    if (hh === null) { const d = new Date(); hh = d.getHours(); mm = Math.round(d.getMinutes() / 5) * 5; if (mm === 60) { mm = 0; hh = (hh + 1) % 24; } }   // no time yet: the wheels start at now, to the nearest 5 minutes
+    menu.t = { h: hh % 12 || 12, m: mm, ap: hh >= 12 ? 'PM' : 'AM' };
+    openMenu('time', 0, b.left + b.width / 2, b.bottom, btn);
+    el.menu.querySelector('[data-act="tset"]')?.focus({ preventScroll: true });
+    const cols = [...el.menu.querySelectorAll('.wcol')], at = () => cols.map((c) => Math.round(c.scrollTop / 40)); let ready = false, timer, last;
+    cols.forEach((c) => { c.scrollTop = c.dataset.i * 40; });
+    setTimeout(() => { ready = true; last = at(); }, 200);   // the first positioning is not a choice
+    cols.forEach((c, k) => {
+      c.addEventListener('scroll', () => {
+        if (!ready) return; const now = at(); if (now[k] !== last[k]) { last = now; haptic(6); }
+      });
+      c.addEventListener('click', (e) => { const it = e.target.closest('.wi'); if (it) c.scrollTo({ top: [...c.children].indexOf(it) * 40, behavior: 'smooth' }); });
+    });
+  }
 
   const menuActions = {
     lkind:           (n, v) => {
       closeMenu();
       const r = curRange(); fmt = quill.getFormat(r.index, r.length);
       quill.history.cutoff(); quill.formatLine(r.index, r.length, 'list', { bullet: 'bullet', check: 'unchecked', number: 'ordered' }[v], USER); quill.history.cutoff(); syncTools();
+    },
+    tclear:          () => { timeCb(''); closeMenu(); },
+    tset:            () => {   // read the three wheels where they rest, hand the time back, close
+      const [i, j, p] = [...el.menu.querySelectorAll('.wcol')].map((c) => Math.round(c.scrollTop / 40)).map((x, n) => Math.min(x, [11, 11, 1][n]));
+      timeCb(`${String(TH[i] % 12 + (p === 1 ? 12 : 0)).padStart(2, '0')}:${String(TM[j]).padStart(2, '0')}`); closeMenu();
     },
     cmake:           (n, v) => { closeMenu(); cal.next = v; openPicker(); },   // pick a preset, then the day it starts on
     fmake:           (n, v) => { closeMenu(); openPage(undefined, v); },
@@ -3042,7 +3100,7 @@ ${Nn(this.code(t,r))}
   function recSave(r) { if (r === pg) { savePg(true); paintPg(); } else { fPut(r); renderFiles(); } }
   function deleteRecord(r) {
     files = files.filter((x) => x.id !== r.id); fDel(r, () => { files.push(r); renderFiles(); }); renderFiles();
-    toast('Page deleted', { label: 'Undo', run: () => { files.push(r); fPut(r); renderFiles(); } });
+    toast('Page deleted', { label: 'Undo', run: () => { files.push(r); fRestore(r); renderFiles(); } });
   }
 
   /* ================= Wiring ================= */
@@ -3057,9 +3115,20 @@ ${Nn(this.code(t,r))}
   })); };
   const FDB = idbOpen('daybook-files', (d) => d.createObjectStore('f', { keyPath: 'id' }));
   const fSaveFail = () => toast("Couldn't save. Storage may be full.");
-  const fPut = (rec) => fTx('readwrite', (st) => st.put(rec)).catch(fSaveFail);   // every write of a file page or file goes through here, so a failure is never silent
+  /* A page of files, as it travels between devices: its title, colour, pin, folders and the name, type and size of each file. The files themselves stay on the device that added them. */
+  const fup = (p) => p.upd || p.edited || p.added || 0;
+  const fileWire = (p) => {
+    const w = { id: p.id, title: p.title || '', name: p.name || '', color: p.color || '', created: p.created || 0, added: p.added || 0, edited: p.edited || 0, upd: fup(p),
+      items: (p.items || []).map((i) => { const x = { name: i.name, type: i.type || '', size: i.size || 0 }; if (i.comment) x.comment = i.comment; if (i.pinned) x.pinned = true; return x; }) };
+    if (p.pinned) w.pinned = true; if (p.folders && p.folders.length) w.folders = p.folders; if (p.preset) w.preset = p.preset; if (p.align === 'right') w.align = 'right'; if (p.sort) w.sort = p.sort;
+    return w;
+  };
+  const fwSig = (f) => JSON.stringify([f.id, f.title, f.name, f.color || '', f.created, f.added, f.edited, f.upd, !!f.pinned, f.folders || [], f.preset || '', f.align === 'right' ? 'right' : 'left', f.sort || '', (f.items || []).map((i) => [i.name, i.type, i.size, i.comment || '', !!i.pinned])]);
+  const fileSig = (p) => JSON.stringify([fwSig({ ...fileWire(p), upd: 0 })]);   // what is shared about a page, without its change time: unchanged means nothing to send
+  const fPut = (rec) => { const k = fileSig(rec); if (rec._ws !== k) { rec._ws = k; rec.upd = Date.now(); store.saveSoon(); } return fTx('readwrite', (st) => st.put(rec)).catch(fSaveFail); };
+  const fRestore = (rec) => { delete state.gone[rec.id]; rec._ws = ''; return fPut(rec); };   // an undo: the page is back, and newer than its deletion   // every write of a file page or file goes through here, so a failure is never silent
   /* A delete that could not be written: the item comes back (it is still on the device), and you are told. */
-  const fDel = (rec, back) => fTx('readwrite', (st) => st.delete(rec.id)).catch(() => { back(); toast("Couldn't delete that"); });
+  const fDel = (rec, back) => { state.gone[rec.id] = Date.now(); store.saveSoon(); return fTx('readwrite', (st) => st.delete(rec.id)).catch(() => { delete state.gone[rec.id]; back(); toast("Couldn't delete that"); }); };
   const fTx = async (mode, fn) => { const db = await FDB(); return new Promise((ok, no) => { const t = db.transaction('f', mode), r = fn(t.objectStore('f')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); };
   let files = [], fq = '', fvId = null, fvUrl = '';
   /* File folders: like the note folders, but kept on this device with the files (a file sits in one folder). */
@@ -3070,7 +3139,7 @@ ${Nn(this.code(t,r))}
     return [o, () => { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} if (synced) store.saveSoon(); }];
   }
   const FF_KEY = 'daybook-file-folders';
-  const [fs, fsSave] = folderStore(FF_KEY, false);
+  const [fs, fsSave] = folderStore(FF_KEY, true);
   let fFolder = ALL, fRenaming = null, fColor = '', fTag = '', fColOpen = false;
   const fTags = (f) => { const t = new Set(hashtags(f.title || f.name || '')); (f.items || []).forEach((i) => hashtags(i.comment || '').forEach((x) => t.add(x))); return [...t]; };   // #tags in a page's title and context
   function renderFStats(inFolder) {   // the same overview strip as notes: new, edited, last 7 days, attachments, size
@@ -3086,7 +3155,7 @@ ${Nn(this.code(t,r))}
   function renderFFolders() { paintFolderBar(FB.ffolder); }
   function deleteFFolder(id) {
     unfile(files, id, fPut);
-    fs.folders = fs.folders.filter((x) => x.id !== id); fsSave();
+    state.gone[id] = Date.now(); fs.folders = fs.folders.filter((x) => x.id !== id); fsSave();
     if (fFolder === id) fFolder = ALL;
     renderFiles(); toast('Folder deleted');
   }
@@ -3245,9 +3314,12 @@ ${Nn(this.code(t,r))}
   const cfLabel = (id) => (id === ALL ? cfs.all : cfs.folders.find((x) => x.id === id)?.name);
   const CAL_START = { sun: 0, mon: 1, sat: 6 };
   const calWeekend = () => { const st = CAL_START[settings.calStart]; return [(st + 5) % 7, (st + 6) % 7]; };   // the weekend is the two days before the week starts
-  const dayColour = (wd) => COLORS[((wd - CAL_START[settings.calStart] + 8) % 7) % COLORS.length];   // the one formula: the colours in order, starting on the day before the week starts; the 7th day wraps round to the first
+  // each weekday's colour, fixed: from Monday the seven colours go in the palette's order, one for each day
+  const DAY_COLOUR = { 1: 'coral', 2: 'amber', 3: 'green', 4: 'blue', 5: 'violet', 6: 'pink', 0: 'grey' };   // keyed by getDay(): Mon Tue Wed Thu Fri Sat Sun
+  const dayColour = (wd) => DAY_COLOUR[wd];
   const isoWeek = (d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
   const parseKey = (k) => { const [y, m, d] = k.split('-').map(Number); return { y, m: m - 1, d }; };
+  const dateIcon = (m, d) => `<b>${d}</b>`;   // the day's icon: the date number, in the weekday's colour
   const dayCol = (k) => { const { y, m, d } = parseKey(k); return dayColour(new Date(y, m, d).getDay()); };   // a day's colour is its weekday's
   const dayKeys = () => Object.keys(state.days).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && dayHas(state.days[k])).sort().reverse();   // newest first
   const dayTextPlain = (r) => dayText({ widgets: r.widgets.filter((w) => w.type !== 'tag') });
@@ -3293,7 +3365,7 @@ ${Nn(this.code(t,r))}
         time: [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · '),
         lead: md ? `<span class="row-mood" style="color:var(--${md[1]})" title="${md[0]}">${md[2].replace(/width="28" height="28"/, 'width="18" height="18"')}</span>` : '',
         where: cFolder === ALL && dayFolders(r).length ? dayFolders(r).map(cfLabel).join(', ') : '', snip: r.widgets.some((w) => w.type !== 'tag') ? dayTextPlain(r) : '', pinned: r.pinned,
-        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, 'cal-av', name.slice(0, 3)) }) });
+        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, 'cal-av dt', dateIcon(m, d)) }) });
     }
     if (entries.length) syncList($('cdays'), 'ckey', entries);
     else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), color: cal.col, tag: cTag, any: all.length });
@@ -3303,6 +3375,8 @@ ${Nn(this.code(t,r))}
   /* ===== The day page: widgets (jot, checklist, glance, tag, mood) stacked under the date, one of each kind ===== */
   const I_ON = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m419-407-98-98q-9-9-21.5-8.5T278-504q-9 9-9 21.5t9 21.5l120 119q9 9 21 9t21-9l247-247q9-9 9-21.5t-9-21.5q-9-9-21.5-9t-21.5 9L419-407ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></svg>`, I_OFF = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Z"/></svg>`, I_X = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>`, I_UP = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg>`, I_DOWN = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg>`, I_ADD = `<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg>`;
   const WNAME = { jot: 'Thought', check: 'Daylist', cal: 'Glance', tag: 'Tag', mood: 'Mood' }, WICON = { mood: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg>`, tag: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z"/></svg>`, cal: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>`, jot: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg>`, check: `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></svg>` };
+  const CLOCK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const fmt12 = (v) => { const [h, m] = v.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
   const dv = { key: '', reorder: false };
   const dayKeyFor = (d) => `${cal.year}-${pad(cal.month + 1)}-${pad(d)}`;
   const MOODS = [['Awful', 'coral', `<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m347-534 27 28q7 7 17 6.5t17-8.5q6-7 6-16t-7-16l-29-30 29-29q7-7 7-16t-6-16q-7-8-17-8.5t-18 7.5l-26 26-33-28q-8-7-17.5-6t-16.5 9q-6 7-6 16t7 16l30 29-30 30q-7 7-7 16t7 17q6 8 16 8.5t18-6.5l32-29Zm266 0 33 30q8 7 17.5 5.5T680-508q6-7 6-16t-7-16l-29-30 29-29q7-7 7-16t-7-17q-6-8-16-8.5t-18 5.5l-32 29-27-26q-7-8-17-7.5t-17 8.5q-6 7-6 16t7 16l29 29-29 30q-7 7-7 16t6 16q7 8 17 8.5t18-7.5l26-27ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-155.5t85.5-127q54-54.5 127-86T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 83-31.5 156t-86 127q-54.5 54-127 85.5T480-80Zm0-400Zm0 340q141 0 240.5-99T820-480q0-141-99.5-240.5T480-820q-142 0-241 99.5T140-480q0 142 99 241t241 99Zm0-277q-57 0-105 28t-79 75q-7 12 0 23t20 11h327q13 0 20-11t1-23q-31-48-79.5-75.5T480-417Z"/></svg>`], ['Bad', 'amber', `<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-417q-55 0-103.5 24T299-323q-8 13-2.5 25.5T315-285q8 0 14-4t10-10q24-35 62-52t80-17q42 0 79.5 18t61.5 52q5 6 10.5 9.5T646-285q13 0 19.5-12t-1.5-23q-29-47-78.5-72T480-417Zm146-116q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg>`], ['Okay', 'grey', `<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M626-533q22.5 0 38.25-15.5T680-587q0-23-15.75-38.5T626-641q-22.5 0-38.25 15.5T572-587q0 23 15.75 38.5T626-533Zm-292 0q22.5 0 38.25-15.5T388-587q0-23-15.75-38.5T334-641q-22.5 0-38.25 15.5T280-587q0 23 15.75 38.5T334-533Zm45 194h204q10.4 0 17.2-7.12 6.8-7.11 6.8-18 0-10.88-6.5-17.38Q594-388 583-388H378q-10.4 0-17.2 6.5-6.8 6.5-6.8 17.38 0 10.89 7.08 18Q368.17-339 379-339Zm-55 227.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg>`], ['Good', 'blue', `<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q56 0 105.5-25t78.5-72q8-11 1.5-23T646-393q-8 0-13.5 3.5T622-380q-24 34-61.5 52T481-310q-42 0-80-17t-62-52q-4-6-10-10t-14-4q-13 0-18.5 12.5T299-355q29 46 77.5 70T480-261Zm146-272q23 0 38.5-15.5T680-587q0-23-15.5-38.5T626-641q-23 0-38.5 15.5T572-587q0 23 15.5 38.5T626-533Zm-292 0q23 0 38.5-15.5T388-587q0-23-15.5-38.5T334-641q-23 0-38.5 15.5T280-587q0 23 15.5 38.5T334-533Zm-10 421.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg>`], ['Great', 'green', `<svg width="28" height="28" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-261q57 0 105.5-26t78.5-72q6-12-.5-23T643-393H317q-14 0-20.5 11t-.5 23q30 46 78.5 72T480-261ZM347-578l27 27q8 8 18 8t18-8q8-8 8-18t-8-18l-42-42q-9-9-21-9t-21 9l-42 42q-8 8-8 18t8 18q8 8 18 8t18-8l27-27Zm267 0 27 27q8 8 18 8t18-8q8-8 8-18t-8-18l-42-42q-9-9-21-9t-21 9l-42 42q-8 8-8 18t8 18q8 8 18 8t18-8l27-27ZM324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-480Zm241 241q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Z"/></svg>`]];   // the five faces, worst to best
@@ -3334,7 +3408,7 @@ ${Nn(this.code(t,r))}
     else if (w.type === 'cal') body = calStrip();
     else if (w.type === 'mood') body = moodRow(w);
     else if (w.type === 'tag') body = `<div class="cd-tagrow">${w.tags.map((t) => `<button type="button" class="cd-tg" data-tgx="${esc(t)}" aria-label="Remove #${esc(t)}">#${esc(t)}</button>`).join('')}${w.tags.length < TAG_MAX ? '<span class="cd-hash">#</span><input class="cd-tin" type="text" maxlength="24" aria-label="New tag" enterkeyhint="done" autocapitalize="none" autocomplete="off">' : ''}</div>`;
-    else body = (w.items.length < ITEM_MAX ? plus('<input class="cd-newtime" type="time" aria-label="Time (optional)"><input class="cd-new" type="text" maxlength="200" placeholder="Add an item" aria-label="New item" enterkeyhint="done">') : '') + `<ul class="cd-list">${w.items.map((t) => `<li class="cd-row${t.done ? ' done' : ''}" data-id="${t.id}"><button type="button" class="cd-box" role="checkbox" aria-checked="${t.done}" aria-label="Done">${t.done ? I_ON : I_OFF}</button><input class="cd-text" type="text" maxlength="200" value="${esc(t.text)}" aria-label="Item"><input class="cd-time" type="time" value="${t.time}" aria-label="Time (optional)">${x}</li>`).join('')}</ul>`;
+    else body = (w.items.length < ITEM_MAX ? plus(`<button type="button" class="cd-newtime" aria-label="Time (optional)">${CLOCK}</button><input class="cd-new" type="text" maxlength="200" placeholder="Add an item" aria-label="New item" enterkeyhint="done">`) : '') + `<ul class="cd-list">${w.items.map((t) => `<li class="cd-row${t.done ? ' done' : ''}" data-id="${t.id}"><button type="button" class="cd-box" role="checkbox" aria-checked="${t.done}" aria-label="Done">${t.done ? I_ON : I_OFF}</button><input class="cd-text" type="text" maxlength="200" value="${esc(t.text)}" aria-label="Item"><button type="button" class="cd-pr" data-p="${t.p}" aria-label="Priority: ${['low', 'normal', 'top', 'high'][t.p]}">${['↓', '–', '!', '↑'][t.p]}</button><button type="button" class="cd-time${t.time ? ' set' : ''}" aria-label="Time (optional)">${t.time ? fmt12(t.time) : CLOCK}</button>${x}</li>`).join('')}</ul>`;
     return `<section class="cd-panel" data-wid="${w.id}" data-t="${w.type}">${head}<div class="cd-body">${body}</div></section>`;
   }
   function paintDayTools() {
@@ -3363,13 +3437,13 @@ ${Nn(this.code(t,r))}
   const panelEl = (id) => $('cdStack').querySelector(`[data-wid="${id}"]`);
   const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new'); if (f) f.focus({ preventScroll: true }); };
   function paintDayTb() {   // the toolbar sits where the Toolbar setting puts it, like in Notes and Files
-    const p = dpOf(dayPid()), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar;   // a preset can pin its own toolbar position
+    const p = dpOf(dayPid()), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar.days;   // a preset can pin its own toolbar position
     $('cdayPage').dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
   }
   function openDay(d) {
     const dt = new Date(cal.year, cal.month, d), c = dayCol(`${cal.year}-${pad(cal.month + 1)}-${pad(d)}`);
     cal.day = d; dv.key = dayKeyFor(d); dv.reorder = false; try { localStorage.setItem('daybook-lastday', `${cal.year}-${cal.month}-${d}`); } catch { /* no storage: Recent opens today */ }
-    $('cdIcon').textContent = WEEKDAYS[dt.getDay()].slice(0, 3); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the weekday is in the circle
+    $('cdIcon').innerHTML = dateIcon(cal.month, d); $('cdIcon').classList.add('dt'); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the month and date are in the icon
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
     const nx = cal.next; cal.next = '';
     const old = state.days[dv.key];
@@ -3386,7 +3460,7 @@ ${Nn(this.code(t,r))}
       return { id: w.id, type: w.type, name };
     }) : [];
   };
-  const dayTitle = () => `${$('cdTitle').value} (${$('cdIcon').textContent})`;
+  const dayTitle = () => { const q = parseKey(dv.key); return `${$('cdTitle').value} (${WEEKDAYS[new Date(q.y, q.m, q.d).getDay()].slice(0, 3)})`; };
   async function dayPdf(items) {   // the day as a PDF page, made with the same builder as notes
     const ops = [];
     for (const it of items) {
@@ -3425,15 +3499,19 @@ ${Nn(this.code(t,r))}
       } else if (r.widgets[i + m]) { [r.widgets[i], r.widgets[i + m]] = [r.widgets[i + m], r.widgets[i]]; dayEdit(); paintDay(); }
       return;
     }
+    const nt = e.target.closest('.cd-newtime');
+    if (nt) { openTime(nt, nt.dataset.v || '', (v) => { nt.dataset.v = v; nt.classList.toggle('set', !!v); nt.innerHTML = v ? fmt12(v) : CLOCK; }); return; }
     if (e.target.closest('[data-act="add"]')) {
       const title = p.querySelector('.cd-new'), t = title.value.trim(); if (!t) { title.focus(); return; }
       if (w.type === 'tag') { const x = normTag(t); if (!x) { toast('Use letters, numbers, - or _'); return; } if (!w.tags.includes(x) && w.tags.length < TAG_MAX) w.tags.push(x); dayEdit(); paintDay(); renderCal(); focusIn(w.id, '.cd-new'); return; }
       if (w.items.length >= ITEM_MAX) return;
-      w.items.push({ id: uid(), text: t, done: false, time: p.querySelector('.cd-newtime').value });
+      w.items.push({ id: uid(), text: t, done: false, p: 1, time: p.querySelector('.cd-newtime').dataset.v || '' });
       dayEdit(); paintDay(); focusIn(w.id, '.cd-new'); return;
     }
     if (!it) return;
+    if (e.target.closest('.cd-time')) { openTime(e.target.closest('.cd-time'), it.time, (v) => { it.time = v; dayEdit(); paintDay(); }); return; }
     if (e.target.closest('.cd-box')) { it.done = !it.done; dayEdit(); paintDay(); }
+    if (e.target.closest('.cd-pr')) { it.p = [1, 3, 0, 2][it.p]; dayEdit(); paintDay(); }   // 1 normal, then 3 up, then 2 top, then 0 low, then normal again
     else if (e.target.closest('.cd-x')) { w.items = w.items.filter((x) => x !== it); dayEdit(); paintDay(); }
   });
   let drag = null;   // reorder mode: press a widget and drag it, like a phone widget; the others slide out of the way. The arrows are the manual way.
@@ -3481,7 +3559,6 @@ ${Nn(this.code(t,r))}
     if (w.type === 'jot' && e.target.classList.contains('cd-jot')) { w.text = e.target.value; fit(e.target); e.target.closest('.cd-panel').querySelector('.cd-meta').textContent = `${w.text.length}/${JOT_MAX}`; dayEdit(); }
     else if (it && e.target.classList.contains('cd-text')) { it.text = e.target.value; dayEdit(); }
   });
-  $('cdStack').addEventListener('change', (e) => { const { w, it } = hit(e); if (w && it && e.target.classList.contains('cd-time')) { it.time = e.target.value; dayEdit(); paintDay(); } });
   function dropEmpty() { const r = state.days[dv.key]; if (cal.day && r && !dayHas(r) && !r.updated) { delete state.days[dv.key]; store.saveSoon(); } }   // a day you opened and left blank never joins the list
   function closeDayUi() { dropEmpty(); cal.last = dv.key; cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
   const closeDay = () => closeScreen('cd');
@@ -3649,7 +3726,7 @@ ${Nn(this.code(t,r))}
     for (const k of Object.keys(state.days)) {
       const r = state.days[k]; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !dayHas(r)) continue;
       const { y, m, d } = parseKey(k), dt = new Date(y, m, d), wd = dt.getDay();
-      out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), label: 'Day' });
+      out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), avh: dateIcon(m, d), label: 'Day' });
     }
     for (const c of chats) out.push({ kind: 'chat', id: c.id, t: c.updated || 0, c: c.created, title: c.title || 'Untitled chat', snip: c.last || '', text: `${c.title || ''}\n${c.idx || c.last || ''}`, tags: hashtags(`${c.title || ''} ${c.idx || ''}`), color: chCol(c), av: (c.title || 'Chat').trim().charAt(0).toUpperCase() || 'C', label: 'Chat' });
     return out.sort((a, b) => b.t - a.t);
@@ -3698,7 +3775,7 @@ ${Nn(this.code(t,r))}
     const list = items.filter((x) => hasTags(x.tags, aq.tag) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
     const xh = !q && !aq.tag && !aq.col ? exploreHtml(items) : '', xp = xh ? [{ id: '__exp', html: xh }] : [];
-    syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, 'cal-av', esc(x.av)) }) }))));
+    syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, x.kind === 'day' ? 'cal-av dt' : 'cal-av', x.kind === 'day' ? x.avh : esc(x.av)) }) }))));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
      return to the list. data-stage tells a wide screen which page the stage shows. */
@@ -3794,7 +3871,7 @@ ${Nn(this.code(t,r))}
      opts: open (attributes of the part you tap to open), dl (attributes of the download button), name (replaces the name, for rename), pin. */
   const PH_BADGE = '<span class="att-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="18" y="8" width="4" height="10" rx="1"/></svg>Other device</span>';   // shown instead of the download button when the file is on another device
   const attItem = (f, o = {}) => {
-    const dl = f.ph ? '' : `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
+    const dl = f.ph ? (o.badge ? PH_BADGE : '') : `<button class="icon-btn att-dl" type="button" aria-label="Download" title="Download" ${o.dl || ''}>${DL_SVG}</button>`;
     if (o.url && !o.name) return `<div class="att att-pic${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<img class="att-img" src="${o.url}" alt="${esc(f.name)}" ${o.open || ''}><div class="att-cap"><button class="att-open" type="button" ${o.open || ''}><span class="att-n">${esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></button>${dl}</div>${o.after || ''}</div>`;   // a photo is shown as a picture
     return `<div class="att${f.ph ? ' att-gone' : ''}${o.cls ? ' ' + o.cls : ''}">${o.pin || ''}<${o.name ? 'div' : 'button'} class="att-open"${o.name ? '' : ' type="button"'} ${o.open || ''}><span class="fi" data-k="${fkind(f)}">${esc(fext(f))}</span><span class="att-n">${o.name || esc(f.name)}</span><span class="att-s">${fsize(f.size)}</span></${o.name ? 'div' : 'button'}>${dl}${o.after || ''}</div>`;
   };
@@ -4217,7 +4294,7 @@ ${Nn(this.code(t,r))}
         dirty = true;
       } else if (f.folder) { f.folders = [...new Set([...(f.folders || []), f.folder])]; delete f.folder; dirty = true; }
       if (!f.created) { f.created = f.added || Date.now(); dirty = true; }
-      if (dirty) fPut(f);
+      if (dirty) fPut(f); else f._ws = fileSig(f);
       return f;
     });
   }
@@ -4317,8 +4394,7 @@ ${Nn(this.code(t,r))}
   let pgEdit = null, pgContext = false, swipedAt = 0, pgRename = null;
   const baseName = (n) => (n.lastIndexOf('.') > 0 ? n.slice(0, n.lastIndexOf('.')) : n);
   const extOf = (n) => (n.lastIndexOf('.') > 0 ? n.slice(n.lastIndexOf('.')) : '');
-  const pgFollow = () => (pg && pg.follow !== undefined ? pg.follow : settings.typewriter);   // like a note: follow the newest at the bottom
-  const toEndPg = () => requestAnimationFrame(() => { const sc = $('apage').querySelector('.ed-scroll'); if (sc && pg && pgFollow()) sc.scrollTop = sc.scrollHeight; });
+  const toEndPg = () => requestAnimationFrame(() => { const sc = $('apage').querySelector('.ed-scroll'); if (sc && pg) sc.scrollTop = sc.scrollHeight; });
   const REPLY_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m236-494 142 142q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L141-503q-9-9-9-21t9-21l194-194q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L236-554h406q85 0 141.5 56.5T840-356v126q0 13-8.5 21.5T810-200q-13 0-21.5-8.5T780-230v-126q0-60-39-99t-99-39H236Z"/></svg>';
   function paintHead() {
     if (!pg) return;
@@ -4326,12 +4402,11 @@ ${Nn(this.code(t,r))}
     $('apAvatar').innerHTML = avatar({ title: $('apTitle').value.trim() || pgName(pg), color: pg.color }, 32);
     $('apAlign').setAttribute('aria-pressed', String(pg.align === 'right'));
     $('apContext').setAttribute('aria-pressed', String(pgContext));
-    $('apFollow').setAttribute('aria-pressed', String(pgFollow()));
     $('apSort').setAttribute('aria-pressed', String(pgSort() !== settings.fileSort)); paintSortIcon();
     FP_KEYS.forEach(([k, , b]) => { $(b).style.display = ''; setOff($(b), !fpHas(k)); });   // the page's preset decides which keys work; the others stay in view, greyed out
     const fbar = fpOf(pg.preset).bar;   // a preset can pin its own toolbar position
-    const fmode = fbar === 'top' || fbar === 'bottom' ? fbar : fbar === 'follow' ? 'typewriter' : settings.toolbar;
-    pgEl.dataset.tb = fmode === 'bottom' || (fmode === 'typewriter' && pgFollow()) ? 'bottom' : 'top';
+    const fmode = fbar === 'top' || fbar === 'bottom' ? fbar : fbar === 'follow' ? 'typewriter' : settings.toolbar.files;
+    pgEl.dataset.tb = fmode === 'bottom' || fmode === 'typewriter' ? 'bottom' : 'top';
   }
   /* Web addresses written in a file's context are highlighted and open when tapped; a tap anywhere else on the context still edits it. Only http and https are opened.
      It looks for addresses that start with http:// or www., or end in a common ending such as .com, so a file name like notes.md is left alone. */
@@ -4358,12 +4433,12 @@ ${Nn(this.code(t,r))}
   }
   function paintItems() {
     if (!pg) return;
-    const box = $('apItems'); box.dataset.align = pg.align === 'right' ? 'right' : 'left'; box.dataset.context = pgContext ? 'on' : 'off'; box.dataset.follow = pgFollow() ? 'on' : 'off';
+    const box = $('apItems'); box.dataset.align = pg.align === 'right' ? 'right' : 'left'; box.dataset.context = pgContext ? 'on' : 'off';
     box.innerHTML = pg.items.length
       ? pg.items.map((it, i) => i).sort(pgOrder).map((i) => { const it = pg.items[i];   // pinned files first, then by the page's Sort (date = the order they came)
         const note = pgEdit === i ? `<div class="pg-note edit" data-v="${esc(it.comment || '')}"><textarea data-ci="${i}" rows="1" maxlength="240" placeholder="Add context" aria-label="Context for ${esc(it.name)}"></textarea></div>`
           : it.comment ? `<div class="pg-note" data-ci="${i}"${pgContext ? ' data-pa="context" role="button" tabindex="0" aria-label="Edit context"' : ''}>${linkify(it.comment)}</div>` : '';   // a context is only edited in context mode
-        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span>${attItem(it, { cls: 'pg-item att-box', pin: it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : '', after: note, open: `data-pi="${i}" data-pa="open"`, dl: `data-pi="${i}" data-pa="dl"`, name: pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : '' })}</div>`;   // a photo is a file row like any other: tap to open. The context sits inside the card, under a hairline.
+        return `<div class="pg-entry" contenteditable="false" data-i="${i}"><span class="pg-reply" aria-hidden="true">${REPLY_SVG}</span>${attItem(it, { badge: 1, cls: 'pg-item att-box', pin: it.pinned ? `<span class="pg-pin" title="Pinned">${PIN_SVG}</span>` : '', after: note, open: `data-pi="${i}" data-pa="open"`, dl: `data-pi="${i}" data-pa="dl"`, name: pgRename === i ? `<input class="pg-rename" data-ri="${i}" type="text" maxlength="80" value="${esc(baseName(it.name))}" aria-label="Rename ${esc(it.name)}">` : '' })}</div>`;   // a photo is a file row like any other: tap to open. The context sits inside the card, under a hairline.
       }).join('')
       : `<div class="pg-empty" contenteditable="false"><span class="pg-eico">${$('apAttach').innerHTML}</span><strong>No files yet</strong>Tap the paperclip to add files or photos. You can also paste (Ctrl V) or drop them here.</div>`;
     const rn = box.querySelector('.pg-rename'); if (rn) { rn.focus({ preventScroll: true }); rn.select(); }
@@ -4410,7 +4485,7 @@ ${Nn(this.code(t,r))}
     clearTimeout(pgTimer); pg = null; $('apage').classList.remove('show'); dropLayer('pg');
     if (fresh) return;
     files = files.filter((x) => x.id !== gone.id); fDel(gone, () => { files.push(gone); renderFiles(); }); renderFiles();
-    toast('Page deleted', { label: 'Undo', run: () => { files.push(gone); fPut(gone); renderFiles(); } });
+    toast('Page deleted', { label: 'Undo', run: () => { files.push(gone); fRestore(gone); renderFiles(); } });
   }
   function uniqueName(name, skip = -1) {   // two attachments never share a name: "photo.png" then "photo (2).png"
     const taken = new Set(pg.items.map((x, i) => (i === skip ? '' : x.name.toLowerCase())));
@@ -4463,7 +4538,7 @@ ${Nn(this.code(t,r))}
   const CROSS = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>';
   let shareBusy = false;
   const pause = (ms) => new Promise((r) => setTimeout(r, motionOK() ? ms : 0));
-  const chosenItems = () => { const src = dayShareOn ? dayShareItems() : pg ? pg.items : []; return [...shareSel].sort((a, b) => a - b).map((i) => src[i]).filter(Boolean); };
+  const chosenItems = () => { const src = dayShareOn ? dayShareItems() : pg ? pg.items.filter((x) => !x.ph) : []; return [...shareSel].sort((a, b) => a - b).map((i) => src[i]).filter(Boolean); };
   function paintBtn(btn, state, html, p = 0) {
     if (!btn.isConnected) return;
     btn.classList.remove('zipping', 'done', 'failed');
@@ -4529,7 +4604,6 @@ ${Nn(this.code(t,r))}
   });
   bindMenu($('apSort'), 'sort', () => (pg ? pg.id : null));
 
-  $('apFollow').addEventListener('click', () => { if (!pg) return; pg.follow = !pgFollow(); savePg(true); paintPg(); toEndPg(); });
   $('apAvatar').addEventListener('click', (e) => { if (!pg) return; openProfile('page', pg.id, e.currentTarget); });
   /* The page body is quietly editable, but only so the browser offers its own Paste (right-click, or long-press on empty space). The attachments in it are not
      editable, so nothing can be typed or dropped as text. A paste that carries files is attached by the page-wide paste handler above; one with only text is refused. */
@@ -4636,7 +4710,7 @@ ${Nn(this.code(t,r))}
   $('fvDel').addEventListener('click', () => {
     const f = files.find((x) => x.id === fvId); if (!f) return;
     closeFile(); files = files.filter((x) => x !== f); fDel(f, () => { files.push(f); renderFiles(); }); renderFiles();
-    toast('File deleted', { label: 'Undo', run: () => { files.push(f); fPut(f); renderFiles(); } });
+    toast('File deleted', { label: 'Undo', run: () => { files.push(f); fRestore(f); renderFiles(); } });
   });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; for (const k of ['fv', 'cp', 'cd', 'pg']) if (SCREENS[k].isOpen()) { closeScreen(k); break; } });   // Escape closes the screen on top, the same on every tab
   fTx('readonly', (s) => s.getAll()).then((a) => { files = normFiles(a); renderFiles(); resumeAfterPdf(); }).catch(() => {});
@@ -4714,7 +4788,7 @@ ${Nn(this.code(t,r))}
   el.menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const n = findNote(menu.id), run = menuActions[b.dataset.act];
-    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder' || menu.kind === 'chat' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'hnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew')) { run(n, b.dataset.v, b); }
+    if (run && (n || menu.kind === 'folder' || menu.kind === 'new' || menu.kind === 'ffolder' || menu.kind === 'cfolder' || menu.kind === 'chfolder' || menu.kind === 'chat' || menu.kind === 'cday' || menu.kind === 'cnew' || menu.kind === 'hnew' || menu.kind === 'file' || menu.kind === 'page' || menu.kind === 'att' || menu.kind === 'share' || menu.kind === 'sort' || menu.kind === 'lkind' || menu.kind === 'fnew' || menu.kind === 'time')) { run(n, b.dataset.v, b); }
   });
   el.menu.addEventListener('click', (e) => { if (e.target.closest('[data-act]') && el.app.dataset.tab === 'food') setTimeout(renderAll, 80); });   // a menu opened from All keeps that list up to date
   document.addEventListener('pointerdown', (e) => { if (!el.menu.hidden && !e.target.closest('#menu')) closeMenu(); }, true);
@@ -4960,7 +5034,7 @@ ${Nn(this.code(t,r))}
   $('blSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-bl]'); if (!b) return; settings.bullet = b.dataset.bl; store.save(); applyBullet(); });
   $('nlSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-nl]'); if (!b) return; settings.number = b.dataset.nl; store.save(); applyBullet(); });
   $('fsSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-fs]'); if (!b) return; settings.fileSort = b.dataset.fs; store.save(); applyToolbar(); if (pg) paintPg(); });   // the order a page starts in; a page you sorted yourself keeps its own
-  $('tbSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-tb]'); if (!b) return; settings.toolbar = b.dataset.tb; store.save(); applyToolbar(); });
+  for (const [id, k] of [['tbSeg', 'notes'], ['tbSegF', 'files'], ['tbSegD', 'days']]) $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-tb]'); if (!b) return; settings.toolbar[k] = b.dataset.tb; store.save(); applyToolbar(); });
   $('scSwitch').addEventListener('click', () => { settings.shortcutsPaused = !settings.shortcutsPaused; store.save(); renderShortcutHints(); });
   $('kReset').addEventListener('click', tap3($('kReset'), 'Reset', () => { settings.shortcuts = {}; recording = null; say(''); store.save(); renderDialog(); renderShortcutHints(); }));
   /* A shortcut box is a text box: click into it, press the keys you want, done. */
@@ -5085,11 +5159,12 @@ ${Nn(this.code(t,r))}
     for (const k of SET_KEYS) { const g = JSON.stringify(settings[k]); if (g !== setSigs[k]) { setSigs[k] = g; settings.syncAts[k] = now; changed = true; } }
     if (changed) { settings.syncAt = now; store.save(true); }
   };
-  const localData = (ch = { chats: [], msgs: [] }) => ({ chats: ch.chats, msgs: ch.msgs, chatFolders: chfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), notes: state.notes, folders: state.folders, gone: state.gone, days: state.days, dayFolders: cfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), settings: { at: settings.syncAt || 0, ats: { ...settings.syncAts }, v: setSubset(settings) } });
+  const localData = (ch = { chats: [], msgs: [] }) => ({ chats: ch.chats, msgs: ch.msgs, chatFolders: chfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), notes: state.notes, folders: state.folders, gone: state.gone, days: state.days, dayFolders: cfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), files: files.map(fileWire), fileFolders: fs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), settings: { at: settings.syncAt || 0, ats: { ...settings.syncAts }, v: setSubset(settings) } });
   /* Chats travel in the same file. A file or photo sent in a chat does not: only its name, type and size, so other devices show a placeholder. */
   const chWire = (c) => { const w = { id: c.id, title: c.title || '', created: c.created || 0, updated: c.updated || 0 }; if (c.color) w.color = c.color; if (c.pinned) w.pinned = true; if (c.folders && c.folders.length) w.folders = c.folders; if (c.preset) w.preset = c.preset; if (c.meta) w.meta = c.meta; return w; };
   const msgWire = (m) => { const w = { id: m.id, chat: m.chat, t: m.t }; if (m.u) w.u = m.u; if (m.side === 'them') w.side = 'them'; if (m.text) w.text = m.text; if (m.file) w.file = { name: m.file.name, type: m.file.type || '', size: m.file.size || 0 }; return w; };
   const chatWire = () => Promise.all([cTx('c', 'readonly', (s) => s.getAll()), cTx('m', 'readonly', (s) => s.getAll())]).then(([c, m]) => ({ chats: (c || []).map(chWire), msgs: (m || []).map(msgWire) })).catch(() => ({ chats: [], msgs: [] }));
+  const filesSig = (d) => JSON.stringify([[...(d.files || [])].sort(byId).map(fwSig), [...(d.fileFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0])]);
   const chatSig = (d) => JSON.stringify([
     [...(d.chats || [])].sort(byId).map((c) => [c.id, c.title, c.color, c.pinned, c.folders || [], c.preset, c.created, c.updated, c.meta || 0]),
     [...(d.chatFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0]),
@@ -5119,6 +5194,32 @@ ${Nn(this.code(t,r))}
     else if (chOpen && chOf(chOpen)) { const id = chOpen, got = await cTx('m', 'readonly', (s) => s.index('chat').getAll(IDBKeyRange.only(id))).catch(() => null); if (got && chOpen === id) { chMsgs = got.sort((p, q) => p.t - q.t); paintMsgs(false); paintChatHead(); } }
     renderChats();
   }
+  /* Pages of files from another device: a page that is new or changed there is written here with its files as placeholders (ph), unless this device holds the real file.
+     A real file here is never dropped because another device did not know it yet: if this page changed since the last sync, such a file is kept and sent back. */
+  async function applyFiles(m, b, since) {
+    if (m.fileFolders) { fs.folders = m.fileFolders; try { localStorage.setItem(FF_KEY, JSON.stringify(fs)); } catch { /* ignore */ } if (fFolder !== ALL && !fs.folders.some((x) => x.id === fFolder)) fFolder = ALL; }
+    const mine = new Map(files.map((f) => [f.id, f])), was = new Map((b.files || []).map((w) => [w.id, w])), ids = new Set(m.files.map((w) => w.id));
+    const put = [], fresh = []; let rescued = false;
+    for (const w of m.files) {
+      const loc = mine.get(w.id), prev = was.get(w.id);
+      if (loc && prev && fwSig(prev) === fwSig(w)) continue;
+      const old = loc && loc.items || [];
+      const items = w.items.map((i) => { const h = old.find((o) => o.blob && o.name === i.name && o.size === i.size); return h ? { name: h.name, type: h.type, size: h.size, blob: h.blob, ...(i.comment ? { comment: i.comment } : {}), ...(i.pinned ? { pinned: true } : {}) } : { ...i, ph: 1 }; });
+      let kept = false;
+      if (loc && (loc.upd || 0) > since) for (const o of old) if (o.blob && !items.some((x) => x.name === o.name)) { items.push(o); kept = true; rescued = true; }
+      const rec = { ...(loc || { type: 'page', kind: 'page' }), id: w.id, kind: 'page', type: 'page', title: w.title, name: w.name, color: w.color || DEFAULT_COLOR, created: w.created, added: w.added, edited: w.edited, upd: kept ? Date.now() : w.upd, items, size: items.reduce((t, i) => t + (i.size || 0), 0), align: w.align || 'left' };
+      for (const k of ['pinned', 'folders', 'preset', 'sort']) { if (w[k]) rec[k] = w[k]; else delete rec[k]; }
+      rec._ws = fileSig(rec);
+      if (loc) { for (const k of Object.keys(loc)) delete loc[k]; Object.assign(loc, rec); put.push(loc); } else { put.push(rec); fresh.push(rec); }
+    }
+    const dead = files.filter((f) => was.has(f.id) && !ids.has(f.id)).map((f) => f.id);
+    if (put.length || dead.length) await fTx('readwrite', (st) => { put.forEach((r) => st.put(r)); dead.forEach((id) => st.delete(id)); return st.count(); }).catch(fSaveFail);
+    files = [...files.filter((f) => !dead.includes(f.id)), ...fresh];
+    if (pg && dead.includes(pg.id)) { clearTimeout(pgTimer); pg = null; $('apage').classList.remove('show'); dropLayer('pg'); }
+    else if (pg && put.includes(pg) && document.activeElement !== $('apTitle')) { $('apTitle').value = pg.title ?? pg.name ?? ''; paintPg(); }
+    if (rescued) store.saveSoon();
+    renderFiles();
+  }
   /* A comparable form that ignores key order, so equal data always matches. */
   const sig = (d) => JSON.stringify([
     [...d.notes].sort(byId).map((n) => [n.id, n.title, n.content, n.color, n.pinned, n.created, n.updated, n.meta, n.folders || [], n.kind || 'notes']),
@@ -5127,11 +5228,23 @@ ${Nn(this.code(t,r))}
     Object.entries(d.days || {}).sort().map(([k, v]) => [k, v.updated, JSON.stringify(v.widgets), v.folders || []]),
     [...(d.dayFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0]),
     chatSig(d),
+    filesSig(d),
     [d.settings ? d.settings.at : 0, d.settings ? JSON.stringify(d.settings.v) : '', d.settings ? JSON.stringify(Object.entries(d.settings.ats || {}).sort()) : '']
   ]);
+  const cleanFile = (p) => {
+    if (!isObj(p) || !safeId(p.id)) return null;
+    const items = Array.isArray(p.items) ? p.items.filter((i) => isObj(i) && str(i.name)).slice(0, 500).map((i) => { const x = { name: str(i.name).slice(0, 200), type: str(i.type).slice(0, 100), size: num0(i.size) }; if (str(i.comment)) x.comment = str(i.comment).slice(0, 240); if (i.pinned === true) x.pinned = true; return x; }) : [];
+    const w = { id: p.id, title: str(p.title).slice(0, 300), name: str(p.name).slice(0, 300), color: slug(p.color), created: num0(p.created), added: num0(p.added), edited: num0(p.edited), upd: num0(p.upd), items };
+    if (p.pinned === true) w.pinned = true;
+    if (Array.isArray(p.folders)) { const f = p.folders.filter(safeId).slice(0, 50); if (f.length) w.folders = f; }
+    if (slug(p.preset)) w.preset = p.preset; if (p.align === 'right') w.align = 'right'; if (slug(p.sort)) w.sort = p.sort;
+    return w;
+  };
   function cleanRemote(d) {
-    const out = { notes: [], folders: [], gone: {}, days: {}, dayFolders: [], chats: [], msgs: [], chatFolders: [], settings: null };
+    const out = { notes: [], folders: [], gone: {}, days: {}, dayFolders: [], chats: [], msgs: [], chatFolders: [], files: [], fileFolders: [], settings: null };
     if (!isObj(d)) return out;
+    if (Array.isArray(d.files)) out.files = d.files.map(cleanFile).filter(Boolean);
+    if (Array.isArray(d.fileFolders)) out.fileFolders = d.fileFolders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: str(f.name).slice(0, 80), updated: isNum(f.updated) ? f.updated : 0 }));
     out.days = cleanDays(d.days);
     if (Array.isArray(d.chatFolders)) out.chatFolders = d.chatFolders.filter((f) => isObj(f) && safeId(f.id) && str(f.name).trim()).map((f) => ({ id: f.id, name: str(f.name).slice(0, 80), updated: isNum(f.updated) ? f.updated : 0 }));
     if (Array.isArray(d.chats)) out.chats = d.chats.map(cleanChat).filter(Boolean);
@@ -5164,6 +5277,10 @@ ${Nn(this.code(t,r))}
     const folders = keep(pick([...a.folders, ...b.folders]));
     const dayFolders = keep(pick([...(a.dayFolders || []), ...(b.dayFolders || [])]));   // the Days folders: newest edit wins, a deletion wins unless the folder was edited after it
     const chatFolders = keep(pick([...(a.chatFolders || []), ...(b.chatFolders || [])]));   // the chat folders, the same way
+    const fileFolders = keep(pick([...(a.fileFolders || []), ...(b.fileFolders || [])]));   // the Files folders, the same way
+    const fm = new Map(); for (const x of [...(a.files || []), ...(b.files || [])]) { const o = fm.get(x.id); if (!o || (x.upd || 0) > (o.upd || 0)) fm.set(x.id, x); }   // a page of files: the newest change wins
+    const fids = new Set(fileFolders.map((f) => f.id));
+    const files = keep(fm, (x) => x.upd || 0).map((f) => (f.folders && f.folders.some((i) => !fids.has(i)) ? (({ folders, ...r }) => (folders.filter((i) => fids.has(i)).length ? { ...r, folders: folders.filter((i) => fids.has(i)) } : r))(f) : f));
     const ids = new Set(folders.map((f) => f.id));
     const notes = keep(pickNotes([...a.notes, ...b.notes])).map((n) => {
       if (!n.folders?.some((f) => !ids.has(f))) return n;
@@ -5191,7 +5308,7 @@ ${Nn(this.code(t,r))}
       }
       st = { at: Math.max(a.settings.at, b.settings.at), ats, v };
     }
-    return { notes, folders, gone, days, dayFolders, chatFolders, chats, msgs, settings: st };
+    return { notes, folders, gone, days, dayFolders, chatFolders, chats, msgs, files, fileFolders, settings: st };
   }
   const noteFace = (n) => n && JSON.stringify([n.title, n.content]);
   function applyMerged(m) {
@@ -5301,11 +5418,12 @@ ${Nn(this.code(t,r))}
         if (sig(merged) !== sig(before)) {
           applyMerged(merged);
           if (chatSig(merged) !== chatSig(before)) await applyChats(merged, before);
+          if (filesSig(merged) !== filesSig(before)) await applyFiles(merged, before, S.cfg.last || 0);
           if (wasOpen && !findNote(wasOpen)) { ui.activeId = null; renderEditor(); renderList(); setView('list'); }
           else if (openChanges) renderEditor();
         }
         if (sig(merged) === sig(remote)) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
-        const p = await callSync(S, { op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, chatFolders: merged.chatFolders, chats: merged.chats, msgs: merged.msgs, settings: merged.settings } });
+        const p = await callSync(S, { op: 'put', rev: g.rev, data: { v: 1, notes: merged.notes, folders: merged.folders, gone: merged.gone, days: merged.days, dayFolders: merged.dayFolders, chatFolders: merged.chatFolders, chats: merged.chats, msgs: merged.msgs, files: merged.files, fileFolders: merged.fileFolders, settings: merged.settings } });
         if (p.ok) { S.cfg.last = Date.now(); saveSyncCfg(S); setSync(S, 'synced'); if (newSet) await takeSettings(merged.settings); return; }
         if (p.error !== 'conflict') throw new Error(p.error || 'sync refused');
       }
@@ -5557,8 +5675,8 @@ ${Nn(this.code(t,r))}
   }
   function startShare(mode, b, src) {
     dayShareOn = src === 'day'; shareMode = mode;
-    const items = dayShareOn ? dayShareItems() : pg ? pg.items : [];
-    if (!items.length) { toast(dayShareOn ? 'Nothing to share yet' : 'Nothing attached yet'); return; }
+    const items = dayShareOn ? dayShareItems() : pg ? pg.items.filter((x) => !x.ph) : [];
+    if (!items.length) { toast(dayShareOn ? 'Nothing to share yet' : pg && pg.items.length ? 'These files are on another device' : 'Nothing attached yet'); return; }
     shareSel = new Set(items.map((_, i) => i));
     if (items.length === 1) { deliver(items, mode).then((why) => { if (why && why !== 'ok') toast(why); }); return; }
     const r = b.getBoundingClientRect(); openMenu('share', src, r.right - 244, r.bottom + 6);
