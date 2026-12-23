@@ -457,6 +457,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-msg.them .ch-bub { border-color: color-mix(in srgb, var(--nc) 20%, var(--line)); background: color-mix(in srgb, var(--nc) 8%, var(--panel)); }   /* the same colour as your side, in a lighter tint */
 .ch-msg.them.g-last .ch-bub { border-bottom-right-radius: 8px; border-bottom-left-radius: 2px; }
 .ch-msg.sel .ch-bub { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 28%, var(--panel)); }
+.ch-bub .ch-li { display: block; }
 .ch-bub .lnk { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .ch-time { float: right; display: none; align-items: center; gap: 3px; margin: 7px 0 -3px 10px; color: color-mix(in srgb, var(--ink) 52%, transparent); font-size: 0.6875rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .ch-time svg { width: 14px; height: 14px; color: var(--green); opacity: 0.85; }
@@ -493,7 +494,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-bw { box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 48rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); }
 .ch-bw:focus-within { border-color: var(--nc); }
 .ch-bw textarea { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 140px; resize: none; padding: 9px 4px 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.35; outline: none; }
-.ch-bw #chAlign, .ch-bw #chAttach { flex: none; margin: 1px 0 1px 0; }
+.ch-bw #chAlign, .ch-bw #chAttach, .ch-bw #chFmt { flex: none; margin: 1px 0 1px 0; }
+.ch-box[data-notext] #chFmt { display: none; }
+.menu.ch-fmenu { width: auto; min-width: 9rem; padding: 6px; }
+.ch-fmenu .mi { display: flex; align-items: center; gap: 12px; }
+.ch-fmenu .mi > :first-child { width: 1.25rem; text-align: center; color: var(--ink-2); }
+.ch-bub i { font-style: italic; }
 .ch-bw #chAttach { margin-right: 1px; }
 .ch-box[data-notext] .ch-bw { justify-content: flex-end; border-color: transparent; background: transparent; }
 .ch-box[data-notext] #chIn { display: none; }   /* a preset with no Text or Emoji: just the Attach key, no field */
@@ -560,7 +566,7 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdays .item { content-visibility: visible; }
 #cdays .row { min-height: 65px; }   /* same height as a Notes or Files row */
 #cdayPage { --nc: var(--blue); background: var(--surface); }
-#cdayPage .cal-av { position: static; flex: none; width: 40px; height: 40px; }
+#cdayPage .cal-av { position: static; flex: none; width: 32px; height: 32px; }
 #cdayPage[data-tb="bottom"] .tools { order: 3; border-bottom: 0; border-top: 1px solid var(--line); }
 #cdayPage .tool.icon { position: relative; }
 #cdayPage .tool[data-cdv="order"] { margin-left: auto; }   /* Reorder sits at the right end, like Follow */
@@ -686,8 +692,20 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #cdStack .cd-tagrow:focus-within { border-color: var(--nc); }
 /* the day's icon: the date number in the circle (it used to be the weekday) */
 .cal-av.dt b { font-size: 1.125rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-#cdayPage .cal-av.dt b { font-size: 1rem; }
+#cdayPage .cal-av.dt b { font-size: 0.8125rem; }
+/* Thought holds a small Quill editor inside the same field as before: the editor's own page styling (margin line, big headings, padding) is switched off here */
+.cd-jot.cd-jotq { cursor: text; }
+.cd-jot.cd-jotq:focus-within { border-color: var(--nc); }
+.cd-jot .ql-editor { position: relative; display: block; flex: none; min-height: 0; overflow: visible; padding: 0; background: none; font-size: 0.875rem; line-height: 20px; caret-color: var(--nc); }
+.cd-jot .ql-editor::after { content: none; }
+.cd-jot .ql-editor > p::before, .cd-jot .ql-editor li::before { content: none; }
+.cd-jot .ql-editor.ql-blank::before { left: 0; right: 0; top: 0; }
+.cd-jot .ql-editor li { padding-left: 1.5em; }
 .cp-top { gap: 2px; }
+/* a weekend date is red, the day number only (the 18 of 18 Dec 2026): in the day list, on the day page title, in the calendar picker, and in the icon */
+#cdays .row-title.wknd .dn, .title-ov .dn, .cp-day.wknd, .cal-av.dt.wknd b { color: var(--coral); }
+#cdayPage .title.wknd { color: transparent; }   /* the readonly title is drawn again on top of it with only the number red */
+.title-ov { position: absolute; pointer-events: none; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; padding: 1px 0 0; border-bottom: 2px solid transparent; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.01em; }
 .cp-title { flex: 1; min-width: 0; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
 .cp-title:hover { background: var(--bg); }
 .cp-title svg { vertical-align: -5px; margin-left: 2px; color: var(--nc); transition: rotate var(--t-fast) var(--ease); }
@@ -1040,7 +1058,6 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .arow b { font-weight: 600; color: var(--ink); text-align: right; }
 .card-body .set-row:has(+ .card-desc) { margin-bottom: -6px; }
 .pills .pill:disabled { opacity: 0.45; cursor: default; }
-#syncKinds { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
 #gsyncKinds { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
 .sk-h { margin: 14px 0 4px; color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .sk-row { display: flex; align-items: center; gap: 12px; padding: 9px 2px; }
@@ -1054,58 +1071,32 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .sk-row.on .sk-dot { background: var(--green); opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
 .sk-row.on .sk-s { border-color: transparent; background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
 /* Sync card: same flat rows and dividers as the other cards. */
-#syncKinds .sk-t small, #syncKinds .sk-h, #syncKinds [data-soon] { display: none; }
 #gsyncKinds .sk-t small, #gsyncKinds .sk-h, #gsyncKinds [data-soon] { display: none; }
-#syncKinds[hidden] { display: none; }
 #gsyncKinds[hidden] { display: none; }
-#syncForm { display: flex; flex-direction: column; }
 #gsyncForm { display: flex; flex-direction: column; }
-#syncForm .sync-help { order: 9; }
 #gsyncForm .sync-help { order: 9; }
-#syncKinds .sk-row[data-soon] { opacity: 0.5; }
 #gsyncKinds .sk-row[data-soon] { opacity: 0.5; }
-#syncDet .sync-state { padding: 2px 9px; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--grey) 18%, transparent); }
 #gsyncDet .sync-state { padding: 2px 9px; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--grey) 18%, transparent); }
-#syncDet .sync-state.ok { background: color-mix(in srgb, var(--green) 18%, transparent); }
 #gsyncDet .sync-state.ok { background: color-mix(in srgb, var(--green) 18%, transparent); }
-#syncDet .sync-state.bad { background: color-mix(in srgb, var(--coral) 18%, transparent); }
 #gsyncDet .sync-state.bad { background: color-mix(in srgb, var(--coral) 18%, transparent); }
-#syncDet .sync-help { border-top: 1px solid var(--line); }
 #gsyncDet .sync-help { border-top: 1px solid var(--line); }
-#syncDet .sync-help > summary { display: flex; align-items: center; min-height: 44px; padding: 0; font-weight: 600; cursor: pointer; list-style: none; color: var(--tc); }
 #gsyncDet .sync-help > summary { display: flex; align-items: center; min-height: 44px; padding: 0; font-weight: 600; cursor: pointer; list-style: none; color: var(--tc); }
-#syncDet .sync-help > summary::-webkit-details-marker { display: none; }
 #gsyncDet .sync-help > summary::-webkit-details-marker { display: none; }
-#syncDet .sync-help > summary::after { content: "+"; margin-left: auto; font-size: 1.25rem; font-weight: 400; }
 #gsyncDet .sync-help > summary::after { content: "+"; margin-left: auto; font-size: 1.25rem; font-weight: 400; }
-#syncDet .sync-help[open] > summary::after { content: "\2212"; }
 #gsyncDet .sync-help[open] > summary::after { content: "\2212"; }
-#syncForm { gap: 8px; }
 #gsyncForm { gap: 8px; }
-#syncDet .syn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
 #gsyncDet .syn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
-#syncDet .syn-top b { font-size: 1rem; }
 #gsyncDet .syn-top b { font-size: 1rem; }
-#syncDet .syn-top .pill { min-height: 30px; padding: 0 12px; font-size: 0.8125rem; color: var(--coral); }
 #gsyncDet .syn-top .pill { min-height: 30px; padding: 0 12px; font-size: 0.8125rem; color: var(--coral); }
-#syncForm .arow { display: block; padding: 4px 0; border: 0; }
 #gsyncForm .arow { display: block; padding: 4px 0; border: 0; }
-#syncForm .arow + .arow { border: 0; }
 #gsyncForm .arow + .arow { border: 0; }
-#syncForm .aval { width: 100%; }
 #gsyncForm .aval { width: 100%; }
-#syncUrl.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E"); }
-#syncSecret.aval { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E98AB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E"); }
-#syncDet .syn-go { width: 100%; min-height: 46px; border-radius: 14px; justify-content: center; font-size: 0.9375rem; transition: transform 0.1s; }
 #gsyncDet .syn-go { width: 100%; min-height: 46px; border-radius: 14px; justify-content: center; font-size: 0.9375rem; transition: transform 0.1s; }
-#syncDet .syn-go:active { transform: scale(0.97); }
 #gsyncDet .syn-go:active { transform: scale(0.97); }
 /* Google's own dark-theme sign-in button, from the assets Google supplies: fill #131314, 1px stroke #8E918F, text #E3E3E3 14/20 medium, their G on the dark fill, pill shape */
 #gsyncDet .syn-go { background: #131314; border: 1px solid #8e918f; border-radius: 999px; min-height: 40px; color: #e3e3e3; font-size: 0.875rem; line-height: 20px; font-weight: 500; padding: 0 12px; gap: 10px; }
 .g-mark { flex: none; width: 20px; height: 20px; }
-#syncDet .syn-err { color: var(--coral); margin: 0; }
 #gsyncDet .syn-err { color: var(--coral); margin: 0; }
-@media (prefers-reduced-motion: reduce) { #syncDet .syn-go, #syncDet .syn-f { transition: none; } }
 @media (prefers-reduced-motion: reduce) { #gsyncDet .syn-go, #gsyncDet .syn-f { transition: none; } }
 .card-body .gen-h { margin: 6px 0 0; padding: 0 0 5px; }
 .card-body .gen-h:first-child { margin-top: 0; }
@@ -1177,6 +1168,8 @@ label.arow { cursor: text; }
 .krow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
 #krows { display: flex; flex-direction: column; }
 .krow .kbtn, .aval { flex: none; width: 9.5rem; height: 32px; padding: 0 10px 0 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' fill='%238E98AB'%3E%3Cpath d='M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm629-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z'/%3E%3C/svg%3E") no-repeat 8px center / 18px 18px; color: var(--ink); font: inherit; font-weight: 600; text-align: right; cursor: text; }
+.krow .kbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.krow .kbtn:disabled:hover { border-color: var(--line); }
 .krow .kbtn:hover, .aval:hover { border-color: var(--grey); }
 .krow .kbtn:focus, .aval:focus { outline: none; border-color: var(--tc); color: var(--tc); }
 .reset { align-self: flex-end; min-height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.75rem; font-weight: 600; }
@@ -1426,7 +1419,7 @@ window.tabShell=function(c){
       <div class="ch-staged" id="chStaged" aria-label="Files ready to send"></div>
       <div class="ch-box" id="chBox" role="toolbar" aria-label="Message"><div class="ch-row">
         <button class="tool icon" type="button" id="chIn" aria-pressed="false" aria-label="Keyboard: none selected. Tap for Text" title="Keyboard: none selected. Tap for Text"></button>
-        <div class="ch-bw"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
+        <div class="ch-bw"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea><button class="tool icon" type="button" id="chFmt" aria-pressed="false" aria-label="Format" title="Format"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z"/></svg></button><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
         <button class="tool icon ch-send" type="button" id="chSend" aria-label="Send" title="Send" disabled><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button>
       </div></div>
       <div class="ch-tailor" id="chTailor" role="region" aria-label="Tools" hidden><div class="ch-tin" data-pane="attach" hidden>
@@ -1463,6 +1456,7 @@ window.tabShell=function(c){
 </div>
 
 <div class="menu" id="menu" role="menu" hidden></div>
+<div class="menu ch-fmenu" id="chFmenu" role="menu" aria-label="Format" hidden><button class="mi" type="button" role="menuitem" data-f="bold"><b>B</b>Bold</button><button class="mi" type="button" role="menuitem" data-f="italic"><i>I</i>Italic</button><button class="mi" type="button" role="menuitem" data-f="bullet"><span>•</span>Bullet</button></div>
 
 <div class="fview" id="fview" role="dialog" aria-label="File"><div class="fv-top"><button class="icon-btn" type="button" id="fvClose" aria-label="Back" title="Back"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="fv-title"><b id="fvName"></b><small id="fvMeta"></small></div><button class="icon-btn" type="button" id="fvFind" aria-label="Search in file" title="Search in file" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg></button><button class="icon-btn" type="button" id="fvPrint" aria-label="Print" title="Print" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M302-120q-24.75 0-42.37-17.63Q242-155.25 242-180v-116H140q-24.75 0-42.37-17.63Q80-331.25 80-356v-186q0-45.05 30.5-75.53Q141-648 186-648h588q45.05 0 75.53 30.47Q880-587.05 880-542v186q0 24.75-17.62 42.37Q844.75-296 820-296H718v116q0 24.75-17.62 42.37Q682.75-120 658-120H302ZM140-356h102v-16q0-24.75 17.63-42.38Q277.25-432 302-432h356q24.75 0 42.38 17.62Q718-396.75 718-372v16h102v-186.21Q820-562 806.78-575q-13.23-13-32.78-13H186q-19.55 0-32.77 13.22Q140-561.55 140-542v186Zm518-292v-132H302v132h-60v-132q0-24.75 17.63-42.38Q277.25-840 302-840h356q24.75 0 42.38 17.62Q718-804.75 718-780v132h-60Zm81 155q12 0 21-9t9-21q0-12-9-21t-21-9q-12 0-21 9t-9 21q0 12 9 21t21 9Zm-81 313v-192H302v192h356ZM140-588h680-680Z"/></svg></button><button class="icon-btn" type="button" id="fvSave" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div><div class="fv-find" id="fvFindBar" hidden><input id="fvFindIn" type="search" placeholder="Search in file" aria-label="Search in file" autocomplete="off"><span class="cnt" id="fvFindCnt"></span><button class="icon-btn" type="button" id="fvFindPrev" aria-label="Previous match" title="Previous"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg></button><button class="icon-btn" type="button" id="fvFindNext" aria-label="Next match" title="Next"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button><button class="icon-btn" type="button" id="fvFindX" aria-label="Close search" title="Close search"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="fv-body" id="fvBody"></div><div class="fv-bar" id="fvBar"><button class="btn danger" type="button" id="fvDel">Delete</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1471,8 +1465,7 @@ window.tabShell=function(c){
   <div class="dlg-panel" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head"><h2 id="dlgTitle">Settings</h2><button class="icon-btn dlg-x" type="button" id="kDone" aria-label="Close settings" title="Close"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>
 
-    <script>settingsCard({"id": "syncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (legacy)", "stateId": "syncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices.", "body": ["<div id=\"syncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Pages and folders. The files stay on the device that added them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"syncForm\"><div class=\"syn-top\"><b>Log in<\/b><\/div><label class=\"arow\"><input id=\"syncUrl\" class=\"aval\" type=\"url\" placeholder=\"Link\" aria-label=\"Link\" autocomplete=\"off\" spellcheck=\"false\"><\/label><label class=\"arow\"><input id=\"syncSecret\" class=\"aval\" type=\"password\" placeholder=\"Password\" aria-label=\"Password\" autocomplete=\"off\" spellcheck=\"false\"><\/label><p class=\"card-desc syn-err\" id=\"syncErr\" hidden><\/p><button class=\"pill solid syn-go\" type=\"button\" id=\"syncConnect\"><svg width=\"20\" height=\"20\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>Connect<\/button><\/div>\n        <div id=\"syncOn\" hidden>", {"info": {"label": "Status", "id": "syncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "syncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"syncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"syncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
-    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Pages and folders. The files stay on the device that added them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><img class=\"g-mark\" alt=\"\" width=\"20\" height=\"20\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAABgFBMVEWgnRPipB2sYx+l0QHKax3hPzv/UF8SExQwhvz9R0b4ywgODA8MuWj+0Q0Ru1sFpq8TmdH9Vjf3ST1vxAskQXHQyQH4uQuPxgP9Zi4FrJSuyAEVIjAlvUf9dyZXwhkHsohHwSf8lxf9phFaIyI0vTgsGhgdk+IOw2X+iR0lke8UJRoLo8qLLSz8gyITRSkmXKk7wjNUSBGxNzLJOzcTHCMRiEqDbQ60lgoTNigPmlMPq1gte+YRaToKmbQyLBIwWRckVJgqwkVDOxRSVw1TnRBrSxl0Zhi1O0LLqA0ZLEgYMksdOmMOSkoQVjcNWEwPdEgWea8KhZcNia0Fs6QaxlY7MxIjTIlIHh5KIB5HvyRjJSRiNB15MyJhUxaniw6qowXIWiTN0QD2xiEbQWcXVn4dUYQNZlIfbrEZczYJcXcRcJEJhXQflj0KnXQGmI8LoHIiPmsvTRMoZyEmb8I2eRsscdQphy4hi9wpljREHyBbewpjfwtmmwidMjCaQSWfXxbQZjAmAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAANaSURBVHjavdf3X5tAFABworYYHmQa1OJKIomZmmmMWvese9RRq9Xuvff613sX1hEODL/0/ZDkQz5f3nG8dxwMSwlg5Xi2WAqFvF5vqFTMxmV0iBIM5dhRtogZGcXs95bwaalZKrESvxbHS17bsHATBrkYDIVs8U3vimyPz4JBhO01irgNlv8Eg9frLBXLD3p6WsCkZgzb36NpR3xqxXJHf2s4bh223JHrb0nTJuxvdGRE1wgrPHSj+Txx662CpVgU6RypS7ii8Zji2ZKNbWC4HUXYpIvHprL7TbVK5jYxFiNztx03d9lRiWIxhoIoKjqq6DNa+xVD9MbwcKLGsb5H7V1WprUkFDjO0LmcjaUvBjAucDqPepZatywDh2IDN3jM0+bCIlxVbUN7ZNYNZsd1zIlXbgaN8CFnYI5hXQVTEDhB41fLzYnBIRCuYow4PoFnvhl3OYTEMuOCFpxgHXWnQ7wDZpXE4AbfBUY0MLfsCs8CwwmGvu8Kj7KMQODCf8Uccc2uhy0KjSrBt1mousWrGCo1Jpy7ne1zo7SFVTdFkkL3uUpgzlKeTpm7ADeGoS1VIpmivDZJ4DvA3BZ1HREunFsQ1gg7KZGLQSQSuVxwXgxmCfyZWIYiOG45rwZlctSjgPC8qFMUPx1Sw+NO0yUrS29Es93d3TO2Gta/pohLVtbtBT0tsuHwexsN5Z1EIJUy6kt53FyQNjxAzw3si0wgEEgkVLwO6oPuUqUNOzD0gbLTBGkXW6xx8tRH/RHLtJN2aOxbDaAp7ca036/oANaph6A/3BnNhpEdHp7re5ZnQT0B+pa2Xu77/YZOpJ4S24oF3TZwX9+Bb2Iqn8b/pfOblbeDg71+k5bA2NDAj/awZseQ9fl8yST6qNf5Rgz29ipaxY/AtA/7ZVgF+3w8EWa9Y95KQXoRWyMxsuQJ0LgVjHRmr9y0A8RaswrGnCexoqcz0xI07z2BXRw4OTEGrSa3pM7s1cC66wX2kzLTKuZ5MreeelcC6mYdZobHyMSmWVP18zLYvSakv8zNEZgnMbL7bzbA/gUF2Pwr3wFBzRO+JYHj2w3iFVQgvHbVmk3yr5+k4dr3KoDaFPZJnleHjX5ObOcprUZbtFBHpPNTlYk6zl2fqGxv1tJAa/J/gRHRXnZs440AAAAASUVORK5CYII=\">Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
+    <script>settingsCard({"id": "gsyncDet", "tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z\"/><\/svg>", "title": "Sync (new)", "stateId": "gsyncState", "state": "Off", "desc": "Keeps your notes, days and settings the same on all your devices Saved in a private folder in your own Google Drive.", "body": ["<div id=\"gsyncKinds\"><p class=\"sk-h\">What syncs<\/p><div class=\"sk-row\" data-sk=\"settings\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Settings<\/b><small>Presets, styles and shortcuts<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"notes\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Notes<\/b><small>Every note, folder and tag<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"days\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Days<\/b><small>Your day widgets, tags and folders<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"files\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Files<\/b><small>Pages and folders. The files stay on the device that added them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><div class=\"sk-row\" data-sk=\"chats\"><span class=\"sk-dot\" aria-hidden=\"true\"><\/span><span class=\"sk-t\"><b>Chats<\/b><small>Chats, folders and tags. Files stay on the device that sent them<\/small><\/span><span class=\"sk-s\"><\/span><\/div><\/div>", "<div id=\"gsyncForm\"><button class=\"pill solid syn-go\" type=\"button\" id=\"gsyncGoogle\"><img class=\"g-mark\" alt=\"\" width=\"20\" height=\"20\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAABgFBMVEWgnRPipB2sYx+l0QHKax3hPzv/UF8SExQwhvz9R0b4ywgODA8MuWj+0Q0Ru1sFpq8TmdH9Vjf3ST1vxAskQXHQyQH4uQuPxgP9Zi4FrJSuyAEVIjAlvUf9dyZXwhkHsohHwSf8lxf9phFaIyI0vTgsGhgdk+IOw2X+iR0lke8UJRoLo8qLLSz8gyITRSkmXKk7wjNUSBGxNzLJOzcTHCMRiEqDbQ60lgoTNigPmlMPq1gte+YRaToKmbQyLBIwWRckVJgqwkVDOxRSVw1TnRBrSxl0Zhi1O0LLqA0ZLEgYMksdOmMOSkoQVjcNWEwPdEgWea8KhZcNia0Fs6QaxlY7MxIjTIlIHh5KIB5HvyRjJSRiNB15MyJhUxaniw6qowXIWiTN0QD2xiEbQWcXVn4dUYQNZlIfbrEZczYJcXcRcJEJhXQflj0KnXQGmI8LoHIiPmsvTRMoZyEmb8I2eRsscdQphy4hi9wpljREHyBbewpjfwtmmwidMjCaQSWfXxbQZjAmAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAANaSURBVHjavdf3X5tAFABworYYHmQa1OJKIomZmmmMWvese9RRq9Xuvff613sX1hEODL/0/ZDkQz5f3nG8dxwMSwlg5Xi2WAqFvF5vqFTMxmV0iBIM5dhRtogZGcXs95bwaalZKrESvxbHS17bsHATBrkYDIVs8U3vimyPz4JBhO01irgNlv8Eg9frLBXLD3p6WsCkZgzb36NpR3xqxXJHf2s4bh223JHrb0nTJuxvdGRE1wgrPHSj+Txx662CpVgU6RypS7ii8Zji2ZKNbWC4HUXYpIvHprL7TbVK5jYxFiNztx03d9lRiWIxhoIoKjqq6DNa+xVD9MbwcKLGsb5H7V1WprUkFDjO0LmcjaUvBjAucDqPepZatywDh2IDN3jM0+bCIlxVbUN7ZNYNZsd1zIlXbgaN8CFnYI5hXQVTEDhB41fLzYnBIRCuYow4PoFnvhl3OYTEMuOCFpxgHXWnQ7wDZpXE4AbfBUY0MLfsCs8CwwmGvu8Kj7KMQODCf8Uccc2uhy0KjSrBt1mousWrGCo1Jpy7ne1zo7SFVTdFkkL3uUpgzlKeTpm7ADeGoS1VIpmivDZJ4DvA3BZ1HREunFsQ1gg7KZGLQSQSuVxwXgxmCfyZWIYiOG45rwZlctSjgPC8qFMUPx1Sw+NO0yUrS29Es93d3TO2Gta/pohLVtbtBT0tsuHwexsN5Z1EIJUy6kt53FyQNjxAzw3si0wgEEgkVLwO6oPuUqUNOzD0gbLTBGkXW6xx8tRH/RHLtJN2aOxbDaAp7ca036/oANaph6A/3BnNhpEdHp7re5ZnQT0B+pa2Xu77/YZOpJ4S24oF3TZwX9+Bb2Iqn8b/pfOblbeDg71+k5bA2NDAj/awZseQ9fl8yST6qNf5Rgz29ipaxY/AtA/7ZVgF+3w8EWa9Y95KQXoRWyMxsuQJ0LgVjHRmr9y0A8RaswrGnCexoqcz0xI07z2BXRw4OTEGrSa3pM7s1cC66wX2kzLTKuZ5MreeelcC6mYdZobHyMSmWVP18zLYvSakv8zNEZgnMbL7bzbA/gUF2Pwr3wFBzRO+JYHj2w3iFVQgvHbVmk3yr5+k4dr3KoDaFPZJnleHjX5ObOcprUZbtFBHpPNTlYk6zl2fqGxv1tJAa/J/gRHRXnZs440AAAAASUVORK5CYII=\">Sign in with Google<\/button><p class=\"card-desc syn-err\" id=\"gsyncErr\" hidden><\/p><\/div>\n        <div id=\"gsyncOn\" hidden>", {"info": {"label": "Status", "id": "gsyncStatusVal", "value": ""}}, {"info": {"label": "Last synced", "id": "gsyncLastVal", "value": ""}}, "<div class=\"pills\"><button class=\"pill danger\" type=\"button\" id=\"gsyncOff\">Log out<\/button><button class=\"pill solid\" type=\"button\" id=\"gsyncNow\"><svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M220-477q0 63 23.5 109.5T307-287l30 21v-94q0-13 8.5-21.5T367-390q13 0 21.5 8.5T397-360v170q0 13-8.5 21.5T367-160H197q-13 0-21.5-8.5T167-190q0-13 8.5-21.5T197-220h100l-15-12q-64-51-93-111t-29-134q0-94 49.5-171.5T342-766q11-5 21 0t14 16q5 11 0 22.5T361-710q-64 34-102.5 96.5T220-477Zm520-6q0-48-23.5-97.5T655-668l-29-26v94q0 13-8.5 21.5T596-570q-13 0-21.5-8.5T566-600v-170q0-13 8.5-21.5T596-800h170q13 0 21.5 8.5T796-770q0 13-8.5 21.5T766-740H665l15 14q60 56 90 120t30 123q0 93-48 169.5T623-195q-11 6-22.5 1.5T584-210q-5-11 0-22.5t16-17.5q65-33 102.5-96T740-483Z\"/><\/svg>Sync now<\/button><\/div>\n        <\/div>"]})</script>
     <script>settingsCard({"id": "generalCard", "tc": "amber", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z\"/><\/svg>", "title": "General", "stateId": "genState", "state": "", "body": ["<span class=\"sync-state\" id=\"tbState\" hidden><\/span>", "", {"seg": {"label": "Notes: toolbar position", "id": "tbSeg", "aria": "Notes toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"typewriter\" aria-label=\"Follow\" title=\"Follow\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m480-284 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-221q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-419q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Zm0-253 177-177q9-9 21-9t21 9q9 9 9 21t-9 21L501-474q-5 5-10 7t-11 2q-6 0-11-2t-10-7L261-672q-9-9-9-21t9-21q9-9 21-9t21 9l177 177Z\"/><\/svg><\/button>"}}, {"seg": {"label": "Files: toolbar position", "id": "tbSegF", "aria": "Files toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button>"}}, {"seg": {"label": "Days: toolbar position", "id": "tbSegD", "aria": "Days toolbar position", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"top\" aria-label=\"Top\" title=\"Top\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-tb=\"bottom\" aria-label=\"Bottom\" title=\"Bottom\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"3\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><\/svg><\/button>"}}, {"seg": {"label": "Sort files by", "id": "fsSeg", "aria": "Default sort for file pages", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fs=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button>"}}, {"seg": {"label": "Bullet style", "id": "blSeg", "aria": "Bullet look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"point\" aria-label=\"Point\">&#8226;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"dash\" aria-label=\"Dash\">&#8211;<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-bl=\"square\" aria-label=\"Square\">&#9642;<\/button>"}}, {"seg": {"label": "Number style", "id": "nlSeg", "aria": "Number look", "btns": "<button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"decimal\" aria-label=\"Numbers\">1<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"alpha\" aria-label=\"Letters\">a<\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-nl=\"roman\" aria-label=\"Roman\">i<\/button>"}}, "<span class=\"sync-state\" id=\"calState\" hidden><\/span>", {"seg": {"label": "Days: week starts", "id": "csSeg", "aria": "First day of the week", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sat\">Sat<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"sun\">Sun<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-cs=\"mon\">Mon<\/button>"}}, {"sw": {"hidden": true, "lid": "cvLabel", "label": "Slide open and close", "id": "cvSwitch", "on": "true"}}, {"sw": {"hidden": false, "lid": "cnLabel", "label": "Days: week numbers", "id": "cnSwitch", "on": "false"}}, "<span class=\"sync-state\" id=\"tagState\" hidden><\/span>", "", {"seg": {"label": "Match tags", "id": "tmSeg", "aria": "How several picked tags match", "btns": "<button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"and\">Every tag<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-tm=\"or\">Any tag<\/button>"}}]})</script>
     <script>settingsCard({"id": "dockCard", "tc": "blue", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280-120 80-320l200-200 57 57-103 103h326v80H234l103 103-57 57Zm400-320-57-57 103-103H400v-80h326L623-743l57-57 200 200-200 200Z\"/><\/svg>", "title": "Bottom bar", "stateId": "dockState", "state": "", "desc": "Tap the tabs below in the order you want. The first one is where the app opens.", "body": ["<div class=\"bb-prev\" id=\"dockPrev\" role=\"group\" aria-label=\"Tabs, tap them in the order you want\"><\/div>", "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"dockReset\" hidden>Reset<\/button><\/div>"]})</script>
 
@@ -1784,7 +1777,10 @@ ${Nn(this.code(t,r))}
     const widget = (w) => {
       if (!isObj(w) || !DAY_TYPES.includes(w.type)) return null;
       const base = { id: id(w.id), type: w.type };
-      if (w.type === 'jot') return { ...base, text: str(w.text).slice(0, JOT_MAX) };
+      if (w.type === 'jot') {   // plain text always (older apps read it); ops is the same text in Quill's format, when it has formatting
+        const ops = Array.isArray(w.ops) && w.ops.length <= 60 ? cleanContent(w.ops).map((o) => ({ insert: o.insert.slice(0, 400), ...(isObj(o.attributes) ? { attributes: o.attributes } : {}) })) : null;
+        return ops ? { ...base, text: deltaPlain(ops).slice(0, JOT_MAX), ops } : { ...base, text: str(w.text).slice(0, JOT_MAX) };
+      }
       if (w.type === 'cal') return base;
       if (w.type === 'mood') return { ...base, mood: Number.isInteger(w.mood) && w.mood >= 0 && w.mood <= 5 ? w.mood : 0 };
       if (w.type === 'tag') return { ...base, tags: [...new Set((Array.isArray(w.tags) ? w.tags : []).map(normTag).filter(Boolean))].slice(0, TAG_MAX) };
@@ -1886,16 +1882,11 @@ ${Nn(this.code(t,r))}
   const state = load();
   const settings = state.settings;
 
-  /* Cloud sync: Daybook talks to a small Google Apps Script that keeps one file in your own Drive. */
+  /* Cloud sync: Daybook keeps one file in your own Google Drive. */
   const GOOGLE_CLIENT_ID = '204223395914-gvn6b2lnc5ca3dobj9evbaee0iduhqpm.apps.googleusercontent.com';   // paste the Google client ID here to turn on Sign in with Google
-  const SYNC_KEY = 'daybook:sync';
-  /* Two separate syncs, each on its own: syncL talks to your own link (Apps Script), syncG to Google Drive. */
   const mkSync = (p, google, key) => ({ p, google, key, cfg: null, status: 'idle', err: '', busy: false, again: false, timer: 0 });
-  const syncL = mkSync('sync', false, SYNC_KEY), syncG = mkSync('gsync', true, 'daybook:sync-g'), SY = [syncL, syncG];
-  try {
-    const c = JSON.parse(localStorage.getItem(SYNC_KEY));
-    if (isObj(c) && /^https:\/\//.test(str(c.url)) && str(c.key)) syncL.cfg = { url: c.url, key: c.key, last: isNum(c.last) ? c.last : 0 };
-  } catch { /* no sync set up */ }
+  const syncG = mkSync('gsync', true, 'daybook:sync-g'), SY = [syncG];
+  try { localStorage.removeItem('daybook:sync'); } catch { /* ignore */ }   // the old own-link sync is gone
   try { const c = JSON.parse(localStorage.getItem(syncG.key)); if (isObj(c)) syncG.cfg = { google: true, last: isNum(c.last) ? c.last : 0 }; } catch { /* none */ }
 
   /* What is on screen right now. Not saved. */
@@ -1913,21 +1904,27 @@ ${Nn(this.code(t,r))}
   const HASHTAG = /(?:^|[\s(,;])#([\p{L}\p{N}_][\p{L}\p{N}_-]{0,23})(?![\p{L}\p{N}_-])/gu;
   const hashtags = (text) => [...new Set([...text.matchAll(HASHTAG)].map((m) => m[1].toLowerCase()))];
   const tagsOf = (n) => { const t = hashtags(n.title || ''); for (const x of info(n).tags) if (!t.includes(x)) t.push(x); return t; };
+  /* One set of text helpers for anything written in Quill's format (the Delta): plain text, words, checklist counts and #tags, and plain text back into a Delta.
+     Notes read through them, and so does every other place that holds Delta text (the Thought widget; later more). */
+  function deltaPlain(ops) {   // just the plain text (a function declaration, so loading and cleaning saved data can use it before the rest has started)
+    let text = '';
+    for (const op of ops) text += typeof op.insert === 'string' ? op.insert : '\n';
+    return text.replace(/\n+$/, '');
+  }
+  function deltaInfo(ops) {
+    let total = 0, done = 0;
+    for (const op of ops) {
+      if (typeof op.insert !== 'string') continue;
+      const lines = (op.insert.match(/\n/g) || []).length, list = op.attributes?.list;
+      if (lines && (list === 'checked' || list === 'unchecked')) { total += lines; if (list === 'checked') done += lines; }
+    }
+    const text = deltaPlain(ops), t = text.trim();
+    return { text, total, done, words: t ? t.split(/\s+/).length : 0, tags: hashtags(text) };
+  }
+  const textToOps = (text) => cleanContent(text ? [{ insert: String(text) }] : []);
   function info(n) {
     let i = infoCache.get(n.content);
-    if (!i) {
-      let text = '', total = 0, done = 0;
-      for (const op of n.content) {
-        if (typeof op.insert !== 'string') { text += '\n'; continue; }
-        text += op.insert;
-        const lines = (op.insert.match(/\n/g) || []).length, list = op.attributes?.list;
-        if (lines && (list === 'checked' || list === 'unchecked')) { total += lines; if (list === 'checked') done += lines; }
-      }
-      text = text.replace(/\n+$/, '');
-      const t = text.trim();
-      i = { text, total, done, words: t ? t.split(/\s+/).length : 0, tags: hashtags(text) };
-      infoCache.set(n.content, i);
-    }
+    if (!i) { i = deltaInfo(n.content); infoCache.set(n.content, i); }
     return i;
   }
 
@@ -1966,39 +1963,33 @@ ${Nn(this.code(t,r))}
   const Block = Quill.import('blots/block');
   class Divider extends Block { static blotName = 'divider'; static tagName = 'div'; static className = 'dv'; }
   Quill.register(Divider);
-  const quill = new Quill('#body', {
-    placeholder: 'Start writing…',
-    formats: ['bold', 'header', 'list', 'align', 'divider'],
-    modules: {
-      toolbar: false,
-      history: { userOnly: true, delay: 800 },
-      keyboard: {
-        bindings: {
-          bold: null, italic: null, underline: null,       // Bold comes from our own shortcut list, so it can be changed or switched off
-          'heading autofill': {
-            key: ' ', collapsed: true, format: { header: false, list: false }, prefix: /^#$/,
-            handler(range) {
-              this.quill.history.cutoff();
-              this.quill.deleteText(range.index - 1, 1, USER);
-              this.quill.formatLine(range.index - 1, 1, 'header', 1, USER);
-              this.quill.history.cutoff();
-              return false;
-            }
-          }
-        }
+  /* One builder for every Quill editor in the app. A place says what it needs (the formats it allows, its placeholder, and whether bold has its own shortcut list);
+     what every editor shares is added here: undo, "# " for a heading when headings are allowed, and bold carrying on to the next line. */
+  function makeEditor(el, { placeholder, formats, ownBold = false }) {
+    const bindings = ownBold ? { bold: null, italic: null, underline: null } : { italic: null, underline: null };   // with ownBold, Bold comes from our own shortcut list, so it can be changed or switched off
+    if (formats.includes('header')) bindings['heading autofill'] = {
+      key: ' ', collapsed: true, format: { header: false, list: false }, prefix: /^#$/,
+      handler(range) {
+        this.quill.history.cutoff();
+        this.quill.deleteText(range.index - 1, 1, USER);
+        this.quill.formatLine(range.index - 1, 1, 'header', 1, USER);
+        this.quill.history.cutoff();
+        return false;
       }
-    }
-  });
+    };
+    const q = new Quill(el, { placeholder, formats, modules: { toolbar: false, history: { userOnly: true, delay: 800 }, keyboard: { bindings } } });
+    /* Word, Notion and Evernote keep bold going on the next line when you press Enter in the middle of bold writing; Quill does not.
+       This binding goes first, lets Quill make the new line, then turns bold back on for it. */
+    q.keyboard.addBinding({ key: 'Enter', collapsed: true, format: ['bold'] }, () => {
+      queueMicrotask(() => q.format('bold', true, USER));
+      return true;
+    });
+    q.keyboard.bindings.Enter.unshift(q.keyboard.bindings.Enter.pop());   // addBinding adds at the end; this moves the newest binding to the front so it runs first
+    return q;
+  }
+  const quill = makeEditor('#body', { placeholder: 'Start writing…', formats: ['bold', 'header', 'list', 'align', 'divider'], ownBold: true });
   const root = quill.root;
-
-  /* Word, Notion and Evernote keep bold going on the next line when you press Enter in the middle of bold writing; Quill does not.
-     This binding goes first, lets Quill make the new line, then turns bold back on for it. */
-  quill.keyboard.addBinding({ key: 'Enter', collapsed: true, format: ['bold'] }, () => {
-    queueMicrotask(() => quill.format('bold', true, USER));
-    return true;
-  });
   const first = (key) => quill.keyboard.bindings[key].unshift(quill.keyboard.bindings[key].pop());   // addBinding adds at the end; this moves the newest binding to the front so it runs first
-  first('Enter');
 
   /* Page break lines: Backspace or Delete next to one removes it, and Enter on one starts an ordinary line below. */
   const isDivider = (line) => !!line && line.statics.blotName === 'divider';
@@ -2684,9 +2675,12 @@ ${Nn(this.code(t,r))}
     ['Files', ['fcontext', 'fsort']],
     ['Days', ['caltoday', 'dthought', 'dlist', 'dmood', 'dtag', 'dglance']]
   ];
+  /* The chat format keys are the common ones (as in Docs and Slack). They are shown in Settings for reference and cannot be changed. */
+  const CH_FIXED = [['Bold', ['B']], ['Italic', ['I']], ['Bullet', ['Shift', '8']]];
   function renderDialog() {
     const row = (id) => `<label class="krow"><span>${esc(cmdOf(id).label)}</span><input class="kbtn" type="text" inputmode="none" placeholder="Type keys" data-rec="${id}" autocomplete="off" aria-label="Shortcut for ${esc(cmdOf(id).label)}"></label>`;
-    $('krows').innerHTML = SC_GROUPS.map(([name, ids]) => `<div class="kgroup">${name}</div>${ids.filter((id) => ALL_IDS.includes(id)).map(row).join('')}`).join('');
+    const fixed = ([label, k]) => `<label class="krow"><span>${label}</span><input class="kbtn" type="text" value="${[IS_MAC ? '⌘' : 'Ctrl', ...k].join('+')}" disabled aria-label="Shortcut for ${label} in a chat (fixed)"></label>`;
+    $('krows').innerHTML = SC_GROUPS.map(([name, ids]) => `<div class="kgroup">${name}</div>${ids.filter((id) => ALL_IDS.includes(id)).map(row).join('')}`).join('') + `<div class="kgroup">Chat format (fixed)</div>${CH_FIXED.map(fixed).join('')}`;
     paintKeys();
   }
   function fillAbout() {
@@ -3360,12 +3354,12 @@ ${Nn(this.code(t,r))}
       if (q && !`${name} ${d} ${MONTHS[m]} ${y} ${txt}`.toLowerCase().includes(q)) continue;
       const md = moodOf(r);
       entries.push({ id: k, html: listRow({ key: 'ckey', id: k, color: c, current: cal.day !== null ? cal.day === d && cal.year === y && cal.month === m : k === cal.last, rowAttr: `data-cdate="${y}-${m}-${d}"`,
-        title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`,   // the same text as the page title
+        title: `<span class="dn">${d}</span> ${MONTHS[m].slice(0, 3)} ${y}`,   // the same text as the page title; the number can be red
         titleCls: we.includes(wd) ? ' wknd' : '',
         time: [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · '),
         lead: md ? `<span class="row-mood" style="color:var(--${md[1]})" title="${md[0]}">${md[2].replace(/width="28" height="28"/, 'width="18" height="18"')}</span>` : '',
         where: cFolder === ALL && dayFolders(r).length ? dayFolders(r).map(cfLabel).join(', ') : '', snip: r.widgets.some((w) => w.type !== 'tag') ? dayTextPlain(r) : '', pinned: r.pinned,
-        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, 'cal-av dt', dateIcon(m, d)) }) });
+        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, we.includes(wd) ? 'cal-av dt wknd' : 'cal-av dt', dateIcon(m, d)) }) });
     }
     if (entries.length) syncList($('cdays'), 'ckey', entries);
     else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), color: cal.col, tag: cTag, any: all.length });
@@ -3404,7 +3398,7 @@ ${Nn(this.code(t,r))}
     const head = `<div class="cd-head"><span class="cd-chip">${WICON[w.type]}</span><b class="cd-ttl">${name}</b><span class="cd-meta">${meta}</span><span class="cd-mv"><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I_UP}</button><button type="button" data-mv="1" aria-label="Move down"${i === all.length - 1 ? ' disabled' : ''}>${I_DOWN}</button><button type="button" data-mv="0" aria-label="Remove">${I_X}</button></span></div>`;
     const x = `<button type="button" class="cd-x" aria-label="Remove item">${I_X}</button>`;
     let body = '';
-    if (w.type === 'jot') body = `<textarea class="cd-jot" rows="1" maxlength="${JOT_MAX}" placeholder="What's on your mind?" aria-label="Thought">${esc(w.text)}</textarea>`;
+    if (w.type === 'jot') body = `<div class="cd-jot cd-jotq" aria-label="Thought"><div class="cd-q"></div></div>`;   // Quill goes in here (mountThoughts)
     else if (w.type === 'cal') body = calStrip();
     else if (w.type === 'mood') body = moodRow(w);
     else if (w.type === 'tag') body = `<div class="cd-tagrow">${w.tags.map((t) => `<button type="button" class="cd-tg" data-tgx="${esc(t)}" aria-label="Remove #${esc(t)}">#${esc(t)}</button>`).join('')}${w.tags.length < TAG_MAX ? '<span class="cd-hash">#</span><input class="cd-tin" type="text" maxlength="24" aria-label="New tag" enterkeyhint="done" autocapitalize="none" autocomplete="off">' : ''}</div>`;
@@ -3423,7 +3417,8 @@ ${Nn(this.code(t,r))}
   }
   function paintInfo() {   // the info line, like a note and a file page: what it holds, when it was made and changed
     const r = dayGet(), n = r ? r.widgets.filter((w) => w.type !== 'tag' && w.type !== 'mood' && w.type !== 'cal').length : 0;
-    $('cdCount').textContent = infoLine(n ? `${n} ${n === 1 ? 'widget' : 'widgets'}` : 'no widgets yet', ...stamps(r && r.created, r && r.updated));
+    const q = parseKey(dv.key);   // the weekday's full name comes first, for every day
+    $('cdCount').textContent = infoLine(WEEKDAYS[new Date(q.y, q.m, q.d).getDay()], n ? `${n} ${n === 1 ? 'widget' : 'widgets'}` : 'no widgets yet', ...stamps(r && r.created, r && r.updated));
   }
   function paintDay() {
     if (!dv.key) return;   // no day is open (a repaint can arrive after it closes)
@@ -3431,11 +3426,32 @@ ${Nn(this.code(t,r))}
     paintDayTools();
     $('cdStack').classList.toggle('reorder', dv.reorder);
     $('cdStack').innerHTML = ws.length ? `<div class="cd-group">${ws.map(widgetHtml).join('')}</div>` : '<p class="cd-hint">Nothing here yet.<br>Tap a button above to add a widget.</p>';
-    $('cdStack').querySelectorAll('.cd-jot').forEach(fit);
+    mountThoughts();
+  }
+  /* Thought: a small Quill editor, made with the same builder as Notes (bold and lists only). It keeps the text in Quill's format (w.ops) and the plain text beside it (w.text),
+     so search, tags, counts and older copies of the app keep reading plain text. An older Thought that has only plain text opens as that text. */
+  let thoughtEds = [];
+  function mountThoughts() {
+    thoughtEds = [];
+    $('cdStack').querySelectorAll('.cd-panel[data-t="jot"]').forEach((p) => {
+      const r = dayGet(), w = r && r.widgets.find((x) => x.id === p.dataset.wid); if (!w) return;
+      const q = makeEditor(p.querySelector('.cd-q'), { placeholder: "What's on your mind?", formats: ['bold', 'list'] });
+      q.setContents(w.ops || textToOps(w.text), SILENT);
+      q.history.clear();
+      q.on('text-change', (d, o, src) => {
+        if (src === SILENT) return;
+        const over = deltaInfo(q.getContents().ops).text.length - JOT_MAX;
+        if (over > 0) q.deleteText(Math.max(0, q.getLength() - 1 - over), over, SILENT);   // 140 characters at most, also when something long is pasted
+        w.ops = q.getContents().ops; w.text = deltaInfo(w.ops).text;
+        if (!w.ops.some((x) => x.attributes) ) delete w.ops;   // no formatting: only the plain text is kept, like before
+        p.querySelector('.cd-meta').textContent = `${w.text.length}/${JOT_MAX}`; dayEdit();
+      });
+      thoughtEds.push(q);
+    });
   }
   const fit = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };   // the box is as tall as the note
   const panelEl = (id) => $('cdStack').querySelector(`[data-wid="${id}"]`);
-  const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new'); if (f) f.focus({ preventScroll: true }); };
+  const focusIn = (id, sel) => { const p = panelEl(id); if (!p) return; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = p.querySelector(sel || 'textarea, .cd-new, .ql-editor'); if (f) f.focus({ preventScroll: true }); };
   function paintDayTb() {   // the toolbar sits where the Toolbar setting puts it, like in Notes and Files
     const p = dpOf(dayPid()), mode = p.bar === 'top' || p.bar === 'bottom' ? p.bar : p.bar === 'follow' ? 'typewriter' : settings.toolbar.days;   // a preset can pin its own toolbar position
     $('cdayPage').dataset.tb = mode === 'bottom' || (mode === 'typewriter' && typewriterOn()) ? 'bottom' : 'top';
@@ -3443,7 +3459,7 @@ ${Nn(this.code(t,r))}
   function openDay(d) {
     const dt = new Date(cal.year, cal.month, d), c = dayCol(`${cal.year}-${pad(cal.month + 1)}-${pad(d)}`);
     cal.day = d; dv.key = dayKeyFor(d); dv.reorder = false; try { localStorage.setItem('daybook-lastday', `${cal.year}-${cal.month}-${d}`); } catch { /* no storage: Recent opens today */ }
-    $('cdIcon').innerHTML = dateIcon(cal.month, d); $('cdIcon').classList.add('dt'); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay()));   // the month and date are in the icon
+    $('cdIcon').innerHTML = dateIcon(cal.month, d); $('cdIcon').classList.add('dt'); $('cdIcon').classList.toggle('wknd', calWeekend().includes(dt.getDay())); $('cdTitle').value = `${d} ${MONTHS[cal.month].slice(0, 3)} ${cal.year}`; $('cdTitle').classList.toggle('wknd', calWeekend().includes(dt.getDay())); paintTitleOv();   // the month and date are in the icon
     $('cdayPage').style.setProperty('--nc', `var(--${c})`); $('cdayPage').style.setProperty('--on-nc', `var(--on-${c})`);
     const nx = cal.next; cal.next = '';
     const old = state.days[dv.key];
@@ -3460,13 +3476,22 @@ ${Nn(this.code(t,r))}
       return { id: w.id, type: w.type, name };
     }) : [];
   };
+  /* A weekend title is drawn over the readonly input with only its number red: an input cannot colour part of its text. */
+  const paintTitleOv = () => {
+    const t = $('cdTitle'); let ov = $('cdTitleOv');
+    if (!t.classList.contains('wknd')) { if (ov) ov.hidden = true; return; }
+    if (!ov) { ov = document.createElement('span'); ov.id = 'cdTitleOv'; ov.className = 'title-ov'; t.insertAdjacentElement('afterend', ov); }
+    const m = /^(\d+)(.*)$/.exec(t.value); ov.innerHTML = m ? `<span class="dn">${m[1]}</span>${esc(m[2])}` : esc(t.value);
+    ov.hidden = false; Object.assign(ov.style, { left: t.offsetLeft + 'px', top: t.offsetTop + 'px', width: t.offsetWidth + 'px', height: t.offsetHeight + 'px' });
+  };
+  window.addEventListener('resize', () => { if ($('cdTitleOv') && !$('cdTitleOv').hidden) paintTitleOv(); });
   const dayTitle = () => { const q = parseKey(dv.key); return `${$('cdTitle').value} (${WEEKDAYS[new Date(q.y, q.m, q.d).getDay()].slice(0, 3)})`; };
   async function dayPdf(items) {   // the day as a PDF page, made with the same builder as notes
     const ops = [];
     for (const it of items) {
       const w = (dayGet() || { widgets: [] }).widgets.find((x) => x.id === it.id); if (!w) continue;
       ops.push({ insert: it.name }, { insert: '\n', attributes: { header: 2 } });
-      if (w.type === 'jot') ops.push({ insert: w.text.trim() + '\n' });
+      if (w.type === 'jot') ops.push(...(w.ops ? cleanContent(w.ops) : [{ insert: w.text.trim() + '\n' }]));   // formatted Thought keeps its bold and lists in the PDF
       else w.items.forEach((t) => ops.push(...(t.time ? [{ insert: t.time + '  ', attributes: { bold: true } }] : []), { insert: t.text }, { insert: '\n', attributes: { list: t.done ? 'checked' : 'unchecked' } }));
     }
     const { blob, lost } = await textPdf(dayTitle(), ops);
@@ -3556,8 +3581,7 @@ ${Nn(this.code(t,r))}
   $('cdStack').addEventListener('input', (e) => {
     if (e.target.classList.contains('cd-tin')) { tagCommit(e, false); return; }
     const { w, it } = hit(e); if (!w) return;
-    if (w.type === 'jot' && e.target.classList.contains('cd-jot')) { w.text = e.target.value; fit(e.target); e.target.closest('.cd-panel').querySelector('.cd-meta').textContent = `${w.text.length}/${JOT_MAX}`; dayEdit(); }
-    else if (it && e.target.classList.contains('cd-text')) { it.text = e.target.value; dayEdit(); }
+    if (it && e.target.classList.contains('cd-text')) { it.text = e.target.value; dayEdit(); }
   });
   function dropEmpty() { const r = state.days[dv.key]; if (cal.day && r && !dayHas(r) && !r.updated) { delete state.days[dv.key]; store.saveSoon(); } }   // a day you opened and left blank never joins the list
   function closeDayUi() { dropEmpty(); cal.last = dv.key; cal.day = null; $('cdayPage').classList.remove('show'); renderCal(); }
@@ -3726,7 +3750,7 @@ ${Nn(this.code(t,r))}
     for (const k of Object.keys(state.days)) {
       const r = state.days[k]; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !dayHas(r)) continue;
       const { y, m, d } = parseKey(k), dt = new Date(y, m, d), wd = dt.getDay();
-      out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), avh: dateIcon(m, d), label: 'Day' });
+      out.push({ kind: 'day', id: k, t: r.updated || dt.getTime(), c: r.created, title: `${d} ${MONTHS[m].slice(0, 3)} ${y}`, snip: dayTextPlain(r), text: `${WEEKDAYS[wd]} ${d} ${MONTHS[m]} ${y} ${dayText(r)}`, tags: dayTags(r), color: dayColour(wd), av: WEEKDAYS[wd].slice(0, 3), avh: dateIcon(m, d), wk: calWeekend().includes(wd), label: 'Day' });
     }
     for (const c of chats) out.push({ kind: 'chat', id: c.id, t: c.updated || 0, c: c.created, title: c.title || 'Untitled chat', snip: c.last || '', text: `${c.title || ''}\n${c.idx || c.last || ''}`, tags: hashtags(`${c.title || ''} ${c.idx || ''}`), color: chCol(c), av: (c.title || 'Chat').trim().charAt(0).toUpperCase() || 'C', label: 'Chat' });
     return out.sort((a, b) => b.t - a.t);
@@ -3775,7 +3799,7 @@ ${Nn(this.code(t,r))}
     const list = items.filter((x) => hasTags(x.tags, aq.tag) && (!aq.col || x.color === aq.col) && (!q || `${x.text} ${x.label}`.toLowerCase().includes(q))).slice(0, 300);
     if (!list.length) { paintEmpty($('alist'), 'all', { query: aq.q.trim(), color: aq.col, tag: aq.tag, any: false }); return; }
     const xh = !q && !aq.tag && !aq.col ? exploreHtml(items) : '', xp = xh ? [{ id: '__exp', html: xh }] : [];
-    syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, x.kind === 'day' ? 'cal-av dt' : 'cal-av', x.kind === 'day' ? x.avh : esc(x.av)) }) }))));
+    syncList($('alist'), 'akey', xp.concat(list.map((x) => ({ id: `${x.kind}:${x.id}`, html: listRow({ key: 'akey', id: `${x.kind}:${esc(x.id)}`, color: x.color, current: allCurrent(x), rowAttr: `data-akind="${x.kind}" data-aid="${esc(x.id)}"`, title: esc(x.title), time: ago(x.t), where: x.label, snip: x.snip, more: profileBtn({ note: 'note', file: 'page', day: 'cday', chat: 'chat' }[x.kind], x.id, x.title, x.kind === 'day' ? (x.wk ? 'cal-av dt wknd' : 'cal-av dt') : 'cal-av', x.kind === 'day' ? x.avh : esc(x.av)) }) }))));
   }
   /* A row in All opens its page in the stage, the same pane the other tabs use. All stays the open tab, so Back (phone) and closing the page just
      return to the list. data-stage tells a wide screen which page the stage shows. */
@@ -3828,7 +3852,8 @@ ${Nn(this.code(t,r))}
   let chDraft = null;   // a chat just started: it is only in the list (and on the device) once it has a name or a message, like a new note, file or day
   const chOf = (id) => chats.find((x) => x.id === id) || (chDraft && chDraft.id === id ? chDraft : undefined);
   const chKeep = (c) => { if (c !== chDraft) return; chDraft = null; chats.push(c); renderChats(); };
-  const chIndex = () => chMsgs.map((m) => m.text || m.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000);   // what All and the chat search look through
+  const msgText = (m) => m.text || (m.file ? m.file.name : '');   // one way to read a message as plain words: search, preview, copy
+  const chIndex = () => chMsgs.map(msgText).join(' ').replace(/\s+/g, ' ').slice(-4000);   // what All and the chat search look through
   const chPreview = (m) => (m ? (m.text ? m.text.replace(/\s+/g, ' ').slice(0, 80) : `File: ${m.file.name}`) : '');
   const chTags = (c) => [...new Set([...hashtags(c.title || ''), ...hashtags(c.idx || c.last || '')])];   // #tags in a chat's title and its messages
   /* Continue (Chat): the same small clock button as Notes, Files and Days. It reopens the chat you opened last, remembered on this device only. */
@@ -3883,7 +3908,7 @@ ${Nn(this.code(t,r))}
     if (m.file) {
       body += attItem(m.file, { url: attUrl(m.file, chUrls), open: 'data-ch="open"', dl: 'data-ch="dl"' });
     }
-    if (m.text) body += linkify(m.text);
+    if (m.ops) body += opsHtml(m.ops); else if (m.text) body += linkify(m.text);
     return `<div class="ch-msg${m.side === 'them' ? ' them' : ''}${first ? ' g-first' : ''}${last ? ' g-last' : ''}${m.id === chFresh ? ' in' : ''}${chSel.has(m.id) ? ' sel' : ''}" data-mid="${m.id}"><div class="ch-bub" data-ch="pick">${body}<span class="ch-time">${m.file && m.file.ph ? PH_BADGE : ''}${fmtTime.format(m.t)}<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg></span></div></div>`;
   }
   const chJumpPaint = () => { const b = $('chMsgs'); $('chJump').hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 240; };
@@ -3938,8 +3963,8 @@ ${Nn(this.code(t,r))}
   async function chSend(text, file) {
     const c = chOf(chOpen); if (!c) return false;
     chKeep(c);
-    const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (file) m.file = file; if (chSide === 'them') m.side = 'them';
-    c.updated = m.t; c.last = chPreview(m); c.idx = ((c.idx || '') + ' ' + (m.text || m.file.name)).replace(/\s+/g, ' ').slice(-4000); chMsgs.push(m);
+    const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (text) { const o = chFmtParse(text); if (o) { m.ops = o; m.text = deltaPlain(o); } } if (file) m.file = file; if (chSide === 'them') m.side = 'them';
+    c.updated = m.t; c.last = chPreview(m); c.idx = ((c.idx || '') + ' ' + msgText(m)).replace(/\s+/g, ' ').slice(-4000); chMsgs.push(m);
     chAppend(m); renderChats();   // shown at once; it is written to the device right after
     try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { ms.put(m); cs.put(c); }); }
     catch (e) {   // not saved: take it back out, and rebuild the chat's summary from what is left (other sends may be in flight)
@@ -4161,6 +4186,62 @@ ${Nn(this.code(t,r))}
       if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) { chStaged = go.slice(i + 1).concat(chStaged); chStagePaint(); break; }   // not saved: the rest stay in the box
     }
   });
+  /* Chat formatting is typed as Markdown: **bold**, *italic* (or __bold__ and _italic_), and "- " at the start of a line for a bullet. On send the marks become the same Delta the notes use (m.ops) and m.text keeps the plain words. */
+  const chOp = (o) => { const a = {}; if (o.attributes) { if (o.attributes.bold === true) a.bold = true; if (o.attributes.italic === true) a.italic = true; if (o.attributes.list === 'bullet' || o.attributes.list === 'ordered' || o.attributes.list === 'checked' || o.attributes.list === 'unchecked') a.list = o.attributes.list; if (o.attributes.header === 1 || o.attributes.header === 2) a.header = o.attributes.header; } const r = { insert: o.insert.slice(0, 50000) }; if (Object.keys(a).length) r.attributes = a; return r; };
+  const CH_MARK = /(^|[^\w*_])(?:\*\*(?=\S)(?<b1>[^\n]*?\S)\*\*(?!\*)|__(?=\S)(?<b2>[^\n]*?\S)__(?!\w)|\*(?=[^\s*])(?<i1>[^*\n]*[^\s*])\*(?!\*)|_(?=[^\s_])(?<i2>[^_\n]*[^\s_])_(?!\w))/;
+  function chInline(t, at, out) {
+    const put = (x) => { if (x) out.push({ insert: x, ...(Object.keys(at).length && { attributes: { ...at } }) }); };
+    while (t) {
+      const urls = []; let u; URL_RE.lastIndex = 0; while ((u = URL_RE.exec(t))) urls.push([u.index, u.index + u[0].length]);   // a link is never touched
+      const re = new RegExp(CH_MARK.source, 'g'); let m, hit = null;
+      while ((m = re.exec(t))) { const a = m.index + m[1].length, b = m.index + m[0].length; if (!urls.some(([x, y]) => a < y && b > x)) { const g = m.groups; hit = { a, b, bold: g.b1 != null || g.b2 != null, inner: g.b1 ?? g.b2 ?? g.i1 ?? g.i2 }; break; } }
+      if (!hit) { put(t); return; }
+      put(t.slice(0, hit.a)); chInline(hit.inner, { ...at, [hit.bold ? 'bold' : 'italic']: true }, out); t = t.slice(hit.b);
+    }
+  }
+  function chFmtParse(text) {
+    const out = []; let any = false;
+    text.split('\n').forEach((line, i, all) => {
+      const bullet = /^[-*+•] (?=\S)/.test(line); if (bullet) { line = line.slice(2); any = true; }
+      const n = out.length; chInline(line, {}, out); if (out.slice(n).some((o) => o.attributes)) any = true;
+      out.push(bullet ? { insert: '\n', attributes: { list: 'bullet' } } : { insert: '\n' });
+    });
+    return any ? cleanContent(out) : null;
+  }
+  const chFmtBtn = $('chFmt'), chFmenu = $('chFmenu');
+  const chFmtDo = (kind) => {
+    const t = $('chInput'); if (t.disabled) return;
+    const a = t.selectionStart, b = t.selectionEnd, v = t.value;
+    if (kind === 'bullet') {
+      const ls = v.lastIndexOf('\n', a - 1) + 1; let le = v.indexOf('\n', b); if (le < 0) le = v.length;
+      const lines = v.slice(ls, le).split('\n'), all = lines.every((l) => l.startsWith('- '));
+      const nl = lines.map((l) => all ? l.slice(2) : l.startsWith('- ') ? l : '- ' + l).join('\n');
+      if (nl.length - (le - ls) + v.length <= t.maxLength) t.setRangeText(nl, ls, le, 'end');
+    } else {
+      const m = kind === 'bold' ? '**' : '*', n = m.length, sel = v.slice(a, b), wrapped = sel.length > 2 * n && sel.startsWith(m) && sel.endsWith(m) && (kind === 'bold' || !sel.startsWith('**') || sel.startsWith('***'));
+      if (a !== b && wrapped) t.setRangeText(sel.slice(n, -n), a, b, 'select');
+      else if (a === b) { if (v.length + 2 * n <= t.maxLength) { t.setRangeText(m + m, a, a, 'end'); t.setSelectionRange(a + n, a + n); } }
+      else if (v.length + 2 * n <= t.maxLength) { t.setRangeText(m + sel + m, a, b, 'select'); }
+    }
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const chFmenuHide = () => { chFmenu.hidden = true; chFmtBtn.setAttribute('aria-pressed', 'false'); };
+  $('chInput').addEventListener('keydown', (e) => {
+    if (e.isComposing || e.altKey || !(IS_MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey)) return;
+    const k = e.code === 'KeyB' && !e.shiftKey ? 'bold' : e.code === 'KeyI' && !e.shiftKey ? 'italic' : e.code === 'Digit8' && e.shiftKey ? 'bullet' : '';
+    if (k) { e.preventDefault(); e.stopPropagation(); chFmtDo(k); }
+  });
+  chFmtBtn.addEventListener('mousedown', (e) => e.preventDefault());   // the keyboard and the cursor stay where they were
+  chFmenu.addEventListener('mousedown', (e) => e.preventDefault());
+  chFmtBtn.addEventListener('click', () => {
+    if (!chFmenu.hidden) { chFmenuHide(); return; }
+    chFmenu.hidden = false; chFmtBtn.setAttribute('aria-pressed', 'true');
+    const r = chFmtBtn.getBoundingClientRect(), w = chFmenu.offsetWidth, h = chFmenu.offsetHeight, vw = document.documentElement.clientWidth;
+    chFmenu.style.left = Math.max(8, Math.min(r.right - w, vw - w - 8)) + 'px'; chFmenu.style.top = Math.max(8, r.top - h - 6) + 'px';
+  });
+  chFmenu.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; chFmtDo(b.dataset.f); chFmenuHide(); const t = $('chInput'); if (document.activeElement !== t && matchMedia('(pointer: fine)').matches) t.focus({ preventScroll: true }); });
+  document.addEventListener('pointerdown', (e) => { if (!chFmenu.hidden && !e.target.closest('#chFmenu, #chFmt')) chFmenuHide(); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chFmenu.hidden) { e.stopPropagation(); chFmenuHide(); } }, true);
   $('chatPage').addEventListener('paste', (e) => { if ($('chAttach').hasAttribute('data-off')) return; const l = [...(e.clipboardData?.files || [])]; if (l.length) { e.preventDefault(); chStageAdd(l); } });
   const chDropBox = $('chDrop');
   ['dragenter', 'dragover'].forEach((ev) => $('chatPage').addEventListener(ev, (e) => { if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files') || $('chAttach').hasAttribute('data-off')) return; e.preventDefault(); if (!$('chTailor').hidden) chDropBox.classList.add('over'); }));
@@ -4196,7 +4277,7 @@ ${Nn(this.code(t,r))}
   const chSelClear = () => { if (chSel.size) { chSel.clear(); chSelPaint(); } };
   $('chSelX').addEventListener('click', chSelClear);
   $('chSelCopy').addEventListener('click', () => {
-    const texts = chMsgs.filter((m) => chSel.has(m.id) && m.text).map((m) => m.text);
+    const texts = chMsgs.filter((m) => chSel.has(m.id) && m.text).map(msgText);
     navigator.clipboard?.writeText(texts.join('\n')).then(() => toast(texts.length === 1 ? 'Copied' : `Copied ${texts.length} messages`), () => toast("Couldn't copy")); chSelClear();
   });
   $('chSelSave').addEventListener('click', () => { const m = chMsgs.find((x) => chSel.has(x.id) && x.file); if (m) chDownload(m.file); chSelClear(); });
@@ -4240,12 +4321,33 @@ ${Nn(this.code(t,r))}
   window.visualViewport?.addEventListener('resize', () => { if (chEnd && $('chatPage').classList.contains('show')) $('chMsgs').scrollTop = $('chMsgs').scrollHeight; });
   $('chJump').addEventListener('click', () => $('chMsgs').scrollTo({ top: $('chMsgs').scrollHeight, behavior: motionOK() ? 'smooth' : 'auto' }));
   /* Share, like notes, files and days: a tap sends the chat as a PDF through the share menu, a hold (or right-click) downloads it. */
+  /* A message with formatting keeps its Delta in m.ops (bold, bullet / numbered / check lists, heading); m.text is always the plain mirror. Read-only draw of it: */
+  function opsHtml(ops) {
+    const lines = []; let cur = [];
+    for (const op of ops) {
+      const parts = op.insert.split('\n'), a = op.attributes || {};
+      parts.forEach((t, i) => {
+        if (t) { let h = linkify(t); if (a.italic) h = `<i>${h}</i>`; if (a.bold) h = `<b>${h}</b>`; cur.push(h); }
+        if (i < parts.length - 1) { lines.push({ h: cur.join(''), a }); cur = []; }
+      });
+    }
+    if (cur.length) lines.push({ h: cur.join(''), a: {} });
+    let out = '', n = 0;
+    lines.forEach((l, i) => {
+      const k = l.a.list; n = k === 'ordered' ? n + 1 : 0;
+      const mark = k === 'bullet' ? '•' : k === 'ordered' ? n + '.' : k === 'checked' ? '☑' : k === 'unchecked' ? '☐' : '';
+      const pre = i ? '\n' : '';
+      out += mark ? `<span class="ch-li">${mark}&nbsp;${l.h}</span>` : l.a.header ? `${pre}<b>${l.h}</b>` : (pre && !(lines[i - 1].a.list) ? pre : '') + l.h;
+    });
+    return out;
+  }
+  const msgPdfOps = (m) => { const o = m.ops ? cleanContent(m.ops) : [{ insert: (m.text || 'File: ' + m.file.name) + '\n' }]; return o; };
   async function chatPdf() {
     const c = chOf(chOpen), name = (c && c.title || '').trim() || 'Chat', ops = []; let day = '';
     for (const m of chMsgs) {
       const d = new Date(m.t), k = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       if (k !== day) { day = k; ops.push({ insert: k }, { insert: '\n', attributes: { header: 2 } }); }
-      ops.push({ insert: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '  ', attributes: { bold: true } }, { insert: (m.text || 'File: ' + m.file.name) + '\n' });
+      ops.push({ insert: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '  ', attributes: { bold: true } }, ...msgPdfOps(m));
     }
     const { blob, lost } = await textPdf(name, ops);
     return { file: new File([blob], fileName(name) + '.pdf', { type: 'application/pdf' }), name, lost };
@@ -5162,20 +5264,23 @@ ${Nn(this.code(t,r))}
   const localData = (ch = { chats: [], msgs: [] }) => ({ chats: ch.chats, msgs: ch.msgs, chatFolders: chfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), notes: state.notes, folders: state.folders, gone: state.gone, days: state.days, dayFolders: cfs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), files: files.map(fileWire), fileFolders: fs.folders.map((f) => ({ id: f.id, name: f.name, updated: f.updated || 0 })), settings: { at: settings.syncAt || 0, ats: { ...settings.syncAts }, v: setSubset(settings) } });
   /* Chats travel in the same file. A file or photo sent in a chat does not: only its name, type and size, so other devices show a placeholder. */
   const chWire = (c) => { const w = { id: c.id, title: c.title || '', created: c.created || 0, updated: c.updated || 0 }; if (c.color) w.color = c.color; if (c.pinned) w.pinned = true; if (c.folders && c.folders.length) w.folders = c.folders; if (c.preset) w.preset = c.preset; if (c.meta) w.meta = c.meta; return w; };
-  const msgWire = (m) => { const w = { id: m.id, chat: m.chat, t: m.t }; if (m.u) w.u = m.u; if (m.side === 'them') w.side = 'them'; if (m.text) w.text = m.text; if (m.file) w.file = { name: m.file.name, type: m.file.type || '', size: m.file.size || 0 }; return w; };
+  const msgWire = (m) => { const w = { id: m.id, chat: m.chat, t: m.t }; if (m.u) w.u = m.u; if (m.side === 'them') w.side = 'them'; if (m.text) w.text = m.text; if (m.ops) w.ops = m.ops; if (m.file) w.file = { name: m.file.name, type: m.file.type || '', size: m.file.size || 0 }; return w; };
   const chatWire = () => Promise.all([cTx('c', 'readonly', (s) => s.getAll()), cTx('m', 'readonly', (s) => s.getAll())]).then(([c, m]) => ({ chats: (c || []).map(chWire), msgs: (m || []).map(msgWire) })).catch(() => ({ chats: [], msgs: [] }));
   const filesSig = (d) => JSON.stringify([[...(d.files || [])].sort(byId).map(fwSig), [...(d.fileFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0])]);
   const chatSig = (d) => JSON.stringify([
     [...(d.chats || [])].sort(byId).map((c) => [c.id, c.title, c.color, c.pinned, c.folders || [], c.preset, c.created, c.updated, c.meta || 0]),
     [...(d.chatFolders || [])].sort(byId).map((f) => [f.id, f.name, f.updated || 0]),
-    [...(d.msgs || [])].sort(byId).map((x) => [x.id, x.chat, x.t, x.u || 0, x.side, x.text, x.file && [x.file.name, x.file.type, x.file.size]])
+    [...(d.msgs || [])].sort(byId).map((x) => [x.id, x.chat, x.t, x.u || 0, x.side, x.text, x.ops || 0, x.file && [x.file.name, x.file.type, x.file.size]])
   ]);
   const num0 = (v) => (isNum(v) ? v : 0), slug = (v) => (/^[a-z0-9-]{1,20}$/.test(str(v)) ? v : '');
   const cleanChat = (c) => (isObj(c) && safeId(c.id) ? chWire({ id: c.id, title: str(c.title).slice(0, 80), created: num0(c.created), updated: num0(c.updated), color: slug(c.color), pinned: c.pinned === true, folders: Array.isArray(c.folders) ? c.folders.filter(safeId).slice(0, 50) : [], preset: slug(c.preset), meta: num0(c.meta) }) : null);
   const cleanMsg = (m) => {
     if (!isObj(m) || !safeId(m.id) || !safeId(m.chat) || !isNum(m.t)) return null;
     const f = isObj(m.file) && str(m.file.name) ? { name: str(m.file.name).slice(0, 200), type: str(m.file.type).slice(0, 100), size: num0(m.file.size) } : null, text = str(m.text).slice(0, 50000);
-    return text || f ? msgWire({ id: m.id, chat: m.chat, t: m.t, u: num0(m.u), side: m.side, text, file: f }) : null;
+    let ops = Array.isArray(m.ops) && m.ops.length <= 400 ? cleanContent(m.ops.map((o) => isObj(o) && typeof o.insert === 'string' ? chOp(o) : o)) : null;
+    if (ops && !ops.some((o) => o.attributes)) ops = null;   // nothing formatted: plain text is enough
+    if (ops) text = deltaPlain(ops).slice(0, 50000);
+    return text || f ? msgWire({ id: m.id, chat: m.chat, t: m.t, u: num0(m.u), side: m.side, text, ops, file: f }) : null;
   };
   /* Write what the merge decided into the chat database, then redraw. Messages already here are left alone, so a real file is never replaced by its placeholder. */
   async function applyChats(m, b) {
@@ -5186,7 +5291,7 @@ ${Nn(this.code(t,r))}
     const by = new Map(); for (const x of m.msgs) { if (!by.has(x.chat)) by.set(x.chat, []); by.get(x.chat).push(x); }
     const recs = m.chats.map((c) => {
       const l = (by.get(c.id) || []).sort((p, q) => p.t - q.t), z = l[l.length - 1];
-      return { ...chats.find((x) => x.id === c.id), ...c, last: chPreview(z), idx: l.map((x) => x.text || x.file.name).join(' ').replace(/\s+/g, ' ').slice(-4000), updated: Math.max(c.updated, z ? z.t : 0) };
+      return { ...chats.find((x) => x.id === c.id), ...c, last: chPreview(z), idx: l.map(msgText).join(' ').replace(/\s+/g, ' ').slice(-4000), updated: Math.max(c.updated, z ? z.t : 0) };
     });
     await cTx(['c', 'm'], 'readwrite', (cs, ms) => { recs.forEach((x) => cs.put(x)); dead.forEach((id) => cs.delete(id)); add.forEach((x) => ms.put(x)); del.forEach((id) => ms.delete(id)); });
     chats = (await cTx('c', 'readonly', (s) => s.getAll())) || [];
@@ -5376,13 +5481,7 @@ ${Nn(this.code(t,r))}
     }
     return { ok: true, rev: (await r.json()).version };
   }
-  async function callScript(S, body) {
-    const r = await fetch(S.cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: S.cfg.key, ...body }) });
-    let j; try { j = await r.json(); } catch { throw new Error('the web app did not answer. Check the URL'); }
-    if (!j.ok) j.error = j.error === 'auth' ? 'the secret key is wrong' : (j.error || 'the web app refused');
-    return j;
-  }
-  const callSync = (S, body) => (S.google ? callDrive(body) : callScript(S, body));
+  const callSync = (S, body) => callDrive(body);
   function setSync(S, status, err = '') { const was = S.status; S.status = status; S.err = err; paintSaved(); renderSync(); if (status === 'error' && was !== 'error' && !S.connecting) toast('Could not sync. Your notes are safe on this device.'); }
   /* Newer settings came from another device: keep them and redraw the app. */
   async function takeSettings(st) {
@@ -5461,51 +5560,7 @@ ${Nn(this.code(t,r))}
       q('LastVal').textContent = !on ? '' : S.cfg.last ? ago(S.cfg.last) : 'Not yet';
     });
   }
-  /* Find the web app link inside whatever was pasted, and say plainly what is wrong with it. */
-  const LINK_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/)?macros\/s\/[^/\s]+\/exec$/;
-  function cleanLink(v) {
-    const m = String(v || '').match(/https:\/\/script\.google\.com\/[^\s"'<>]+/); const u = m ? m[0].replace(/[).,;]+$/, '').split('?')[0].split('#')[0] : '';
-    if (!u) return { err: 'Paste the Web app link. It starts with https://script.google.com' };
-    if (/\/dev$/.test(u)) return { err: 'That is the test link (ends in /dev). In Google press Deploy, New deployment, and copy the Web app URL that ends in /exec.' };
-    if (/\/home\/|\/d\/[^/]+\/edit/.test(u)) return { err: 'That is the editor page. Press Deploy, New deployment, Web app, and copy the Web app URL.' };
-    if (!LINK_RE.test(u)) return { err: 'That link does not look right. It must end in /exec.' };
-    return { url: u };
-  }
-  /* One careful test call before anything is saved. */
-  async function probeSync(url, key) {
-    if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
-    let r;
-    try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key, op: 'get' }), signal: ctl.signal }); }
-    catch (e) { return e.name === 'AbortError' ? 'Google took too long to answer. Try again in a minute.' : 'Google would not let this app in. In Google set Who has access to Anyone, then press Deploy, Manage deployments, edit, New version.'; }
-    finally { clearTimeout(timer); }
-    if (r.status === 404) return 'Google cannot find that link. Copy the Web app URL again.';
-    let j; try { j = await r.json(); } catch { return 'That link is not your sync code. Check you pasted the Web app URL, and that the code is pasted in Google and saved.'; }
-    if (j && j.error === 'auth') return 'Wrong password. The code in Google has a different password. Copy the code again, replace it in Google, then Deploy, Manage deployments, edit, New version.';
-    if (!j || !j.ok || typeof j.rev !== 'number') return 'The code in Google answered with a problem' + (j && j.error ? ': ' + j.error : '') + '.';
-    return '';
-  }
-  /* Log in: test the link and password. Returns '' when it works, otherwise the reason. */
-  async function connectSync(urlIn, keyIn) {
-    const c = cleanLink(urlIn); if (c.err) return c.err;
-    const key = String(keyIn || '').trim(); if (!key) return 'Type your password.';
-    const bad = await probeSync(c.url, key); if (bad) return bad;
-    syncL.cfg = { url: c.url, key, last: 0 }; saveSyncCfg(syncL);
-    syncL.connecting = true;
-    try { await runSync(syncL); } finally { syncL.connecting = false; }
-    if (syncL.status === 'error' || syncL.status === 'offline') {
-      const msg = syncL.status === 'offline' ? 'Connection lost. Try again.' : 'Failed: ' + syncL.err;
-      syncL.cfg = null; saveSyncCfg(syncL); setSync(syncL, 'idle'); return msg;
-    }
-    toast('Sync connected'); return '';
-  }
   function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
-  const swErr = (id, t) => { $(id).textContent = t || ''; $(id).hidden = !t; };
-  $('syncConnect').addEventListener('click', async () => {
-    const b = $('syncConnect'), t = b.innerHTML; b.disabled = true; b.textContent = 'Connecting…'; swErr('syncErr', '');
-    const err = await connectSync($('syncUrl').value, $('syncSecret').value); b.disabled = false; b.innerHTML = t;
-    if (err) swErr('syncErr', err); else $('syncSecret').value = '';
-  });
   /* Sign in. Google only opens its sign-in window from a tap, so after a quiet failure the next tap anywhere signs in again. */
   let armed = false;
   function armSignIn() {
