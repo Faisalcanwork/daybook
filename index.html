@@ -502,8 +502,8 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 #chInput .ql-editor li { padding-left: 1.5em; }
 #chInput .ql-editor em { font-style: italic; }
 #chInput[data-dis] { display: none; }
-.ch-bw #chAlign, .ch-bw #chAttach, .ch-bw #chFmt { flex: none; margin: 1px 0 1px 0; }
-.ch-box[data-notext] #chFmt { display: none; }
+.ch-bw #chAttach, .ch-bw #chFmt { flex: none; margin: 1px 0 1px 0; }
+.ch-box[data-notext] #chFmt, .ch-box[data-nofmt] #chFmt { display: none; }
 .menu.ch-fmenu { width: auto; min-width: 9rem; padding: 6px; }
 .ch-fmenu .mi { display: flex; align-items: center; gap: 12px; }
 .ch-fmenu .mi > :first-child { display: grid; place-items: center; width: 1.25rem; color: var(--ink-2); }
@@ -520,8 +520,12 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 .ch-box[data-notext] #chIn { display: none; }   /* a preset with no Text or Emoji: just the Attach key, no field */
 .ch-box[data-notext] #chInput { display: none; }
 /* The chat toolbar: Attach on the left, Send on the right, built like the toolbar of Files, Days and Notes (the same .tools row and .tool keys). */
-#chAlign .i-left, #chAlign[aria-pressed="true"] .i-right { display: none; }   /* your messages sit on the right (the key is off); pressed, they sit on the left */
-#chAlign[aria-pressed="true"] .i-left { display: block; }
+/* Me / Them: one key in the top bar. Me (off): your messages sit on the right, the tail points right. Them (on): they sit on the left, the tail points left, the key is ringed. A toast says which side after each tap. */
+#chSide { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: transparent; color: var(--ink-2); }
+#chSide svg { width: 20px; height: 20px; transform: scaleX(-1); }
+#chSide[aria-pressed="true"] svg { transform: none; }
+#chSide[aria-pressed="true"] { color: var(--ink); border-color: var(--nc); background: color-mix(in srgb, var(--nc) 14%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--nc) 40%, transparent); }
+#chSide[hidden] { display: none; }
 #chBox .ch-send { background: var(--nc); border-color: var(--nc); color: var(--on-nc); }
 #chBox .ch-send:disabled { background: transparent; border-color: transparent; color: var(--ink-2); }
 /* The tailor box: it sits under the toolbar, where the keyboard is, and shows what the selected key needs. Hidden while no key is selected. */
@@ -1219,6 +1223,7 @@ label.arow { cursor: text; }
   .sw { width: 32px; height: 32px; }
   .btn { min-height: 40px; }
   .icon-btn, .folder-add, #saved, #pdf, #apSaved, #cdSaved, #apShare, #cdShare, #chShare, #chSaved, .mpin, .mdel { width: 44px; height: 44px; }
+  #chSide { width: 44px; height: 44px; }
 }
 
 /* ---------- Phones and narrow windows: list first, then editor ---------- */
@@ -1434,7 +1439,7 @@ window.tabShell=function(c){
       <div class="ch-staged" id="chStaged" aria-label="Files ready to send"></div>
       <div class="ch-box" id="chBox" role="toolbar" aria-label="Message"><div class="ch-row">
         <button class="tool icon" type="button" id="chIn" aria-pressed="false" aria-label="Keyboard: none selected. Tap for Text" title="Keyboard: none selected. Tap for Text"></button>
-        <div class="ch-bw"><button class="tool icon" type="button" id="chFmt" aria-pressed="false" aria-label="Format" title="Format"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z"/></svg></button><div id="chInput" class="ch-q"></div><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
+        <div class="ch-bw"><button class="tool icon" type="button" id="chFmt" aria-pressed="false" aria-label="Format" title="Format"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z"/></svg></button><div id="chInput" class="ch-q"></div><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
         <button class="tool icon ch-send" type="button" id="chSend" aria-label="Send" title="Send" disabled><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button>
       </div></div>
       <div class="ch-tailor" id="chTailor" role="region" aria-label="Tools" hidden><div class="ch-tin" data-pane="attach" hidden>
@@ -1490,7 +1495,7 @@ window.tabShell=function(c){
 
     <script>settingsCard({"tc": "violet", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M140-200q-24 0-42-18.5T80-260v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 23-18 41.5T820-200H140Zm0-60h680v-440H140v440Zm190-65h300q12.8 0 21.4-8.7 8.6-8.7 8.6-21.5 0-12.8-8.6-21.3-8.6-8.5-21.4-8.5H330q-12.8 0-21.4 8.7-8.6 8.7-8.6 21.5 0 12.8 8.6 21.3 8.6 8.5 21.4 8.5Zm-190 65v-440 440Zm114.5-323.7q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm-494 125q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm124 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Zm123 0q8.5-8.7 8.5-21.5 0-12.8-8.7-21.3-8.7-8.5-21.5-8.5-12.8 0-21.3 8.7-8.5 8.7-8.5 21.5 0 12.8 8.7 21.3 8.7 8.5 21.5 8.5 12.8 0 21.3-8.7Z\"/><\/svg>", "title": "Keyboard shortcuts", "state": "Edit", "desc": "Ctrl for usual keys, Alt for the rest.", "body": [{"sw": {"hidden": false, "lid": "scLabel", "label": "Pause shortcuts", "id": "scSwitch", "on": "false"}}, "<div id=\"krows\"><\/div>\n        <div class=\"kmsg\" id=\"kmsg\" role=\"status\"><\/div>\n        <div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"kReset\">Reset<\/button><\/div>"]})</script>
 
-    <script>settingsCard({"id": "presetCard", "tc": "grey", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z\"/><\/svg>", "title": "Preset", "stateStyle": "font-size:12px;letter-spacing:-.1px", "state": "Notes <span id=\"dkState\"><\/span> · Files <span id=\"fpState\"><\/span> · Days <span id=\"dsState\"><\/span> · Chat <span id=\"chsState\"><\/span>", "desc": "Choose the rule a new note, file, day or chat starts with.", "body": ["<div class=\"set-row ps-row\"><div class=\"pills\" id=\"psSeg\" role=\"radiogroup\" aria-label=\"Which presets to show\"><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"notes\" aria-checked=\"true\">Notes<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"files\" aria-checked=\"false\">Files<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"cal\" aria-checked=\"false\">Calendar<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"chat\" aria-checked=\"false\">Chat<\/button><\/div><\/div>", {"preset": {"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles<\/span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"><\/div><\/div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"}}, {"preset": {"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psChat", "hidden": true, "seg": "chpSeg", "segLabel": "Preset for new chats", "form": "chpForm", "name": "chpName", "ph": "e.g. Shopping", "nameLabel": "Name of your chat preset", "keysLabel": "Buttons it shows", "tools": "chpTools", "toolsLabel": "Message bar buttons this preset keeps", "extra": "<label class=\"arow\"><span>Starts with<\/span><input id=\"chpStart\" class=\"aval\" type=\"text\" maxlength=\"60\" placeholder=\"optional, e.g. #shopping\" aria-label=\"What a new chat starts with\" autocomplete=\"off\" spellcheck=\"false\"><\/label>", "noBar": true, "bar": "chpBar", "attr": "chb", "add": "chpAdd", "addText": "Add preset", "reset": "chpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort<\/span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button><\/div><\/div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"}}]})</script>
+    <script>settingsCard({"id": "presetCard", "tc": "grey", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M435.5-128.6Q427-137.2 427-150v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v53h323q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H487v52q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-202q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h187q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Zm165.5-174.6Q307-385.2 307-398v-52H150q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h157v-54q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v166q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM457-450q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H457Zm144.5-173.6Q593-632.2 593-645v-165q0-12.8 8.7-21.4 8.7-8.6 21.5-8.6 12.8 0 21.3 8.6 8.5 8.6 8.5 21.4v52h157q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H653v53q0 12.8-8.7 21.4-8.7 8.6-21.5 8.6-12.8 0-21.3-8.6ZM150-698q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h353q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H150Z\"/><\/svg>", "title": "Preset", "stateStyle": "font-size:12px;letter-spacing:-.1px", "state": "Notes <span id=\"dkState\"><\/span> · Files <span id=\"fpState\"><\/span> · Days <span id=\"dsState\"><\/span> · Chat <span id=\"chsState\"><\/span>", "desc": "Choose the rule a new note, file, day or chat starts with.", "body": ["<div class=\"set-row ps-row\"><div class=\"pills\" id=\"psSeg\" role=\"radiogroup\" aria-label=\"Which presets to show\"><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"notes\" aria-checked=\"true\">Notes<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"files\" aria-checked=\"false\">Files<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"cal\" aria-checked=\"false\">Calendar<\/button><button class=\"pill\" type=\"button\" role=\"radio\" data-ps=\"chat\" aria-checked=\"false\">Chat<\/button><\/div><\/div>", {"preset": {"wrap": "psNotes", "hidden": false, "seg": "dkSeg", "segLabel": "Rule for new notes", "form": "cfForm", "name": "cfName", "ph": "e.g. Journal", "nameLabel": "Name of your preset", "keysLabel": "Keys it shows", "tools": "cfTools", "toolsLabel": "Toolbar keys this mode keeps", "extra": "<div class=\"set-row\" id=\"cfListsWrap\" hidden><span>List styles<\/span><div class=\"tools cf-tools cf-lists\" id=\"cfLists\" role=\"group\" aria-label=\"List styles this preset keeps (grey is left out)\"><\/div><\/div>", "bar": "cfBar", "attr": "cfb", "add": "dkAdd", "addText": "Add", "reset": "dkReset", "resetText": "Reset"}}, {"preset": {"wrap": "psCal", "hidden": true, "seg": "dpSeg", "segLabel": "Preset for new days", "form": "dpForm", "name": "dpName", "ph": "e.g. Planner", "nameLabel": "Name of your day preset", "keysLabel": "Tap a key to show it, tap again to start with it", "tools": "dpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "", "bar": "dpBar", "attr": "dpb", "add": "dpAdd", "addText": "Add preset", "reset": "dpReset", "resetText": "Reset"}}, {"preset": {"wrap": "psChat", "hidden": true, "seg": "chpSeg", "segLabel": "Preset for new chats", "form": "chpForm", "name": "chpName", "ph": "e.g. Shopping", "nameLabel": "Name of your chat preset", "keysLabel": "Buttons it shows", "tools": "chpTools", "toolsLabel": "Message bar buttons this preset keeps", "extra": "<label class=\"arow\"><span>Starts with<\/span><input id=\"chpStart\" class=\"aval\" type=\"text\" maxlength=\"60\" placeholder=\"optional, e.g. #shopping\" aria-label=\"What a new chat starts with\" autocomplete=\"off\" spellcheck=\"false\"><\/label>", "noBar": true, "bar": "chpBar", "attr": "chb", "add": "chpAdd", "addText": "Add preset", "reset": "chpReset", "resetText": "Reset"}}, {"sw": {"hidden": true, "lid": "cxLabel", "label": "Computer: hide the keyboard box", "id": "cxSwitch", "on": "false"}}, {"preset": {"wrap": "psFiles", "hidden": true, "seg": "fpSeg", "segLabel": "Preset for new file pages", "form": "fpForm", "name": "fpName", "ph": "e.g. Receipts", "nameLabel": "Name of your file preset", "keysLabel": "Keys it shows", "tools": "fpTools", "toolsLabel": "Toolbar keys this preset keeps", "extra": "<div class=\"set-row\"><span>Override sort<\/span><div class=\"pills\" id=\"fpSort\" role=\"radiogroup\" aria-label=\"Override the starting sort\"><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"auto\" aria-label=\"No override\" title=\"No override\"><svg viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z\"/><\/svg><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"date\" aria-label=\"Date\" title=\"Date\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"type\" aria-label=\"Type\" title=\"Type\"><\/button><button class=\"pill glyph\" type=\"button\" role=\"radio\" data-fps=\"az\" aria-label=\"A to Z\" title=\"A to Z\"><\/button><\/div><\/div>", "bar": "fpBar", "attr": "fpb", "add": "fpAdd", "addText": "Add preset", "reset": "fpReset", "resetText": "Reset"}}]})</script>
 
     <script>settingsCard({"tc": "coral", "icon": "<svg width=\"22\" height=\"22\" viewBox=\"0 -960 960 960\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M504.5-288.6q8.5-8.6 8.5-21.4v-180q0-12.8-8.7-21.4-8.7-8.6-21.5-8.6-12.8 0-21.3 8.6-8.5 8.6-8.5 21.4v180q0 12.8 8.7 21.4 8.7 8.6 21.5 8.6 12.8 0 21.3-8.6Zm-1-314.6q9.5-9.2 9.5-22.8 0-14.4-9.5-24.2-9.5-9.8-23.5-9.8t-23.5 9.8Q447-640.5 447-626q0 13.6 9.5 22.8 9.5 9.2 23.5 9.2t23.5-9.2ZM480.3-80q-82.7 0-155.5-31.5Q252-143 197.5-197.5t-86-127.3Q80-397.7 80-480.5t31.5-155.7Q143-709 197.5-763t127.3-85.5Q397.7-880 480.5-880t155.7 31.5Q709-817 763-763t85.5 127Q880-563 880-480.3q0 82.7-31.5 155.5Q817-252 763-197.7q-54 54.3-127 86Q563-80 480.3-80Zm0.2-60Q622-140 721-239.5t99-241Q820-622 721.2-721T480-820q-141 0-240.5 98.8T140-480q0 141 99.5 240.5t241 99.5Zm-0.5-340Z\"/><\/svg>", "title": "About", "stateId": "aboutVer", "state": "", "bodyId": "aboutBody", "desc": "The version, storage and credits.", "body": [{"info": {"label": "Version", "id": "aboutVerRow", "value": ""}}, {"info": {"label": "Made by", "id": null, "value": "faicalcanwork"}}, {"info": {"label": "Stored on this device", "id": "aboutSize", "value": ""}}, {"info": {"label": "Editor", "id": null, "value": "Quill 2.0.3 (BSD-3)"}}, {"info": {"label": "Icons", "id": null, "value": "Material Symbols (Apache 2.0)"}}, "<div class=\"dk-foot\"><button class=\"reset\" type=\"button\" id=\"resetSet\">Reset settings<\/button><\/div>"]})</script>
   </div>
@@ -1776,7 +1781,7 @@ ${Nn(this.code(t,r))}
     return note;
   }
   /* Each day: a jot, a checklist with optional times, under its date. The newest edit of a day wins when syncing. */
-  const CH_KEYS = [['text', 'Text'], ['emoji', 'Emoji'], ['align', 'Align'], ['attach', 'Attach']], CH_ALL = CH_KEYS.map(([k]) => k), CH_IDS = ['hp0', 'hp1', 'hp2'];   // chat presets: the message bar buttons
+  const CH_KEYS = [['text', 'Text'], ['emoji', 'Emoji'], ['format', 'Format'], ['attach', 'Attach']], CH_ALL = CH_KEYS.map(([k]) => k), CH_IDS = ['hp0', 'hp1', 'hp2'];   // chat presets: the message bar buttons
   const DP_KEYS = [['jot', 'Thought'], ['check', 'Daylist'], ['cal', 'Glance'], ['tag', 'Tag'], ['mood', 'Mood']], DP_ALL = DP_KEYS.map(([k]) => k), DP_IDS = ['dp0', 'dp1', 'dp2'];
   const DP_BUILTIN = {   // how a day page starts: the toolbar keys it keeps, the one widget it opens with, an optional toolbar position
     none:    { id: 'none',    name: 'None',    keys: 'All keys', tools: DP_ALL, start: null, bar: 'auto' },
@@ -1822,7 +1827,7 @@ ${Nn(this.code(t,r))}
   }
   /* Factory settings: every setting at its first option, and every switch Off. A fresh install and Reset settings both simply use these. */
   const baseSettings = () => BASE();
-  const BASE = () => ({ syncAt: 0, syncAts: {}, syncKinds: { notes: true, files: false, days: true, chats: false, settings: true }, tagMode: 'and', chpresets: [], chatDefault: 'none', vibe: false, sound: false, typewriter: true, toolbar: { notes: 'top', files: 'top', days: 'top' }, defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
+  const BASE = () => ({ syncAt: 0, syncAts: {}, syncKinds: { notes: true, files: false, days: true, chats: false, settings: true }, tagMode: 'and', chpresets: [], chatDefault: 'none', chPcHide: false, vibe: false, sound: false, typewriter: true, toolbar: { notes: 'top', files: 'top', days: 'top' }, defaultKind: 'notes', fileSort: 'date', calStart: 'sat', calWknd: 'off', calWeeks: false, calSlide: true, calYear: false, fpresets: [], fileDefault: 'none', bullet: 'point', number: 'decimal', customs: [], shortcutsPaused: false, shortcuts: {}, dpresets: [], dayDefault: 'none', dockOrder: ['notes', 'files', 'calendar', 'chat', 'food'] });   // what every setting starts as: the first choice of each row
   function parseSettings(rs) {
     const raw = { settings: rs }, s = { settings: baseSettings() };
     if (isObj(raw.settings)) {
@@ -1852,11 +1857,12 @@ ${Nn(this.code(t,r))}
       if (['sun', 'mon', 'sat'].includes(raw.settings.calStart)) s.settings.calStart = raw.settings.calStart;
       if (['off', 'fs', 'ss'].includes(raw.settings.calWknd)) s.settings.calWknd = raw.settings.calWknd;
       s.settings.calWeeks = raw.settings.calWeeks === true;
+      s.settings.chPcHide = raw.settings.chPcHide === true;
       s.settings.calYear = raw.settings.calYear === true;
       if (Array.isArray(raw.settings.chpresets)) raw.settings.chpresets.forEach((c) => {   // your own chat presets: a name, the message bar buttons kept, the line a new chat starts with
         const id = isObj(c) && CH_IDS.includes(c.id) && !s.settings.chpresets.some((x) => x.id === c.id) ? c.id : null;
-        const tools = isObj(c) && Array.isArray(c.tools) ? CH_ALL.filter((k) => c.tools.includes(k) || (k === 'emoji' && c.tools.includes('tag')) || (k === 'text' && c.v !== 2)) : [];   // v 2 presets say whether they keep the text box; older ones always did
-        if (id && tools.length && str(c.name).trim()) s.settings.chpresets.push({ id, name: str(c.name).trim().slice(0, 16), v: 2, tools, start: str(c.start).slice(0, 60) });
+        const tools = isObj(c) && Array.isArray(c.tools) ? CH_ALL.filter((k) => c.tools.includes(k) || (k === 'emoji' && c.tools.includes('tag')) || (k === 'text' && c.v !== 2 && c.v !== 3) || (k === 'format' && c.v !== 3 && c.tools.includes('text'))) : [];   // v 2 and up say whether they keep the text box; older ones always did. Format (bold, italic, bullet) arrived with v 3: a preset that has Text keeps it
+        if (id && tools.length && str(c.name).trim()) s.settings.chpresets.push({ id, name: str(c.name).trim().slice(0, 16), v: 3, tools, start: str(c.start).slice(0, 60) });
       });
       if (typeof raw.settings.chatDefault === 'string' && (['none', 'photos', 'dialog'].includes(raw.settings.chatDefault) || s.settings.chpresets.some((x) => x.id === raw.settings.chatDefault))) s.settings.chatDefault = raw.settings.chatDefault;
       if (Array.isArray(raw.settings.dpresets)) raw.settings.dpresets.forEach((c) => {   // your own calendar presets: a name, the toolbar keys kept, the widget a day starts with
@@ -2788,7 +2794,7 @@ ${Nn(this.code(t,r))}
   $('psSeg').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ps]'); if (!b) return;
     $('psSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal'; $('psChat').hidden = b.dataset.ps !== 'chat';
+    $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal'; $('psChat').hidden = b.dataset.ps !== 'chat'; $('cxSwitch').closest('.set-row').hidden = b.dataset.ps !== 'chat';
     dkPress.reset(); fpPress.reset(); dpPress.reset(); chpPress.reset(); foot(); fpFoot(); dpFoot(); chpFoot();
   });
   const kindIcon = (c, path) => `<span class="pk" style="background:var(--${c});color:var(--on-${c})"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></span>`;
@@ -2840,7 +2846,8 @@ ${Nn(this.code(t,r))}
     if (menu.kind === 'hnew') {   // the chat presets, from the + button
       const cIcon = KINDS.find((k) => k[0] === 'custom');
       const d = 'M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Z';
-      m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(p.id === 'none' ? 'blue' : 'violet', p.id === 'none' ? d : cIcon[4])}<b>${esc(p.name)}</b></button>`).join('');
+      const IC = { none: ['blue', d], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], dialog: ['violet', 'M850.33-123q-5.33 0-10.83-2t-10.5-7L721-240H300q-24.75 0-42.37-17.63Q240-275.25 240-300v-80h440q24.75 0 42.38-17.63Q740-415.25 740-440v-280h80q24.75 0 42.38 17.62Q880-684.75 880-660v507q0 14-9.5 22t-20.17 8ZM140-425l75-75h405v-320H140v395Zm-30.33 103Q99-322 89.5-330q-9.5-8-9.5-22v-468q0-24.75 17.63-42.38Q115.25-880 140-880h480q24.75 0 42.38 17.62Q680-844.75 680-820v320q0 24.75-17.62 42.37Q644.75-440 620-440H240L131-331q-5 5-10.5 7t-10.83 2ZM140-500v-320 320Z'] };   // each sample preset has its own icon, like the note, file and day ones
+      m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => { const [c, dd] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(c, dd)}<b>${esc(p.name)}</b></button>`; }).join('');
       return;
     }
     if (menu.kind === 'sort') {   // how the files on a page are ordered
@@ -4000,7 +4007,7 @@ ${Nn(this.code(t,r))}
   }
   /* The message box is the notes' editor (Quill) with bold, italic and bullets. chInp gives the rest of the chat code the same few handles a text box had:
      its text, a cursor, disabled, focus. What is typed is kept as a Delta; Send saves it the way a note is saved (m.ops) with the plain words in m.text. */
-  const CH_MAX = 4000;
+  const CH_MAX = 4000, CH_PC_H = 224;   // CH_PC_H: how tall the tailor box is on a computer
   const chQ = makeEditor('#chInput', { placeholder: 'Message', formats: ['bold', 'italic', 'list'], ownBold: true }), chRoot = chQ.root;
   chRoot.setAttribute('aria-label', 'Message'); chRoot.setAttribute('enterkeyhint', 'send'); chRoot.setAttribute('autocapitalize', 'off'); chRoot.setAttribute('spellcheck', 'false'); chRoot.setAttribute('autocomplete', 'off'); chRoot.inputMode = 'none';
   let chSel0 = null;
@@ -4035,8 +4042,13 @@ ${Nn(this.code(t,r))}
     chToolSet('attach'); chStagePaint();
   }
   /* Align: which side the next message goes on. Off = mine, on the right. On = the other person's, on the left. It stays until you change it. */
-  function chAlignSet(side) { chSide = side; const on = side === 'them'; $('chAlign').setAttribute('aria-pressed', String(on)); $('chAlign').title = on ? 'Align: messages sit on the left (the other person)' : 'Align: your messages sit on the right'; }
-  $('chAlign').addEventListener('click', () => { if ($('chAlign').hasAttribute('data-off')) return; chAlignSet(chSide === 'them' ? 'me' : 'them'); });
+  /* Me / Them: who the next message is from. Me puts it on the right, Them on the left. It is not saved; every chat opens on Me. */
+  const chSideBtn = document.createElement('button');
+  chSideBtn.type = 'button'; chSideBtn.id = 'chSide'; chSideBtn.setAttribute('aria-pressed', 'false'); chSideBtn.setAttribute('aria-label', 'Me / Them');
+  chSideBtn.innerHTML = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg>';
+  $('chSaved').before(chSideBtn);
+  function chAlignSet(side) { chSide = side; const on = side === 'them'; chSideBtn.setAttribute('aria-pressed', String(on)); chSideBtn.title = on ? 'Me / Them: the next message is from them, on the left' : 'Me / Them: the next message is from you, on the right'; }
+  chSideBtn.addEventListener('click', () => { if (chSideBtn.hidden) return; chAlignSet(chSide === 'them' ? 'me' : 'them'); toast(chSide === 'them' ? 'Sending as Them' : 'Sending as Me'); });
   /* One key is selected at a time and the tailor box shows its panel. No key selected: no box. */
   let chTool = '', chLastIn = 'emoji';
   const chCoarse = () => matchMedia('(pointer: coarse)').matches;
@@ -4077,8 +4089,8 @@ ${Nn(this.code(t,r))}
     const kbH = parseInt($('chatPage').style.getPropertyValue('--ch-h')) || 300;
     const shown = !t.hidden && t.classList.contains('open');
     const hand = chTool === 'text' && coarse && shown;                              // the phone's keyboard is taking the space over from the panel
-    const want = chTool === 'attach' || chTool === 'emoji' || (chTool === 'text' && !coarse);
-    const h = want || hand ? Math.max(0, kbH - occ) : 0;
+    const want = chTool === 'attach' || chTool === 'emoji' || (chTool === 'text' && !coarse && !settings.chPcHide);   // on a computer the Text box (only a hint) can be turned off in Settings; a phone always keeps its keyboard
+    const h = want || hand ? Math.max(0, (coarse ? kbH : Math.min(kbH, CH_PC_H)) - occ) : 0;   // a phone's panel is as tall as its keyboard; on a computer it is shorter
     const pin = chAtBottom(); clearTimeout(chPanelT);
     if (h > 1) {
       $('chatPage').style.setProperty('--ch-p', h + 'px');
@@ -4110,20 +4122,20 @@ ${Nn(this.code(t,r))}
     else if (was === 'text' && document.activeElement === t) t.blur();   // leaving Text closes the phone's keyboard
   }
   $('chAttach').addEventListener('click', () => { if ($('chAttach').hasAttribute('data-off')) return; chToolSet(chTool === 'attach' ? '' : 'attach'); });
-  /* One key for typing: each tap gives the next of  none, Text, Emoji  (a preset can leave one out). */
+  /* One key for typing: each tap gives the next of  none, Emoji, Text  (a preset can leave one out). */
   const chAllow = { text: true, emoji: true };
   const CH_IN_ICON = {
     '': '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',   // close: what the key does from Emoji
     text: '<svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-200q-33 0-56.5-23.5T80-280v-400q0-33 23.5-56.5T160-760h640q33 0 56.5 23.5T880-680v400q0 33-23.5 56.5T800-200H160Zm0-80h640v-400H160v400Zm160-40h320v-80H320v80ZM200-440h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80ZM200-560h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80Zm120 0h80v-80h-80v80ZM160-280v-400 400Z"/></svg>',   // Text is the phone's keyboard, so the key shows a keyboard
     emoji: '<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M620-520q25 0 42.5-17.5T680-580q0-25-17.5-42.5T620-640q-25 0-42.5 17.5T560-580q0 25 17.5 42.5T620-520Zm-280 0q25 0 42.5-17.5T400-580q0-25-17.5-42.5T340-640q-25 0-42.5 17.5T280-580q0 25 17.5 42.5T340-520Zm140 260q68 0 123.5-38.5T684-400H276q25 63 80.5 101.5T480-260Zm0 180q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-60q142 0 241-99t99-241q0-142-99-241t-241-99q-142 0-241 99t-99 241q0 142 99 241t241 99Z"/></svg>' };
-  /* One key for typing: each tap gives the next of  none, Text, Emoji  (a preset can leave one out). Back and scrolling the messages up also bring you to none. */
-  const chInSeq = () => ['', ...['text', 'emoji'].filter((k) => chAllow[k])];
-  const chInNext = () => { const q = chInSeq(); return q[(Math.max(0, q.indexOf(chTool)) + 1) % q.length]; };
+  /* One key for typing: each tap opens Emoji, then swaps Emoji and Text. It never closes the panel: Back, Escape and scrolling the messages do (a preset can leave one out). */
+  const chInSeq = () => ['emoji', 'text'].filter((k) => chAllow[k]);   // the key never closes the panel: from none it opens Emoji, then it swaps Emoji and Text
+  const chInNext = () => { const q = chInSeq(); return q[(q.indexOf(chTool) + 1) % q.length]; };
   const CH_IN_NAME = { '': 'none', text: 'Text', emoji: 'Emoji' };
   function chInPaint() {
     const cur = chTool === 'text' || chTool === 'emoji' ? chTool : '', b = $('chIn');
     b.innerHTML = CH_IN_ICON[chInNext()]; b.setAttribute('aria-pressed', String(!!cur));   // the icon is what a tap does next; the highlight says a panel is open
-    const lab = 'Keyboard: ' + CH_IN_NAME[cur] + '. Tap to ' + (chInNext() ? 'open ' + CH_IN_NAME[chInNext()] : 'close') + '.'; b.title = lab; b.setAttribute('aria-label', lab);
+    const lab = 'Keyboard: ' + CH_IN_NAME[cur] + '. Tap to ' + (chInNext() !== cur ? 'open ' + CH_IN_NAME[chInNext()] : 'stay on ' + CH_IN_NAME[cur]) + '.'; b.title = lab; b.setAttribute('aria-label', lab);
   }
   $('chIn').addEventListener('click', () => { if ($('chIn').hasAttribute('data-off')) return; chToolSet(chInNext()); });
   chRoot.addEventListener('click', () => { if (!chTool && !$('chIn').hasAttribute('data-off') && !chInp.disabled) chToolSet('text'); });   // a tap on the box with nothing active switches to the keyboard
@@ -4255,7 +4267,7 @@ ${Nn(this.code(t,r))}
   }
   const chFmtBtn = $('chFmt'), chFmenu = $('chFmenu');
   const chFmtDo = (kind) => {
-    if (chInp.disabled) return; chQ.focus({ preventScroll: true });
+    if (chInp.disabled || $('chBox').hasAttribute('data-nofmt')) return; chQ.focus({ preventScroll: true });
     const f = chQ.getFormat();
     if (kind === 'bullet') chQ.format('list', f.list === 'bullet' ? false : 'bullet', USER); else chQ.format(kind, !f[kind], USER);
   };
@@ -4284,7 +4296,7 @@ ${Nn(this.code(t,r))}
   ['dragenter', 'dragover'].forEach((ev) => $('chatPage').addEventListener(ev, (e) => { if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files') || $('chAttach').hasAttribute('data-off')) return; e.preventDefault(); if (!$('chTailor').hidden) chDropBox.classList.add('over'); }));
   $('chatPage').addEventListener('dragleave', (e) => { if (!e.relatedTarget || !$('chatPage').contains(e.relatedTarget)) chDropBox.classList.remove('over'); });
   $('chatPage').addEventListener('drop', (e) => { chDropBox.classList.remove('over'); const l = [...(e.dataTransfer?.files || [])]; if (!l.length) return; e.preventDefault(); if (!$('chAttach').hasAttribute('data-off')) chStageAdd(l); });
-  ['chSend', 'chAttach', 'chIn', 'chAlign'].forEach((id) => $(id).addEventListener('pointerdown', (e) => e.preventDefault()));   // a tap keeps the cursor (and the keyboard) where it was
+  ['chSend', 'chAttach', 'chIn', 'chSide'].forEach((id) => $(id).addEventListener('pointerdown', (e) => e.preventDefault()));   // a tap keeps the cursor (and the keyboard) where it was
 
   async function chDeleteMany(ids) {   // one or many messages: one write, one message, one Undo
     const gone = chMsgs.filter((m) => ids.includes(m.id)); if (!gone.length) return;
@@ -4339,7 +4351,7 @@ ${Nn(this.code(t,r))}
     chDeleteById(id);
   }
   const chDownload = (f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-  $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML; $('chAlign').innerHTML = document.querySelector('#tools [data-cmd="right"]').innerHTML;
+  $('chBack').innerHTML = $('apBack').innerHTML; $('chAttach').innerHTML = $('apAttach').innerHTML;
   bindPlus('addChat', 'hnew', () => newChat());   // tap: the default preset; hold (or right-click): choose one
   $('chlist').addEventListener('click', (e) => { const b = e.target.closest('[data-chid]'); if (b) openChat(b.dataset.chid); });
   bindFolderBar(FB.chfolder);
@@ -5100,14 +5112,14 @@ ${Nn(this.code(t,r))}
   const CH_BUILTIN = {   // None keeps every key; the two examples show what a preset can be
     none:   { id: 'none',   name: 'None',     keys: 'All keys', tools: CH_ALL, start: '' },
     photos: { id: 'photos', name: 'Photos',   tools: ['attach'], start: '' },
-    dialog: { id: 'dialog', name: 'Dialogue', tools: ['text', 'align'], start: '' }
+    dialog: { id: 'dialog', name: 'Dialogue', tools: ['text', 'emoji', 'format'], start: '' }   // talk: type, bold and bullets, emoji; no files
   };
   const chpOf = (id) => CH_BUILTIN[id] || settings.chpresets.find((x) => x.id === id) || CH_BUILTIN.none;
-  const CH_ICON = { text: () => CH_IN_ICON.text, emoji: () => CH_IN_ICON.emoji, align: () => document.querySelector('#tools [data-cmd="right"] .i-left').outerHTML, attach: () => $('apAttach').innerHTML };   // the same icons as the message bar
+  const CH_ICON = { text: () => CH_IN_ICON.text, emoji: () => CH_IN_ICON.emoji, format: () => $('chFmt').innerHTML, attach: () => $('apAttach').innerHTML };   // the same icons as the message bar
   const chpIcon = (k) => { const v = CH_ICON[k]; return typeof v === 'function' ? v() : v; };
   let chpDraft = null;
   const chpSummary = (p) => p.keys || CH_KEYS.filter(([k]) => p.tools.includes(k)).map(([, n]) => n).join(', ') + (p.start ? ' · ' + p.start : '');
-  /* The Align key switches who is speaking: your messages sit on the right, the other person's on the left. */
+  /* The Me / Them key (top bar) switches who is speaking: your messages sit on the right, the other person's on the left. */
   let chSide = 'me';
   function paintChatBar() {                                                // the chat's message bar follows the default preset
     const oc = chOpen ? chOf(chOpen) : null, p = chpOf((oc && oc.preset) || settings.chatDefault);   // a chat keeps the preset it was made with
@@ -5116,7 +5128,8 @@ ${Nn(this.code(t,r))}
       chAllow.text = tx; chAllow.emoji = em;
       setOff($('chIn'), !tx && !em); chInp.disabled = !tx && !em; $('chBox').toggleAttribute('data-notext', !tx && !em); setOff($('chBox'), !tx && !em && !at);
       if ((!tx && chTool === 'text') || (!em && chTool === 'emoji')) chToolSet(''); else chInPaint(); chSendPaint(); }   // no Text and no Emoji: no field and no key, only Attach inside the box
-    setOff($('chAlign'), !p.tools.includes('align')); if (!p.tools.includes('align')) chAlignSet('me');   // no Attach key: no box either
+    $('chBox').toggleAttribute('data-nofmt', !p.tools.includes('format')); if (!p.tools.includes('format')) chFmenuHide();   // the Format key (bold, italic, bullet) is a preset key like the others
+    { const on = p.tools.includes('text') || p.tools.includes('emoji'); chSideBtn.hidden = !on; if (!on) chAlignSet('me'); }   // no text and no emoji (a photos-only chat): nothing to say, so no Me / Them key
   }
   ['chAvatar', 'chShare', 'chSaved'].forEach((id) => { const b = $(id); if (b) b.addEventListener('pointerdown', (e) => e.preventDefault()); });   // profile, share and save do not take the cursor away, so the keyboard or the emoji panel stays as it is
   function chpFoot() {
@@ -5129,15 +5142,17 @@ ${Nn(this.code(t,r))}
     const row = (p) => `<button class="dk-row" type="button" role="radio" data-chk="${p.id}" aria-checked="${settings.chatDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(chpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
     $('chpSeg').innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map(row).join('');
     $('chsState').textContent = chpOf(settings.chatDefault).name;
+    $('cxSwitch').setAttribute('aria-checked', String(settings.chPcHide));
     chpFoot(); paintChatBar();
   }
   function paintChpForm() {
     $('chpTools').replaceChildren(...CH_KEYS.map(([k, n]) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'tool icon'; c.dataset.tool = k; const on = chpDraft.tools.includes(k); c.title = c.ariaLabel = n + (on ? ' (shown)' : ' (left out)'); c.setAttribute('aria-pressed', String(on)); c.innerHTML = chpIcon(k); return c; }));
     chpFoot();
   }
+  $('cxSwitch').addEventListener('click', () => { settings.chPcHide = !settings.chPcHide; store.save(); $('cxSwitch').setAttribute('aria-checked', String(settings.chPcHide)); chPanelSync(); });
   $('chpSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-chk]'); if (!b) return; settings.chatDefault = b.dataset.chk; store.save(); buildCHPreset(); });
   $('chpAdd').addEventListener('click', () => {
-    if ($('chpForm').hidden) { if (settings.chpresets.length >= 3) return; chpDraft = { tools: ['attach', 'text'] }; $('chpName').value = ''; $('chpStart').value = ''; $('chpForm').hidden = false; paintChpForm(); $('chpName').focus(); }
+    if ($('chpForm').hidden) { if (settings.chpresets.length >= 3) return; chpDraft = { tools: ['attach', 'text', 'format'] }; $('chpName').value = ''; $('chpStart').value = ''; $('chpForm').hidden = false; paintChpForm(); $('chpName').focus(); }
     else { $('chpForm').hidden = true; chpFoot(); }
   });
   const chpPress = tap3($('chpReset'), 'Reset', () => { settings.chpresets = []; settings.chatDefault = 'none'; store.save(); buildCHPreset(); });
@@ -5145,7 +5160,7 @@ ${Nn(this.code(t,r))}
     if ($('chpForm').hidden) { chpPress(); return; }
     const name = $('chpName').value.trim().slice(0, 16); if (!name) { $('chpName').focus(); return; }
     const id = CH_IDS.find((i) => !settings.chpresets.some((x) => x.id === i)); if (!id) return;
-    settings.chpresets.push({ id, name, v: 2, tools: CH_ALL.filter((k) => chpDraft.tools.includes(k)), start: $('chpStart').value.replace(/^\s+/, '').slice(0, 60) });
+    settings.chpresets.push({ id, name, v: 3, tools: CH_ALL.filter((k) => chpDraft.tools.includes(k)), start: $('chpStart').value.replace(/^\s+/, '').slice(0, 60) });
     store.save(); $('chpForm').hidden = true; buildCHPreset();
   });
   $('chpTools').addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (!b) return; const k = b.dataset.tool; chpDraft.tools = chpDraft.tools.includes(k) ? chpDraft.tools.filter((t) => t !== k) : [...chpDraft.tools, k]; paintChpForm(); });
@@ -5289,7 +5304,7 @@ ${Nn(this.code(t,r))}
   const saveSyncCfg = (S) => { try { if (S.cfg) localStorage.setItem(S.key, JSON.stringify(S.cfg)); else localStorage.removeItem(S.key); } catch { /* ignore */ } };
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   /* Settings that follow you: all of them except Buzz and the toolbar place, which belong to one phone. */
-  const SET_KEYS = ['tagMode', 'chpresets', 'chatDefault', 'defaultKind', 'customs', 'fileSort', 'calStart', 'calWknd', 'calWeeks', 'calYear', 'calSlide', 'dpresets', 'dayDefault', 'fpresets', 'fileDefault', 'bullet', 'number', 'shortcuts', 'shortcutsPaused', 'sound', 'typewriter', 'dockOrder'];
+  const SET_KEYS = ['tagMode', 'chpresets', 'chatDefault', 'chPcHide', 'defaultKind', 'customs', 'fileSort', 'calStart', 'calWknd', 'calWeeks', 'calYear', 'calSlide', 'dpresets', 'dayDefault', 'fpresets', 'fileDefault', 'bullet', 'number', 'shortcuts', 'shortcutsPaused', 'sound', 'typewriter', 'dockOrder'];
   const setSubset = (o) => { const r = {}; for (const k of SET_KEYS) if (o[k] !== undefined) r[k] = o[k]; return r; };
   let setSigs = {}; for (const k of SET_KEYS) setSigs[k] = JSON.stringify(settings[k]);
   /* Stamp the time when a synced setting changed, so the newest change wins. */
