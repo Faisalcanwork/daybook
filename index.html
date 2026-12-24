@@ -2771,6 +2771,15 @@ ${Nn(this.code(t,r))}
     ['chat',  'Chat',  'grey',  true, 'M240-240 131-131q-14 14-32.5 6.3Q80-132.3 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Z'],
     ['custom', 'Custom', 'violet', true, 'M658-487 487-658q-5-5-7-10.1-2-5.1-2-11 0-5.8 2-10.8 2-5 7-10l171-171q5-5 10.1-7 5.1-2 11-2 5.8 0 10.8 2 5 2 10 7l171 171q5 5 7 10.1 2 5.1 2 11 0 5.8-2 10.8-2 5-7 10L700-487q-5 5-10.1 7-5.1 2-11 2-5.8 0-10.8-2-5-2-10-7Zm-538-81v-241q0-12.7 8.6-21.3Q137.2-839 150-839h241q12.7 0 21.3 8.6Q421-821.7 421-809v241q0 12.7-8.6 21.3Q403.7-538 391-538H150q-12.7 0-21.3-8.6Q120-555.2 120-568Zm418 418v-241q0-12.7 8.6-21.3Q555.2-421 568-421h241q12.7 0 21.3 8.6Q839-403.7 839-391v241q0 12.7-8.6 21.3Q821.7-120 809-120H568q-12.7 0-21.3-8.6Q538-137.2 538-150Zm-418 0v-241q0-12.7 8.6-21.3Q137.2-421 150-421h241q12.7 0 21.3 8.6Q421-403.7 421-391v241q0 12.7-8.6 21.3Q403.7-120 391-120H150q-12.7 0-21.3-8.6Q120-137.2 120-150Zm60-448h181v-181H180v181Zm502 51 129-129-129-129-129 129 129 129Zm-84 367h181v-181H598v181Zm-418 0h181v-181H180v181Zm181-418Zm192-78ZM361-361Zm237 0Z']
   ];
+  const kindIcon = (c, path) => `<span class="pk" style="background:var(--${c});color:var(--on-${c})"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></span>`;
+  /* One icon (colour and shape) per sample preset: the + menus and the Preset rows in Settings use the same ones. */
+  const filesIC = () => ({ none: ['blue', 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm330-330v270h270v-270H510Zm0-60h270v-270H510v270Zm-60 0v-270H180v270h270Zm0 60H180v270h270v-270Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], docs: ['amber', 'M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'] });
+  const daysIC = () => {
+    const ic = (k) => document.querySelector(`#cdTools [data-cdv="${k}"] path`)?.getAttribute('d') || '';
+    return { none: ['blue', ic('cal')], planner: ['coral', ic('check')], journal: ['violet', ic('jot')] };
+  };
+  const chatsIC = () => ({ none: ['blue', 'M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], dialog: ['violet', 'M850.33-123q-5.33 0-10.83-2t-10.5-7L721-240H300q-24.75 0-42.37-17.63Q240-275.25 240-300v-80h440q24.75 0 42.38-17.63Q740-415.25 740-440v-280h80q24.75 0 42.38 17.62Q880-684.75 880-660v507q0 14-9.5 22t-20.17 8ZM140-425l75-75h405v-320H140v395Zm-30.33 103Q99-322 89.5-330q-9.5-8-9.5-22v-468q0-24.75 17.63-42.38Q115.25-880 140-880h480q24.75 0 42.38 17.62Q680-844.75 680-820v320q0 24.75-17.62 42.37Q644.75-440 620-440H240L131-331q-5 5-10.5 7t-10.83 2ZM140-500v-320 320Z'] });
+  const presetIc = (map, id) => { const [c, d] = map[id] || ['violet', KINDS.find((x) => x[0] === 'custom')[4]]; return kindIcon(c, d); };
   /* The Preset choices are one plain row per kind, stacked like About, so more kinds can be added below. The one that is not built yet stays greyed out. */
   const TICK = '<svg class="dk-tick" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
   const toolSummary = (tools) => TOOL_CHOICES.filter(([id]) => tools.includes(id)).map(([, n]) => n).join(', ') || 'No keys';
@@ -2782,7 +2791,7 @@ ${Nn(this.code(t,r))}
     $('dkReset').classList.toggle('solid', f); $('dkReset').disabled = f && (!cfTools.length || !$('cfName').value.trim());   // needs a name and at least one key
   }
   function buildPreset() {
-    const row = (id, name, keys) => `<button class="dk-row" type="button" role="radio" data-dk="${id}"><span class="dk-name">${esc(name)}</span><b class="dk-keys">${esc(keys)}</b><span class="dk-radio">${TICK}</span></button>`;
+    const row = (id, name, keys) => { const k = KINDS.find((x) => x[0] === id) || KINDS.find((x) => x[0] === 'custom'); return `<button class="dk-row" type="button" role="radio" data-dk="${id}">${kindIcon(k[2], k[4])}<span class="dk-name">${esc(name)}</span><b class="dk-keys">${esc(keys)}</b><span class="dk-radio">${TICK}</span></button>`; };
     const rows = [row('notes', 'None', DK_ALLOW.notes), row('dlist', 'List', DK_ALLOW.dlist), row('chat', 'Chat (Beta)', DK_ALLOW.chat)];
     settings.customs.forEach((c) => rows.push(row(c.id, c.name, toolSummary(c.tools))));
     $('dkSeg').innerHTML = rows.join('');
@@ -2797,7 +2806,6 @@ ${Nn(this.code(t,r))}
     $('psNotes').hidden = b.dataset.ps !== 'notes'; $('psFiles').hidden = b.dataset.ps !== 'files'; $('psCal').hidden = b.dataset.ps !== 'cal'; $('psChat').hidden = b.dataset.ps !== 'chat'; $('cxSwitch').closest('.set-row').hidden = b.dataset.ps !== 'chat';
     dkPress.reset(); fpPress.reset(); dpPress.reset(); chpPress.reset(); foot(); fpFoot(); dpFoot(); chpFoot();
   });
-  const kindIcon = (c, path) => `<span class="pk" style="background:var(--${c});color:var(--on-${c})"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></span>`;
   function renderMenu() {
     const m = el.menu;
     m.dataset.kind = menu.kind || '';
@@ -2832,21 +2840,19 @@ ${Nn(this.code(t,r))}
       return;
     }
     if (menu.kind === 'cnew') {   // the day presets, from the + button
-      const ic = (k) => document.querySelector(`#cdTools [data-cdv="${k}"] path`)?.getAttribute('d') || '', cIcon = KINDS.find((k) => k[0] === 'custom');
-      const IC = { none: ['blue', ic('cal')], planner: ['coral', ic('check')], journal: ['violet', ic('jot')] };
+      const cIcon = KINDS.find((k) => k[0] === 'custom'), IC = daysIC();
       m.innerHTML = [...Object.values(DP_BUILTIN), ...settings.dpresets].map((p) => { const [c, d] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="cmake" data-v="${p.id}" role="menuitem">${kindIcon(c, d)}<b>${esc(p.name)}</b></button>`; }).join('');
       return;
     }
     if (menu.kind === 'fnew') {   // the file page presets, from the + button
-      const IC = { none: ['blue', 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h600q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm330-330v270h270v-270H510Zm0-60h270v-270H510v270Zm-60 0v-270H180v270h270Zm0 60H180v270h270v-270Z'], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], docs: ['amber', 'M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'] };
+      const IC = filesIC();
       const all = [...Object.values(FP_BUILTIN), ...settings.fpresets], cIcon = KINDS.find((k) => k[0] === 'custom');
       m.innerHTML = all.map((p) => { const [c, d] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="fmake" data-v="${p.id}" role="menuitem">${kindIcon(c, d)}<b>${esc(p.name)}</b></button>`; }).join('');
       return;
     }
     if (menu.kind === 'hnew') {   // the chat presets, from the + button
       const cIcon = KINDS.find((k) => k[0] === 'custom');
-      const d = 'M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Z';
-      const IC = { none: ['blue', d], photos: ['coral', 'M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q8.5 0 12.75-8t-.75-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-1.75 16t12.75 8Z'], dialog: ['violet', 'M850.33-123q-5.33 0-10.83-2t-10.5-7L721-240H300q-24.75 0-42.37-17.63Q240-275.25 240-300v-80h440q24.75 0 42.38-17.63Q740-415.25 740-440v-280h80q24.75 0 42.38 17.62Q880-684.75 880-660v507q0 14-9.5 22t-20.17 8ZM140-425l75-75h405v-320H140v395Zm-30.33 103Q99-322 89.5-330q-9.5-8-9.5-22v-468q0-24.75 17.63-42.38Q115.25-880 140-880h480q24.75 0 42.38 17.62Q680-844.75 680-820v320q0 24.75-17.62 42.37Q644.75-440 620-440H240L131-331q-5 5-10.5 7t-10.83 2ZM140-500v-320 320Z'] };   // each sample preset has its own icon, like the note, file and day ones
+      const IC = chatsIC();   // each sample preset has its own icon, like the note, file and day ones
       m.innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map((p) => { const [c, dd] = IC[p.id] || ['violet', cIcon[4]]; return `<button class="mi preset" type="button" data-act="hmake" data-v="${p.id}" role="menuitem">${kindIcon(c, dd)}<b>${esc(p.name)}</b></button>`; }).join('');
       return;
     }
@@ -5035,7 +5041,7 @@ ${Nn(this.code(t,r))}
     $('fpReset').classList.toggle('solid', f); $('fpReset').disabled = f && (!fpDraft.tools.length || !$('fpName').value.trim());
   }
   function buildFPreset() {
-    const row = (p) => `<button class="dk-row" type="button" role="radio" data-fdk="${p.id}" aria-checked="${settings.fileDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(fpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
+    const row = (p) => `<button class="dk-row" type="button" role="radio" data-fdk="${p.id}" aria-checked="${settings.fileDefault === p.id}">${presetIc(filesIC(), p.id)}<span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(fpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
     $('fpSeg').innerHTML = [...Object.values(FP_BUILTIN), ...settings.fpresets].map(row).join('');
     $('fpState').textContent = fpOf(settings.fileDefault).name;
     fpFoot();
@@ -5076,7 +5082,7 @@ ${Nn(this.code(t,r))}
     $('dpReset').classList.toggle('solid', f); $('dpReset').disabled = f && (!dpDraft.tools.length || !$('dpName').value.trim());
   }
   function buildDPreset() {
-    const row = (p) => `<button class="dk-row" type="button" role="radio" data-ddk="${p.id}" aria-checked="${settings.dayDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(dpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
+    const row = (p) => `<button class="dk-row" type="button" role="radio" data-ddk="${p.id}" aria-checked="${settings.dayDefault === p.id}">${presetIc(daysIC(), p.id)}<span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(dpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
     $('dpSeg').innerHTML = [...Object.values(DP_BUILTIN), ...settings.dpresets].map(row).join('');
     $('dsState').textContent = dpOf(settings.dayDefault).name;
     dpFoot(); paintDayTb(); if (dv.key) paintDayTools();
@@ -5139,7 +5145,7 @@ ${Nn(this.code(t,r))}
     $('chpReset').classList.toggle('solid', f); $('chpReset').disabled = f && (!(chpDraft.tools.includes('attach') || chpDraft.tools.includes('text') || chpDraft.tools.includes('emoji')) || !$('chpName').value.trim());
   }
   function buildCHPreset() {
-    const row = (p) => `<button class="dk-row" type="button" role="radio" data-chk="${p.id}" aria-checked="${settings.chatDefault === p.id}"><span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(chpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
+    const row = (p) => `<button class="dk-row" type="button" role="radio" data-chk="${p.id}" aria-checked="${settings.chatDefault === p.id}">${presetIc(chatsIC(), p.id)}<span class="dk-name">${esc(p.name)}</span><b class="dk-keys">${esc(chpSummary(p))}</b><span class="dk-radio">${TICK}</span></button>`;
     $('chpSeg').innerHTML = [...Object.values(CH_BUILTIN), ...settings.chpresets].map(row).join('');
     $('chsState').textContent = chpOf(settings.chatDefault).name;
     $('cxSwitch').setAttribute('aria-checked', String(settings.chPcHide));
