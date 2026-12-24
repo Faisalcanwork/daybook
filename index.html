@@ -493,17 +493,32 @@ kbd { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(-
 /* The box: the text field with the Attach key inside it, at the right. */
 .ch-bw { box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px; width: 100%; max-width: 48rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color var(--t-fast) var(--ease); }
 .ch-bw:focus-within { border-color: var(--nc); }
-.ch-bw textarea { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 140px; resize: none; padding: 9px 4px 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.35; outline: none; }
+.ch-bw #chInput { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 140px; overflow-y: auto; padding: 9px 4px 9px 4px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font-size: 1rem; line-height: 1.35; scrollbar-width: thin; }
+/* The chat box uses the same editor as the notes, without the notes paper: no margin line, no tinted sides, no padding of its own. */
+#chInput .ql-editor { position: relative; display: block; flex: none; min-height: 0; overflow: visible; padding: 0; background: none; font-size: 1rem; line-height: 1.35; caret-color: var(--nc); }
+#chInput .ql-editor::after { content: none; }
+#chInput .ql-editor > p::before, #chInput .ql-editor li::before { content: none; }
+#chInput .ql-editor.ql-blank::before { left: 0; right: 0; top: 0; }
+#chInput .ql-editor li { padding-left: 1.5em; }
+#chInput .ql-editor em { font-style: italic; }
+#chInput[data-dis] { display: none; }
 .ch-bw #chAlign, .ch-bw #chAttach, .ch-bw #chFmt { flex: none; margin: 1px 0 1px 0; }
 .ch-box[data-notext] #chFmt { display: none; }
 .menu.ch-fmenu { width: auto; min-width: 9rem; padding: 6px; }
 .ch-fmenu .mi { display: flex; align-items: center; gap: 12px; }
-.ch-fmenu .mi > :first-child { width: 1.25rem; text-align: center; color: var(--ink-2); }
+.ch-fmenu .mi > :first-child { display: grid; place-items: center; width: 1.25rem; color: var(--ink-2); }
+.ch-fmenu .mi { position: relative; padding-right: 36px; }
+.ch-fmenu .mi::after { content: ''; position: absolute; right: 10px; top: 50%; width: 22px; height: 12px; margin-top: -6px; border-radius: 999px; background: var(--line); transition: background var(--t-fast) var(--ease); }
+.ch-fmenu .mi::before { content: ''; position: absolute; z-index: 1; right: 22px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--ink-2); transition: right var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+.ch-fmenu .mi.on { color: var(--ink); }
+.ch-fmenu .mi.on::after { background: color-mix(in srgb, var(--nc, var(--blue)) 45%, transparent); }
+.ch-fmenu .mi.on::before { right: 12px; background: var(--nc, var(--blue)); }
+.ch-fmenu .mi.on > :first-child { color: var(--nc, var(--blue)); }
 .ch-bub i { font-style: italic; }
 .ch-bw #chAttach { margin-right: 1px; }
 .ch-box[data-notext] .ch-bw { justify-content: flex-end; border-color: transparent; background: transparent; }
 .ch-box[data-notext] #chIn { display: none; }   /* a preset with no Text or Emoji: just the Attach key, no field */
-.ch-box[data-notext] textarea { display: none; }
+.ch-box[data-notext] #chInput { display: none; }
 /* The chat toolbar: Attach on the left, Send on the right, built like the toolbar of Files, Days and Notes (the same .tools row and .tool keys). */
 #chAlign .i-left, #chAlign[aria-pressed="true"] .i-right { display: none; }   /* your messages sit on the right (the key is off); pressed, they sit on the left */
 #chAlign[aria-pressed="true"] .i-left { display: block; }
@@ -1419,7 +1434,7 @@ window.tabShell=function(c){
       <div class="ch-staged" id="chStaged" aria-label="Files ready to send"></div>
       <div class="ch-box" id="chBox" role="toolbar" aria-label="Message"><div class="ch-row">
         <button class="tool icon" type="button" id="chIn" aria-pressed="false" aria-label="Keyboard: none selected. Tap for Text" title="Keyboard: none selected. Tap for Text"></button>
-        <div class="ch-bw"><textarea id="chInput" rows="1" maxlength="4000" placeholder="Message" aria-label="Message" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea><button class="tool icon" type="button" id="chFmt" aria-pressed="false" aria-label="Format" title="Format"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z"/></svg></button><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
+        <div class="ch-bw"><button class="tool icon" type="button" id="chFmt" aria-pressed="false" aria-label="Format" title="Format"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z"/></svg></button><div id="chInput" class="ch-q"></div><button class="tool icon" type="button" id="chAlign" aria-pressed="false" aria-label="Align" title="Align: your messages sit on the right"></button><button class="tool icon" type="button" id="chAttach" aria-pressed="false" aria-label="Attach" title="Attach"></button></div>
         <button class="tool icon ch-send" type="button" id="chSend" aria-label="Send" title="Send" disabled><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg></button>
       </div></div>
       <div class="ch-tailor" id="chTailor" role="region" aria-label="Tools" hidden><div class="ch-tin" data-pane="attach" hidden>
@@ -1456,7 +1471,7 @@ window.tabShell=function(c){
 </div>
 
 <div class="menu" id="menu" role="menu" hidden></div>
-<div class="menu ch-fmenu" id="chFmenu" role="menu" aria-label="Format" hidden><button class="mi" type="button" role="menuitem" data-f="bold"><b>B</b>Bold</button><button class="mi" type="button" role="menuitem" data-f="italic"><i>I</i>Italic</button><button class="mi" type="button" role="menuitem" data-f="bullet"><span>•</span>Bullet</button></div>
+<div class="menu ch-fmenu" id="chFmenu" role="menu" aria-label="Format" hidden><button class="mi" type="button" role="menuitem" data-f="bold"><span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M335-200q-25 0-42.5-17.5T275-260v-440q0-25 17.5-42.5T335-760h168q66 0 114.5 42T666-612q0 38-21 70t-56 49v6q43 14 69.5 50t26.5 81q0 68-52.5 112T510-200H335Zm26-76h144q38 0 66-25t28-63q0-37-28-62t-66-25H361v175Zm0-247h136q35 0 60.5-23t25.5-58q0-35-25.5-58.5T497-686H361v163Z"/></svg></span>Bold</button><button class="mi" type="button" role="menuitem" data-f="italic"><span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M264-199q-16.8 0-28.4-11.64-11.6-11.64-11.6-28.5t11.6-28.36Q247.2-279 264-279h94l139-409H378q-16.8 0-28.4-11.64-11.6-11.64-11.6-28.5t11.6-28.36Q361.2-768 378-768h300q16.8 0 28.4 11.64 11.6 11.64 11.6 28.5t-11.6 28.36Q694.8-688 678-688h-94L445-279h119q16.8 0 28.4 11.64 11.6 11.64 11.6 28.5t-11.6 28.36Q580.8-199 564-199H264Z"/></svg></span>Italic</button><button class="mi" type="button" role="menuitem" data-f="bullet"><span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M407-198q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407Zm0-252q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407Zm0-253q-12.8 0-21.4-8.7-8.6-8.7-8.6-21.5 0-12.8 8.6-21.3 8.6-8.5 21.4-8.5h403q12.8 0 21.4 8.7 8.6 8.7 8.6 21.5 0 12.8-8.6 21.3-8.6 8.5-21.4 8.5H407ZM189-161q-28.1 0-48-19Q121-199 121-227.5t19.5-48q19.5-19.5 48-19.5t47.5 20q19 20 19 48 0 27.2-19.4 46.6Q216.2-161 189-161Zm0-252q-28.1 0-48-19.5Q121-452 121-480t20-47.5Q160.9-547 189-547q27.2 0 46.6 19.5Q255-508 255-480t-19.4 47.5Q216.2-413 189-413Zm-48.5-272.5Q121-705 121-733t19.5-47.5Q160-800 188-800t47.5 19.5Q255-761 255-733t-19.5 47.5Q216-666 188-666t-47.5-19.5Z"/></svg></span>Bullet</button></div>
 
 <div class="fview" id="fview" role="dialog" aria-label="File"><div class="fv-top"><button class="icon-btn" type="button" id="fvClose" aria-label="Back" title="Back"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><div class="fv-title"><b id="fvName"></b><small id="fvMeta"></small></div><button class="icon-btn" type="button" id="fvFind" aria-label="Search in file" title="Search in file" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.2 0-183.1-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.9 632-542 618-502q-14 40-42 75l242 240q9 8.6 9 21.8T818-143q-9 9-22.2 9-13.2 0-21.8-9L533-384q-30 26-70 40.5Q423.1-329 378-329Zm-1-60q81.2 0 138.1-57.5Q572-504 572-585t-56.9-138.5Q458.2-781 377-781q-82.1 0-139.5 57.5Q180-666 180-585t57.5 138.5Q294.9-389 377-389Z"/></svg></button><button class="icon-btn" type="button" id="fvPrint" aria-label="Print" title="Print" hidden><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M302-120q-24.75 0-42.37-17.63Q242-155.25 242-180v-116H140q-24.75 0-42.37-17.63Q80-331.25 80-356v-186q0-45.05 30.5-75.53Q141-648 186-648h588q45.05 0 75.53 30.47Q880-587.05 880-542v186q0 24.75-17.62 42.37Q844.75-296 820-296H718v116q0 24.75-17.62 42.37Q682.75-120 658-120H302ZM140-356h102v-16q0-24.75 17.63-42.38Q277.25-432 302-432h356q24.75 0 42.38 17.62Q718-396.75 718-372v16h102v-186.21Q820-562 806.78-575q-13.23-13-32.78-13H186q-19.55 0-32.77 13.22Q140-561.55 140-542v186Zm518-292v-132H302v132h-60v-132q0-24.75 17.63-42.38Q277.25-840 302-840h356q24.75 0 42.38 17.62Q718-804.75 718-780v132h-60Zm81 155q12 0 21-9t9-21q0-12-9-21t-21-9q-12 0-21 9t-9 21q0 12 9 21t21 9Zm-81 313v-192H302v192h356ZM140-588h680-680Z"/></svg></button><button class="icon-btn" type="button" id="fvSave" aria-label="Download" title="Download"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></button></div><div class="fv-find" id="fvFindBar" hidden><input id="fvFindIn" type="search" placeholder="Search in file" aria-label="Search in file" autocomplete="off"><span class="cnt" id="fvFindCnt"></span><button class="icon-btn" type="button" id="fvFindPrev" aria-label="Previous match" title="Previous"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z"/></svg></button><button class="icon-btn" type="button" id="fvFindNext" aria-label="Next match" title="Next"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z"/></svg></button><button class="icon-btn" type="button" id="fvFindX" aria-label="Close search" title="Close search"><svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div><div class="fv-body" id="fvBody"></div><div class="fv-bar" id="fvBar"><button class="btn danger" type="button" id="fvDel">Delete</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1963,6 +1978,9 @@ ${Nn(this.code(t,r))}
   const Block = Quill.import('blots/block');
   class Divider extends Block { static blotName = 'divider'; static tagName = 'div'; static className = 'dv'; }
   Quill.register(Divider);
+  const InlineBlot = Quill.import('blots/inline');   // Italic is only used by the chat box; the built-in Quill here has bold, headings, lists and alignment only
+  class Italic extends InlineBlot { static blotName = 'italic'; static tagName = 'EM'; }
+  Quill.register(Italic);
   /* One builder for every Quill editor in the app. A place says what it needs (the formats it allows, its placeholder, and whether bold has its own shortcut list);
      what every editor shares is added here: undo, "# " for a heading when headings are allowed, and bold carrying on to the next line. */
   function makeEditor(el, { placeholder, formats, ownBold = false }) {
@@ -3935,14 +3953,14 @@ ${Nn(this.code(t,r))}
   function leaveChat() {   // an empty, unnamed chat is not kept
     clearTimeout(chTitleTimer); const c = chOf(chOpen);
     if (c) { c.title = $('chTitle').value.trim().slice(0, 80); if (!chMsgs.length && !c.title) { if (c === chDraft) chDraft = null; else { chats = chats.filter((x) => x !== c); cTx('c', 'readwrite', (s) => s.delete(c.id)).catch(() => {}); } } else { chKeep(c); cTx('c', 'readwrite', (s) => s.put(c)).catch(() => {}); } }
-    chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chStageClear(); chAlignSet('me'); $('chInput').value = ''; if (chTool) chToolSet('', true); chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
+    chUrls.forEach((u) => URL.revokeObjectURL(u)); chUrls = []; chStageClear(); chAlignSet('me'); chInp.value = ''; if (chTool) chToolSet('', true); chOpen = null; chMsgs = []; $('chMsgs').innerHTML = ''; chSel.clear(); $('chSelBar').hidden = true;
   }
   function closeChatUi() { $('chatPage').classList.remove('show'); leaveChat(); renderChats(); }
   async function openChat(id, fresh) {
     const c = chOf(id); if (!c) return;
     hLast = id; try { localStorage.setItem(HLAST_KEY, id); } catch { /* blocked */ }
     if (chOpen && chOpen !== id) leaveChat();
-    chOpen = id; chShown = 100; chMsgs = []; chSide = 'me'; chStageClear(); chAlignSet('me'); $('chInput').value = ''; chFit(); chKbBase = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0); $('app').dataset.stage = 'chat'; if (window.requestIdleCallback) requestIdleCallback(chEmojiWarm, { timeout: 1500 }); else setTimeout(chEmojiWarm, 600);
+    chOpen = id; chShown = 100; chMsgs = []; chSide = 'me'; chStageClear(); chAlignSet('me'); chInp.value = ''; chFit(); chKbBase = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0); $('app').dataset.stage = 'chat'; if (window.requestIdleCallback) requestIdleCallback(chEmojiWarm, { timeout: 1500 }); else setTimeout(chEmojiWarm, 600);
     try { paintChatBar(); } catch { /* the preset code below is not set up yet: it paints the bar itself when it is */ }
     $('chTitle').value = c.title || ''; paintChatHead(); $('chMsgs').innerHTML = '';
     if (!$('chatPage').classList.contains('show')) openScreen('ch');
@@ -3951,7 +3969,7 @@ ${Nn(this.code(t,r))}
     if (chOpen !== id) return;
     chMsgs = got.sort((a, b) => a.t - b.t); paintMsgs(true);
   }
-  function newChat(pid) { const pre = typeof pid === 'string' ? pid : settings.chatDefault, now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '', preset: pre }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); if (chpOf(pre).start) { $('chInput').value = chpOf(pre).start; chFit(); } $('chTitle').focus({ preventScroll: true }); }
+  function newChat(pid) { const pre = typeof pid === 'string' ? pid : settings.chatDefault, now = Date.now(), c = { id: uid(), title: '', created: now, updated: now, last: '', preset: pre }; if (chFolder !== ALL) c.folders = [chFolder]; chDraft = c; openChat(c.id, true); if (chpOf(pre).start) { chInp.value = chpOf(pre).start; chFit(); } $('chTitle').focus({ preventScroll: true }); }
   function chAppend(m) {   // add one bubble at the end: no repaint, so photos do not reload and sending is instant
     const box = $('chMsgs'), n = chMsgs.length, prev = n > 1 ? chMsgs[n - 2] : null, last = box.lastElementChild;
     if (n < 2 || !last || !last.classList.contains('ch-msg') || chMsgs.length > chShown) { paintMsgs(true); return; }
@@ -3960,10 +3978,10 @@ ${Nn(this.code(t,r))}
     chFresh = m.id; box.insertAdjacentHTML('beforeend', (same ? '' : `<div class="ch-day">${esc(dayLabel(m.t))}</div>`) + bubble(m, !near, true)); chFresh = '';
     paintChatInfo(); box.scrollTop = box.scrollHeight; chJumpPaint();
   }
-  async function chSend(text, file) {
+  async function chSend(text, file, ops) {
     const c = chOf(chOpen); if (!c) return false;
     chKeep(c);
-    const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (text) { const o = chFmtParse(text); if (o) { m.ops = o; m.text = deltaPlain(o); } } if (file) m.file = file; if (chSide === 'them') m.side = 'them';
+    const m = { id: uid(), chat: c.id, t: Date.now() }; if (text) m.text = text; if (text && ops) { const o = chOpsOf(ops); if (o) { m.ops = o; m.text = deltaPlain(o); } } if (file) m.file = file; if (chSide === 'them') m.side = 'them';
     c.updated = m.t; c.last = chPreview(m); c.idx = ((c.idx || '') + ' ' + msgText(m)).replace(/\s+/g, ' ').slice(-4000); chMsgs.push(m);
     chAppend(m); renderChats();   // shown at once; it is written to the device right after
     try { await cTx(['m', 'c'], 'readwrite', (ms, cs) => { ms.put(m); cs.put(c); }); }
@@ -3980,7 +3998,37 @@ ${Nn(this.code(t,r))}
     $('chStaged').innerHTML = chStaged.map((x, i) => `<div class="ch-chip"><span class="th">${x.url ? `<img src="${x.url}" alt="">` : $('apAttach').innerHTML}</span><span class="nm">${esc(x.f.name || 'file')}</span><span class="sz">${fsize(x.f.size || 0)}</span><button class="rm" type="button" data-rm="${i}" aria-label="Remove ${esc(x.f.name || 'file')}" title="Remove"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m256-236-20-20 224-224-224-224 20-20 224 224 224-224 20 20-224 224 224 224-20 20-224-224-224 224Z"/></svg></button></div>`).join('');
     chSendPaint();
   }
-  const chSendPaint = () => { $('chSend').disabled = !($('chInput').value.trim() || chStaged.length); };
+  /* The message box is the notes' editor (Quill) with bold, italic and bullets. chInp gives the rest of the chat code the same few handles a text box had:
+     its text, a cursor, disabled, focus. What is typed is kept as a Delta; Send saves it the way a note is saved (m.ops) with the plain words in m.text. */
+  const CH_MAX = 4000;
+  const chQ = makeEditor('#chInput', { placeholder: 'Message', formats: ['bold', 'italic', 'list'], ownBold: true }), chRoot = chQ.root;
+  chRoot.setAttribute('aria-label', 'Message'); chRoot.setAttribute('enterkeyhint', 'send'); chRoot.setAttribute('autocapitalize', 'off'); chRoot.setAttribute('spellcheck', 'false'); chRoot.setAttribute('autocomplete', 'off'); chRoot.inputMode = 'none';
+  let chSel0 = null;
+  chQ.on('selection-change', (r) => { if (r) chSel0 = r; });
+  const chInp = {
+    root: chRoot, maxLength: CH_MAX,
+    get value() { return chQ.getText().replace(/\n$/, ''); },
+    set value(v) { chQ.setContents(v ? textToOps(v) : [], SILENT); chQ.history.clear(); chSel0 = null; chFit(); },
+    get disabled() { return !chQ.isEnabled(); },
+    set disabled(v) { chQ.enable(!v); $('chInput').toggleAttribute('data-dis', !!v); },
+    get inputMode() { return chRoot.inputMode; }, set inputMode(v) { chRoot.inputMode = v; },
+    set placeholder(v) { chRoot.setAttribute('data-placeholder', v); },
+    isActive: () => document.activeElement === chRoot,
+    focus: (o) => chQ.focus(o), blur: () => chQ.blur(),
+    sel() { const r = chQ.getSelection(); return r || chSel0 || { index: Math.max(0, chQ.getLength() - 1), length: 0 }; },
+    ops() { return chOpsTrim(chQ.getContents().ops); },
+    clear() { chQ.setContents([], SILENT); chQ.history.clear(); chSel0 = null; chFit(); },
+    addEventListener: (...a) => chRoot.addEventListener(...a)
+  };
+  /* What is typed, trimmed: no empty lines at the start or the end. */
+  function chOpsTrim(ops) {
+    const o = ops.map((x) => ({ ...x })); const blank = (x) => typeof x.insert === 'string' && !x.insert.replace(/\s/g, '');
+    while (o.length && blank(o[0])) o.shift();
+    while (o.length > 1 && blank(o[o.length - 1]) && !o[o.length - 1].attributes) o.pop();
+    if (o.length) { const l = o[o.length - 1]; if (typeof l.insert === 'string') { l.insert = l.insert.replace(/[ \t]+(?=\n*$)/, ''); if (!l.insert.endsWith('\n')) o.push({ insert: '\n' }); } }
+    return o;
+  }
+  const chSendPaint = () => { $('chSend').disabled = !(chInp.value.trim() || chStaged.length); };
   function chStageAdd(list) {
     list = [...list].filter((f) => f && (f.size || f.name)); if (!list.length) return;
     for (const f of list) chStaged.push({ f, url: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' });
@@ -4045,7 +4093,7 @@ ${Nn(this.code(t,r))}
     chStick(80, pin);
   }
   function chToolSet(name, fromBack) {
-    const was = chTool, t = $('chInput'); chTool = name;
+    const was = chTool, t = chInp; chTool = name;
     if (name && !was) pushLayer('chtool');   // a panel counts as a layer: the phone's Back closes it first
     else if (!name && was && !fromBack) dropLayer('chtool');
     if (name === 'emoji' || name === 'text') chLastIn = name;
@@ -4078,21 +4126,21 @@ ${Nn(this.code(t,r))}
     const lab = 'Keyboard: ' + CH_IN_NAME[cur] + '. Tap to ' + (chInNext() ? 'open ' + CH_IN_NAME[chInNext()] : 'close') + '.'; b.title = lab; b.setAttribute('aria-label', lab);
   }
   $('chIn').addEventListener('click', () => { if ($('chIn').hasAttribute('data-off')) return; chToolSet(chInNext()); });
-  $('chInput').addEventListener('click', () => { if (!chTool && !$('chIn').hasAttribute('data-off') && !$('chInput').disabled) chToolSet('text'); });   // a tap on the box with nothing active switches to the keyboard
+  chRoot.addEventListener('click', () => { if (!chTool && !$('chIn').hasAttribute('data-off') && !chInp.disabled) chToolSet('text'); });   // a tap on the box with nothing active switches to the keyboard
   /* The keyboard's height: when the phone's keyboard is open the page's visible height shrinks by it. That height is kept and every tailor panel uses it. */
   let chKbBase = window.innerHeight;
   const chSetH = (h) => $('chatPage').style.setProperty('--ch-h', h + 'px');
   try { const k = +localStorage.getItem('chKbH'); if (k >= 180 && k <= 520) chSetH(k); } catch { /* blocked */ }
   function chKbMeasure() {
     const vv = window.visualViewport; if (!vv || !chCoarse() || !$('chatPage').classList.contains('show')) return;
-    const open = document.activeElement === $('chInput') && $('chInput').inputMode !== 'none';
+    const open = chInp.isActive() && chInp.inputMode !== 'none';
     if (!open) return;
     const kb = Math.round(chKbBase - vv.height);
     if (kb >= 180 && kb <= 520 && Math.abs(kb - (parseInt($('chatPage').style.getPropertyValue('--ch-h')) || 0)) > 4) { chSetH(kb); try { localStorage.setItem('chKbH', String(kb)); } catch { /* blocked */ } }
   }
   window.visualViewport?.addEventListener('resize', () => { chKbMeasure(); if (chFrz) chFreezeMoved(); else chPanelSync(); });
   screen.orientation?.addEventListener('change', () => setTimeout(() => { chKbBase = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0); chPanelSync(); }, 350));
-  $('chInput').addEventListener('focus', () => setTimeout(chKbMeasure, 400));
+  chRoot.addEventListener('focus', () => setTimeout(chKbMeasure, 400));
   /* ---- Emoji: tap one to put it at the cursor. Back deletes before the cursor; the arrows move it. ---- */
   const CH_EMO = [
     ['😀', 'Faces', '😀😃😄😁😆😅😂🤣🥲😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🫣🤭🫢🤫🤥😶😐😑😬🫠🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀👽🤖'],
@@ -4128,57 +4176,69 @@ ${Nn(this.code(t,r))}
   ['chELeft', 'chERight', 'chEBack', 'chETabs', 'chEGrid'].forEach((id) => $(id).addEventListener('pointerdown', chEPress));
   $('chETabs').addEventListener('click', (e) => { const b = e.target.closest('[data-et]'); if (!b) return; chETab = +b.dataset.et; chEmojiPaint(); });
   function chInsert(txt) {
-    const t = $('chInput'); if (t.disabled) return; if (t.selectionStart == null) t.focus({ preventScroll: true });
-    const a = t.selectionStart, b = t.selectionEnd;
-    if (t.value.length - (b - a) + txt.length > t.maxLength) return;
-    t.setRangeText(txt, a, b, 'end'); chFit(); t.focus({ preventScroll: true });
+    if (chInp.disabled) return; const r = chInp.sel();
+    if (chInp.value.length - r.length + txt.length > CH_MAX) return;
+    chQ.deleteText(r.index, r.length, 'api'); chQ.insertText(r.index, txt, 'api'); chQ.setSelection(r.index + txt.length, 0, 'api'); chQ.focus({ preventScroll: true });
   }
   $('chEGrid').addEventListener('click', (e) => {
     const b = e.target.closest('[data-e]'); if (!b) return; const em = b.dataset.e; chInsert(em);
     chERecent = [em, ...chERecent.filter((x) => x !== em)].slice(0, 24); try { localStorage.setItem('chEmojiRecent', JSON.stringify(chERecent)); } catch { /* blocked */ }
   });
   function chCursor(dir) {   // one character left or right (an emoji counts as one)
-    const t = $('chInput'); if (t.disabled) return; t.focus({ preventScroll: true });
-    const a = t.selectionStart, b = t.selectionEnd; if (a !== b) { const p = dir < 0 ? a : b; t.setSelectionRange(p, p); return; }
-    const parts = chGraphemes(t.value); let pos = 0, i = 0;
-    if (dir < 0) { for (; i < parts.length && pos + parts[i].length < a; i++) pos += parts[i].length; if (a > 0) t.setSelectionRange(pos, pos); }
-    else { for (; i < parts.length && pos < a; i++) pos += parts[i].length; if (a < t.value.length) { const n = pos === a ? pos + (parts[i] || '').length : pos; t.setSelectionRange(n, n); } }
+    if (chInp.disabled) return; chQ.focus({ preventScroll: true });
+    const r = chInp.sel(), a = r.index, b = r.index + r.length, v = chInp.value; if (r.length) { const p = dir < 0 ? a : b; chQ.setSelection(p, 0, 'api'); return; }
+    const parts = chGraphemes(v); let pos = 0, i = 0;
+    if (dir < 0) { for (; i < parts.length && pos + parts[i].length < a; i++) pos += parts[i].length; if (a > 0) chQ.setSelection(pos, 0, 'api'); }
+    else { for (; i < parts.length && pos < a; i++) pos += parts[i].length; if (a < v.length) { const n = pos === a ? pos + (parts[i] || '').length : pos; chQ.setSelection(n, 0, 'api'); } }
   }
   $('chELeft').addEventListener('click', () => chCursor(-1));
   $('chERight').addEventListener('click', () => chCursor(1));
   $('chEBack').addEventListener('click', () => {
-    const t = $('chInput'); if (t.disabled) return; t.focus({ preventScroll: true });
-    const a = t.selectionStart, b = t.selectionEnd; if (a !== b) { t.setRangeText('', a, b, 'end'); chFit(); return; }
-    if (!a) return; const before = chGraphemes(t.value.slice(0, a)), n = before[before.length - 1].length;
-    t.setRangeText('', a - n, a, 'end'); chFit();
+    if (chInp.disabled) return; chQ.focus({ preventScroll: true });
+    const r = chInp.sel(); if (r.length) { chQ.deleteText(r.index, r.length, 'user'); return; }
+    if (!r.index) return; const before = chGraphemes(chInp.value.slice(0, r.index)), n = before[before.length - 1].length;
+    chQ.deleteText(r.index - n, n, 'user');
   });
   /* ---- The text box ---- */
-  function chFit() { const t = $('chInput'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; chSendPaint(); }
-  $('chInput').addEventListener('input', chFit);
-  /* What the box takes depends on the selected key. Text: only text (emoji are taken out of what is typed or pasted). Emoji: only emoji. No key: both, by typing on a computer keyboard, pasting or any other way (the phone's keyboard still opens only for Text). Backspace and Delete always work. */
+  function chFit() { chSendPaint(); }
+  /* What the box takes depends on the selected key. Text: only text (emoji are taken out of what is typed or pasted). Emoji: only emoji. No key: both. Backspace and Delete always work. */
   const CH_EMO_RE = /\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}\u200D\uFE0F\u20E3]/gu;
   const chFilterIn = (str) => chTool === 'text' ? str.replace(CH_EMO_RE, '') : chTool === 'emoji' ? (str.match(CH_EMO_RE) || []).join('') : str;
-  $('chInput').addEventListener('beforeinput', (e) => {
-    if (/^delete/.test(e.inputType) || !chTool || e.inputType === 'insertCompositionText') return;   // no key selected: everything goes in
-    const raw = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
-    const keep = e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph' ? (chTool === 'text' ? '\n' : '') : chFilterIn(raw);
-    if (keep === raw) return;   // all of it fits
-    e.preventDefault(); if (!keep) return;
-    const t = $('chInput'); if (t.value.length - (t.selectionEnd - t.selectionStart) + keep.length > t.maxLength) return;
-    t.setRangeText(keep, t.selectionStart, t.selectionEnd, 'end'); chFit();   // only the part that fits goes in
+  const chBadRanges = (str) => {   // the parts of str the selected key does not take: [start, length]
+    const out = []; if (!chTool) return out;
+    if (chTool === 'text') { for (const m of str.matchAll(CH_EMO_RE)) out.push([m.index, m[0].length]); return out; }
+    let at = 0; for (const m of str.matchAll(CH_EMO_RE)) { if (m.index > at) out.push([at, m.index - at]); at = m.index + m[0].length; }
+    if (at < str.length) out.push([at, str.length - at]); return out;
+  };
+  chQ.on('text-change', (delta, _old, src) => {
+    if (src === 'user' && !chQ.composition?.isComposing) {
+      let idx = 0; const bad = [];   // what was just typed or pasted: take out what the key does not allow
+      for (const op of delta.ops) {
+        if (op.retain) idx += op.retain;
+        else if (typeof op.insert === 'string') { chBadRanges(op.insert).forEach(([a, n]) => bad.push([idx + a, n])); idx += op.insert.length; }
+        else if (op.insert) idx += 1;
+      }
+      const sel = chQ.getSelection(); let shift = 0;
+      for (const [a, n] of bad.reverse()) { chQ.deleteText(a, n, 'api'); if (sel && a < sel.index) shift += Math.min(n, sel.index - a); }
+      if (bad.length && sel) chQ.setSelection(Math.max(0, sel.index - shift), 0, 'api');
+      const over = chQ.getLength() - 1 - CH_MAX; if (over > 0) chQ.deleteText(CH_MAX, over, 'api');
+    }
+    chFit();
   });
-  $('chInput').addEventListener('compositionend', (e) => {   // a phone keyboard that composes: take the wrong kind back out
-    const d = e.data, t = $('chInput'); if (!d || !chTool) return; const k = chFilterIn(d); if (k === d) return;
-    const end = t.selectionStart, st = end - d.length; if (st >= 0 && t.value.slice(st, end) === d) { t.setRangeText(k, st, end, 'end'); chFit(); }
+  chRoot.addEventListener('compositionend', (e) => {   // a phone keyboard that composes: take the wrong kind back out
+    const d = e.data; if (!d || !chTool) return; const k = chFilterIn(d); if (k === d) return;
+    setTimeout(() => { const end = chInp.sel().index, st = end - d.length; if (st >= 0 && chQ.getText(st, d.length) === d) { chQ.deleteText(st, d.length, 'api'); if (k) chQ.insertText(st, k, 'api'); chQ.setSelection(st + k.length, 0, 'api'); } }, 0);
   });
-  $('chInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); $('chSend').click(); } });
-  $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('chInput').disabled) { e.preventDefault(); $('chInput').focus(); } });   // like a note: Enter moves on from the title
+  /* Enter sends on a computer; on a phone it is a new line. Shift+Enter is a new line everywhere. */
+  chQ.keyboard.addBinding({ key: 'Enter', shiftKey: false }, () => { if (chCoarse()) return true; $('chSend').click(); return false; });
+  chQ.keyboard.bindings.Enter.unshift(chQ.keyboard.bindings.Enter.pop());
+  $('chTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !chInp.disabled) { e.preventDefault(); chInp.focus(); } });   // like a note: Enter moves on from the title
   $('chAdd').addEventListener('click', () => $('chFileIn').click());
   $('chFileIn').addEventListener('change', (e) => { const l = [...e.target.files]; e.target.value = ''; chStageAdd(l); });
   $('chStaged').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const x = chStaged.splice(+b.dataset.rm, 1)[0]; if (x && x.url) URL.revokeObjectURL(x.url); chStagePaint(); });
   $('chSend').addEventListener('click', async () => {
-    const t = $('chInput'), v = t.value.trim(); if (!v && !chStaged.length) return;
-    if (v) { t.value = ''; chFit(); if (!(await chSend(v))) { if (!t.value) { t.value = v; chFit(); } return; } }   // the text goes first; if it is not saved it comes back into the box
+    const ops = chInp.ops(), v = deltaPlain(ops).trim(); if (!v && !chStaged.length) return;
+    if (v) { chInp.clear(); if (!(await chSend(v, null, ops))) { if (!chInp.value) { chQ.setContents(ops, SILENT); chQ.setSelection(chQ.getLength() - 1, 0, SILENT); chFit(); } return; } }   // the text goes first; if it is not saved it comes back into the box
     if (!chStaged.length) return;
     const go = chStaged; chStaged = []; chStagePaint();   // the box is left open as it was
     for (let i = 0; i < go.length; i++) {
@@ -4186,47 +4246,24 @@ ${Nn(this.code(t,r))}
       if (!(await chSend('', { name: f.name || 'file', type: f.type || '', size: f.size, blob: f }))) { chStaged = go.slice(i + 1).concat(chStaged); chStagePaint(); break; }   // not saved: the rest stay in the box
     }
   });
-  /* Chat formatting is typed as Markdown: **bold**, *italic* (or __bold__ and _italic_), and "- " at the start of a line for a bullet. On send the marks become the same Delta the notes use (m.ops) and m.text keeps the plain words. */
-  const chOp = (o) => { const a = {}; if (o.attributes) { if (o.attributes.bold === true) a.bold = true; if (o.attributes.italic === true) a.italic = true; if (o.attributes.list === 'bullet' || o.attributes.list === 'ordered' || o.attributes.list === 'checked' || o.attributes.list === 'unchecked') a.list = o.attributes.list; if (o.attributes.header === 1 || o.attributes.header === 2) a.header = o.attributes.header; } const r = { insert: o.insert.slice(0, 50000) }; if (Object.keys(a).length) r.attributes = a; return r; };
-  const CH_MARK = /(^|[^\w*_])(?:\*\*(?=\S)(?<b1>[^\n]*?\S)\*\*(?!\*)|__(?=\S)(?<b2>[^\n]*?\S)__(?!\w)|\*(?=[^\s*])(?<i1>[^*\n]*[^\s*])\*(?!\*)|_(?=[^\s_])(?<i2>[^_\n]*[^\s_])_(?!\w))/;
-  function chInline(t, at, out) {
-    const put = (x) => { if (x) out.push({ insert: x, ...(Object.keys(at).length && { attributes: { ...at } }) }); };
-    while (t) {
-      const urls = []; let u; URL_RE.lastIndex = 0; while ((u = URL_RE.exec(t))) urls.push([u.index, u.index + u[0].length]);   // a link is never touched
-      const re = new RegExp(CH_MARK.source, 'g'); let m, hit = null;
-      while ((m = re.exec(t))) { const a = m.index + m[1].length, b = m.index + m[0].length; if (!urls.some(([x, y]) => a < y && b > x)) { const g = m.groups; hit = { a, b, bold: g.b1 != null || g.b2 != null, inner: g.b1 ?? g.b2 ?? g.i1 ?? g.i2 }; break; } }
-      if (!hit) { put(t); return; }
-      put(t.slice(0, hit.a)); chInline(hit.inner, { ...at, [hit.bold ? 'bold' : 'italic']: true }, out); t = t.slice(hit.b);
-    }
-  }
-  function chFmtParse(text) {
-    const out = []; let any = false;
-    text.split('\n').forEach((line, i, all) => {
-      const bullet = /^[-*+•] (?=\S)/.test(line); if (bullet) { line = line.slice(2); any = true; }
-      const n = out.length; chInline(line, {}, out); if (out.slice(n).some((o) => o.attributes)) any = true;
-      out.push(bullet ? { insert: '\n', attributes: { list: 'bullet' } } : { insert: '\n' });
-    });
-    return any ? cleanContent(out) : null;
+  /* A message keeps its formatting as a Delta in m.ops (bold, italic, bullet lists); m.text always holds the plain words. */
+  const chOp = (o) => { const a = {}; if (o.attributes) { if (o.attributes.bold) a.bold = true; if (o.attributes.italic) a.italic = true; if (o.attributes.list === 'bullet' || o.attributes.list === 'ordered' || o.attributes.list === 'checked' || o.attributes.list === 'unchecked') a.list = o.attributes.list; if (o.attributes.header === 1 || o.attributes.header === 2) a.header = o.attributes.header; } const r = { insert: o.insert.slice(0, 50000) }; if (Object.keys(a).length) r.attributes = a; return r; };
+  function chOpsOf(ops) {   // clean a message's Delta; null when nothing in it is formatted (the plain text is enough)
+    if (!Array.isArray(ops) || ops.length > 400) return null;
+    const o = cleanContent(ops.map((x) => isObj(x) && typeof x.insert === 'string' ? chOp(x) : x));
+    return o.some((x) => x.attributes) ? o : null;
   }
   const chFmtBtn = $('chFmt'), chFmenu = $('chFmenu');
   const chFmtDo = (kind) => {
-    const t = $('chInput'); if (t.disabled) return;
-    const a = t.selectionStart, b = t.selectionEnd, v = t.value;
-    if (kind === 'bullet') {
-      const ls = v.lastIndexOf('\n', a - 1) + 1; let le = v.indexOf('\n', b); if (le < 0) le = v.length;
-      const lines = v.slice(ls, le).split('\n'), all = lines.every((l) => l.startsWith('- '));
-      const nl = lines.map((l) => all ? l.slice(2) : l.startsWith('- ') ? l : '- ' + l).join('\n');
-      if (nl.length - (le - ls) + v.length <= t.maxLength) t.setRangeText(nl, ls, le, 'end');
-    } else {
-      const m = kind === 'bold' ? '**' : '*', n = m.length, sel = v.slice(a, b), wrapped = sel.length > 2 * n && sel.startsWith(m) && sel.endsWith(m) && (kind === 'bold' || !sel.startsWith('**') || sel.startsWith('***'));
-      if (a !== b && wrapped) t.setRangeText(sel.slice(n, -n), a, b, 'select');
-      else if (a === b) { if (v.length + 2 * n <= t.maxLength) { t.setRangeText(m + m, a, a, 'end'); t.setSelectionRange(a + n, a + n); } }
-      else if (v.length + 2 * n <= t.maxLength) { t.setRangeText(m + sel + m, a, b, 'select'); }
-    }
-    t.dispatchEvent(new Event('input', { bubbles: true }));
+    if (chInp.disabled) return; chQ.focus({ preventScroll: true });
+    const f = chQ.getFormat();
+    if (kind === 'bullet') chQ.format('list', f.list === 'bullet' ? false : 'bullet', USER); else chQ.format(kind, !f[kind], USER);
   };
+  const chFmtPaint = () => { const f = chQ.getFormat(); chFmenu.querySelectorAll('[data-f]').forEach((b) => { const on = b.dataset.f === 'bullet' ? f.list === 'bullet' : !!f[b.dataset.f]; b.classList.toggle('on', on); b.setAttribute('role', 'menuitemcheckbox'); b.setAttribute('aria-checked', String(on)); }); };
+  chQ.on('selection-change', () => { if (!chFmenu.hidden) chFmtPaint(); });
+  chQ.on('text-change', () => { if (!chFmenu.hidden) chFmtPaint(); });
   const chFmenuHide = () => { chFmenu.hidden = true; chFmtBtn.setAttribute('aria-pressed', 'false'); };
-  $('chInput').addEventListener('keydown', (e) => {
+  chRoot.addEventListener('keydown', (e) => {
     if (e.isComposing || e.altKey || !(IS_MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey)) return;
     const k = e.code === 'KeyB' && !e.shiftKey ? 'bold' : e.code === 'KeyI' && !e.shiftKey ? 'italic' : e.code === 'Digit8' && e.shiftKey ? 'bullet' : '';
     if (k) { e.preventDefault(); e.stopPropagation(); chFmtDo(k); }
@@ -4235,11 +4272,11 @@ ${Nn(this.code(t,r))}
   chFmenu.addEventListener('mousedown', (e) => e.preventDefault());
   chFmtBtn.addEventListener('click', () => {
     if (!chFmenu.hidden) { chFmenuHide(); return; }
-    chFmenu.hidden = false; chFmtBtn.setAttribute('aria-pressed', 'true');
+    chFmtPaint(); chFmenu.hidden = false; chFmtBtn.setAttribute('aria-pressed', 'true');
     const r = chFmtBtn.getBoundingClientRect(), w = chFmenu.offsetWidth, h = chFmenu.offsetHeight, vw = document.documentElement.clientWidth;
-    chFmenu.style.left = Math.max(8, Math.min(r.right - w, vw - w - 8)) + 'px'; chFmenu.style.top = Math.max(8, r.top - h - 6) + 'px';
+    chFmenu.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px'; chFmenu.style.top = Math.max(8, r.top - h - 6) + 'px';
   });
-  chFmenu.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; chFmtDo(b.dataset.f); chFmenuHide(); const t = $('chInput'); if (document.activeElement !== t && matchMedia('(pointer: fine)').matches) t.focus({ preventScroll: true }); });
+  chFmenu.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; chFmtDo(b.dataset.f); chFmtPaint(); });
   document.addEventListener('pointerdown', (e) => { if (!chFmenu.hidden && !e.target.closest('#chFmenu, #chFmt')) chFmenuHide(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chFmenu.hidden) { e.stopPropagation(); chFmenuHide(); } }, true);
   $('chatPage').addEventListener('paste', (e) => { if ($('chAttach').hasAttribute('data-off')) return; const l = [...(e.clipboardData?.files || [])]; if (l.length) { e.preventDefault(); chStageAdd(l); } });
@@ -5077,7 +5114,7 @@ ${Nn(this.code(t,r))}
     setOff($('chAttach'), !p.tools.includes('attach')); if (!p.tools.includes('attach') && chTool === 'attach') chToolSet('');
     { const tx = p.tools.includes('text'), em = p.tools.includes('emoji'), at = p.tools.includes('attach');
       chAllow.text = tx; chAllow.emoji = em;
-      setOff($('chIn'), !tx && !em); $('chInput').disabled = !tx && !em; $('chBox').toggleAttribute('data-notext', !tx && !em); setOff($('chBox'), !tx && !em && !at);
+      setOff($('chIn'), !tx && !em); chInp.disabled = !tx && !em; $('chBox').toggleAttribute('data-notext', !tx && !em); setOff($('chBox'), !tx && !em && !at);
       if ((!tx && chTool === 'text') || (!em && chTool === 'emoji')) chToolSet(''); else chInPaint(); chSendPaint(); }   // no Text and no Emoji: no field and no key, only Attach inside the box
     setOff($('chAlign'), !p.tools.includes('align')); if (!p.tools.includes('align')) chAlignSet('me');   // no Attach key: no box either
   }
@@ -5277,8 +5314,7 @@ ${Nn(this.code(t,r))}
   const cleanMsg = (m) => {
     if (!isObj(m) || !safeId(m.id) || !safeId(m.chat) || !isNum(m.t)) return null;
     const f = isObj(m.file) && str(m.file.name) ? { name: str(m.file.name).slice(0, 200), type: str(m.file.type).slice(0, 100), size: num0(m.file.size) } : null, text = str(m.text).slice(0, 50000);
-    let ops = Array.isArray(m.ops) && m.ops.length <= 400 ? cleanContent(m.ops.map((o) => isObj(o) && typeof o.insert === 'string' ? chOp(o) : o)) : null;
-    if (ops && !ops.some((o) => o.attributes)) ops = null;   // nothing formatted: plain text is enough
+    const ops = chOpsOf(m.ops);
     if (ops) text = deltaPlain(ops).slice(0, 50000);
     return text || f ? msgWire({ id: m.id, chat: m.chat, t: m.t, u: num0(m.u), side: m.side, text, ops, file: f }) : null;
   };
