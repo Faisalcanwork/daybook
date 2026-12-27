@@ -1554,7 +1554,7 @@ ${Nn(this.code(t,r))}
   }
 
   /* ================= Constants ================= */
-  const APP_VERSION = '6.1';                           // shown in Settings > About; change it here only
+  const APP_VERSION = '6.2';                           // shown in Settings > About; change it here only
   const STORE_KEY = 'daybook:v3';
   const TOOL_CHOICES = [['plain', 'Text'], ['heading', 'Heading'], ['bold', 'Bold'], ['right', 'Align'], ['kind', 'List'], ['pagebreak', 'Page break'], ['typewriter', 'Follow']];   // the toolbar keys a custom mode can keep
   const COLORS = ['coral', 'amber', 'green', 'blue', 'violet', 'pink', 'grey'];   // Ember, Honey, Fern, Ocean, Dusk, Bloom, Stone: neighbours look alike, like a rainbow, grey last
@@ -2446,7 +2446,7 @@ ${Nn(this.code(t,r))}
     let kind = 'saved';
     if (!store.ok) kind = 'failed';
     else if (store.status === 'saving') kind = 'saving';
-    else if (SY.some((x) => x.cfg)) { const on = SY.filter((x) => x.cfg), has = (st) => on.some((x) => x.status === st); kind = has('syncing') ? 'syncing' : has('offline') ? 'offline' : has('error') ? 'syncerr' : 'synced'; }
+    else if (SY.some((x) => x.cfg)) { const on = SY.filter((x) => x.cfg), has = (st) => on.some((x) => x.status === st); kind = has('syncing') ? 'syncing' : has('offline') ? 'offline' : has('signin') ? 'signin' : has('error') ? 'syncerr' : 'synced'; }
     const msg = {
       failed: 'Not saved: browser storage is blocked or full',
       saving: 'Saving…',
@@ -2454,6 +2454,7 @@ ${Nn(this.code(t,r))}
       syncing: 'Syncing…',
       synced: 'Saved and synced',
       offline: 'Offline. Saved here, will sync when you are back online',
+      signin: 'Saved here. Tap to sign in to Google and sync',
       syncerr: `Sync problem: ${(SY.find((x) => x.status === 'error') || {}).err || 'could not reach the server'}. Tap to try again`
     }[kind];
     saved.innerHTML = `<svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">${SAVE_ICON[kind]}</svg>`;
@@ -5508,10 +5509,10 @@ ${Nn(this.code(t,r))}
      Signing in uses Google's one-tap sign-in. The ticket it gives lasts an hour, so it is kept for the session and renewed when it runs out. */
   const G_SCOPE = 'https://www.googleapis.com/auth/drive.appdata', G_FILE = 'daybook-sync.json', G_API = 'https://www.googleapis.com';
   const gTok = { tok: '', exp: 0 };
-  try { const t = JSON.parse(sessionStorage.getItem('daybook:gtok')); if (isObj(t) && isNum(t.exp) && t.exp > Date.now()) { gTok.tok = str(t.tok); gTok.exp = t.exp; } } catch { /* none */ }
+  try { const t = JSON.parse(localStorage.getItem('daybook:gtok')); if (isObj(t) && isNum(t.exp) && t.exp > Date.now()) { gTok.tok = str(t.tok); gTok.exp = t.exp; } } catch { /* none */ }
   /* For Settings > Sync, when sync shows a problem: what this page found at start-up, to tell why a sign-in was asked for. */
   const gWhy = (() => {
-    let raw = null, tok = 'no saved ticket'; try { raw = sessionStorage.getItem('daybook:gtok'); } catch { tok = 'storage blocked'; }
+    let raw = null, tok = 'no saved ticket'; try { raw = localStorage.getItem('daybook:gtok'); } catch { tok = 'storage blocked'; }
     if (raw) { try { const x = JSON.parse(raw); tok = x && x.exp > Date.now() ? 'ticket was valid' : 'ticket had expired'; } catch { tok = 'ticket unreadable'; } }
     return `At start: ${tok}. Address: ${location.origin}${location.pathname}. Offline helper: ${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'active' : 'not active yet'}. Touch screen: ${chCoarse() ? 'yes' : 'no'}.`;
   })();
@@ -5530,11 +5531,12 @@ ${Nn(this.code(t,r))}
       location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, include_granted_scopes: 'true' });
       return new Promise(() => {});
     }
+    if (!syncG.tap) throw authErr('Tap Sync now to sign in again');   // a pop-up with no tap behind it is blocked or annoying: only after a tap
     await loadGsi();
     return new Promise((res, rej) => {
       const c = google.accounts.oauth2.initTokenClient({
         client_id: GOOGLE_CLIENT_ID, scope: G_SCOPE,
-        callback: (r) => { if (r.error) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + r.error)); gTok.tok = r.access_token; gTok.exp = Date.now() + (Number(r.expires_in) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } res(gTok.tok); },
+        callback: (r) => { if (r.error) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + r.error)); gTok.tok = r.access_token; gTok.exp = Date.now() + (Number(r.expires_in) - 120) * 1000; try { localStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } res(gTok.tok); },
         error_callback: (e) => rej(authErr(e && e.type === 'popup_closed' ? 'Sign-in was cancelled' : 'Tap Sync now to sign in again')),
       });
       c.requestAccessToken({ prompt: '' });
@@ -5543,7 +5545,7 @@ ${Nn(this.code(t,r))}
   const gToken = async () => (gTok.tok && Date.now() < gTok.exp ? gTok.tok : gAuth());
   async function gFetch(url, opt = {}, again = true) {
     const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + await gToken() } });
-    if (r.status === 401) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } if (again) return gFetch(url, opt, false); throw authErr('Sign in with Google again'); }
+    if (r.status === 401) { gTok.tok = ''; try { localStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } if (again) return gFetch(url, opt, false); throw authErr('Sign in with Google again'); }
     if (!r.ok) throw new Error('Google Drive answered ' + r.status);
     return r;
   }
@@ -5616,7 +5618,7 @@ ${Nn(this.code(t,r))}
       }
       if (!retry) throw new Error('another device kept changing the notes');
     } catch (e) {
-      if (!navigator.onLine || e instanceof TypeError) setSync(S, 'offline'); else { setSync(S, 'error', e.message); if (e.code === 'auth' && S.google) armSignIn(); }
+      if (!navigator.onLine || e instanceof TypeError) setSync(S, 'offline'); else if (e.code === 'auth' && S.google && !S.tap && !S.connecting) { setSync(S, 'signin'); armSignIn(); } else { setSync(S, 'error', e.message); if (e.code === 'auth' && S.google) armSignIn(); }
       return;
     } finally {
       S.busy = false;
@@ -5629,7 +5631,7 @@ ${Nn(this.code(t,r))}
   chNudge = () => SY.forEach((x) => scheduleSync(x));
 
   /* Sync section of the settings dialog */
-  const SYNC_TEXT = { syncing: 'Syncing…', synced: 'Synced', offline: 'Offline', idle: 'Connected', error: 'Problem' };
+  const SYNC_TEXT = { syncing: 'Syncing…', synced: 'Synced', offline: 'Offline', idle: 'Connected', signin: 'Sign in needed', error: 'Problem' };
   /* The sync list only shows what is syncing: lit when linked, dim when not; Files and Chats say Soon. */
   function paintKinds(S) {
     const linked = !!S.cfg;
@@ -5648,12 +5650,12 @@ ${Nn(this.code(t,r))}
       q('LastVal').textContent = !on ? '' : S.cfg.last ? ago(S.cfg.last) : 'Not yet';
     });
   }
-  function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
+  function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { localStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
   /* Sign in. Google only opens its sign-in window from a tap, so after a quiet failure the next tap anywhere signs in again. */
   let armed = false;
   function armSignIn() {
     if (armed || !syncG.cfg || chCoarse()) return; armed = true;
-    document.addEventListener('pointerdown', async () => { armed = false; if (!syncG.cfg) return; try { await gAuth(); await runSync(syncG); } catch { /* shown by the next sync */ } }, { once: true, capture: true });
+    document.addEventListener('pointerdown', async () => { armed = false; if (!syncG.cfg) return; syncG.tap = true; try { await gAuth(); await runSync(syncG); } catch { /* shown by the next sync */ } finally { syncG.tap = false; } }, { once: true, capture: true });
   }
   async function connectGoogle() {
     if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
@@ -5846,15 +5848,24 @@ ${Nn(this.code(t,r))}
   /* Back from Google's sign-in page on a phone: the ticket is in the address. Take it, clean the address, and connect. */
   { const h = new URLSearchParams(location.hash.slice(1));
     if (h.has('access_token') || h.has('error')) {
-      let st = ''; try { st = localStorage.getItem('daybook:gstate'); localStorage.removeItem('daybook:gstate'); } catch { /* ignore */ }
+      let st = '', quiet = false; try { st = localStorage.getItem('daybook:gstate'); localStorage.removeItem('daybook:gstate'); quiet = localStorage.getItem('daybook:gquiet') === '1'; localStorage.removeItem('daybook:gquiet'); } catch { /* ignore */ }
       history.replaceState(null, '', location.pathname + location.search);
       if (st && h.get('state') === st) {
         if (h.get('access_token')) {
-          gTok.tok = h.get('access_token'); gTok.exp = Date.now() + (Number(h.get('expires_in')) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ }
+          gTok.tok = h.get('access_token'); gTok.exp = Date.now() + (Number(h.get('expires_in')) - 120) * 1000; try { localStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ }
           if (!syncG.cfg) connectGoogle().then((err) => { if (err) toast(err); });
-        } else toast('Sign-in was cancelled');
+        } else if (!quiet) toast('Sign-in was cancelled');
       }
     } }
+  /* The Google ticket lasts one hour. When sync is connected and it has run out, ask Google once for a new one without showing anything (prompt=none):
+     if the person is still signed in to Google it comes straight back; if not, nothing is shown and sync waits for a tap. At most once every 5 minutes. */
+  if (syncG.cfg && !gTok.tok && GOOGLE_CLIENT_ID && navigator.onLine !== false) {
+    let at = 0; try { at = +localStorage.getItem('daybook:gsilent') || 0; } catch { /* ignore */ }
+    if (Date.now() - at > 5 * 60 * 1000) {
+      const st = uid(); try { localStorage.setItem('daybook:gstate', st); localStorage.setItem('daybook:gsilent', String(Date.now())); localStorage.setItem('daybook:gquiet', '1'); } catch { /* ignore */ }
+      location.replace('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, prompt: 'none', include_granted_scopes: 'true' }));
+    }
+  }
   /* Sync and the offline helper wait until the first screen is drawn and the phone has a quiet moment. */
   const quietly = (fn, ms) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms }) : setTimeout(fn, 400));
   quietly(() => SY.forEach(runSync), 1500);
