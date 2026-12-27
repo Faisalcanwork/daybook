@@ -2331,28 +2331,54 @@ ${Nn(this.code(t,r))}
     }
     while (a.childNodes.length > bc.length) a.lastChild.remove();
   }
-  function syncList(ul, key, entries, made) {   // entries: [{ id, html }]; made(id, li) runs for each row that was just built
+  /* Long lists (Notes, Files, Days, Chats) draw the first rows only; the rest are added as you scroll near the end. A row's html may be a function, so rows that are
+     not shown are never built. `cur` marks the open row, which is always drawn (up to row 300). */
+  const LAZY_STEP = 40, LAZY_CAP = 300;
+  function lazyEnd(ul, more) {
+    let s = ul._sent;
+    if (!more) { if (s) { ul._io?.disconnect(); s.remove(); ul._sent = ul._io = null; } return; }
+    if (!s) {
+      s = ul._sent = document.createElement('li'); s.className = 'lazy-end'; s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'height:1px;margin:0;padding:0;border:0;list-style:none;pointer-events:none';
+      let root = null; for (let p = ul.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if (o === 'auto' || o === 'scroll') { root = p; break; } }
+      ul._io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting) || !ul._args) return;
+        ul._lim = (ul._lim || LAZY_STEP) + LAZY_STEP; ul._add = true;
+        try { syncList(ul, ul._args[0], ul._args[1], ul._args[2], true); } finally { ul._add = false; }
+      }, { root, rootMargin: '0px 0px 700px 0px' });
+    }
+    ul.appendChild(s); ul._io.disconnect(); ul._io.observe(s);
+  }
+  function syncList(ul, key, all, made, lazy) {   // entries: [{ id, html, cur? }]; made(id, li) runs for each row that was just built
+    let entries = all;
+    if (lazy) {
+      ul._args = [key, all, made];
+      let lim = ul._lim || LAZY_STEP; const ci = all.findIndex((e) => e.cur);
+      if (ci >= lim && ci < LAZY_CAP) lim = ci + 1;
+      ul._lim = lim; entries = all.slice(0, lim);
+    } else { ul._args = null; if (ul._sent) lazyEnd(ul, false); }
     if (!ul.firstElementChild?.dataset[key]) ul.textContent = '';
     const have = new Map();
-    for (const li of ul.children) have.set(li.dataset[key], li);
+    for (const li of ul.children) if (li.dataset[key] !== undefined) have.set(li.dataset[key], li);
     let sameOrder = have.size === entries.length;
     if (sameOrder) { let k = 0; for (const e of entries) { if (ul.children[k++]?.dataset[key] !== e.id) { sameOrder = false; break; } } }
-    const smooth = motionOK() && have.size > 0 && have.size <= 300 && !sameOrder;
+    const smooth = motionOK() && have.size > 0 && have.size <= 300 && !sameOrder && !ul._add;
     const before = smooth ? new Map([...have].map(([id, li]) => [id, li.offsetTop])) : null;
     const tpl = document.createElement('template'), next = [], fresh = new Set();
     for (const e of entries) {
       let li = have.get(e.id);
-      if (!li || li._h !== e.html) {
-        tpl.innerHTML = e.html;
+      const html = typeof e.html === 'function' ? e.html() : e.html;
+      if (!li || li._h !== html) {
+        tpl.innerHTML = html;
         const m = tpl.content.firstElementChild;
-        if (li) morph(li, m); else { li = m; if (have.size) fresh.add(e.id); }   // a row that only changed a little (it was chosen, it was renamed) is patched in place, so its avatar never blinks
-        li._h = e.html; if (made) made(e.id, li);
+        if (li) morph(li, m); else { li = m; if (have.size && !ul._add) fresh.add(e.id); }   // a row that only changed a little (it was chosen, it was renamed) is patched in place, so its avatar never blinks
+        li._h = html; if (made) made(e.id, li);
       }
       next.push(li);
     }
     let ref = ul.firstChild;
     for (const li of next) { if (li === ref) ref = ref.nextSibling; else ul.insertBefore(li, ref); }
     while (ref) { const gone = ref; ref = ref.nextSibling; gone.remove(); }
+    if (lazy) lazyEnd(ul, all.length > entries.length);
     if (smooth) {
       const lh = ul.clientHeight;
       for (const li of next) {
@@ -2399,11 +2425,10 @@ ${Nn(this.code(t,r))}
     /* Rows are kept between renders. Only a row whose text changed is rebuilt, the rest are just put in the right order,
        so opening a note or typing never rebuilds the whole list. Rows that move glide to their new place. */
     syncList(el.list, 'nid', notes.map((n) => {
-      const i = info(n), name = n.title || untitled(n);
-      return { id: n.id, html: listRow({ key: 'nid', id: n.id, color: n.color, current: n.id === ui.activeId, rowAttr: `data-id="${n.id}"`, title: esc(name), time: rowTime(n), where: ui.folder === ALL && n.folders ? n.folders.map(folderLabel).join(', ') : '', snip: snippet(n),
+      return { id: n.id, cur: n.id === ui.activeId, html: () => { const i = info(n), name = n.title || untitled(n); return listRow({ key: 'nid', id: n.id, color: n.color, current: n.id === ui.activeId, rowAttr: `data-id="${n.id}"`, title: esc(name), time: rowTime(n), where: ui.folder === ALL && n.folders ? n.folders.map(folderLabel).join(', ') : '', snip: snippet(n),
         badge: i.total ? `<span class="badge${i.done === i.total ? ' done' : ''}" title="${i.done} of ${i.total} tasks done">${i.done}/${i.total}</span>` : '', pinned: n.pinned,
-        more: profileBtn('note', n.id, name, 'av-btn', avatar(n, 48)) }) };
-    }), (id, li) => { if (ui.pulse === id && motionOK()) { ui.pulse = null; requestAnimationFrame(() => li.animate(WASH, { duration: MOTION.wash, easing: MOTION.ease })); } });
+        more: profileBtn('note', n.id, name, 'av-btn', avatar(n, 48)) }); } };
+    }), (id, li) => { if (ui.pulse === id && motionOK()) { ui.pulse = null; requestAnimationFrame(() => li.animate(WASH, { duration: MOTION.wash, easing: MOTION.ease })); } }, true);
   }
 
   /* Status icons: Material Symbols Rounded, one per state. */
@@ -3198,12 +3223,12 @@ ${Nn(this.code(t,r))}
       paintEmpty(fl, 'files', { query: fq, color: fColor, tag: fTag, any: files.length });
     } else {
       syncList(fl, 'fid', list.map((f) => {
-        const name = f.name || 'Untitled page';
-        return { id: f.id, html: listRow({ key: 'fid', id: f.id, color: f.color, current: pg ? pg.id === f.id : fvId ? fvId === f.id : f.id === pgLast, rowAttr: `data-fid="${f.id}"`, title: esc(name), time: rowTime({ updated: f.edited || f.added }),
+        const cur = pg ? pg.id === f.id : fvId ? fvId === f.id : f.id === pgLast;
+        return { id: f.id, cur, html: () => { const name = f.name || 'Untitled page'; return listRow({ key: 'fid', id: f.id, color: f.color, current: pg ? pg.id === f.id : fvId ? fvId === f.id : f.id === pgLast, rowAttr: `data-fid="${f.id}"`, title: esc(name), time: rowTime({ updated: f.edited || f.added }),
           where: fFolder === ALL && f.folders ? f.folders.map(ffLabel).filter(Boolean).join(', ') : '', snip: f.items.length ? f.items.map((i) => i.name).join(', ') : 'No files yet',
           badge: f.items.length ? `<span class="badge" title="${f.items.length} attached">${f.items.length}</span>` : '', pinned: f.pinned,
-          more: profileBtn('page', f.id, name, 'av-btn', avatar({ title: name, color: f.color }, 48)) }) };
-      }));
+          more: profileBtn('page', f.id, name, 'av-btn', avatar({ title: name, color: f.color }, 48)) }); } };
+      }), undefined, true);
     }
     renderFStats(inFolder);
   }
@@ -3383,16 +3408,16 @@ ${Nn(this.code(t,r))}
       const { y, m, d } = parseKey(k), dt = new Date(y, m, d), wd = dt.getDay(), name = WEEKDAYS[wd], c = dayCol(k), r = state.days[k], txt = dayText(r);
       if (cal.col && c !== cal.col) continue;   // the colour filter: a day's colour is its weekday's
       if (q && !`${name} ${d} ${MONTHS[m]} ${y} ${txt}`.toLowerCase().includes(q)) continue;
-      const md = moodOf(r);
-      entries.push({ id: k, html: listRow({ key: 'ckey', id: k, color: c, current: cal.day !== null ? cal.day === d && cal.year === y && cal.month === m : k === cal.last, rowAttr: `data-cdate="${y}-${m}-${d}"`,
+      const cur = cal.day !== null ? cal.day === d && cal.year === y && cal.month === m : k === cal.last;
+      entries.push({ id: k, cur, html: () => { const md = moodOf(r); return listRow({ key: 'ckey', id: k, color: c, current: cur, rowAttr: `data-cdate="${y}-${m}-${d}"`,
         title: `<span class="dn">${d}</span> ${MONTHS[m].slice(0, 3)} ${y}`,   // the same text as the page title; the number can be red
         titleCls: we.includes(wd) ? ' wknd' : '',
         time: [dt.toDateString() === now.toDateString() ? 'Today' : '', settings.calWeeks ? 'W' + isoWeek(dt) : ''].filter(Boolean).join(' · '),
         lead: md ? `<span class="row-mood" style="color:var(--${md[1]})" title="${md[0]}">${md[2].replace(/width="28" height="28"/, 'width="18" height="18"')}</span>` : '',
         where: cFolder === ALL && dayFolders(r).length ? dayFolders(r).map(cfLabel).join(', ') : '', snip: r.widgets.some((w) => w.type !== 'tag') ? dayTextPlain(r) : '', pinned: r.pinned,
-        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, we.includes(wd) ? 'cal-av dt wknd' : 'cal-av dt', dateIcon(m, d)) }) });
+        more: profileBtn('cday', k, `${d} ${MONTHS[m]}`, we.includes(wd) ? 'cal-av dt wknd' : 'cal-av dt', dateIcon(m, d)) }); } });
     }
-    if (entries.length) syncList($('cdays'), 'ckey', entries);
+    if (entries.length) syncList($('cdays'), 'ckey', entries, undefined, true);
     else paintEmpty($('cdays'), 'days', { query: cal.q.trim(), color: cal.col, tag: cTag, any: all.length });
   }
   function renderCal() { paintCalSet(); paintCalColours(); renderDays(); }
@@ -3908,9 +3933,9 @@ ${Nn(this.code(t,r))}
     paintInfoBar('hstats', chats.filter((c) => chFolder === ALL || (c.folders || []).includes(chFolder)).map((c) => ({ created: c.created, edited: c.updated })), [[chats.length, 'Chats'], [chats.filter((c) => c.pinned).length, 'Pinned', chats.some((c) => c.pinned)]]);
     if (!list.length) { paintEmpty(ul, 'chat', { query: chq, color: chColor, tag: chTag, any: chats.length }); return; }
     const open = $('chatPage').classList.contains('show') ? chOpen : null;
-    syncList(ul, 'chid', list.map((c) => { const name = c.title || 'Untitled chat'; return { id: c.id, html: listRow({ key: 'chid', id: c.id, color: chCol(c), current: c.id === open, rowAttr: `data-chid="${c.id}"`, title: esc(name), time: rowTime({ updated: c.updated }),
+    syncList(ul, 'chid', list.map((c) => { return { id: c.id, cur: c.id === open, html: () => { const name = c.title || 'Untitled chat'; return listRow({ key: 'chid', id: c.id, color: chCol(c), current: c.id === open, rowAttr: `data-chid="${c.id}"`, title: esc(name), time: rowTime({ updated: c.updated }),
       where: chFolder === ALL && c.folders ? c.folders.map(chfLabel).filter(Boolean).join(', ') : '', snip: c.last || 'No messages yet', pinned: c.pinned,
-      more: profileBtn('chat', c.id, name, 'av-btn', avatar({ title: name, color: chCol(c) }, 48)) }) }; }));
+      more: profileBtn('chat', c.id, name, 'av-btn', avatar({ title: name, color: chCol(c) }, 48)) }); } }; }), undefined, true);
   }
   const chRefreshAll = () => { if ($('app').dataset.tab === 'food') renderAll(); };
   function paintChatHead() {
@@ -5483,7 +5508,7 @@ ${Nn(this.code(t,r))}
      Signing in uses Google's one-tap sign-in. The ticket it gives lasts an hour, so it is kept for the session and renewed when it runs out. */
   const G_SCOPE = 'https://www.googleapis.com/auth/drive.appdata', G_FILE = 'daybook-sync.json', G_API = 'https://www.googleapis.com';
   const gTok = { tok: '', exp: 0 };
-  try { const t = JSON.parse(sessionStorage.getItem('daybook:gtok')); if (isObj(t) && isNum(t.exp) && t.exp > Date.now()) { gTok.tok = str(t.tok); gTok.exp = t.exp; } } catch { /* none */ }
+  try { const t = JSON.parse(localStorage.getItem('daybook:gtok')); if (isObj(t) && isNum(t.exp) && t.exp > Date.now()) { gTok.tok = str(t.tok); gTok.exp = t.exp; } } catch { /* none */ }
   const authErr = (m) => Object.assign(new Error(m), { code: 'auth' });
   let gsiP = null;
   const loadGsi = () => (window.google && google.accounts && google.accounts.oauth2 ? Promise.resolve() : (gsiP = gsiP || new Promise((res, rej) => {
@@ -5503,7 +5528,7 @@ ${Nn(this.code(t,r))}
     return new Promise((res, rej) => {
       const c = google.accounts.oauth2.initTokenClient({
         client_id: GOOGLE_CLIENT_ID, scope: G_SCOPE,
-        callback: (r) => { if (r.error) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + r.error)); gTok.tok = r.access_token; gTok.exp = Date.now() + (Number(r.expires_in) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } res(gTok.tok); },
+        callback: (r) => { if (r.error) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + r.error)); gTok.tok = r.access_token; gTok.exp = Date.now() + (Number(r.expires_in) - 120) * 1000; try { localStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } res(gTok.tok); },
         error_callback: (e) => rej(authErr(e && e.type === 'popup_closed' ? 'Sign-in was cancelled' : 'Tap Sync now to sign in again')),
       });
       c.requestAccessToken({ prompt: '' });
@@ -5512,7 +5537,7 @@ ${Nn(this.code(t,r))}
   const gToken = async () => (gTok.tok && Date.now() < gTok.exp ? gTok.tok : gAuth());
   async function gFetch(url, opt = {}, again = true) {
     const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + await gToken() } });
-    if (r.status === 401) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } if (again) return gFetch(url, opt, false); throw authErr('Sign in with Google again'); }
+    if (r.status === 401) { gTok.tok = ''; try { localStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } if (again) return gFetch(url, opt, false); throw authErr('Sign in with Google again'); }
     if (!r.ok) throw new Error('Google Drive answered ' + r.status);
     return r;
   }
@@ -5617,7 +5642,7 @@ ${Nn(this.code(t,r))}
       q('LastVal').textContent = !on ? '' : S.cfg.last ? ago(S.cfg.last) : 'Not yet';
     });
   }
-  function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { sessionStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
+  function disconnectSync(S) { clearTimeout(S.timer); S.cfg = null; saveSyncCfg(S); if (S.google) { gTok.tok = ''; try { localStorage.removeItem('daybook:gtok'); } catch { /* ignore */ } } S.status = 'idle'; paintSaved(); renderSync(); toast('Sync disconnected'); }
   /* Sign in. Google only opens its sign-in window from a tap, so after a quiet failure the next tap anywhere signs in again. */
   let armed = false;
   function armSignIn() {
@@ -5815,16 +5840,29 @@ ${Nn(this.code(t,r))}
   /* Back from Google's sign-in page on a phone: the ticket is in the address. Take it, clean the address, and connect. */
   { const h = new URLSearchParams(location.hash.slice(1));
     if (h.has('access_token') || h.has('error')) {
-      let st = ''; try { st = localStorage.getItem('daybook:gstate'); localStorage.removeItem('daybook:gstate'); } catch { /* ignore */ }
+      let st = '', quiet = false; try { st = localStorage.getItem('daybook:gstate'); localStorage.removeItem('daybook:gstate'); quiet = localStorage.getItem('daybook:gquiet') === '1'; localStorage.removeItem('daybook:gquiet'); } catch { /* ignore */ }
       history.replaceState(null, '', location.pathname + location.search);
       if (st && h.get('state') === st) {
         if (h.get('access_token')) {
-          gTok.tok = h.get('access_token'); gTok.exp = Date.now() + (Number(h.get('expires_in')) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ }
+          gTok.tok = h.get('access_token'); gTok.exp = Date.now() + (Number(h.get('expires_in')) - 120) * 1000; try { localStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ }
           if (!syncG.cfg) connectGoogle().then((err) => { if (err) toast(err); });
-        } else toast('Sign-in was cancelled');
+        } else if (!quiet) toast('Sign-in was cancelled');
       }
     } }
-  setTimeout(() => SY.forEach(runSync), 400);
+  /* The Google ticket lasts one hour. On a phone, when it has run out and sync is connected, ask Google once for a new one without showing anything
+     (prompt=none): if the person is still signed in to Google it comes straight back, otherwise nothing happens and Sync now asks as before. */
+  if (syncG.cfg && !gTok.tok && chCoarse() && GOOGLE_CLIENT_ID && navigator.onLine !== false) {
+    let at = 0; try { at = +localStorage.getItem('daybook:gsilent') || 0; } catch { /* ignore */ }
+    if (Date.now() - at > 5 * 60 * 1000) {
+      const st = uid(); try { localStorage.setItem('daybook:gstate', st); localStorage.setItem('daybook:gsilent', String(Date.now())); localStorage.setItem('daybook:gquiet', '1'); } catch { /* ignore */ }
+      location.replace('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, prompt: 'none', include_granted_scopes: 'true' }));
+    }
+  }
+  /* Sync and the offline helper wait until the first screen is drawn and the phone has a quiet moment. */
+  const quietly = (fn, ms) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms }) : setTimeout(fn, 400));
+  quietly(() => SY.forEach(runSync), 1500);
+  /* sw.js (a separate file next to this one) keeps a copy for offline use. It always asks the network first, so an update you push shows at once. */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) quietly(() => navigator.serviceWorker.register('sw.js').catch(() => { /* no sw.js beside this file: fine */ }), 4000);
 
   /* Two windows of Daybook (a tab and the installed app, or two tabs) share one saved copy. When the other one saves, its notes are merged into
      this one with the same rule sync uses (newest edit wins, deletions stay deleted), so neither window can wipe out the other's notes. */
