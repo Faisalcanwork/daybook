@@ -5673,32 +5673,19 @@ ${Nn(this.code(t,r))}
     } catch { /* the hint is only a convenience */ }
   }
   const takeTok = (tok, secs) => { gTok.tok = tok; gTok.exp = Date.now() + (Number(secs) - 120) * 1000; try { sessionStorage.setItem('daybook:gtok', JSON.stringify(gTok)); } catch { /* ignore */ } learnAcct(); };
-  let gsiP = null;
-  const loadGsi = () => (window.google && google.accounts && google.accounts.oauth2 ? Promise.resolve() : (gsiP = gsiP || new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
-    sc.onload = () => res(); sc.onerror = () => { gsiP = null; rej(new TypeError('offline')); }; document.head.appendChild(sc);
-  })));
   const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  /* Go to Google's page in this window and come back with the ticket in the address. prompt 'none' asks Google to answer without showing anything. */
+  function goGoogle(prompt) {
+    const st = uid(); try { localStorage.setItem('daybook:gstate', st); } catch { /* ignore */ }
+    location.replace('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, include_granted_scopes: 'true', ...(gHint ? { login_hint: gHint } : {}), ...(prompt ? { prompt } : {}) }));
+  }
   /* "Continue with Google". Only ever one sign-in at a time. Google opens its window only from a tap, so without one it says so instead of trying. */
   let gAuthP = null;
   const gAuth = () => gAuthP || (gAuthP = gAuth1().finally(() => { gAuthP = null; }));
   async function gAuth1() {
     if (!GOOGLE_CLIENT_ID) throw authErr('Google sign-in is not set up in this copy of the app yet');
     if (!syncG.tap) throw authErr('Continue with Google to start syncing again');
-    if (chCoarse()) {   // on a phone Google's pop-up window can get stuck, so go to Google in this same window and come back
-      const st = uid(); try { localStorage.setItem('daybook:gstate', st); } catch { /* ignore */ }
-      location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: G_SCOPE, state: st, include_granted_scopes: 'true', ...(gHint ? { login_hint: gHint } : {}) });
-      return new Promise(() => {});
-    }
-    await loadGsi();
-    return Promise.race([new Promise((res, rej) => {
-      const c = google.accounts.oauth2.initTokenClient({
-        client_id: GOOGLE_CLIENT_ID, scope: G_SCOPE, ...(gHint ? { hint: gHint } : {}),
-        callback: (r) => { if (r.error || !r.access_token) return rej(authErr(r.error === 'access_denied' ? 'Sign-in was cancelled' : 'Google sign-in failed: ' + (r.error || 'no ticket'))); takeTok(r.access_token, r.expires_in); res(gTok.tok); },
-        error_callback: (e) => rej(authErr(e && e.type === 'popup_closed' ? 'Sign-in was cancelled' : 'Google did not open. Allow pop-ups for this site and try again')),
-      });
-      c.requestAccessToken({ prompt: '' });
-    }), new Promise((res, rej) => setTimeout(() => rej(authErr('Sign-in took too long. Try again')), 120000))]);
+    goGoogle(''); return new Promise(() => {});   // the same on a phone and a computer: go to Google in this window and come back with the ticket
   }
   const gToken = async () => (gTok.tok && Date.now() < gTok.exp ? gTok.tok : gAuth());
   async function gFetch(url, opt = {}, again = true) {
@@ -5776,7 +5763,7 @@ ${Nn(this.code(t,r))}
       }
       if (!retry) throw new Error('another device kept changing the notes');
     } catch (e) {
-      if (!navigator.onLine || e instanceof TypeError) setSync(S, 'offline'); else { setSync(S, 'error', e.message); if (e.code === 'auth' && S.google) { armSignIn(); setTimeout(signAsk, 1200); } }
+      if (!navigator.onLine || e instanceof TypeError) setSync(S, 'offline'); else { setSync(S, 'error', e.message); if (e.code === 'auth' && S.google) { setTimeout(signAsk, 1200); } }
       return;
     } finally {
       S.busy = false;
@@ -5796,8 +5783,6 @@ ${Nn(this.code(t,r))}
     document.querySelectorAll('#' + S.p + 'Kinds .sk-row:not([data-soon])').forEach((r) => { r.classList.toggle('on', linked); r.querySelector('.sk-s').textContent = !linked ? 'Off' : S.status === 'synced' ? 'Synced' : S.status === 'syncing' ? 'Syncing' : 'Waiting'; });
   }
   SY.forEach(paintKinds);
-  /* Google's sign-in script is only fetched when it can be needed: on start if sync is on (a computer renews with it), otherwise the first time Settings is touched. A phone never needs it. */
-  if (GOOGLE_CLIENT_ID && !chCoarse()) { if (syncG.cfg) loadGsi().catch(() => {}); else el.dlg.addEventListener('pointerdown', () => loadGsi().catch(() => {}), { once: true }); }
   function renderSync() {
     SY.forEach((S) => {
       paintKinds(S);
@@ -5824,17 +5809,6 @@ ${Nn(this.code(t,r))}
       else if (e.target.closest('[data-go]')) { t.remove(); syncG.tap = true; try { await runSync(syncG); } finally { syncG.tap = false; } }
     });
     document.body.append(t);
-  }
-  /* On a computer the next tap or key anywhere renews the sign-in quietly (a pop-up needs a tap to be allowed). It leaves the box's own buttons alone. */
-  let armed = false;
-  function armSignIn() {
-    if (armed || !syncG.cfg || chCoarse() || !gHint) return; armed = true;
-    const go = async (e) => {
-      if (e.target.closest && e.target.closest('#signToast')) { armed = false; return; }
-      armed = false; document.removeEventListener('pointerdown', go, true); if (!syncG.cfg) return;
-      syncG.tap = true; try { await runSync(syncG); } finally { syncG.tap = false; }
-    };
-    document.addEventListener('pointerdown', go, { once: true, capture: true });
   }
   async function connectGoogle() {
     if (!navigator.onLine) return 'You are offline. Connect to the internet and try again.';
@@ -6035,9 +6009,14 @@ ${Nn(this.code(t,r))}
         if (h.get('access_token')) {
           takeTok(h.get('access_token'), h.get('expires_in'));
           if (!syncG.cfg) connectGoogle().then((err) => { if (err) toast(err); }); else signClose();
-        } else toast('Sign-in was cancelled');
+        } else if (!sessionStorage.getItem('daybook:gsilent') || h.get('error') === 'access_denied') toast('Sign-in was cancelled');   // a quiet try that Google could not answer is not worth a message: the box offers it instead
       }
     } }
+  /* Once per start, on a phone or a computer: if sync is on but the sign-in has lapsed, ask Google to renew it quietly. Google answers with a new ticket (nothing shown) or with an error (nothing happens, the box appears as usual). */
+  if (GOOGLE_CLIENT_ID && syncG.cfg && gHint && !(gTok.tok && Date.now() < gTok.exp)) {
+    let done = false; try { done = !!sessionStorage.getItem('daybook:gsilent'); sessionStorage.setItem('daybook:gsilent', '1'); } catch { done = true; }
+    if (!done) { goGoogle('none'); return; }
+  }
   setTimeout(() => SY.forEach(runSync), 400);
 
   /* Backup. Export writes what the sync file holds (not the bytes of attached files). Import adds a backup file to what is here with the same rule sync uses (newest edit wins);
