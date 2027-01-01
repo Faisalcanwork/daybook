@@ -5796,7 +5796,8 @@ ${Nn(this.code(t,r))}
     document.querySelectorAll('#' + S.p + 'Kinds .sk-row:not([data-soon])').forEach((r) => { r.classList.toggle('on', linked); r.querySelector('.sk-s').textContent = !linked ? 'Off' : S.status === 'synced' ? 'Synced' : S.status === 'syncing' ? 'Syncing' : 'Waiting'; });
   }
   SY.forEach(paintKinds);
-  if (GOOGLE_CLIENT_ID) loadGsi().catch(() => {});   // ready before the first tap
+  /* Google's sign-in script is only fetched when it can be needed: on start if sync is on (a computer renews with it), otherwise the first time Settings is touched. A phone never needs it. */
+  if (GOOGLE_CLIENT_ID && !chCoarse()) { if (syncG.cfg) loadGsi().catch(() => {}); else el.dlg.addEventListener('pointerdown', () => loadGsi().catch(() => {}), { once: true }); }
   function renderSync() {
     SY.forEach((S) => {
       paintKinds(S);
@@ -6108,18 +6109,22 @@ ${Nn(this.code(t,r))}
   else window.addEventListener('storage', (e) => { if (e.key === STORE_KEY && e.newValue) otherWindowSaved(e.newValue); });   // only when notes are in localStorage
   /* Last, once everything above exists: the first tab of the bottom bar is where the app opens. (A reload inside a page still returns to that page.) */
   if (settings.dockOrder[0] !== 'notes') setTab(settings.dockOrder[0]);
+  /* sw.js opens the saved copy at once and fetches a newer one behind the scenes; when it has one, offer the reload. */
+  const swNew = () => toast('A new version is ready', { label: 'Reload', run: () => { store.flush(); reloadApp(); } });
+  window.addEventListener('daybook-updated', swNew); if (window.__swNew) swNew();
 })();
 </script>
 
 
 <script>
 /* Installable and offline: the service worker keeps a copy of the app on the device. Only runs on a real web address, not when the file is opened directly. */
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'daybook-updated') { window.__swNew = true; window.dispatchEvent(new Event('daybook-updated')); } });   // listens from the start, so the message is not missed while the app is still opening
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => {
     // updateViaCache none: always check GitHub for a new sw.js. When a new worker takes over, reload once so the new version shows at once.
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
     let had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) reloadApp(); had = true; });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); had = true; });
   });
 }
 /* Ask the browser not to clear the notes when it is short of space. */
